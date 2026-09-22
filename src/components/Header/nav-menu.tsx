@@ -44,7 +44,8 @@ export const NavMenu = ({
     >
       <NavigationMenuList
         className={cn(
-          isVertical && "-ms-2 w-full flex-col items-start justify-start gap-1"
+          "gap-4",
+          isVertical && "w-full flex-col items-start justify-start"
         )}
       >
         {items.map((item, index) => (

@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button"
 import {
   Sheet,
   SheetContent,
+  SheetFooter,
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
@@ -23,6 +24,7 @@ export const NavigationSheet = () => {
         <Logo />
         <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
         <NavMenu orientation="vertical" />
+        <SheetFooter>Footer</SheetFooter>
       </SheetContent>
     </Sheet>
   )
