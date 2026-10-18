@@ -1,0 +1,40 @@
+---
+title: Komori Lithrone G40 Advance 6-Color H-UV Press
+description: High-productivity 6-color offset press equipped with instant H-UV curing for coated and specialty stocks.
+category: sheetfed-press
+brand: 小森 (Komori)
+tags:
+  - Industrial Press
+  - Precision Engineering
+  - High Fidelity
+  - German Machinery
+for_sale: false
+cover:
+  image: https://picsum.photos/seed/mac-cover-komori-lithrone-g40-advance/1200/800.webp
+  alt: Komori Lithrone G40 Advance 6-Color H-UV Press - Pressroom Machine View
+gallery:
+  - image: https://picsum.photos/seed/mac-g1-komori-lithrone-g40-advance/1200/800.webp
+    alt: Komori Lithrone G40 Advance 6-Color H-UV Press - Core Inking Units 01
+  - image: https://picsum.photos/seed/mac-g2-komori-lithrone-g40-advance/1200/800.webp
+    alt: Komori Lithrone G40 Advance 6-Color H-UV Press - Press Console & Control Interface 02
+video:
+  src: https://picsum.photos/seed/mac-vid-komori-lithrone-g40-advance/1920/1080.webp
+  title: Komori Lithrone G40 Advance 6-Color H-UV Press High-Speed Run Video Demo
+specs:
+  model: Lithrone GL-640 Advance
+  max_size: 720 × 1030 mm
+  colors: 6 Colors + H-UV Instant Curing
+  speed: 16,500 sheets/hour
+  year: 2024
+seo:
+  title: Komori Lithrone G40 Advance 6-Color H-UV Press Specifications & Production Capacity | Chengming
+  description: High-productivity 6-color offset press equipped with instant H-UV curing for coated and specialty stocks.
+---
+
+## Mechanical Performance & Technology
+
+Serving as the backbone of Chengming Printing's automated manufacturing plant, this machine features computerized remote inking, precision impression cylinders, and dynamic register compensation to eliminate streaking and ghosting.
+
+- **Production Speed**: Up to **16,500 sheets/hour**.
+- **Format Capability**: Handles **720 × 1030 mm** effortlessly.
+- **Quality Protocol**: Integrated closed-loop color scanning maintains strict Delta E conformance across entire print runs.

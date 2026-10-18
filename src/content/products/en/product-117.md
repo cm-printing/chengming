@@ -1,0 +1,50 @@
+---
+title: Autumn/Winter Fashion Runway Editorial Lookbook [NO.117]
+description: Manufactured on German Heidelberg presses with 240gsm German Tactile Textured Stock and 140gsm Volume Tactile Paper. Hand-crafted via PUR High-Durability Polyurethane Bound with vivid color fidelity and crisp typography.
+category: packaging-box
+project: china-national-geography-monographs
+sku: CM-PRD-117
+brand: Chengming Printing
+inquiry_status: 大宗批量定制
+tags:
+  - Corporate Catalog
+  - Offset Printing
+  - Soy Inks
+  - Luxury Packaging
+  - Custom Binding
+cover:
+  image: https://picsum.photos/seed/cm-prd-117/1200/800.webp
+  alt: Autumn/Winter Fashion Runway Editorial Lookbook [NO.117] - High Resolution Finished Product Angle
+gallery:
+  - image: https://picsum.photos/seed/cm-prd-g1-117/1200/800.webp
+    alt: Autumn/Winter Fashion Runway Editorial Lookbook [NO.117] - Inner spread color detail 01
+  - image: https://picsum.photos/seed/cm-prd-g2-117/1200/800.webp
+    alt: Autumn/Winter Fashion Runway Editorial Lookbook [NO.117] - Cover texture and binding angle 02
+specs:
+  dimensions: Standard 16mo (185×260 mm)
+  cover_finish: High-Gloss Film + German Kurz Matte Gold Foil
+  cover_paper: 240gsm German Tactile Textured Stock
+  inner_paper: 140gsm Volume Tactile Paper
+  binding: PUR High-Durability Polyurethane Bound
+  custom_specs:
+    Color Certification: ISO 12647-2 Certified Standards
+    Minimum Order (MOQ): 500 copies
+    Production Turnaround: 5-7 business days post proofing
+    Eco Credentials: FSC Chain of Custody Standard
+  page_count: 24
+seo:
+  title: Autumn/Winter Fashion Runway Editorial Lookbook [NO.117] Custom Printing & Manufacturing | Chengming
+  description: High-fidelity custom printing for Autumn/Winter Fashion Runway Editorial Lookbook [NO.117]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+---
+
+## Craftsmanship Highlights & Material Specs
+
+Every edition of **Autumn/Winter Fashion Runway Editorial Lookbook [NO.117]** undergoes automated spectrophotometric color calibration and humidity-controlled binding.
+
+### Specifications
+- **Format**: Dimensions tailored to international standard specs across **24 pages**.
+- **Paper Stock**: Cover crafted from **240gsm German Tactile Textured Stock**; inner leaves from **140gsm Volume Tactile Paper**.
+- **Surface Treatment**: Finished with **High-Gloss Film + German Kurz Matte Gold Foil** to resist fingerprints, scuffing, and UV discoloration.
+
+### Ideal Applications
+Engineered for multinational corporations, luxury automotive brands, art galleries, and tech leaders demanding pristine visual distinction.

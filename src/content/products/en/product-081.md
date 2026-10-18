@@ -1,0 +1,50 @@
+---
+title: Executive Corporate Brand Profile & Annual Portfolio [NO.081]
+description: Manufactured on German Heidelberg presses with 240gsm German Tactile Textured Stock and 140gsm Volume Tactile Paper. Hand-crafted via PUR High-Durability Polyurethane Bound with vivid color fidelity and crisp typography.
+category: saddle-stitch
+project: gugong-cultural-heritage-series
+sku: CM-PRD-081
+brand: Chengming Printing
+inquiry_status: 大宗批量定制
+tags:
+  - Corporate Catalog
+  - Offset Printing
+  - Soy Inks
+  - Luxury Packaging
+  - Custom Binding
+cover:
+  image: https://picsum.photos/seed/cm-prd-81/1200/800.webp
+  alt: Executive Corporate Brand Profile & Annual Portfolio [NO.081] - High Resolution Finished Product Angle
+gallery:
+  - image: https://picsum.photos/seed/cm-prd-g1-81/1200/800.webp
+    alt: Executive Corporate Brand Profile & Annual Portfolio [NO.081] - Inner spread color detail 01
+  - image: https://picsum.photos/seed/cm-prd-g2-81/1200/800.webp
+    alt: Executive Corporate Brand Profile & Annual Portfolio [NO.081] - Cover texture and binding angle 02
+specs:
+  dimensions: Standard 16mo (185×260 mm)
+  cover_finish: High-Gloss Film + German Kurz Matte Gold Foil
+  cover_paper: 240gsm German Tactile Textured Stock
+  inner_paper: 140gsm Volume Tactile Paper
+  binding: PUR High-Durability Polyurethane Bound
+  custom_specs:
+    Color Certification: ISO 12647-2 Certified Standards
+    Minimum Order (MOQ): 500 copies
+    Production Turnaround: 5-7 business days post proofing
+    Eco Credentials: FSC Chain of Custody Standard
+  page_count: 48
+seo:
+  title: Executive Corporate Brand Profile & Annual Portfolio [NO.081] Custom Printing & Manufacturing | Chengming
+  description: High-fidelity custom printing for Executive Corporate Brand Profile & Annual Portfolio [NO.081]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+---
+
+## Craftsmanship Highlights & Material Specs
+
+Every edition of **Executive Corporate Brand Profile & Annual Portfolio [NO.081]** undergoes automated spectrophotometric color calibration and humidity-controlled binding.
+
+### Specifications
+- **Format**: Dimensions tailored to international standard specs across **48 pages**.
+- **Paper Stock**: Cover crafted from **240gsm German Tactile Textured Stock**; inner leaves from **140gsm Volume Tactile Paper**.
+- **Surface Treatment**: Finished with **High-Gloss Film + German Kurz Matte Gold Foil** to resist fingerprints, scuffing, and UV discoloration.
+
+### Ideal Applications
+Engineered for multinational corporations, luxury automotive brands, art galleries, and tech leaders demanding pristine visual distinction.

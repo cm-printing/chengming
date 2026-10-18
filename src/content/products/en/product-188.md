@@ -1,0 +1,49 @@
+---
+title: Bespoke Rigid Gift Packaging & Clamshell Box Set [NO.188]
+description: Manufactured on German Heidelberg presses with 300gsm Japanese Silk Matte Board and 128gsm Eye-Care Silk Matte. Hand-crafted via Industrial Perfect Bound (Hot-Melt Adhesive) with vivid color fidelity and crisp typography.
+category: wire-o
+sku: CM-PRD-188
+brand: Chengming Printing
+inquiry_status: 支持免费打样 & 按需定制
+tags:
+  - Corporate Catalog
+  - Offset Printing
+  - Soy Inks
+  - Luxury Packaging
+  - Custom Binding
+cover:
+  image: https://picsum.photos/seed/cm-prd-188/1200/800.webp
+  alt: Bespoke Rigid Gift Packaging & Clamshell Box Set [NO.188] - High Resolution Finished Product Angle
+gallery:
+  - image: https://picsum.photos/seed/cm-prd-g1-188/1200/800.webp
+    alt: Bespoke Rigid Gift Packaging & Clamshell Box Set [NO.188] - Inner spread color detail 01
+  - image: https://picsum.photos/seed/cm-prd-g2-188/1200/800.webp
+    alt: Bespoke Rigid Gift Packaging & Clamshell Box Set [NO.188] - Cover texture and binding angle 02
+specs:
+  dimensions: A4 Format (210×285 mm)
+  cover_finish: Soft-Touch Velvet Film + 3D Spot Gloss Varnish
+  cover_paper: 300gsm Japanese Silk Matte Board
+  inner_paper: 128gsm Eye-Care Silk Matte
+  binding: Industrial Perfect Bound (Hot-Melt Adhesive)
+  custom_specs:
+    Color Certification: ISO 12647-2 Certified Standards
+    Minimum Order (MOQ): 500 copies
+    Production Turnaround: 5-7 business days post proofing
+    Eco Credentials: FSC Chain of Custody Standard
+  page_count: 64
+seo:
+  title: Bespoke Rigid Gift Packaging & Clamshell Box Set [NO.188] Custom Printing & Manufacturing | Chengming
+  description: High-fidelity custom printing for Bespoke Rigid Gift Packaging & Clamshell Box Set [NO.188]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+---
+
+## Craftsmanship Highlights & Material Specs
+
+Every edition of **Bespoke Rigid Gift Packaging & Clamshell Box Set [NO.188]** undergoes automated spectrophotometric color calibration and humidity-controlled binding.
+
+### Specifications
+- **Format**: Dimensions tailored to international standard specs across **64 pages**.
+- **Paper Stock**: Cover crafted from **300gsm Japanese Silk Matte Board**; inner leaves from **128gsm Eye-Care Silk Matte**.
+- **Surface Treatment**: Finished with **Soft-Touch Velvet Film + 3D Spot Gloss Varnish** to resist fingerprints, scuffing, and UV discoloration.
+
+### Ideal Applications
+Engineered for multinational corporations, luxury automotive brands, art galleries, and tech leaders demanding pristine visual distinction.

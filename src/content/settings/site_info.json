@@ -1,0 +1,22 @@
+{
+  "zh": {
+    "site_name": "佛山市诚铭印刷有限公司",
+    "site_url": "www.chengmingprinting.com",
+    "seo_title": "佛山市诚铭印刷有限公司",
+    "seo_description": "佛山市诚铭印刷有限公司",
+    "seo_image": {
+      "image": "https://picsum.photos/id/25/1920/1280.webp",
+      "alt": "佛山市诚铭印刷有限公司"
+    }
+  },
+  "en": {
+    "site_name": "Foshan Chengming Printing LIMIT",
+    "site_url": "www.chengmingprinting.com",
+    "seo_title": "Foshan Chengming Printing LIMIT",
+    "seo_description": "Foshan Chengming Printing LIMIT",
+    "seo_image": {
+      "image": "https://picsum.photos/id/25/1920/1280.webp",
+      "alt": "Foshan Chengming Printing LIMIT"
+    }
+  }
+}

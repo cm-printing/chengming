@@ -1,0 +1,234 @@
+{
+  "zh": {
+    "menu": [
+      {
+        "type": "dropdown",
+        "label": "Products",
+        "sub_menu": [
+          {
+            "label": "All",
+            "url": "/products"
+          },
+          {
+            "label": "精装",
+            "url": "/products/category/hardcover"
+          },
+          {
+            "label": "无线胶装",
+            "url": "/products/category/perfect-binding"
+          },
+          {
+            "label": "锁线胶装",
+            "url": "/products/category/smyth-sewn"
+          },
+          {
+            "label": "骑马钉",
+            "url": "/products/category/saddle-stitch"
+          },
+          {
+            "label": "YO线圈",
+            "url": "/products/category/wire-o"
+          },
+          {
+            "label": "PUR胶装",
+            "url": "/products/category/pur-binding"
+          }
+        ]
+      },
+      {
+        "type": "dropdown",
+        "label": "Machines",
+        "sub_menu": [
+          {
+            "label": "All Machines",
+            "url": "/machines"
+          },
+          {
+            "label": "平张机 (Sheetfed)",
+            "url": "/machines/category/sheetfed-press"
+          },
+          {
+            "label": "轮转机 (Web Press)",
+            "url": "/machines/category/web-press"
+          },
+          {
+            "label": "装订设备 (Post-Press)",
+            "url": "/machines/category/post-press"
+          },
+          {
+            "label": "其他与制版设备",
+            "url": "/machines/category/other-equipment"
+          }
+        ]
+      },
+      {
+        "type": "dropdown",
+        "label": "Insight",
+        "sub_menu": [
+          {
+            "label": "All",
+            "url": "/insight"
+          },
+          {
+            "label": "公司新闻",
+            "url": "/insight/category/company-news"
+          },
+          {
+            "label": "行业动态",
+            "url": "/insight/category/industry-trends"
+          },
+          {
+            "label": "技术干货",
+            "url": "/insight/category/tech-insights"
+          },
+          {
+            "label": "展会信息",
+            "url": "/insight/category/exhibitions"
+          }
+        ]
+      },
+      {
+        "type": "dropdown",
+        "label": "Company",
+        "sub_menu": [
+          {
+            "label": "About Us",
+            "url": "/about-us"
+          },
+          {
+            "label": "Factory & Capacity",
+            "url": "/about-us#factory"
+          },
+          {
+            "label": "Certifications",
+            "url": "/certifications"
+          },
+          {
+            "label": "Quality Assurance",
+            "url": "/quality"
+          },
+          {
+            "label": "Contact Us",
+            "url": "/contact"
+          }
+        ]
+      }
+    ]
+  },
+  "en": {
+    "menu": [
+      {
+        "type": "dropdown",
+        "label": "Products",
+        "sub_menu": [
+          {
+            "label": "All",
+            "url": "/products"
+          },
+          {
+            "label": "Hardcover",
+            "url": "/products/category/hardcover"
+          },
+          {
+            "label": "Wireless Perfect Binding",
+            "url": "/products/category/perfect-binding"
+          },
+          {
+            "label": "Smyth-sewn",
+            "url": "/products/category/smyth-sewn"
+          },
+          {
+            "label": "Saddle stitching",
+            "url": "/products/category/saddle-stitch"
+          },
+          {
+            "label": "Wire-O Coil",
+            "url": "/products/category/wire-o"
+          },
+          {
+            "label": "PUR Binding",
+            "url": "/products/category/pur-binding"
+          }
+        ]
+      },
+      {
+        "type": "dropdown",
+        "label": "Machines",
+        "sub_menu": [
+          {
+            "label": "All Machines",
+            "url": "/machines"
+          },
+          {
+            "label": "Sheet-fed Offset Presses",
+            "url": "/machines/category/sheetfed-press"
+          },
+          {
+            "label": "Web Offset Presses",
+            "url": "/machines/category/web-press"
+          },
+          {
+            "label": "Post-Press & Binding",
+            "url": "/machines/category/post-press"
+          },
+          {
+            "label": "Pre-press & Specialty",
+            "url": "/machines/category/other-equipment"
+          }
+        ]
+      },
+      {
+        "type": "dropdown",
+        "label": "Insight",
+        "sub_menu": [
+          {
+            "label": "All",
+            "url": "/insight"
+          },
+          {
+            "label": "Company News",
+            "url": "/insight/category/company-news"
+          },
+          {
+            "label": "Industry Trends",
+            "url": "/insight/category/industry-trends"
+          },
+          {
+            "label": "Technical Insights",
+            "url": "/insight/category/tech-insights"
+          },
+          {
+            "label": "Exhibitions & Events",
+            "url": "/insight/category/exhibitions"
+          }
+        ]
+      },
+      {
+        "type": "dropdown",
+        "label": "Company",
+        "sub_menu": [
+          {
+            "label": "About Us",
+            "url": "/about-us"
+          },
+          {
+            "label": "Factory & Capacity",
+            "url": "/about-us#factory"
+          },
+          {
+            "label": "Certifications",
+            "url": "/certifications"
+          },
+          {
+            "label": "Quality Assurance",
+            "url": "/quality"
+          },
+          {
+            "label": "Contact Us",
+            "url": "/contact"
+          }
+        ]
+      }
+    ]
+  }
+}

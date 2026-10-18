@@ -1,0 +1,42 @@
+{
+  "zh": {
+    "copyright": "@cheng",
+    "email": "123123123@gmail.com",
+    "phone": "13123123123",
+    "address": "123123123",
+    "socials": [
+      {
+        "platform": "Twitter",
+        "url": "/"
+      },
+      {
+        "platform": "YouTube",
+        "url": "/"
+      },
+      {
+        "platform": "Facebook",
+        "url": "/"
+      }
+    ]
+  },
+  "en": {
+    "copyright": "@ciron",
+    "email": "123123123@gmail.com",
+    "phone": "13123123123",
+    "address": "12312312321",
+    "socials": [
+      {
+        "platform": "Twitter",
+        "url": "/"
+      },
+      {
+        "platform": "Youtube",
+        "url": "/"
+      },
+      {
+        "platform": "Facebook",
+        "url": "/"
+      }
+    ]
+  }
+}

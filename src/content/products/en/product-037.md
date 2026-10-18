@@ -1,0 +1,49 @@
+---
+title: Autumn/Winter Fashion Runway Editorial Lookbook [NO.037]
+description: Manufactured on German Heidelberg presses with 250gsm Sun Premium Coated Artboard and 157gsm Gloss Art Paper. Hand-crafted via Case Bound Smyth Sewn (Square Spine) with vivid color fidelity and crisp typography.
+category: perfect-binding
+sku: CM-PRD-037
+brand: Chengming Printing
+inquiry_status: 大宗批量定制
+tags:
+  - Corporate Catalog
+  - Offset Printing
+  - Soy Inks
+  - Luxury Packaging
+  - Custom Binding
+cover:
+  image: https://picsum.photos/seed/cm-prd-37/1200/800.webp
+  alt: Autumn/Winter Fashion Runway Editorial Lookbook [NO.037] - High Resolution Finished Product Angle
+gallery:
+  - image: https://picsum.photos/seed/cm-prd-g1-37/1200/800.webp
+    alt: Autumn/Winter Fashion Runway Editorial Lookbook [NO.037] - Inner spread color detail 01
+  - image: https://picsum.photos/seed/cm-prd-g2-37/1200/800.webp
+    alt: Autumn/Winter Fashion Runway Editorial Lookbook [NO.037] - Cover texture and binding angle 02
+specs:
+  dimensions: Standard 16mo (185×260 mm)
+  cover_finish: Dual-Sided Matte Film (Scratch & Moisture Resistant)
+  cover_paper: 250gsm Sun Premium Coated Artboard
+  inner_paper: 157gsm Gloss Art Paper
+  binding: Case Bound Smyth Sewn (Square Spine)
+  custom_specs:
+    Color Certification: ISO 12647-2 Certified Standards
+    Minimum Order (MOQ): 500 copies
+    Production Turnaround: 5-7 business days post proofing
+    Eco Credentials: FSC Chain of Custody Standard
+  page_count: 24
+seo:
+  title: Autumn/Winter Fashion Runway Editorial Lookbook [NO.037] Custom Printing & Manufacturing | Chengming
+  description: High-fidelity custom printing for Autumn/Winter Fashion Runway Editorial Lookbook [NO.037]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+---
+
+## Craftsmanship Highlights & Material Specs
+
+Every edition of **Autumn/Winter Fashion Runway Editorial Lookbook [NO.037]** undergoes automated spectrophotometric color calibration and humidity-controlled binding.
+
+### Specifications
+- **Format**: Dimensions tailored to international standard specs across **24 pages**.
+- **Paper Stock**: Cover crafted from **250gsm Sun Premium Coated Artboard**; inner leaves from **157gsm Gloss Art Paper**.
+- **Surface Treatment**: Finished with **Dual-Sided Matte Film (Scratch & Moisture Resistant)** to resist fingerprints, scuffing, and UV discoloration.
+
+### Ideal Applications
+Engineered for multinational corporations, luxury automotive brands, art galleries, and tech leaders demanding pristine visual distinction.

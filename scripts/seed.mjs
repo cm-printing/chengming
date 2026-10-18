@@ -1,0 +1,1650 @@
+import fs from "node:fs/promises"
+import path from "node:path"
+import { fileURLToPath } from "node:url"
+import { fakerZH_CN, fakerEN_US } from "@faker-js/faker"
+import { stringify } from "yaml"
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const ROOT_DIR = path.resolve(__dirname, "..")
+const CONTENT_DIR = path.join(ROOT_DIR, "src", "content")
+
+// 辅助函数：确保目录存在
+async function ensureDir(dirPath) {
+  await fs.mkdir(dirPath, { recursive: true })
+}
+
+// 辅助函数：写入带 frontmatter 的 Markdown 文件
+async function writeMarkdown(filePath, frontmatter, body) {
+  const yamlContent = stringify(frontmatter, { lineWidth: 0 })
+  const content = `---\n${yamlContent}---\n\n${body.trim()}\n`
+  await fs.writeFile(filePath, content, "utf-8")
+}
+
+// 1. 分类定义 (Categories Definition)
+const productCategoriesData = [
+  {
+    slug: "hardcover",
+    weight: 10,
+    zh: {
+      title: "精装画册与书籍 (Hardcover)",
+      description: "高端锁线精装、方脊圆脊灰板装订，适用于企业形象年鉴、艺术藏品图集及奢华品牌楼书。",
+      body: "## 精装画册装订工艺\n\n精装画册采用高克重进口荷兰灰板，内页穿线锁缝，配合压纹、烫金、局部UV等特种工艺，具备卓越的传世收藏质感与平摊阅读体验。",
+    },
+    en: {
+      title: "Hardcover Books & Luxury Catalogs",
+      description: "Premium case-bound books with square or round spine, ideal for corporate annuals, art portfolios, and real estate monographs.",
+      body: "## Master Hardcover Binding\n\nOur hardcover bindings utilize high-density greyboards and precision Smyth sewing for true lay-flat elegance, enhanced with foil stamping and velvet soft-touch finishes.",
+    },
+  },
+  {
+    slug: "perfect-binding",
+    weight: 20,
+    zh: {
+      title: "无线胶装杂志画册 (Perfect Binding)",
+      description: "高效率工业无线胶装，书脊平整方正，适合月刊期刊、企业产品手册与商业产品目录批量印制。",
+      body: "## 无线胶装工艺特色\n\n采用全自动瑞士马天尼胶装线，热熔胶附着坚韧，裁切边缘精密，满足大批量、周期紧的高端商务刊物印制诉求。",
+    },
+    en: {
+      title: "Perfect Bound Catalogs & Magazines",
+      description: "Cost-effective, square-spine industrial perfect binding engineered for high-volume catalogs, product directories, and periodicals.",
+      body: "## Industrial Perfect Binding\n\nPowered by Muller Martini high-speed automated binding lines, ensuring robust spine adhesion, crisp trim lines, and swift mass turnarounds.",
+    },
+  },
+  {
+    slug: "pur-binding",
+    weight: 30,
+    zh: {
+      title: "PUR 高耐候胶装画册 (PUR Binding)",
+      description: "采用进口 PUR 反应型热熔胶装订，耐高低温翻折，极适合加厚铜版纸与特种纸跨页图册。",
+      body: "## PUR 强力胶装优势\n\nPUR 胶水固化后具备强韧分子交联，即使在严寒与酷暑环境下反复翻阅亦不脱页，大幅提升高克重特种纸画册的使用寿命。",
+    },
+    en: {
+      title: "PUR Heavy-Duty Bound Catalogs",
+      description: "Engineered with polyurethane reactive adhesive for unmatched fold endurance and temperature resistance across heavyweight stocks.",
+      body: "## The Strength of PUR Binding\n\nPUR hot-melt creates permanent molecular cross-links that resist extreme temperatures and page pullouts, making it the premier choice for thick coated stocks.",
+    },
+  },
+  {
+    slug: "saddle-stitch",
+    weight: 40,
+    zh: {
+      title: "骑马钉宣传册 (Saddle Stitch)",
+      description: "轻便快捷的金属扁丝骑马钉装订，全景 180 度跨页平展，性价比卓越，适合展会快印与轻量宣传单行本。",
+      body: "## 骑马钉宣传册制作\n\n适用于 8P 至 64P 轻型图册，配合双面过哑膜或水性光油，色彩艳丽翻阅轻便，是各类展会发布会核心物料。",
+    },
+    en: {
+      title: "Saddle-Stitched Booklets & Brochures",
+      description: "Lightweight, wire-stitched booklets opening 180° flat, perfect for marketing handbooks, trade show brochures, and annual guides.",
+      body: "## Swift Saddle Stitching\n\nIdeal for 8 to 64 pages publications. Delivers full-spread visual continuity and unmatched economy for high-volume corporate giveaways.",
+    },
+  },
+  {
+    slug: "packaging-box",
+    weight: 50,
+    zh: {
+      title: "精品包装礼盒 (Rigid Packaging Boxes)",
+      description: "定制天地盖、书型翻盖、抽屉式卡盒包装，提供一体化结构设计、打样与精工组装。",
+      body: "## 高端精品包装定制\n\n精选特种防潮卡纸与高刚性板材，搭配击凸烫金、丝印局部闪光砂工艺，赋予礼品与工业终端极佳的开箱尊贵感。",
+    },
+    en: {
+      title: "Rigid Gift & Packaging Boxes",
+      description: "Custom telescopic, clamshell, and drawer rigid boxes crafted for luxury consumer goods, tech devices, and boutique gifts.",
+      body: "## Luxury Packaging Engineering\n\nEngineered with robust structural rigid boards, magnetic enclosures, and precision multi-layer foil embossings to elevate brand perception.",
+    },
+  },
+  {
+    slug: "wire-o",
+    weight: 60,
+    zh: {
+      title: "精装双线圈台历画册 (Wire-O Binding)",
+      description: "金属双线圈活页装订，360 度顺畅翻转，常用于企业商务台历、操作说明指南与培训记事本。",
+      body: "## 金属线圈装订特点\n\n提供金色、银色、哑黑多种包胶双线圈选型，翻页自如平整，内页便于书写与长期翻阅。",
+    },
+    en: {
+      title: "Wire-O Calendars & Spiral Manuals",
+      description: "Durable twin-loop wire binding enabling 360-degree flat rotation, designed for executive desk calendars and technical manuals.",
+      body: "## Precision Wire-O Solutions\n\nFeaturing electroplated anti-rust twin-loop wire spools, allowing seamless page turning, lay-flat note taking, and premium utility.",
+    },
+  },
+  {
+    slug: "corporate-collateral",
+    weight: 70,
+    zh: {
+      title: "企业商务物料与封套 (Corporate Collateral)",
+      description: "标准化企业封套、风琴折页、名片证书及商务文仪定制印刷，确保品牌色彩 VI 体系高度统一。",
+      body: "## 严谨的品牌 VI 色彩复现\n\n针对全球企业品牌标准，采用 ISO 12647-2 色彩标准与爱色丽闭环色差仪，保证专色与四色印刷各批次色差 Delta E < 1.5。",
+    },
+    en: {
+      title: "Corporate Collateral & Presentation Folders",
+      description: "Business presentation folders, accordion brochures, stationery, and certificates aligned with rigorous enterprise brand guidelines.",
+      body: "## Standardized Brand Color Fidelity\n\nCalibrated under ISO 12647-2 standards with X-Rite spectrophotometers to guarantee Delta E < 1.5 color variance across global brand assets.",
+    },
+  },
+]
+
+const machineCategoriesData = [
+  {
+    slug: "sheetfed-press",
+    weight: 10,
+    zh: {
+      title: "平张胶印机 (Sheetfed Offset Presses)",
+      description: "超高精度对开、全开多色联线上光平张印刷机组，书刊画册与包装彩盒的核心生产设备。",
+      body: "平张对开印刷机组具备最高 18,000 印张/小时的工业生产能力，配备在线分光光度计与全自动换版系统。",
+    },
+    en: {
+      title: "Sheetfed Offset Presses",
+      description: "High-precision format 70/100 multi-color offset presses with inline coater, powering luxury catalogs and packaging.",
+      body: "Delivering up to 18,000 sheets per hour with closed-loop spectrophotometric inking and automated simultaneous plate changes.",
+    },
+  },
+  {
+    slug: "web-press",
+    weight: 20,
+    zh: {
+      title: "商业轮转印刷机 (Commercial Web Presses)",
+      description: "高速商业轮转机组，支持大批量期刊报刊与商业超市宣传册的联机折页高速印制。",
+      body: "时速达 50,000 份以上的大型轮转机组，兼具热固油墨与联机自动裁切折页，大幅缩短百万级超大订单生产周期。",
+    },
+    en: {
+      title: "Commercial Web Offset Presses",
+      description: "Ultra-high-speed web printing systems for massive volume publication runs, periodicals, and direct mail flyers.",
+      body: "Running at speeds exceeding 50,000 impressions per hour with heatset drying ovens and inline automated combination folders.",
+    },
+  },
+  {
+    slug: "digital-press",
+    weight: 30,
+    zh: {
+      title: "数字直印与打样机 (Digital & Prototyping Presses)",
+      description: "高保真数码快印打样设备，支持可变数据印刷、个性化定制及打样所见即所得。",
+      body: "配备广色域数码打样引擎与 Panton 色谱直出校正，为客户签样和极小批量个性化物料提供即时响应。",
+    },
+    en: {
+      title: "Industrial Digital & Prototyping Presses",
+      description: "High-fidelity digital proofers and presses supporting variable data, on-demand short runs, and certified press proofs.",
+      body: "Equipped with wide-gamut digital imaging engines calibrated directly to offset standards for true What-You-See-Is-What-You-Get accuracy.",
+    },
+  },
+  {
+    slug: "post-press",
+    weight: 40,
+    zh: {
+      title: "印后装订联动线 (Automated Post-Press Lines)",
+      description: "包括全自动骑马钉联动线、胶装机、精装皮壳机及锁线机等全套印后成型设备。",
+      body: "印后装订决定了印品的最终触感与结构耐用性。全进口自动化装订线确保书背平直、折页精准无毛边。",
+    },
+    en: {
+      title: "Automated Post-Press & Binding Lines",
+      description: "Comprehensive binding machinery including automatic saddle stitchers, perfect binders, casemakers, and thread sewers.",
+      body: "Post-press finishing dictates tactile luxury. Automated European lines ensure razor-sharp trims, square spines, and flaw-free folding.",
+    },
+  },
+  {
+    slug: "finishing-equipment",
+    weight: 50,
+    zh: {
+      title: "特种工艺与裁切设备 (Surface Finishing & Cutting)",
+      description: "高精密电脑程控裁纸机、自动全息烫金机、模切机与数码光油增效机。",
+      body: "提供局部 3D 浮雕烫金、深压纹、激光镭射与异形模切，为高端印品赋予视觉冲击力与防伪功能。",
+    },
+    en: {
+      title: "Surface Finishing, Stamping & Die-Cutting",
+      description: "Computer-controlled paper guillotines, holographic hot-foil stampers, high-speed platen die-cutters, and digital embellishers.",
+      body: "Delivering tactile 3D relief stamping, deep blind debossing, optical holographic foils, and micron-accurate die-cuts.",
+    },
+  },
+]
+
+const articleCategoriesData = [
+  {
+    slug: "industry-trends",
+    weight: 10,
+    zh: {
+      title: "行业资讯与行情 (Industry Trends)",
+      description: "原纸木浆大宗行情深度解析、海运运费指数以及全球商业印刷市场供需分析。",
+      body: "追踪国内与国际纸浆期货、铜版纸/特种纸价格波动与宏观政策，为大宗采购决策提供科学参考。",
+    },
+    en: {
+      title: "Industry Trends & Market Insights",
+      description: "In-depth updates on global pulp prices, paper commodity markets, container shipping freight, and supply trends.",
+      body: "Monitoring pulp futures, supply chain disruptions, and global printing raw material price cycles to empower corporate procurement.",
+    },
+  },
+  {
+    slug: "tech-insights",
+    weight: 20,
+    zh: {
+      title: "印刷工艺与色彩管理 (Print Tech & Color)",
+      description: "涵盖胶印、色彩校准、网点扩大补偿、油墨粘度控制与装订抗拉强度等核心技术科普。",
+      body: "聚焦于工业级印刷制造核心技术要点，剖析 ISO 12647 国际色彩管理与各特种工艺的操作要诀。",
+    },
+    en: {
+      title: "Print Technology & Color Science",
+      description: "Technical deep-dives into offset inking, ICC profile conversions, dot gain curves, and structural binding durability.",
+      body: "Focusing on core printing manufacturing science, ISO 12647 color management protocols, and specialized craftsmanship techniques.",
+    },
+  },
+  {
+    slug: "design-prep",
+    weight: 30,
+    zh: {
+      title: "印前规范与设计指南 (Prepress Guidelines)",
+      description: "出血位设置、CMYK分色转谱、黑版四色陷印、特种工艺矢量蒙版制作专业指南。",
+      body: "帮助平面设计师与品牌采购主管规避印前失误，从源头杜绝文字锯齿、色差偏色与装订切字事故。",
+    },
+    en: {
+      title: "Prepress Guidelines & Design Specs",
+      description: "Practical guides on bleed margins, CMYK color profiles, rich black trapping, and vector spot UV masking.",
+      body: "Empowering graphic designers and art directors to eliminate prepress pitfalls, avoid clipping errors, and deliver press-ready artwork.",
+    },
+  },
+  {
+    slug: "eco-friendly",
+    weight: 40,
+    zh: {
+      title: "绿色印刷与环保认证 (Green Printing)",
+      description: "FSC 森林产销监管链认证、大豆油墨应用、水性环保光油与印刷碳足迹核算标准。",
+      body: "倡导可持续绿色印刷实践，为出海企业及跨国品牌提供符合欧洲与北美环保标准的零碳印刷解决方案。",
+    },
+    en: {
+      title: "Sustainable & Green Printing",
+      description: "FSC chain of custody, eco-friendly soy inks, water-based coatings, and carbon footprint reduction standards.",
+      body: "Advancing sustainable print practices for global brands, ensuring full compliance with European and North American environmental directives.",
+    },
+  },
+  {
+    slug: "company-news",
+    weight: 50,
+    zh: {
+      title: "诚铭动态与展会纪实 (Company News & Events)",
+      description: "诚铭印刷设备升级投产公告、国际印刷展会参展纪实与重点大客户合作签约快讯。",
+      body: "记录诚铭印刷的发展足迹、智能化车间投产进程与全球交流盛况。",
+    },
+    en: {
+      title: "Company News & Global Expos",
+      description: "Equipment commissioning announcements, international trade expo reports, and corporate partnership highlights.",
+      body: "Chronicles of Chengming Printing's technological innovations, new equipment investments, and worldwide partnerships.",
+    },
+  },
+]
+
+// 2. 项目案例定义 (10 Client Projects)
+const projectsData = [
+  {
+    slug: "gugong-cultural-heritage-series",
+    category: "文化艺术",
+    status: "已结案",
+    client: "故宫文化创意传播中心",
+    year: 2025,
+    zh: {
+      title: "故宫青铜礼乐典藏珍本书册印制项目",
+      description: "采用高精度六色宽色域印刷与荷兰灰板布面烫金，展现国宝级青铜重器的古朴厚重。",
+      body: "本项目全书 360P，使用 157g 进口超感艺术特种纸。全书封面定制织锦缎布面，由资深装订技师手工裱糊，达到博物馆级典藏标准。",
+    },
+    en: {
+      title: "Forbidden City Bronze Artifacts Monograph",
+      category_en: "Cultural Arts",
+      client_en: "Palace Museum Cultural Center",
+      description: "6-color wide-gamut printing with silk fabric gold foil stamping, capturing ancient bronze masterpieces.",
+      body: "A 360-page heirloom edition printed on 157gsm tactile art paper, hand-bound with archival-grade woven brocade cloth.",
+    },
+  },
+  {
+    slug: "mercedes-benz-centenary-vip",
+    category: "商业品牌",
+    status: "持续服务",
+    client: "梅赛德斯-奔驰 (中国)",
+    year: 2025,
+    zh: {
+      title: "梅赛德斯-奔驰迈巴赫贵宾典藏图册",
+      description: "深黑触感膜结合局部 3D 浮雕亮光，呈现顶级奢华座驾的非凡质感。",
+      body: "采用德国海德堡 XL106 八色胶印机印制，黑色墨层浓郁深邃。配合精密天地盖礼盒，为车主带来尊贵的开箱仪式感。",
+    },
+    en: {
+      title: "Mercedes-Maybach Exclusive Owner Monograph",
+      category_en: "Commercial Brand",
+      client_en: "Mercedes-Benz China",
+      description: "Deep black soft-touch lamination with precision 3D embossed gloss lacquer for flagship luxury vehicles.",
+      body: "Produced on the Heidelberg XL106 8-color press with rich neutral black density, packaged in a custom rigid clamshell box.",
+    },
+  },
+  {
+    slug: "dji-global-product-manuals",
+    category: "科技创新",
+    status: "持续服务",
+    client: "大疆创新科技 (DJI)",
+    year: 2026,
+    zh: {
+      title: "大疆全球旗舰无人机多语种操作指南",
+      description: "采用超薄 60g 环保双胶纸与全自动折页技术，精巧便携且图文锐利清晰。",
+      body: "服务大疆全球 40+ 语言市场，支持极高折页精度与耐折抗撕裂指标，实现大批量准时全球交付。",
+    },
+    en: {
+      title: "DJI Global Multilingual Drone Operations Manuals",
+      category_en: "Tech Innovation",
+      client_en: "DJI Innovation",
+      description: "Printed on lightweight 60gsm woodfree paper with micro-folding for global retail shipments.",
+      body: "Serving over 40 language markets worldwide, engineered for high tear resistance and pocketable precision folding.",
+    },
+  },
+  {
+    slug: "poly-real-estate-luxury-catalog",
+    category: "地产建筑",
+    status: "已结案",
+    client: "保利置业集团",
+    year: 2025,
+    zh: {
+      title: "保利天悦湾顶级滨海豪宅推介画册",
+      description: "横开大度八开巨幅画册，双面超高精度微米上光，呈现震撼海景视野。",
+      body: "运用专色海蓝联线上光工艺，大跨页平摊无缝折合，完美复刻天际线海景与建筑精工细节。",
+    },
+    en: {
+      title: "Poly Real Estate Waterfront Estate Brochure",
+      category_en: "Real Estate & Architecture",
+      client_en: "Poly Property Group",
+      description: "Landscape oversized format with dual-sided high-definition gloss varnish for oceanic panoramas.",
+      body: "Utilizing proprietary oceanic spot inks and seamless lay-flat stitching to showcase coastal architectural grandeur.",
+    },
+  },
+  {
+    slug: "tencent-annual-esg-publication",
+    category: "学术出版",
+    status: "已结案",
+    client: "腾讯控股有限公司",
+    year: 2025,
+    zh: {
+      title: "腾讯可持续社会价值与环境发展报告",
+      description: "全书获 FSC 100% 环保森林认证，使用植物大豆环保油墨，践行低碳印刷典范。",
+      body: "严控全流程生产碳足迹，从原纸选型到无溶剂环保覆膜，生动诠释科技向善的绿色企业愿景。",
+    },
+    en: {
+      title: "Tencent Annual ESG & Sustainability Publication",
+      category_en: "Academic Publishing",
+      client_en: "Tencent Holdings",
+      description: "100% FSC certified publication printed entirely with plant-based bio soy inks.",
+      body: "Tracking lifecycle carbon emissions from paper pulping to solvent-free thermal lamination.",
+    },
+  },
+  {
+    slug: "beijing-universal-resort-brochures",
+    category: "商业品牌",
+    status: "持续服务",
+    client: "北京环球度假区",
+    year: 2025,
+    zh: {
+      title: "北京环球度假区沉浸式探索指南与门票封套",
+      description: "采用高饱和度高光铜版纸印刷，色彩鲜亮浓郁，耐翻耐磨防水防污。",
+      body: "日均吞吐印量数万份，经受严苛户外游园环境翻折考验，持久维持鲜明绚丽的视觉效果。",
+    },
+    en: {
+      title: "Universal Studios Resort Explorer Guide & Ticket Folders",
+      category_en: "Commercial Brand",
+      client_en: "Universal Beijing Resort",
+      description: "High-saturation gloss art printing with water-repellent coating for park navigation.",
+      body: "Engineered for tens of thousands of daily park visitors, durable against rain, folding, and high-frequency handling.",
+    },
+  },
+  {
+    slug: "china-national-geography-monographs",
+    category: "文化艺术",
+    status: "已结案",
+    client: "中国国家地理杂志社",
+    year: 2024,
+    zh: {
+      title: "《中国最美秘境》摄影典藏画册",
+      description: "FM 调频网点 10 微米极细腻印刷，极致还原雪山、峡谷与星空的细微层次。",
+      body: "告别传统网点花纹，采用视高迪数码浮雕和调频网点还原技术，让每一幅大自然震撼景观栩栩如生。",
+    },
+    en: {
+      title: "China National Geography Photographic Masterwork",
+      category_en: "Cultural Arts",
+      client_en: "China National Geography Press",
+      description: "Stochastic FM 10-micron screening delivering hyper-detailed gradation across natural landscapes.",
+      body: "Eliminating dot rosettes to recreate mountain textures, deep twilight shadows, and glacial ice clarity.",
+    },
+  },
+  {
+    slug: "shanghai-museum-bronze-masterpieces",
+    category: "文化艺术",
+    status: "已结案",
+    client: "上海博物馆",
+    year: 2025,
+    zh: {
+      title: "上海博物馆特展文物图录珍藏本",
+      description: "专金专银金属油墨丝网点缀，手工锁线圆脊精装，呈现历史文物的庄重沉淀。",
+      body: "特约色彩专家跟机调校青铜专色，全书经恒温恒湿无酸处理，长久翻阅不泛黄褪色。",
+    },
+    en: {
+      title: "Shanghai Museum Special Antiquities Exhibition Catalog",
+      category_en: "Cultural Arts",
+      client_en: "Shanghai Museum",
+      description: "Metallic specialty gold and silver inking with hand-sewn rounded spine hardcover casing.",
+      body: "Calibrated directly alongside artifact conservators, printed on acid-free archival stocks to resist aging.",
+    },
+  },
+  {
+    slug: "huawei-flagship-packaging-solution",
+    category: "科技创新",
+    status: "持续服务",
+    client: "华为终端有限公司",
+    year: 2026,
+    zh: {
+      title: "华为顶级商务旗舰折叠屏手机礼品包装方案",
+      description: "高精密天地盖结构，吸音阻尼开箱体验，内衬无缝环保纸塑一体成型。",
+      body: "四角拼缝公差控制在 0.2mm 内，配合特种金属拉丝触感面纸，定义高端科技数码开箱新标杆。",
+    },
+    en: {
+      title: "Huawei Executive Foldable Device Packaging Suite",
+      category_en: "Tech Innovation",
+      client_en: "Huawei Device Corp",
+      description: "Ultra-precision rigid box engineering with acoustic-damped opening experience.",
+      body: "Crafted with ±0.2mm tight tolerance mitering and metallic brushed exterior wrap for flagship devices.",
+    },
+  },
+  {
+    slug: "harbin-ice-snow-tourism-album",
+    category: "商业品牌",
+    status: "已结案",
+    client: "黑龙江文化旅游投资集团",
+    year: 2025,
+    zh: {
+      title: "哈尔滨冰雪大世界冬季视觉官方宣传画册",
+      description: "采用局部雪花逆向磨砂 UV 与荧光专色，重现冰雕晶莹剔透与绚烂冰灯夜景。",
+      body: "逆向光油形成独特沙感磨砂触感，与高光冰雪质感形成强烈对比，成为哈尔滨冰雪文旅最具口碑的视觉名片。",
+    },
+    en: {
+      title: "Harbin Ice & Snow World Tourism Commemorative Album",
+      category_en: "Commercial Brand",
+      client_en: "Harbin Tourism Group",
+      description: "Drip-off granular sand UV texture recreating crystalline ice sculptures under night illumination.",
+      body: "High-contrast matte tactile effects juxtaposed with mirror gloss highlights, showcasing northern winter wonderlands.",
+    },
+  },
+]
+
+// 3. 机器设备基础数据 (20 Machines)
+const machinesSeedData = [
+  {
+    slug: "heidelberg-speedmaster-xl-106-8-l",
+    category: "sheetfed-press",
+    brand: "海德堡 (Heidelberg)",
+    year: 2023,
+    for_sale: false,
+    zh: {
+      title: "德国海德堡速霸 XL 106 八色加联线上光平张胶印机",
+      description: "工业级对开八色胶印旗舰，最高时速达 18,000 张，支持双面 8 色一次完成并联线上光干燥。",
+      specs: {
+        model: "Speedmaster XL 106-8+L",
+        max_size: "750 × 1060 mm (全对开幅面)",
+        colors: "8 色 + 在线水性/UV 联线上光机组",
+        speed: "18,000 印张/小时",
+        year: 2023,
+      },
+    },
+    en: {
+      title: "Heidelberg Speedmaster XL 106-8+L Offset Press",
+      description: "Flagship 8-color format 106 press with inline coater, running up to 18,000 sph with simultaneous inking.",
+      specs: {
+        model: "Speedmaster XL 106-8+L",
+        max_size: "750 × 1060 mm",
+        colors: "8 Colors + Inline Aqueous/UV Coater",
+        speed: "18,000 sheets/hour",
+        year: 2023,
+      },
+    },
+  },
+  {
+    slug: "komori-lithrone-g40-advance",
+    category: "sheetfed-press",
+    brand: "小森 (Komori)",
+    year: 2024,
+    for_sale: false,
+    zh: {
+      title: "日本小森超级丽色龙 GL-640+H-UV 智慧平张胶印机",
+      description: "配备 H-UV 快速固化系统的高精度 6 色平张机，即印即干，专为特种纸与高精画册打造。",
+      specs: {
+        model: "Lithrone GL-640 Advance",
+        max_size: "720 × 1030 mm",
+        colors: "6 色 + H-UV 即时固化系统",
+        speed: "16,500 印张/小时",
+        year: 2024,
+      },
+    },
+    en: {
+      title: "Komori Lithrone G40 Advance 6-Color H-UV Press",
+      description: "High-productivity 6-color offset press equipped with instant H-UV curing for coated and specialty stocks.",
+      specs: {
+        model: "Lithrone GL-640 Advance",
+        max_size: "720 × 1030 mm",
+        colors: "6 Colors + H-UV Instant Curing",
+        speed: "16,500 sheets/hour",
+        year: 2024,
+      },
+    },
+  },
+  {
+    slug: "manroland-700-evolution",
+    category: "sheetfed-press",
+    brand: "曼罗兰 (Manroland)",
+    year: 2022,
+    for_sale: false,
+    zh: {
+      title: "德国曼罗兰 ROLAND 700 Evolution 卓越版五色机",
+      description: "享誉全球的墨色均匀度控制系统，具备出色的大面积重色网点平服性与坚固耐磨结构。",
+      specs: {
+        model: "ROLAND 700 Evolution Elite",
+        max_size: "740 × 1040 mm",
+        colors: "5 色 + 双上光机组",
+        speed: "18,200 印张/小时",
+        year: 2022,
+      },
+    },
+    en: {
+      title: "Manroland ROLAND 700 Evolution 5-Color Press",
+      description: "World-class inking stability delivering flat solid reproduction and exceptional mechanical longevity.",
+      specs: {
+        model: "ROLAND 700 Evolution Elite",
+        max_size: "740 × 1040 mm",
+        colors: "5 Colors + Double Coater",
+        speed: "18,200 sheets/hour",
+        year: 2022,
+      },
+    },
+  },
+  {
+    slug: "heidelberg-speedmaster-cd-102-4",
+    category: "sheetfed-press",
+    brand: "海德堡 (Heidelberg)",
+    year: 2021,
+    for_sale: true,
+    zh: {
+      title: "德国海德堡速霸 CD 102 四色平张胶印机 (对外转让/销售)",
+      description: "经典耐用对开四色胶印机，车况极佳，支持厚薄纸通用印刷，现诚意对外销售。",
+      specs: {
+        model: "Speedmaster CD 102-4",
+        max_size: "720 × 1020 mm",
+        colors: "标准 4 色",
+        speed: "15,000 印张/小时",
+        year: 2021,
+      },
+    },
+    en: {
+      title: "Heidelberg Speedmaster CD 102 4-Color Press (For Sale)",
+      description: "Classic durable 4-color offset press in pristine operational condition, handles lightweight papers and rigid boards.",
+      specs: {
+        model: "Speedmaster CD 102-4",
+        max_size: "720 × 1020 mm",
+        colors: "Standard 4 Colors",
+        speed: "15,000 sheets/hour",
+        year: 2021,
+      },
+    },
+  },
+  {
+    slug: "kba-rapida-106-x",
+    category: "sheetfed-press",
+    brand: "高宝 (Koenig & Bauer)",
+    year: 2024,
+    for_sale: false,
+    zh: {
+      title: "德国高宝利必达 Rapida 106 X 超高速六色加UV上光机",
+      description: "最高速度达 20,000 印张/小时的世界级生产力胶印机，配备 QualiTronic 联机闭环色彩检测仪。",
+      specs: {
+        model: "Rapida 106 X",
+        max_size: "740 × 1060 mm",
+        colors: "6 色 + 联线多重 UV 上光",
+        speed: "20,000 印张/小时",
+        year: 2024,
+      },
+    },
+    en: {
+      title: "Koenig & Bauer Rapida 106 X Ultra High-Speed Press",
+      description: "World benchmark in production speed operating at 20,000 sheets/hour with inline QualiTronic closed-loop color scanning.",
+      specs: {
+        model: "Rapida 106 X",
+        max_size: "740 × 1060 mm",
+        colors: "6 Colors + Inline UV Varnish",
+        speed: "20,000 sheets/hour",
+        year: 2024,
+      },
+    },
+  },
+  {
+    slug: "heidelberg-m600-commercial-web",
+    category: "web-press",
+    brand: "海德堡 (Heidelberg)",
+    year: 2022,
+    for_sale: false,
+    zh: {
+      title: "德国海德堡 M600 商业热固型轮转印刷机",
+      description: "每小时 50,000 份高速双面全彩轮转机，配备高效烘箱与自动张力控制，专攻超大批量书刊。",
+      specs: {
+        model: "Heidelberg M600 Cutoff 546mm",
+        max_size: "卷筒纸幅宽 965 mm",
+        colors: "双面 4+4 色",
+        speed: "50,000 份/小时",
+        year: 2022,
+      },
+    },
+    en: {
+      title: "Heidelberg M600 Commercial Heatset Web Press",
+      description: "50,000 iph commercial heatset web press featuring automated web tension control for million-copy publications.",
+      specs: {
+        model: "Heidelberg M600 Cutoff 546mm",
+        max_size: "Web width 965 mm",
+        colors: "4+4 Full Color Both Sides",
+        speed: "50,000 copies/hour",
+        year: 2022,
+      },
+    },
+  },
+  {
+    slug: "komori-system-38s-commercial-web",
+    category: "web-press",
+    brand: "小森 (Komori)",
+    year: 2023,
+    for_sale: false,
+    zh: {
+      title: "日本小森 System 38S 商业热固轮转印刷机",
+      description: "自动化水平极高的 16P 商业轮转机组，支持快速换卷与联机高速针孔折页成型。",
+      specs: {
+        model: "System 38S High-Speed Web",
+        max_size: "卷筒纸幅宽 965 mm",
+        colors: "双面 4+4 色",
+        speed: "60,000 份/小时",
+        year: 2023,
+      },
+    },
+    en: {
+      title: "Komori System 38S Commercial Web Press",
+      description: "Fully automated 16-page commercial web press designed for rapid roll splicing and high-speed inline folding.",
+      specs: {
+        model: "System 38S High-Speed Web",
+        max_size: "Web width 965 mm",
+        colors: "4+4 Dual-Sided Color",
+        speed: "60,000 impressions/hour",
+        year: 2023,
+      },
+    },
+  },
+  {
+    slug: "goss-community-coldset-web",
+    category: "web-press",
+    brand: "高斯 (Goss)",
+    year: 2021,
+    for_sale: true,
+    zh: {
+      title: "高斯冷固型报业与商业期刊轮转印刷机组",
+      description: "经典高速冷固轮转机，运行稳定，适合各类大中型期刊与报纸印刷，欢迎考察转让。",
+      specs: {
+        model: "Goss Community 4-High",
+        max_size: "纸幅 890 mm",
+        colors: "4+4 彩色塔组",
+        speed: "35,000 份/小时",
+        year: 2021,
+      },
+    },
+    en: {
+      title: "Goss Community Coldset Web Press (Available For Sale)",
+      description: "Time-tested coldset web printing system, ideal for regional newspapers, directories, and trade gazettes.",
+      specs: {
+        model: "Goss Community 4-High",
+        max_size: "Web width 890 mm",
+        colors: "4+4 Color Tower",
+        speed: "35,000 copies/hour",
+        year: 2021,
+      },
+    },
+  },
+  {
+    slug: "scodix-ultra-2000-enhancement-press",
+    category: "digital-press",
+    brand: "视高迪 (Scodix)",
+    year: 2024,
+    for_sale: false,
+    zh: {
+      title: "以色列视高迪 Scodix Ultra 2000 工业级数字上光增效机",
+      description: "数字 3D 浮雕光油、局部数字烫金与盲文一次性成型，免开版即刻呈现奢华质感。",
+      specs: {
+        model: "Scodix Ultra 2000 Pro",
+        max_size: "545 × 788 mm (B2+ 幅面)",
+        colors: "9种数字特种增效 (金/银/全息/3D光油)",
+        speed: "1,250 印张/小时",
+        year: 2024,
+      },
+    },
+    en: {
+      title: "Scodix Ultra 2000 Industrial Digital Enhancement Press",
+      description: "Toolless digital 3D spot UV polymer enhancement, digital hot foil, and variable textures in a single pass.",
+      specs: {
+        model: "Scodix Ultra 2000 Pro",
+        max_size: "545 × 788 mm (B2+ Format)",
+        colors: "9 Digital Effects (Gold/Silver/Hologram/3D Gloss)",
+        speed: "1,250 sheets/hour",
+        year: 2024,
+      },
+    },
+  },
+  {
+    slug: "hp-indigo-12000-digital-press",
+    category: "digital-press",
+    brand: "惠普 (HP Indigo)",
+    year: 2023,
+    for_sale: false,
+    zh: {
+      title: "惠普 HP Indigo 12000 高清对开数码印刷机",
+      description: "电子油墨技术（ElectroInk），媲美传统胶印的细腻网点，支持特种艺术纸快速打样与可变防伪印刷。",
+      specs: {
+        model: "HP Indigo 12000 HD",
+        max_size: "750 × 530 mm",
+        colors: "7 色拓展色域 (含白墨与荧光色)",
+        speed: "4,600 印张/小时",
+        year: 2023,
+      },
+    },
+    en: {
+      title: "HP Indigo 12000 HD Digital Sheetfed Press",
+      description: "Liquid ElectroInk technology delivering offset-matching dot fidelity with 7-color wide gamut and opaque white.",
+      specs: {
+        model: "HP Indigo 12000 HD",
+        max_size: "750 × 530 mm",
+        colors: "7 Colors (White, Fluorescent, CMYK+OV)",
+        speed: "4,600 sheets/hour",
+        year: 2023,
+      },
+    },
+  },
+  {
+    slug: "muller-martini-alegro-perfect-binder",
+    category: "post-press",
+    brand: "马天尼 (Muller Martini)",
+    year: 2023,
+    for_sale: false,
+    zh: {
+      title: "瑞士马天尼 Alegro 全自动工业级无线胶订联动线",
+      description: "配有 16 组智能配页机与自动厚度检测，支持 EVA 及 PUR 双胶槽切换，书背成型刚直挺拔。",
+      specs: {
+        model: "Muller Martini Alegro 7000",
+        max_size: "书本厚度 1.5 - 65 mm",
+        colors: "配备三面切纸联线机组",
+        speed: "7,000 册/小时",
+        year: 2023,
+      },
+    },
+    en: {
+      title: "Muller Martini Alegro Industrial Perfect Binding Line",
+      description: "Equipped with 16 gathering stations, dynamic optical barcode readers, and dual EVA/PUR adhesive tanks.",
+      specs: {
+        model: "Muller Martini Alegro 7000",
+        max_size: "Book thickness 1.5 - 65 mm",
+        colors: "Integrated Orbit 3-Knife Trimmer",
+        speed: "7,000 books/hour",
+        year: 2023,
+      },
+    },
+  },
+  {
+    slug: "kolbus-bf-530-hardcover-line",
+    category: "post-press",
+    brand: "柯尔布斯 (Kolbus)",
+    year: 2023,
+    for_sale: false,
+    zh: {
+      title: "德国柯尔布斯 KOLBUS BF 530 全自动精装书刊生产线",
+      description: "全球精装行业标杆设备，从书芯压平、三面修切、起脊圆脊到上壳扫衬全流程自动化一贯作业。",
+      specs: {
+        model: "KOLBUS BF 530 Casemaker Line",
+        max_size: "最大书芯幅面 280 × 375 mm",
+        colors: "全自动圆脊/方脊成型模块",
+        speed: "70 本/分钟",
+        year: 2023,
+      },
+    },
+    en: {
+      title: "Kolbus BF 530 Automated Hardcover Book Production Line",
+      description: "The gold standard in luxury case binding, automating smashing, rounding, backing, headbanding, and casing-in.",
+      specs: {
+        model: "KOLBUS BF 530 Casemaker Line",
+        max_size: "Max book block 280 × 375 mm",
+        colors: "Round and Square Spine Modules",
+        speed: "70 books/minute",
+        year: 2023,
+      },
+    },
+  },
+  {
+    slug: "muller-martini-primera-pro-stitcher",
+    category: "post-press",
+    brand: "马天尼 (Muller Martini)",
+    year: 2024,
+    for_sale: false,
+    zh: {
+      title: "瑞士马天尼 Primera PRO 高速全自动骑马订联动线",
+      description: "配有影像识别防重张与错帖监控，配备在线环切三面刀，确保宣传画册切口光洁平滑。",
+      specs: {
+        model: "Primera PRO High-Speed",
+        max_size: "最大开本 310 × 480 mm",
+        colors: "8 配页站 + 自动封面折页",
+        speed: "14,000 册/小时",
+        year: 2024,
+      },
+    },
+    en: {
+      title: "Muller Martini Primera PRO Automated Saddle Stitcher",
+      description: "High-speed saddle stitcher with ASIR3 optical recognition sensors, automatic caliper thickness detection, and inline trimmer.",
+      specs: {
+        model: "Primera PRO High-Speed",
+        max_size: "Max trim format 310 × 480 mm",
+        colors: "8 Feeders + Cover Folder Feeder",
+        speed: "14,000 cycles/hour",
+        year: 2024,
+      },
+    },
+  },
+  {
+    slug: "aster-pro-automatic-book-sewing",
+    category: "post-press",
+    brand: "麦恩特 (Meccanotecnica Aster)",
+    year: 2023,
+    for_sale: false,
+    zh: {
+      title: "意大利阿斯达 Aster PRO 高速全自动锁线机",
+      description: "精装画册与辞书书芯锁线的精密核心，最高转速 12,000 针/小时，针脚紧密平整永不松线。",
+      specs: {
+        model: "Aster PRO 52",
+        max_size: "最大配页尺寸 320 × 420 mm",
+        colors: "气动真空伺服穿针",
+        speed: "12,000 帖/小时",
+        year: 2023,
+      },
+    },
+    en: {
+      title: "Meccanotecnica Aster PRO Automatic Book Sewing Machine",
+      description: "Italian master thread-sewing machine delivering tight, lay-flat stitching blocks with zero loose threads.",
+      specs: {
+        model: "Aster PRO 52",
+        max_size: "Max signature 320 × 420 mm",
+        colors: "Pneumatic Servo Sewing",
+        speed: "12,000 signatures/hour",
+        year: 2023,
+      },
+    },
+  },
+  {
+    slug: "horizon-bq-480-pur-binder",
+    category: "post-press",
+    brand: "好利用 (Horizon)",
+    year: 2023,
+    for_sale: false,
+    zh: {
+      title: "日本好利用 Horizon BQ-480 PUR 智慧四夹胶装机",
+      description: "紧凑型全伺服控制胶装机，快速规格切换仅需数十秒，特别适合短版精工画册与样书制作。",
+      specs: {
+        model: "Horizon BQ-480 PUR",
+        max_size: "书本厚度 1 - 65 mm",
+        colors: "封闭式 PUR 挤出喷胶系统",
+        speed: "1,350 册/小时",
+        year: 2023,
+      },
+    },
+    en: {
+      title: "Horizon BQ-480 Automated 4-Clamp PUR Binder",
+      description: "Full touchscreen servo-automated binder with quick automated size changeovers within 40 seconds.",
+      specs: {
+        model: "Horizon BQ-480 PUR",
+        max_size: "Thickness 1 - 65 mm",
+        colors: "Closed-loop PUR Extrusion Nozzle",
+        speed: "1,350 books/hour",
+        year: 2023,
+      },
+    },
+  },
+  {
+    slug: "mbo-k8-rs-combination-folder",
+    category: "post-press",
+    brand: "德国MBO (MBO Folders)",
+    year: 2024,
+    for_sale: false,
+    zh: {
+      title: "德国 MBO K8 RS 全自动高速复合折页机",
+      description: "最高折页时速达 275 米/分钟，配备全自动伺服调刀，杜绝纸张起褶、折痕开裂现象。",
+      specs: {
+        model: "MBO K8 RS High-Speed",
+        max_size: "最大进纸 780 × 1200 mm",
+        colors: "栅栏式加刀式高速组合折",
+        speed: "275 米/分钟 (约 20,000 张/小时)",
+        year: 2024,
+      },
+    },
+    en: {
+      title: "MBO K8 RS Automated High-Speed Combination Folder",
+      description: "Reaching web speeds of 275 m/min with automated servo slitter shafts, preventing paper wrinkling and spine cracking.",
+      specs: {
+        model: "MBO K8 RS High-Speed",
+        max_size: "Max sheet 780 × 1200 mm",
+        colors: "Buckle & Knife Hybrid Folding",
+        speed: "275 m/min",
+        year: 2024,
+      },
+    },
+  },
+  {
+    slug: "bobst-novacut-106-e-die-cutter",
+    category: "finishing-equipment",
+    brand: "博斯特 (Bobst)",
+    year: 2023,
+    for_sale: false,
+    zh: {
+      title: "瑞士博斯特 BOBST NOVACUT 106 E 全自动高速模切机",
+      description: "包装彩盒与异形图册裁切的精密机组，套准公差 ±0.05 mm，支持卡纸与厚瓦楞纸联线清废。",
+      specs: {
+        model: "BOBST NOVACUT 106 E",
+        max_size: "760 × 1060 mm",
+        colors: "自动除屑与清废单元",
+        speed: "8,000 印张/小时",
+        year: 2023,
+      },
+    },
+    en: {
+      title: "Bobst NOVACUT 106 E Automated Die-Cutter",
+      description: "Swiss precision die-cutting system for luxury folding cartons with ±0.05mm register accuracy and inline stripping.",
+      specs: {
+        model: "BOBST NOVACUT 106 E",
+        max_size: "760 × 1060 mm",
+        colors: "Automatic Inline Stripping Unit",
+        speed: "8,000 sheets/hour",
+        year: 2023,
+      },
+    },
+  },
+  {
+    slug: "polar-n-137-pro-high-speed-cutter",
+    category: "finishing-equipment",
+    brand: "波拉 (Polar)",
+    year: 2024,
+    for_sale: false,
+    zh: {
+      title: "德国波拉 POLAR N 137 PRO 电脑程控全自动切纸机组",
+      description: "配备自动送纸、升降台与齐纸机的专业切纸裁切系统，裁切尺寸误差小于 0.1 毫米。",
+      specs: {
+        model: "POLAR N 137 PRO Pace",
+        max_size: "裁切宽度 1,370 mm",
+        colors: "微电脑伺服背规自动推纸",
+        speed: "45 刀/分钟",
+        year: 2024,
+      },
+    },
+    en: {
+      title: "Polar N 137 PRO Computer-Controlled Guillotine System",
+      description: "Complete cutting system with automated jogger, stack lifter, and optical scale accuracy down to 0.1mm.",
+      specs: {
+        model: "POLAR N 137 PRO Pace",
+        max_size: "Cutting width 1,370 mm",
+        colors: "Color Touchscreen Computerized Backgauge",
+        speed: "45 cuts/minute",
+        year: 2024,
+      },
+    },
+  },
+  {
+    slug: "kodak-magnus-q800-ctp",
+    category: "finishing-equipment",
+    brand: "柯达 (Kodak)",
+    year: 2024,
+    for_sale: false,
+    zh: {
+      title: "柯达超胜 KODAK MAGNUS Q800 超高速全自动制版机 (CTP)",
+      description: "配备方形光点热敏激光成像系统，输出 2400 dpi 高保真网点，每小时制版达 70 张。",
+      specs: {
+        model: "MAGNUS Q800 Z-Speed",
+        max_size: "最大印版 1163 × 950 mm",
+        colors: "10,000 dpi 几何高保真 SQUARESPOT 光斑",
+        speed: "70 张版/小时",
+        year: 2024,
+      },
+    },
+    en: {
+      title: "Kodak MAGNUS Q800 Direct-to-Plate (CTP) System",
+      description: "Equipped with SQUAREspot thermal imaging technology delivering 2400 dpi photorealistic offset printing plates.",
+      specs: {
+        model: "MAGNUS Q800 Z-Speed",
+        max_size: "Plate size 1163 × 950 mm",
+        colors: "SQUAREspot Thermal Imaging",
+        speed: "70 plates/hour",
+        year: 2024,
+      },
+    },
+  },
+  {
+    slug: "gietz-fsa-870-hot-foil-stamper",
+    category: "finishing-equipment",
+    brand: "吉特 (Gietz)",
+    year: 2023,
+    for_sale: false,
+    zh: {
+      title: "瑞士吉特 GIETZ FSA 870 高精度平压平烫金模切机",
+      description: "高端奢华包装与画册封面的烫金王者，支持微米级全息定位烫、多色箔同步烫印及深压纹。",
+      specs: {
+        model: "GIETZ FSA 870 Compact",
+        max_size: "最大进纸 870 × 560 mm",
+        colors: "6 轴全息伺服金箔输送步进",
+        speed: "6,000 印张/小时",
+        year: 2023,
+      },
+    },
+    en: {
+      title: "Gietz FSA 870 High-Precision Hot Foil Stamper",
+      description: "Swiss flagship flatbed hot foil stamping and embossing platen press for luxury brand packaging and covers.",
+      specs: {
+        model: "GIETZ FSA 870 Compact",
+        max_size: "Max sheet 870 × 560 mm",
+        colors: "6-Shaft Servo Foil Feeders",
+        speed: "6,000 sheets/hour",
+        year: 2023,
+      },
+    },
+  },
+]
+
+// 4. 生成函数：产品 (Products - 200 items)
+function generateProducts() {
+  const products = []
+  const catSlugs = productCategoriesData.map((c) => c.slug)
+  const projectSlugs = projectsData.map((p) => p.slug)
+
+  const titlesZhPrefix = [
+    "高端商务尊享企业形象画册",
+    "艺术摄影与典藏书画作品集",
+    "集团年度财务报告与社会责任书",
+    "豪华新能源汽车尊贵车主手册",
+    "滨海豪宅建筑与室内设计推介书",
+    "工业智能装备与自动化产品目录",
+    "高端珠宝腕表艺术定制臻藏单行本",
+    "高端文创品牌礼品彩盒与天地盖套装",
+    "高保真双面哑膜锁线胶装期刊",
+    "全景跨页平摊骑马钉会展宣传折页",
+    "精装线圈活页企业台历与手账本",
+    "医疗健康与生物制药前沿白皮书",
+    "奢侈品皮革手袋工艺鉴赏集",
+    "全球精品酒店与度假村探索名录",
+    "特种纸深压纹与烫金防伪典藏册",
+    "高频电子消费品说明指南与说明书",
+    "时尚服饰秋冬大秀品牌型录 (Lookbook)",
+    "高等学术机构学术专著与纪念年鉴",
+    "国家非遗传统技艺图录与手工册",
+    "现代科技智慧城市综合解决方案集",
+  ]
+
+  const titlesEnPrefix = [
+    "Executive Corporate Brand Profile & Annual Portfolio",
+    "Fine Art Photography & Curated Masterpieces Monograph",
+    "Enterprise Sustainable Development & Financial Report",
+    "Luxury Electric Vehicle Owner Handbook & Guide",
+    "Architectural Panorama & Prime Real Estate Monograph",
+    "Precision Industrial Equipment & Machinery Catalog",
+    "High-End Jewelry & Watchmaker Heritage Chronicle",
+    "Bespoke Rigid Gift Packaging & Clamshell Box Set",
+    "Lay-Flat Smyth Sewn Corporate Quarterly Magazine",
+    "Panoramic 180-Degree Saddle-Stitched Exhibition Brochure",
+    "Executive Wire-O Planner & Desktop Art Calendar",
+    "Biomedical Research Whitepaper & Healthcare Guide",
+    "Luxury Leathercraft & Haute Couture Atelier Catalog",
+    "Boutique Hospitality & Global Luxury Resort Directory",
+    "Specialty Paper Blind Embossed & Gold Foil Monograph",
+    "Smart Consumer Electronics User Operations Guide",
+    "Autumn/Winter Fashion Runway Editorial Lookbook",
+    "Academic Institution Centennial Anniversary Yearbook",
+    "Cultural Heritage Artifacts & Artisanal Craft Monograph",
+    "Smart Metropolis Future Infrastructure Solutions Atlas",
+  ]
+
+  const paperOptionsZh = [
+    { cover: "250g 太阳高白铜版纸", inner: "157g 高光铜版纸" },
+    { cover: "300g 进口日本金东哑粉纸", inner: "128g 哑粉纸 (柔和护眼)" },
+    { cover: "240g 德国特种超感艺术纸", inner: "140g 超感轻型纸" },
+    { cover: "150g 荷兰灰板裱纯棉触感特种纸", inner: "150g 伯爵特种纸" },
+    { cover: "350g 金银卡纸 (局部逆向UV)", inner: "157g 哑粉纸" },
+    { cover: "280g 雅致环保原浆纯质纸", inner: "120g 纯质双胶纸" },
+  ]
+
+  const paperOptionsEn = [
+    { cover: "250gsm Sun Premium Coated Artboard", inner: "157gsm Gloss Art Paper" },
+    { cover: "300gsm Japanese Silk Matte Board", inner: "128gsm Eye-Care Silk Matte" },
+    { cover: "240gsm German Tactile Textured Stock", inner: "140gsm Volume Tactile Paper" },
+    { cover: "Greyboard Mounted with Cotton Velvet Stock", inner: "150gsm Royal Fine Uncoated" },
+    { cover: "350gsm Metallic Card with Drip-Off UV", inner: "157gsm Matte Coated" },
+    { cover: "280gsm Eco Recycled Virgin Pulp Stock", inner: "120gsm Uncoated Woodfree" },
+  ]
+
+  const finishZh = [
+    "双面哑膜 (防刮耐磨防潮)",
+    "深黑触感膜 + 局部 3D 浮雕亮光 UV",
+    "高亮光膜 + 封面德国库尔兹烫哑金 (Kurz Gold)",
+    "水性哑光联线上光 + 封面击凸压纹",
+    "逆向磨砂磨油 + 烫电化铝玫瑰金",
+    "环保水性光油 (低碳气味清新)",
+  ]
+
+  const finishEn = [
+    "Dual-Sided Matte Film (Scratch & Moisture Resistant)",
+    "Soft-Touch Velvet Film + 3D Spot Gloss Varnish",
+    "High-Gloss Film + German Kurz Matte Gold Foil",
+    "Inline Aqueous Matte Varnish + Blind Embossing",
+    "Drip-Off Hybrid Granular UV + Rose Gold Foil",
+    "Eco Water-Based Protective Varnish (Odor-Free)",
+  ]
+
+  const bindingZh = [
+    "精装锁线 (荷兰灰板方脊装订)",
+    "无线胶装 (进口环保热熔胶)",
+    "PUR 高耐候环保强力胶装",
+    "骑马钉 (德国防锈不锈钢扁丝)",
+    "天地盖硬质手工精装盒成型",
+    "金属双线圈活页装订",
+  ]
+
+  const bindingEn = [
+    "Case Bound Smyth Sewn (Square Spine)",
+    "Industrial Perfect Bound (Hot-Melt Adhesive)",
+    "PUR High-Durability Polyurethane Bound",
+    "Saddle Stitched with Stainless Steel Wire",
+    "Handmade Rigid Telescopic Box Casing",
+    "Twin-Loop Metallic Wire-O Spiral",
+  ]
+
+  for (let i = 1; i <= 200; i++) {
+    const padIndex = String(i).padStart(3, "0")
+    const slug = `product-${padIndex}`
+    const catIndex = (i - 1) % catSlugs.length
+    const category = catSlugs[catIndex]
+    const project = i % 3 === 0 ? projectSlugs[(i - 1) % projectSlugs.length] : undefined
+    const optIndex = (i - 1) % paperOptionsZh.length
+    const finishIndex = (i - 1) % finishZh.length
+    const bindIndex = (i - 1) % bindingZh.length
+    const pageCount = [16, 24, 32, 48, 64, 96, 128, 160, 240, 320][(i * 3) % 10]
+
+    const titlePrefixIndex = (i - 1) % titlesZhPrefix.length
+    const titleZh = `${titlesZhPrefix[titlePrefixIndex]} [NO.${padIndex}]`
+    const titleEn = `${titlesEnPrefix[titlePrefixIndex]} [NO.${padIndex}]`
+
+    const seedImg = `https://picsum.photos/seed/cm-prd-${i}/1200/800.webp`
+    const seedGallery1 = `https://picsum.photos/seed/cm-prd-g1-${i}/1200/800.webp`
+    const seedGallery2 = `https://picsum.photos/seed/cm-prd-g2-${i}/1200/800.webp`
+
+    products.push({
+      slug,
+      category,
+      project,
+      sku: `CM-PRD-${padIndex}`,
+      inquiry_status: ["支持免费打样 & 按需定制", "大宗批量定制", "特种工艺专项服务", "可快速交付现品"][i % 4],
+      page_count: pageCount,
+      cover_image: seedImg,
+      gallery: [
+        { image: seedGallery1, alt_zh: `${titleZh} - 内页工艺与色彩微距实拍 01`, alt_en: `${titleEn} - Inner spread color detail 01` },
+        { image: seedGallery2, alt_zh: `${titleZh} - 封面装订与材质特写 02`, alt_en: `${titleEn} - Cover texture and binding angle 02` },
+      ],
+      video: i % 10 === 0 ? {
+        src: `https://picsum.photos/seed/video-thumb-${i}/1920/1080.webp`,
+        title_zh: `${titleZh} 车间智能打样与翻阅展示视频`,
+        title_en: `${titleEn} Automated Prototyping Showcase Video`,
+      } : undefined,
+      zh: {
+        title: titleZh,
+        description: `采用德国海德堡工业级对开印刷设备印制，精选${paperOptionsZh[optIndex].cover}及${paperOptionsZh[optIndex].inner}，通过${bindingZh[bindIndex]}精制而成。全书色彩丰盈通透，文字锐利清晰。`,
+        tags: ["商务画册", "海德堡胶印", "环保大豆油墨", "特种工艺", "企业定制"],
+        cover_alt: `${titleZh} - 高清工业成品效果图`,
+        specs: {
+          dimensions: i % 2 === 0 ? "大16开 (210×285mm)" : "正度16开 (185×260mm)",
+          cover_finish: finishZh[finishIndex],
+          cover_paper: paperOptionsZh[optIndex].cover,
+          inner_paper: paperOptionsZh[optIndex].inner,
+          binding: bindingZh[bindIndex],
+          custom_specs: {
+            "色彩认证": "ISO 12647-2 国际色彩认证",
+            "建议起订量": "500 本起订",
+            "交货周期": "打样确认后 5-7 个工作日",
+            "环保标准": "FSC 森林产销监管链认证",
+          },
+        },
+        body: `## 产品工艺亮点与选型建议\n\n本款 **${titleZh}** 严格贯彻诚铭印刷“印前数字打样 - 机台闭环分光测色 - 印后恒温压痕装订”的高精工序。\n\n### 制造规范\n- **开本尺寸**：大16开，页数共 **${pageCount}P**。\n- **纸张选择**：封面选用 **${paperOptionsZh[optIndex].cover}**，内页选用 **${paperOptionsZh[optIndex].inner}**。\n- **表面装饰**：**${finishZh[finishIndex]}**，有效防止手指留痕、泛黄脱色及运输划伤。\n\n### 适用业务场景\n广泛适用于国内外上市企业、高端制造品牌、画廊策展及豪华地产业主的形象展陈，支持全球集装箱托盘物流交付。`,
+        seo: {
+          title: `${titleZh} 定制印刷报价与工艺选型 - 诚铭印刷`,
+          description: `提供 ${titleZh} 的专业印刷定制服务，支持免费色彩打样与全国极速送货。选用优质环保纸张，通过国际色彩标准认证。`,
+        },
+      },
+      en: {
+        title: titleEn,
+        description: `Manufactured on German Heidelberg presses with ${paperOptionsEn[optIndex].cover} and ${paperOptionsEn[optIndex].inner}. Hand-crafted via ${bindingEn[bindIndex]} with vivid color fidelity and crisp typography.`,
+        tags: ["Corporate Catalog", "Offset Printing", "Soy Inks", "Luxury Packaging", "Custom Binding"],
+        cover_alt: `${titleEn} - High Resolution Finished Product Angle`,
+        specs: {
+          dimensions: i % 2 === 0 ? "A4 Format (210×285 mm)" : "Standard 16mo (185×260 mm)",
+          cover_finish: finishEn[finishIndex],
+          cover_paper: paperOptionsEn[optIndex].cover,
+          inner_paper: paperOptionsEn[optIndex].inner,
+          binding: bindingEn[bindIndex],
+          custom_specs: {
+            "Color Certification": "ISO 12647-2 Certified Standards",
+            "Minimum Order (MOQ)": "500 copies",
+            "Production Turnaround": "5-7 business days post proofing",
+            "Eco Credentials": "FSC Chain of Custody Standard",
+          },
+        },
+        body: `## Craftsmanship Highlights & Material Specs\n\nEvery edition of **${titleEn}** undergoes automated spectrophotometric color calibration and humidity-controlled binding.\n\n### Specifications\n- **Format**: Dimensions tailored to international standard specs across **${pageCount} pages**.\n- **Paper Stock**: Cover crafted from **${paperOptionsEn[optIndex].cover}**; inner leaves from **${paperOptionsEn[optIndex].inner}**.\n- **Surface Treatment**: Finished with **${finishEn[finishIndex]}** to resist fingerprints, scuffing, and UV discoloration.\n\n### Ideal Applications\nEngineered for multinational corporations, luxury automotive brands, art galleries, and tech leaders demanding pristine visual distinction.`,
+        seo: {
+          title: `${titleEn} Custom Printing & Manufacturing | Chengming`,
+          description: `High-fidelity custom printing for ${titleEn}. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.`,
+        },
+      },
+    })
+  }
+
+  return products
+}
+
+// 5. 生成函数：文章 (Articles - 50 items)
+function generateArticles() {
+  const articles = []
+  const catSlugs = articleCategoriesData.map((c) => c.slug)
+
+  const articleTitlesZh = [
+    "2026全球纸浆大宗商品价格走势研判与四季度纸张采购策略",
+    "UV上光与传统覆膜深度对比：环保政策与成本效益全面解析",
+    "画册印刷书脊厚度计算公式与出血位防切字避坑指南",
+    "ISO 12647-2 国际色彩标准在胶印车间的落地实践手册",
+    "绿色低碳印刷倡议：大豆植物油墨与无水胶印技术全景扫描",
+    "从 RGB 到 CMYK：跨色域图像分色转谱保真最佳操作流程",
+    "纸张丝缕方向（纹路）对精装书刊翻折抗拉强度的决定性影响",
+    "2026德国杜塞尔多夫德鲁巴 (Drupa) 国际印刷展前沿技术亮点速递",
+    "全自动高速骑马钉联动线常见错帖、咬口歪斜故障排查与调校",
+    "特种纸深压纹与烫金工艺在奢侈品画册中的复合应用解析",
+    "数字印刷与传统胶印的盈亏平衡点（Break-Even Point）测算模型",
+    "高光铜版纸与哑粉纸在色彩动态范围与阅读舒适度上的科学实测",
+    "企业采购负责人必看：如何快速审核印刷供应商的打样与品控标准",
+    "FSC 森林产销监管链认证对出口包装印刷企业的合规应对要点",
+    "精装书圆脊与方脊造型在机械加工难度与审美意象上的对比探讨",
+    "潘通 (Pantone) 专色油墨调配中的配方称量与联机分光测色容差",
+    "热固型商业轮转印刷机烘箱温度曲线对纸张起翘波浪纹的调控",
+    "视高迪 (Scodix) 工业级数字上光增效技术如何颠覆传统烫金版",
+    "包装彩盒模切压痕中的弹胶条配比与纸板爆线防裂关键技巧",
+    "诚铭印刷新一代海德堡速霸 XL 106 八色平张机正式投产剪彩纪实",
+    "出版物跨页大图无缝拼接的装订拼版技术规范与误差控制",
+    "如何根据印品页数与开本科学选择骑马钉、锁线胶装与PUR工艺",
+    "外销印刷品海运集装箱防潮防霉除湿干燥剂投放计算标准",
+    "金银卡纸逆向UV磨砂油墨印刷中的紫外固化能量与附着力测试",
+    "企业画册封面触感膜（Soft-Touch）耐磨刮擦寿命加速老化实验",
+  ]
+
+  const articleTitlesEn = [
+    "2026 Global Pulp Commodity Price Trends & Q4 Paper Purchasing Strategy",
+    "Inline UV Coating vs. Traditional Film Lamination: Eco Policies & ROI",
+    "Spine Thickness Calculation Formula and Bleed Margin Prepress Guide",
+    "Implementing ISO 12647-2 Color Management on the Offset Pressroom Floor",
+    "Green Printing Manifesto: Bio Soy Inks and Waterless Offset Innovation",
+    "RGB to CMYK Conversion: Preserving Wide-Gamut Vibrancy Without Clipping",
+    "How Paper Grain Direction Dictates Hardcover Binding Tensile Strength",
+    "Drupa 2026 Düsseldorf: Breakthrough Innovations in Commercial Print Tech",
+    "Automated Saddle Stitching: Troubleshooting Signature Jams and Skews",
+    "Blind Embossing and Foil Stamping Synergy in Luxury Haute Couture Books",
+    "Break-Even Analysis: Comparing Digital Presses with High-Speed Offset",
+    "Gloss Artboard vs. Silk Matte: Comparative Dynamic Range Testing",
+    "Procurement Director Handbook: Auditing Press Proofs and Tolerances",
+    "Navigating FSC Chain of Custody Audits for Global Packaging Exporters",
+    "Square Spine vs. Round Spine: Mechanical Complexity and Aesthetic Heritage",
+    "Mastering Pantone Spot Inks: Formulation Weighing and Delta E Control",
+    "Heatset Commercial Web Oven Temperature Balancing to Prevent Paper Waves",
+    "Digital Embellishment Revolution: How Scodix UV Eliminates Metal Dies",
+    "Folding Carton Die-Cutting: Preventing Score Cracking in Heavy Paperboards",
+    "Commissioning the Heidelberg Speedmaster XL 106 8-Color Flagship at Chengming",
+    "Double-Page Spread Alignment in Precision Bookbinding Layouts",
+    "Selecting Saddle-Stitch, Smyth Sewn, or PUR for Diverse Page Counts",
+    "Ocean Freight Container Anti-Humidity Packaging Standards for Print Exports",
+    "Drip-Off Hybrid Granular UV Curing Energy Benchmarks on Metalized Boards",
+    "Accelerated Aging Resistance Testing on Soft-Touch Velvet Matte Laminates",
+  ]
+
+  for (let i = 1; i <= 50; i++) {
+    const padIndex = String(i).padStart(2, "0")
+    const titleIndex = (i - 1) % articleTitlesZh.length
+    const iteration = Math.floor((i - 1) / articleTitlesZh.length) + 1
+
+    const titleZh = iteration > 1 ? `${articleTitlesZh[titleIndex]} (第${iteration}篇)` : articleTitlesZh[titleIndex]
+    const titleEn = iteration > 1 ? `${articleTitlesEn[titleIndex]} (Part ${iteration})` : articleTitlesEn[titleIndex]
+
+    const catIndex = (i - 1) % catSlugs.length
+    const category = catSlugs[catIndex]
+
+    // 生成递进的发布日期 (从 2025 年底到 2026 年底)
+    const month = String(((i * 2) % 12) + 1).padStart(2, "0")
+    const day = String(((i * 3) % 27) + 1).padStart(2, "0")
+    const dateStr = `2026-${month}-${day}T10:30:00+08:00`
+    const dateModStr = i % 3 === 0 ? `2026-${month}-${day}T16:45:00+08:00` : undefined
+
+    const slugDate = `2026-${month}-${day}`
+    const rawSlug = fakerEN_US.helpers.slugify(articleTitlesEn[titleIndex].toLowerCase().slice(0, 40))
+    const fileSlug = `${slugDate}-${rawSlug}-${padIndex}`
+
+    const seedCover = `https://picsum.photos/seed/cm-art-${i}/1200/800.webp`
+
+    articles.push({
+      fileName: `${fileSlug}.md`,
+      category,
+      date: dateStr,
+      date_modified: dateModStr,
+      author: ["诚铭印刷技术研究院", "供应链与纸业研究组", "色彩实验室", "诚铭编辑部"][i % 4],
+      author_en: ["Chengming Tech Institute", "Supply Chain Research Group", "Color Lab", "Editorial Team"][i % 4],
+      is_hot: i % 5 === 0,
+      cover_image: seedCover,
+      zh: {
+        title: titleZh,
+        description: `深入探讨${titleZh}中的技术要点、行业规范与实施建议，为出版印务主管与平面设计师提供实战指南。`,
+        tags: ["印刷技术", "色彩管理", "工艺解析", "装订规范", "纸张行情"],
+        cover_alt: `${titleZh} - 主题深度配图`,
+        body: `## 核心议题导读\n\n在当今高速发展的高端商务出版与包装领域，${titleZh}已成为决定印品最终呈现水准与商业转化率的关键节点。无论是大型跨国企业画册还是艺术文创典籍，每一微米的偏差与油墨配比的微调都直接影响读者的开卷体验。\n\n### 关键技术维度解析\n\n1. **材料基础与物理耐受性**：原纸含水率与环境湿度的动态平衡是杜绝波浪翘曲的第一道防线。\n2. **色彩闭环再现系统**：采用 X-Rite 联机分光光度计全程监控印张实地密度与网点扩大率（TVI），确保整批印品前后一致。\n3. **装订结构力学保障**：严选高附着力抗老化的反应型粘合剂，耐候性跨越 -15℃ 至 60℃ 环境极限。\n\n> **专家建议**：对于超过 200P 的加厚艺术图册，务必在印前打样阶段进行实样试切，核算封面书脊精准包边富余量，避免量产时发生包边露白或切字安全事故。\n\n### 总结与展望\n持续的技术演进促使现代印刷从单纯的“油墨转移”升级为融合新材料、高精密机械与数智化控制的综合工程。诚铭印刷将持续为全球客户提供从印前校色到终极交付的闭环保障。`,
+        seo: {
+          title: `${titleZh} - 诚铭印刷专业指南`,
+          description: `深度解析${titleZh}，包含实战参数、行业标准及工艺避坑要点。由诚铭印刷资深色彩与装订工程师编写。`,
+        },
+      },
+      en: {
+        title: titleEn,
+        description: `Comprehensive analysis covering ${titleEn}, delivering practical parameters and prepress advice for corporate directors and publishers.`,
+        tags: ["Print Engineering", "Color Management", "Binding Standards", "Paper Market", "Prepress"],
+        cover_alt: `${titleEn} - High Resolution Feature Graphic`,
+        body: `## Executive Overview\n\nAcross modern high-end commercial publications and brand packaging, **${titleEn}** stands as a pivotal benchmark determining tactile luxury and brand perception. From corporate monographs to fine-art portfolios, micron-level accuracy dictates brand resonance.\n\n### Core Engineering Dimensions\n\n1. **Material Equilibrium**: Maintaining equilibrium between ambient relative humidity and paper moisture content prevents thermal paper curling.\n2. **Closed-Loop Spectrophotometry**: Automated inline X-Rite scanning calibrates solid ink densities and tone value increase (TVI) across continuous runs.\n3. **Binding Structural Mechanics**: Formulating polyurethane adhesives engineered to withstand thermal fluctuations from -15°C to 60°C.\n\n> **Prepress Tip**: When designing publications exceeding 200 pages, request an unprinted mock-up dummy to verify the exact spine thickness and gutter margin clearance before outputting plates.\n\n### Conclusion\nModern commercial printing has transcended simple ink deposition into a sophisticated convergence of materials science and robotic automation. Chengming Printing stands committed to delivering certified fidelity worldwide.`,
+        seo: {
+          title: `${titleEn} | Chengming Printing Tech Guide`,
+          description: `Expert insights into ${titleEn}. Practical specifications, workflow tips, and ISO compliance standards from Chengming master pressmen.`,
+        },
+      },
+    })
+  }
+
+  return articles
+}
+
+// 主执行入口
+async function main() {
+  console.log("🚀 开始生成全量演示数据 (Starting SEED generation)...")
+
+  // 1. 生成产品分类 (Product Categories)
+  console.log("📦 正在写入产品分类 (Product Categories)...")
+  await ensureDir(path.join(CONTENT_DIR, "product_categories", "zh"))
+  await ensureDir(path.join(CONTENT_DIR, "product_categories", "en"))
+  for (const cat of productCategoriesData) {
+    const seedImg = `https://picsum.photos/seed/cat-prd-${cat.slug}/1200/800.webp`
+    const fmZh = {
+      title: cat.zh.title,
+      weight: cat.weight,
+      cover: { image: seedImg, alt: `${cat.zh.title} - 分类封面图` },
+      description: cat.zh.description,
+      seo: {
+        title: `${cat.zh.title} 定制印刷厂家与工艺选型 - 诚铭印刷`,
+        description: cat.zh.description,
+      },
+    }
+    const fmEn = {
+      title: cat.en.title,
+      weight: cat.weight,
+      cover: { image: seedImg, alt: `${cat.en.title} - Category Banner` },
+      description: cat.en.description,
+      seo: {
+        title: `${cat.en.title} Custom Manufacturing | Chengming`,
+        description: cat.en.description,
+      },
+    }
+    await writeMarkdown(path.join(CONTENT_DIR, "product_categories", "zh", `${cat.slug}.md`), fmZh, cat.zh.body)
+    await writeMarkdown(path.join(CONTENT_DIR, "product_categories", "en", `${cat.slug}.md`), fmEn, cat.en.body)
+  }
+
+  // 2. 生成设备分类 (Machine Categories)
+  console.log("🖨️ 正在写入设备分类 (Machine Categories)...")
+  await ensureDir(path.join(CONTENT_DIR, "machine_categories", "zh"))
+  await ensureDir(path.join(CONTENT_DIR, "machine_categories", "en"))
+  for (const cat of machineCategoriesData) {
+    const seedImg = `https://picsum.photos/seed/cat-mac-${cat.slug}/1200/800.webp`
+    const fmZh = {
+      title: cat.zh.title,
+      weight: cat.weight,
+      cover: { image: seedImg, alt: `${cat.zh.title} - 车间设备分类图` },
+      description: cat.zh.description,
+      seo: {
+        title: `${cat.zh.title} 印刷生产线与产能设备 - 诚铭印刷`,
+        description: cat.zh.description,
+      },
+    }
+    const fmEn = {
+      title: cat.en.title,
+      weight: cat.weight,
+      cover: { image: seedImg, alt: `${cat.en.title} - Pressroom Category Banner` },
+      description: cat.en.description,
+      seo: {
+        title: `${cat.en.title} Industrial Printing Fleet | Chengming`,
+        description: cat.en.description,
+      },
+    }
+    await writeMarkdown(path.join(CONTENT_DIR, "machine_categories", "zh", `${cat.slug}.md`), fmZh, cat.zh.body)
+    await writeMarkdown(path.join(CONTENT_DIR, "machine_categories", "en", `${cat.slug}.md`), fmEn, cat.en.body)
+  }
+
+  // 3. 生成文章分类 (Article Categories)
+  console.log("📰 正在写入文章分类 (Article Categories)...")
+  await ensureDir(path.join(CONTENT_DIR, "article_categories", "zh"))
+  await ensureDir(path.join(CONTENT_DIR, "article_categories", "en"))
+  for (const cat of articleCategoriesData) {
+    const seedImg = `https://picsum.photos/seed/cat-art-${cat.slug}/1200/800.webp`
+    const fmZh = {
+      title: cat.zh.title,
+      weight: cat.weight,
+      cover: { image: seedImg, alt: `${cat.zh.title} - 专栏封面配图` },
+      description: cat.zh.description,
+      seo: {
+        title: `${cat.zh.title} 印刷知识专栏与行业报道 - 诚铭印刷`,
+        description: cat.zh.description,
+      },
+    }
+    const fmEn = {
+      title: cat.en.title,
+      weight: cat.weight,
+      cover: { image: seedImg, alt: `${cat.en.title} - Column Banner` },
+      description: cat.en.description,
+      seo: {
+        title: `${cat.en.title} Editorial & Technical Articles | Chengming`,
+        description: cat.en.description,
+      },
+    }
+    await writeMarkdown(path.join(CONTENT_DIR, "article_categories", "zh", `${cat.slug}.md`), fmZh, cat.zh.body)
+    await writeMarkdown(path.join(CONTENT_DIR, "article_categories", "en", `${cat.slug}.md`), fmEn, cat.en.body)
+  }
+
+  // 4. 生成客户案例项目 (Projects)
+  console.log("🏆 正在写入项目管理案例 (Projects)...")
+  await ensureDir(path.join(CONTENT_DIR, "product_projects", "zh"))
+  await ensureDir(path.join(CONTENT_DIR, "product_projects", "en"))
+  for (const p of projectsData) {
+    const seedImg = `https://picsum.photos/seed/project-${p.slug}/1200/800.webp`
+    const fmZh = {
+      title: p.zh.title,
+      category: p.category,
+      status: p.status,
+      client: p.client,
+      year: p.year,
+      cover: { image: seedImg, alt: `${p.zh.title} - 项目实物图` },
+      description: p.zh.description,
+      seo: {
+        title: `${p.zh.title} 案例全景解析 - 诚铭印刷`,
+        description: p.zh.description,
+      },
+    }
+    const fmEn = {
+      title: p.en.title,
+      category: p.en.category_en,
+      status: p.status === "已结案" ? "已结案" : "持续服务",
+      client: p.en.client_en,
+      year: p.year,
+      cover: { image: seedImg, alt: `${p.en.title} - Finished Case Showcase` },
+      description: p.en.description,
+      seo: {
+        title: `${p.en.title} Case Study | Chengming Printing`,
+        description: p.en.description,
+      },
+    }
+    await writeMarkdown(path.join(CONTENT_DIR, "product_projects", "zh", `${p.slug}.md`), fmZh, p.zh.body)
+    await writeMarkdown(path.join(CONTENT_DIR, "product_projects", "en", `${p.slug}.md`), fmEn, p.en.body)
+  }
+
+  // 5. 生成机器设备 (20 Machines)
+  console.log("⚙️ 正在写入 20 台机器设备 (20 Machines)...")
+  await ensureDir(path.join(CONTENT_DIR, "machines", "zh"))
+  await ensureDir(path.join(CONTENT_DIR, "machines", "en"))
+  for (const m of machinesSeedData) {
+    const seedCover = `https://picsum.photos/seed/mac-cover-${m.slug}/1200/800.webp`
+    const seedG1 = `https://picsum.photos/seed/mac-g1-${m.slug}/1200/800.webp`
+    const seedG2 = `https://picsum.photos/seed/mac-g2-${m.slug}/1200/800.webp`
+    const seedVid = `https://picsum.photos/seed/mac-vid-${m.slug}/1920/1080.webp`
+
+    const fmZh = {
+      title: m.zh.title,
+      description: m.zh.description,
+      category: m.category,
+      brand: m.brand,
+      tags: ["工业印刷机", "进口设备", "高保真", "高精度制造"],
+      for_sale: m.for_sale,
+      cover: { image: seedCover, alt: `${m.zh.title} - 车间设备正面实拍` },
+      gallery: [
+        { image: seedG1, alt: `${m.zh.title} - 关键机组特写 01` },
+        { image: seedG2, alt: `${m.zh.title} - 电脑操作台与控制系统 02` },
+      ],
+      video: { src: seedVid, title: `${m.zh.title} 高速运转实况演示` },
+      specs: m.zh.specs,
+      seo: {
+        title: `${m.zh.title} 设备性能参数与生产能力 - 诚铭印刷`,
+        description: m.zh.description,
+      },
+    }
+
+    const fmEn = {
+      title: m.en.title,
+      description: m.en.description,
+      category: m.category,
+      brand: m.brand,
+      tags: ["Industrial Press", "Precision Engineering", "High Fidelity", "German Machinery"],
+      for_sale: m.for_sale,
+      cover: { image: seedCover, alt: `${m.en.title} - Pressroom Machine View` },
+      gallery: [
+        { image: seedG1, alt: `${m.en.title} - Core Inking Units 01` },
+        { image: seedG2, alt: `${m.en.title} - Press Console & Control Interface 02` },
+      ],
+      video: { src: seedVid, title: `${m.en.title} High-Speed Run Video Demo` },
+      specs: m.en.specs,
+      seo: {
+        title: `${m.en.title} Specifications & Production Capacity | Chengming`,
+        description: m.en.description,
+      },
+    }
+
+    const bodyZh = `## 设备性能与工艺亮点\n\n该机型是诚铭印刷智能制造车间的中坚力量。配备全数字化远程控制台、智能连续供墨系统以及微米级动态压力补偿，确保在高饱和深色印品与连续大平网印刷中均能达到均匀饱满、无墨杠、无飞墨的严苛品质。\n\n- **超高效率**：最高生产速度达 **${m.zh.specs.speed}**。\n- **幅面能力**：支持 **${m.zh.specs.max_size}**，满足国内外主流大开本与特异规格印制。\n- **品控保证**：配备在线光学分光测色仪，自动校正网点扩大与套准偏差。`
+    const bodyEn = `## Mechanical Performance & Technology\n\nServing as the backbone of Chengming Printing's automated manufacturing plant, this machine features computerized remote inking, precision impression cylinders, and dynamic register compensation to eliminate streaking and ghosting.\n\n- **Production Speed**: Up to **${m.en.specs.speed}**.\n- **Format Capability**: Handles **${m.en.specs.max_size}** effortlessly.\n- **Quality Protocol**: Integrated closed-loop color scanning maintains strict Delta E conformance across entire print runs.`
+
+    await writeMarkdown(path.join(CONTENT_DIR, "machines", "zh", `${m.slug}.md`), fmZh, bodyZh)
+    await writeMarkdown(path.join(CONTENT_DIR, "machines", "en", `${m.slug}.md`), fmEn, bodyEn)
+  }
+
+  // 6. 生成产品 (200 Products)
+  console.log("📚 正在批量生成 200 个印刷产品 (200 Products)...")
+  await ensureDir(path.join(CONTENT_DIR, "products", "zh"))
+  await ensureDir(path.join(CONTENT_DIR, "products", "en"))
+  const productsList = generateProducts()
+  for (const p of productsList) {
+    const fmZh = {
+      title: p.zh.title,
+      description: p.zh.description,
+      category: p.category,
+      project: p.project,
+      sku: p.sku,
+      brand: "诚铭印刷",
+      inquiry_status: p.inquiry_status,
+      tags: p.zh.tags,
+      cover: { image: p.cover_image, alt: p.zh.cover_alt },
+      gallery: p.gallery.map((g) => ({ image: g.image, alt: g.alt_zh })),
+      video: p.video ? { src: p.video.src, title: p.video.title_zh } : undefined,
+      specs: {
+        ...p.zh.specs,
+        page_count: p.page_count,
+      },
+      seo: p.zh.seo,
+    }
+
+    const fmEn = {
+      title: p.en.title,
+      description: p.en.description,
+      category: p.category,
+      project: p.project,
+      sku: p.sku,
+      brand: "Chengming Printing",
+      inquiry_status: p.inquiry_status,
+      tags: p.en.tags,
+      cover: { image: p.cover_image, alt: p.en.cover_alt },
+      gallery: p.gallery.map((g) => ({ image: g.image, alt: g.alt_en })),
+      video: p.video ? { src: p.video.src, title: p.video.title_en } : undefined,
+      specs: {
+        ...p.en.specs,
+        page_count: p.page_count,
+      },
+      seo: p.en.seo,
+    }
+
+    await writeMarkdown(path.join(CONTENT_DIR, "products", "zh", `${p.slug}.md`), fmZh, p.zh.body)
+    await writeMarkdown(path.join(CONTENT_DIR, "products", "en", `${p.slug}.md`), fmEn, p.en.body)
+  }
+
+  // 7. 生成文章 (50 Articles)
+  console.log("✍️ 正在批量生成 50 篇深度专业文章 (50 Articles)...")
+  await ensureDir(path.join(CONTENT_DIR, "articles", "zh"))
+  await ensureDir(path.join(CONTENT_DIR, "articles", "en"))
+  const articlesList = generateArticles()
+  for (const a of articlesList) {
+    const fmZh = {
+      title: a.zh.title,
+      category: a.category,
+      tags: a.zh.tags,
+      date: a.date,
+      date_modified: a.date_modified,
+      author: a.author,
+      draft: false,
+      is_hot: a.is_hot,
+      cover: { image: a.cover_image, alt: a.zh.cover_alt },
+      description: a.zh.description,
+      seo: a.zh.seo,
+    }
+
+    const fmEn = {
+      title: a.en.title,
+      category: a.category,
+      tags: a.en.tags,
+      date: a.date,
+      date_modified: a.date_modified,
+      author: a.author_en,
+      draft: false,
+      is_hot: a.is_hot,
+      cover: { image: a.cover_image, alt: a.en.cover_alt },
+      description: a.en.description,
+      seo: a.en.seo,
+    }
+
+    await writeMarkdown(path.join(CONTENT_DIR, "articles", "zh", a.fileName), fmZh, a.zh.body)
+    await writeMarkdown(path.join(CONTENT_DIR, "articles", "en", a.fileName), fmEn, a.en.body)
+  }
+
+  console.log("🎉 全量 SEED 演示数据生成完成！")
+  console.log(`- 产品总数: ${productsList.length * 2} (中英双语各 ${productsList.length} 个)`)
+  console.log(`- 机器总数: ${machinesSeedData.length * 2} (中英双语各 ${machinesSeedData.length} 台)`)
+  console.log(`- 文章总数: ${articlesList.length * 2} (中英双语各 ${articlesList.length} 篇)`)
+  console.log(`- 项目总数: ${projectsData.length * 2} (中英双语各 ${projectsData.length} 个)`)
+  console.log(`- 分类总数: 8个产品分类 + 5个设备分类 + 5个文章分类 (全双语绑定)`)
+}
+
+main().catch((err) => {
+  console.error("❌ SEED 脚本执行出错:", err)
+  process.exit(1)
+})
