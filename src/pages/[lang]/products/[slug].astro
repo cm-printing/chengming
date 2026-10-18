@@ -1,28 +1,337 @@
 ---
 import Layout from "@/layouts/main.astro"
+import { ProductGallery } from "@/components/products/ProductGallery"
+import { ProductCard } from "@/components/products/ProductCard"
+import { InquiryDialog } from "@/components/common/InquiryDialog"
+import {
+  getProductBySlug,
+  getProductCategoryBySlug,
+  getProductProjectBySlug,
+  getRelatedProducts,
+  parseEntryId,
+  type Lang,
+} from "@/lib/content"
+import { getCollection, render } from "astro:content"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+import { Badge } from "@/components/ui/badge"
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table"
+import {
+  CheckCircle2,
+  Phone,
+  ShieldCheck,
+  Sparkles,
+  Building2,
+} from "lucide-react"
 
 export async function getStaticPaths() {
-  const files = import.meta.glob("/src/content/products/*/*.md")
-  return Object.keys(files).map((filePath) => {
-    const parts = filePath.split("/")
-    const lang = parts[parts.length - 2]
-    const slug = parts[parts.length - 1].replace(".md", "")
+  const products = await getCollection("products")
+  return products.map((item) => {
+    const { lang, slug } = parseEntryId(item.id)
     return { params: { lang, slug } }
   })
 }
 
-const { lang, slug } = Astro.params
+const { lang, slug } = Astro.params as { lang: Lang; slug: string }
+
+const product = await getProductBySlug(lang, slug)
+if (!product) {
+  return Astro.redirect(`/${lang}/products`)
+}
+
+const p = product.data
+const category = await getProductCategoryBySlug(lang, p.category)
+const project = p.project ? await getProductProjectBySlug(lang, p.project) : undefined
+const relatedProducts = await getRelatedProducts(lang, slug, p.category, 4)
+
+const { Content } = await render(product)
+
+const pageTitle = p.seo?.title || `${p.title} - ${p.sku || ""} | 诚铭印刷`
+const pageDesc = p.seo?.description || p.description || ""
+const ogImage = p.seo?.og_image || p.cover.image
+
+// 组装规格明细数据
+const standardSpecs = [
+  { label: lang === "zh" ? "开本尺寸" : "Dimensions", value: p.specs?.dimensions },
+  { label: lang === "zh" ? "装订方式" : "Binding", value: p.specs?.binding },
+  { label: lang === "zh" ? "封面工艺" : "Cover Finish", value: p.specs?.cover_finish },
+  { label: lang === "zh" ? "封面纸张" : "Cover Stock", value: p.specs?.cover_paper },
+  { label: lang === "zh" ? "内页纸张" : "Text Stock", value: p.specs?.inner_paper },
+  {
+    label: lang === "zh" ? "总页数" : "Page Count",
+    value: p.specs?.page_count ? `${p.specs.page_count}P` : undefined,
+  },
+].filter((item) => Boolean(item.value))
+
+const customSpecs = p.specs?.custom_specs ? Object.entries(p.specs.custom_specs) : []
 ---
 
-<Layout>
-  <div class="py-12">
-    <div class="text-sm text-muted-foreground mb-4">
-      <a href={`/${lang}/products`}>{lang === "zh" ? "产品中心" : "Products"}</a>
-      <span class="mx-2">/</span>
-      <span class="text-foreground font-medium">{slug}</span>
+<Layout
+  lang={lang}
+  title={pageTitle}
+  description={pageDesc}
+  seo={{
+    title: pageTitle,
+    description: pageDesc,
+    og_image: ogImage,
+    canonical_url: p.seo?.canonical_url,
+    no_index: p.seo?.no_index,
+  }}
+>
+  <div class="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
+    <!-- 1. 面包屑导航 -->
+    <nav aria-label="Breadcrumb" class="mb-6">
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink href={`/${lang}`}>
+              {lang === "zh" ? "首页" : "Home"}
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbLink href={`/${lang}/products`}>
+              {lang === "zh" ? "产品中心" : "Products"}
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          {category && (
+            <>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbLink href={`/${lang}/products/category/${p.category}`}>
+                  {category.data.title}
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+            </>
+          )}
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>{p.title}</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+    </nav>
+
+    <!-- 2. 核心 Hero 双分栏决策区 -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mb-16">
+      <!-- 左侧：多图画廊 (7 列) -->
+      <div class="lg:col-span-7">
+        <ProductGallery
+          client:load
+          cover={p.cover}
+          gallery={p.gallery}
+        />
+      </div>
+
+      <!-- 右侧：商务决策与打样咨询 (5 列) -->
+      <div class="lg:col-span-5 flex flex-col justify-center space-y-5">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            {category && (
+              <Badge variant="outline" className="text-xs bg-muted/50 border-border/70">
+                {category.data.title}
+              </Badge>
+            )}
+            {p.inquiry_status && (
+              <Badge className="bg-primary/90 text-primary-foreground text-xs shadow-xs">
+                <Sparkles className="mr-1 size-3" />
+                {p.inquiry_status}
+              </Badge>
+            )}
+            {p.sku && (
+              <span class="font-mono text-xs text-muted-foreground ml-auto">
+                SKU: {p.sku}
+              </span>
+            )}
+          </div>
+
+          <h1 class="font-heading text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground leading-snug">
+            {p.title}
+          </h1>
+
+          <p class="text-xs text-muted-foreground flex items-center gap-1.5 pt-0.5">
+            <span>{lang === "zh" ? "制造厂商：" : "Brand: "}</span>
+            <span class="font-medium text-foreground">{p.brand || "诚铭印刷"}</span>
+          </p>
+        </div>
+
+        {p.description && (
+          <p class="text-sm text-muted-foreground leading-relaxed">
+            {p.description}
+          </p>
+        )}
+
+        <!-- 关联案例快速提示 -->
+        {project && (
+          <div class="rounded-lg border border-border/70 bg-muted/40 p-3 text-xs flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <Building2 className="size-4 text-primary" />
+              <span>
+                {lang === "zh" ? "所属客户案例：" : "Project Case: "}
+                <strong class="text-foreground">{project.data.title}</strong>
+              </span>
+            </div>
+            <a
+              href={`/${lang}/products/project/${p.project}`}
+              class="text-primary hover:underline font-medium"
+            >
+              {lang === "zh" ? "查看案例 →" : "View Case →"}
+            </a>
+          </div>
+        )}
+
+        <!-- 核心规格高亮小卡片 -->
+        <div class="grid grid-cols-2 gap-2.5 rounded-lg border border-border/60 bg-card p-3.5 text-xs shadow-xs">
+          {p.specs?.binding && (
+            <div>
+              <span class="text-[10px] text-muted-foreground uppercase">{lang === "zh" ? "装订" : "Binding"}</span>
+              <p class="font-medium text-foreground">{p.specs.binding}</p>
+            </div>
+          )}
+          {p.specs?.dimensions && (
+            <div>
+              <span class="text-[10px] text-muted-foreground uppercase">{lang === "zh" ? "成品尺寸" : "Size"}</span>
+              <p class="font-medium text-foreground">{p.specs.dimensions}</p>
+            </div>
+          )}
+          {p.specs?.cover_finish && (
+            <div>
+              <span class="text-[10px] text-muted-foreground uppercase">{lang === "zh" ? "封面工艺" : "Finish"}</span>
+              <p class="font-medium text-foreground">{p.specs.cover_finish}</p>
+            </div>
+          )}
+          {p.specs?.page_count && (
+            <div>
+              <span class="text-[10px] text-muted-foreground uppercase">{lang === "zh" ? "页数" : "Pages"}</span>
+              <p class="font-medium text-foreground">{p.specs.page_count} P</p>
+            </div>
+          )}
+        </div>
+
+        <!-- 行动号召按钮组 -->
+        <div class="space-y-3 pt-2">
+          <InquiryDialog
+            client:load
+            lang={lang}
+            productTitle={p.title}
+            sku={p.sku}
+            triggerClassName="w-full h-11 text-sm font-semibold shadow-sm"
+          />
+
+          <div class="flex items-center justify-center gap-2 text-xs text-muted-foreground">
+            <Phone className="size-3.5 text-primary" />
+            <span>{lang === "zh" ? "工务咨询专线：" : "Direct Line: "}</span>
+            <a href="tel:+8675788886666" class="font-medium text-foreground hover:text-primary transition-colors">
+              +86 (757) 8888-6666
+            </a>
+          </div>
+        </div>
+
+        <!-- 品质背书声明 -->
+        <div class="flex flex-wrap items-center gap-3 pt-3 border-t border-border/50 text-[11px] text-muted-foreground">
+          <span class="flex items-center gap-1">
+            <CheckCircle2 className="size-3.5 text-primary" />
+            {lang === "zh" ? "海德堡机台分光校色" : "Heidelberg Press Closed-Loop Color"}
+          </span>
+          <span class="flex items-center gap-1">
+            <ShieldCheck className="size-3.5 text-primary" />
+            {lang === "zh" ? "FSC 绿色环保链" : "FSC Certified"}
+          </span>
+        </div>
+      </div>
     </div>
-    <h1 class="text-3xl font-bold tracking-tight">
-      {slug}
-    </h1>
+
+    <!-- 3. 详细规格参数明细表 (Shadcn Table) -->
+    <div class="mb-16 space-y-4">
+      <div class="border-b border-border/60 pb-3">
+        <h2 class="text-xl font-bold text-foreground">
+          {lang === "zh" ? "工艺配置与工业级规格清单" : "Technical Specifications & Materials"}
+        </h2>
+        <p class="text-xs text-muted-foreground pt-0.5">
+          {lang === "zh" ? "以下为该样品的标准参数，支持按需调整克重、开本、烫金版型及包装形式。" : "Standard sample specs. Paper stock, dimensions, and finishing can be fully customized."}
+        </p>
+      </div>
+
+      <div class="rounded-xl border border-border/80 bg-card overflow-hidden shadow-xs">
+        <Table>
+          <TableHeader className="bg-muted/40">
+            <TableRow>
+              <TableHead className="w-1/3 text-xs font-semibold">{lang === "zh" ? "规格配置项目" : "Specification Item"}</TableHead>
+              <TableHead className="w-2/3 text-xs font-semibold">{lang === "zh" ? "工艺详情 / 选型材质" : "Details / Materials"}</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {standardSpecs.map((item) => (
+              <TableRow>
+                <TableCell className="font-medium text-xs text-foreground/80">{item.label}</TableCell>
+                <TableCell className="text-xs text-foreground font-mono">{item.value}</TableCell>
+              </TableRow>
+            ))}
+            {customSpecs.map(([key, val]) => (
+              <TableRow>
+                <TableCell className="font-medium text-xs text-foreground/80">{key}</TableCell>
+                <TableCell className="text-xs text-foreground font-mono">{val}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+    </div>
+
+    <!-- 4. 正文工艺解析 (Markdown Content via render(entry)) -->
+    {product.body && (
+      <div class="mb-16 space-y-4">
+        <div class="border-b border-border/60 pb-3">
+          <h2 class="text-xl font-bold text-foreground">
+            {lang === "zh" ? "工艺制造解析与业务场景" : "Manufacturing Highlights & Applications"}
+          </h2>
+        </div>
+        <div class="prose prose-sm dark:prose-invert max-w-none text-muted-foreground leading-relaxed rounded-xl border border-border/70 bg-card/60 p-6 sm:p-8">
+          <Content />
+        </div>
+      </div>
+    )}
+
+    <!-- 5. 同类关联推荐产品 -->
+    {relatedProducts.length > 0 && (
+      <div class="space-y-6 pt-4 border-t border-border/60">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-bold text-foreground">
+            {lang === "zh" ? "同类推荐工艺与相关样册" : "Related Publications & Finishes"}
+          </h2>
+          {category && (
+            <a
+              href={`/${lang}/products/category/${p.category}`}
+              class="text-xs font-medium text-primary hover:underline"
+            >
+              {lang === "zh" ? "查看更多 →" : "View More →"}
+            </a>
+          )}
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {relatedProducts.map((rel) => (
+            <ProductCard
+              lang={lang}
+              product={rel}
+              categoryName={category?.data.title}
+            />
+          ))}
+        </div>
+      </div>
+    )}
   </div>
 </Layout>

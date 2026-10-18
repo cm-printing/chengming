@@ -1,30 +1,162 @@
 ---
 import Layout from "@/layouts/main.astro"
+import { ProductCard } from "@/components/products/ProductCard"
+import {
+  getProductProjectBySlug,
+  getProducts,
+  getProductCategories,
+  parseEntryId,
+  type Lang,
+} from "@/lib/content"
+import { getCollection, render } from "astro:content"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+import { Badge } from "@/components/ui/badge"
+import { Briefcase, Calendar, Building2, CheckCircle2 } from "lucide-react"
 
 export async function getStaticPaths() {
-  const files = import.meta.glob("/src/content/product_projects/*/*.md")
-  return Object.keys(files).map((filePath) => {
-    const parts = filePath.split("/")
-    const lang = parts[parts.length - 2]
-    const slug = parts[parts.length - 1].replace(".md", "")
+  const projects = await getCollection("product_projects")
+  return projects.map((proj) => {
+    const { lang, slug } = parseEntryId(proj.id)
     return { params: { lang, slug } }
   })
 }
 
-const { lang, slug } = Astro.params
+const { lang, slug } = Astro.params as { lang: Lang; slug: string }
+
+const project = await getProductProjectBySlug(lang, slug)
+if (!project) {
+  return Astro.redirect(`/${lang}/products`)
+}
+
+const products = await getProducts(lang, { project: slug })
+const categories = await getProductCategories(lang)
+const categoryMap = new Map(categories.map((c) => [parseEntryId(c.id).slug, c.data.title]))
+
+const { Content } = await render(project)
+
+const pageTitle = `${project.data.title} - ${lang === "zh" ? "客户项目案例" : "Case Study"} | 诚铭印刷`
+const pageDesc = project.data.description || project.data.seo?.description || ""
 ---
 
-<Layout>
-  <div class="py-12">
-    <div class="text-sm text-muted-foreground mb-4">
-      <a href={`/${lang}/products`}>{lang === "zh" ? "产品中心" : "Products"}</a>
-      <span class="mx-2">/</span>
-      <span>{lang === "zh" ? "项目案例" : "Project"}</span>
-      <span class="mx-2">/</span>
-      <span class="text-foreground font-medium">{slug}</span>
+<Layout
+  lang={lang}
+  title={pageTitle}
+  description={pageDesc}
+  seo={{
+    title: project.data.seo?.title || pageTitle,
+    description: pageDesc,
+    og_image: project.data.cover?.image || products[0]?.data.cover.image,
+  }}
+>
+  <div class="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
+    <!-- 1. 面包屑导航 -->
+    <nav aria-label="Breadcrumb" class="mb-6">
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink href={`/${lang}`}>
+              {lang === "zh" ? "首页" : "Home"}
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbLink href={`/${lang}/products`}>
+              {lang === "zh" ? "产品中心" : "Products"}
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>{project.data.title}</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+    </nav>
+
+    <!-- 2. 项目案例 Header 横幅 -->
+    <div class="relative overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-muted/60 via-background to-muted/20 p-8 sm:p-10 mb-10 shadow-xs">
+      <div class="max-w-3xl space-y-4">
+        <div class="flex flex-wrap items-center gap-2">
+          {project.data.category && (
+            <Badge variant="outline" className="bg-background text-primary border-primary/30">
+              <Briefcase className="mr-1.5 size-3.5" />
+              {project.data.category}
+            </Badge>
+          )}
+          {project.data.status && (
+            <Badge className="bg-primary/90 text-primary-foreground text-xs">
+              <CheckCircle2 className="mr-1 size-3" />
+              {project.data.status}
+            </Badge>
+          )}
+        </div>
+
+        <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground leading-tight">
+          {project.data.title}
+        </h1>
+
+        <!-- 合作客户与交付年份 -->
+        <div class="flex flex-wrap items-center gap-6 pt-2 text-xs text-muted-foreground">
+          {project.data.client && (
+            <div class="flex items-center gap-1.5">
+              <Building2 className="size-4 text-primary" />
+              <span>{lang === "zh" ? "合作客户：" : "Client: "}{project.data.client}</span>
+            </div>
+          )}
+          {project.data.year && (
+            <div class="flex items-center gap-1.5">
+              <Calendar className="size-4 text-primary" />
+              <span>{lang === "zh" ? "交付年份：" : "Year: "}{project.data.year}</span>
+            </div>
+          )}
+        </div>
+
+        {project.data.description && (
+          <p class="text-sm sm:text-base text-muted-foreground leading-relaxed pt-1">
+            {project.data.description}
+          </p>
+        )}
+
+        {project.body && (
+          <div class="prose prose-sm dark:prose-invert max-w-none pt-3 text-muted-foreground border-t border-border/40">
+            <Content />
+          </div>
+        )}
+      </div>
     </div>
-    <h1 class="text-3xl font-bold tracking-tight">
-      {lang === "zh" ? `项目案例: ${slug}` : `Project Case: ${slug}`}
-    </h1>
+
+    <!-- 3. 该项目案例下的所有印制成品与出版物 -->
+    <div class="space-y-4">
+      <div class="flex items-center justify-between pb-2 border-b border-border/60">
+        <h2 class="text-lg font-bold text-foreground">
+          {lang === "zh" ? "该项目定制实物成果与出版物" : "Project Deliverables & Print Collateral"}
+        </h2>
+        <span class="text-xs text-muted-foreground">
+          {lang === "zh" ? `共 ${products.length} 款成果样品` : `${products.length} deliverables`}
+        </span>
+      </div>
+
+      {products.length === 0 ? (
+        <div class="py-16 text-center text-muted-foreground">
+          <p>{lang === "zh" ? "该项目案例暂无直接关联的单品，欢迎咨询定制。" : "No direct products linked to this project."}</p>
+        </div>
+      ) : (
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 pt-4">
+          {products.map((product) => (
+            <ProductCard
+              lang={lang}
+              product={product}
+              categoryName={categoryMap.get(product.data.category)}
+            />
+          ))}
+        </div>
+      )}
+    </div>
   </div>
 </Layout>
