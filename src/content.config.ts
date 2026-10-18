@@ -1,0 +1,200 @@
+import { defineCollection } from "astro:content"
+import { z } from "astro/zod"
+import { glob } from "astro/loaders"
+
+export const seoSchema = z
+  .object({
+    title: z.string().optional(),
+    description: z.string().optional(),
+    og_image: z.string().optional(),
+    canonical_url: z.string().optional(),
+    no_index: z.boolean().optional(),
+  })
+  .optional()
+
+const products = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/products" }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string().optional(),
+    category: z.string(),
+    project: z.string().optional(),
+    sku: z.string().optional(),
+    brand: z.string().optional().default("诚铭印刷"),
+    inquiry_status: z.string().optional(),
+    tags: z.array(z.string()).optional(),
+    cover: z.object({
+      image: z.string(),
+      alt: z.string(),
+    }),
+    gallery: z
+      .array(
+        z.object({
+          image: z.string(),
+          alt: z.string().optional(),
+        })
+      )
+      .default([]),
+    video: z
+      .object({
+        src: z.string().optional(),
+        title: z.string().optional(),
+      })
+      .optional(),
+    specs: z
+      .object({
+        dimensions: z.string().optional(),
+        cover_finish: z.string().optional(),
+        cover_paper: z.string().optional(),
+        inner_paper: z.string().optional(),
+        binding: z.string().optional(),
+        page_count: z.number().optional(),
+        custom_specs: z.record(z.string(), z.string()).optional(),
+      })
+      .optional(),
+    seo: seoSchema,
+  }),
+})
+
+const product_categories = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/product_categories" }),
+  schema: z.object({
+    title: z.string(),
+    weight: z.number().optional().default(100),
+    cover: z
+      .object({
+        image: z.string(),
+        alt: z.string().optional(),
+      })
+      .optional(),
+    description: z.string().optional(),
+    seo: seoSchema,
+  }),
+})
+
+const product_projects = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/product_projects" }),
+  schema: z.object({
+    title: z.string(),
+    category: z.string().optional(),
+    status: z.string().optional(),
+    client: z.string().optional(),
+    year: z.number().optional(),
+    cover: z
+      .object({
+        image: z.string(),
+        alt: z.string().optional(),
+      })
+      .optional(),
+    description: z.string().optional(),
+    seo: seoSchema,
+  }),
+})
+
+const machines = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/machines" }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string().optional(),
+    category: z.string(),
+    brand: z.string().optional(),
+    tags: z.array(z.string()).optional(),
+    for_sale: z.boolean().optional().default(false),
+    cover: z.object({
+      image: z.string(),
+      alt: z.string(),
+    }),
+    gallery: z
+      .array(
+        z.object({
+          image: z.string(),
+          alt: z.string().optional(),
+        })
+      )
+      .default([]),
+    video: z
+      .object({
+        src: z.string().optional(),
+        title: z.string().optional(),
+      })
+      .optional(),
+    specs: z
+      .object({
+        model: z.string().optional(),
+        max_size: z.string().optional(),
+        colors: z.string().optional(),
+        speed: z.string().optional(),
+        year: z.number().optional(),
+      })
+      .optional(),
+    seo: seoSchema,
+  }),
+})
+
+const machine_categories = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/machine_categories" }),
+  schema: z.object({
+    title: z.string(),
+    weight: z.number().optional().default(100),
+    cover: z
+      .object({
+        image: z.string(),
+        alt: z.string().optional(),
+      })
+      .optional(),
+    description: z.string().optional(),
+    seo: seoSchema,
+  }),
+})
+
+const articles = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/articles" }),
+  schema: z.object({
+    title: z.string(),
+    category: z.string(),
+    tags: z.array(z.string()).optional(),
+    date: z.coerce.date(),
+    date_modified: z.coerce.date().optional(),
+    author: z.string().optional(),
+    draft: z.boolean().optional().default(false),
+    is_hot: z.boolean().optional().default(false),
+    cover: z.object({
+      image: z.string(),
+      alt: z.string(),
+    }),
+    description: z.string().optional(),
+    seo: seoSchema,
+  }),
+})
+
+const article_categories = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/article_categories" }),
+  schema: z.object({
+    title: z.string(),
+    weight: z.number().optional().default(100),
+    cover: z
+      .object({
+        image: z.string(),
+        alt: z.string().optional(),
+      })
+      .optional(),
+    description: z.string().optional(),
+    seo: seoSchema,
+  }),
+})
+
+const settings = defineCollection({
+  loader: glob({ pattern: "*.json", base: "./src/content/settings" }),
+  schema: z.record(z.string(), z.any()),
+})
+
+export const collections = {
+  products,
+  product_categories,
+  product_projects,
+  machines,
+  machine_categories,
+  articles,
+  article_categories,
+  settings,
+}
