@@ -1,40 +1,125 @@
 ---
 import "@/styles/global.css"
+import { Header } from "@/components/layout/Header"
+import { Footer } from "@/components/layout/Footer"
+import { getSettings, type Lang } from "@/lib/content"
+
+export interface Props {
+  lang?: Lang
+  title?: string
+  description?: string
+  seo?: {
+    title?: string
+    description?: string
+    og_image?: string
+    canonical_url?: string
+    no_index?: boolean
+  }
+}
+
+const { lang = "zh", title, description, seo } = Astro.props
+
+const settings = await getSettings(lang)
+const siteInfo = settings.site_info ?? {}
+const navigation = settings.navigation ?? { menu: [] }
+const footerData = settings.footer ?? {}
+
+const siteName = siteInfo.site_name || (lang === "zh" ? "佛山市诚铭印刷有限公司" : "Chengming Printing")
+const rawTitle = seo?.title || title || siteInfo.seo_title || siteName
+const titleSuffix = siteInfo.title_template || (lang === "zh" ? " | 诚铭印刷" : " | Chengming Printing")
+const finalTitle = rawTitle.includes("诚铭") || rawTitle.includes("Chengming") ? rawTitle : `${rawTitle} ${titleSuffix}`
+
+const metaDescription = seo?.description || description || siteInfo.seo_description || ""
+const currentPath = Astro.url.pathname
+const siteUrl = siteInfo.site_url || "https://www.chengmingprint.com"
+const canonicalUrl = seo?.canonical_url || `${siteUrl}${currentPath}`
+
+// 计算中英文 hreflang 网址
+const pathWithoutLang = currentPath.replace(/^\/(zh|en)/, "")
+const zhUrl = `${siteUrl}/zh${pathWithoutLang}`
+const enUrl = `${siteUrl}/en${pathWithoutLang}`
+
+const ogImage = seo?.og_image || siteInfo.seo_image?.image || "https://picsum.photos/seed/cm-og-cover/1200/630.webp"
 ---
 
-<script is:inline>
-  const getThemePreference = () => {
-    if (typeof localStorage !== "undefined" && localStorage.getItem("theme")) {
-      return localStorage.getItem("theme")
-    }
-    return window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light"
-  }
-  const isDark = getThemePreference() === "dark"
-  document.documentElement.classList[isDark ? "add" : "remove"]("dark")
-
-  if (typeof localStorage !== "undefined") {
-    const observer = new MutationObserver(() => {
-      const isDark = document.documentElement.classList.contains("dark")
-      localStorage.setItem("theme", isDark ? "dark" : "light")
-    })
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class"],
-    })
-  }
-</script>
-<html lang="en">
+<!doctype html>
+<html lang={lang} class="scroll-smooth">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Astro App</title>
+
+    <title>{finalTitle}</title>
+    {metaDescription && <meta name="description" content={metaDescription} />}
+    <link rel="canonical" href={canonicalUrl} />
+
+    {seo?.no_index && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- 多语言 hreflang 声明 -->
+    <link rel="alternate" hreflang="zh" href={zhUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={zhUrl} />
+
+    <!-- OpenGraph 社交标签 -->
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={finalTitle} />
+    {metaDescription && <meta property="og:description" content={metaDescription} />}
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={ogImage} />
+
+    <!-- 站长平台验证 -->
+    {siteInfo.webmaster_verify?.google && (
+      <meta name="google-site-verification" content={siteInfo.webmaster_verify.google} />
+    )}
+    {siteInfo.webmaster_verify?.bing && (
+      <meta name="msvalidate.01" content={siteInfo.webmaster_verify.bing} />
+    )}
+    {siteInfo.webmaster_verify?.baidu && (
+      <meta name="baidu-site-verification" content={siteInfo.webmaster_verify.baidu} />
+    )}
+
+    <!-- 暗黑模式本地持久化预执行脚本 -->
+    <script is:inline>
+      const getThemePreference = () => {
+        if (typeof localStorage !== "undefined" && localStorage.getItem("theme")) {
+          return localStorage.getItem("theme")
+        }
+        return window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light"
+      }
+      const isDark = getThemePreference() === "dark"
+      document.documentElement.classList[isDark ? "add" : "remove"]("dark")
+
+      if (typeof localStorage !== "undefined") {
+        const observer = new MutationObserver(() => {
+          const isDark = document.documentElement.classList.contains("dark")
+          localStorage.setItem("theme", isDark ? "dark" : "light")
+        })
+        observer.observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ["class"],
+        })
+      }
+    </script>
   </head>
-  <body>
-    <main class="container mx-auto">
+  <body class="min-h-screen flex flex-col bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary">
+    <!-- 全局统一 Header -->
+    <Header
+      client:load
+      lang={lang}
+      currentPath={currentPath}
+      navigation={navigation}
+      siteName={siteName}
+    />
+
+    <!-- 页面核心内容 -->
+    <main class="flex-1 w-full">
       <slot />
     </main>
+
+    <!-- 全局统一 Footer -->
+    <Footer lang={lang} data={footerData} />
   </body>
 </html>
