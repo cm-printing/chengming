@@ -117,7 +117,7 @@ const modDate = a.date_modified
     </nav>
 
     <!-- 2. 文章标题与元数据头部 -->
-    <header class="space-y-4 pb-8 border-b border-border/60">
+    <header class="flex flex-col gap-4 pb-8 border-b border-border/60">
       <div class="flex flex-wrap items-center gap-2">
         {category && (
           <Badge variant="outline" className="text-xs bg-muted/60 border-border/80">
@@ -232,7 +232,7 @@ const modDate = a.date_modified
 
     <!-- 7. 相关推荐文章卡片 -->
     {relatedArticles.length > 0 && (
-      <div class="mt-16 pt-8 border-t border-border/60 space-y-6">
+      <div class="mt-16 pt-8 border-t border-border/60 flex flex-col gap-6">
         <div class="flex items-center justify-between">
           <h3 class="text-xl font-bold text-foreground">
             {lang === "zh" ? "相关推荐专栏解读" : "Related Technical Articles"}

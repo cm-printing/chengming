@@ -1,6 +1,7 @@
 import { getCollection, type CollectionEntry } from "astro:content"
+import { parseEntryId, type Lang } from "./meta"
 
-export type Lang = "zh" | "en"
+export { parseEntryId, type Lang }
 
 export type ProductEntry = CollectionEntry<"products">
 export type ProductCategoryEntry = CollectionEntry<"product_categories">
@@ -10,17 +11,6 @@ export type MachineCategoryEntry = CollectionEntry<"machine_categories">
 export type ArticleEntry = CollectionEntry<"articles">
 export type ArticleCategoryEntry = CollectionEntry<"article_categories">
 export type SettingsEntry = CollectionEntry<"settings">
-
-/**
- * 分解 entry.id 为语言与 slug
- * 例: "zh/hardcover" => { lang: "zh", slug: "hardcover" }
- */
-export function parseEntryId(id: string): { lang: Lang; slug: string } {
-  const parts = id.split("/")
-  const lang = parts[0] === "en" ? "en" : "zh"
-  const slug = parts.slice(1).join("/")
-  return { lang, slug }
-}
 
 // ==========================================
 // 1. 产品体系 (Products & Categories & Projects)

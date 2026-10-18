@@ -8,8 +8,8 @@ import {
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import type { Lang, MachineEntry } from "@/lib/content"
-import { parseEntryId } from "@/lib/content"
+import { parseEntryId, type Lang } from "@/lib/meta"
+import type { MachineEntry } from "@/lib/content"
 
 export interface MachineCardProps {
   lang: Lang
@@ -56,7 +56,7 @@ export function MachineCard({ lang, machine, categoryName }: MachineCardProps) {
       </a>
 
       {/* 标题与简要描述 */}
-      <CardHeader className="p-4 pb-2 space-y-1.5">
+      <CardHeader className="p-4 pb-2 flex flex-col gap-1.5">
         {m.specs?.model && (
           <span className="font-mono text-[11px] text-muted-foreground uppercase tracking-wider">
             {m.specs.model}

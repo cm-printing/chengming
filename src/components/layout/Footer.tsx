@@ -8,7 +8,7 @@ import {
   ExternalLink,
 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
-import type { Lang } from "@/lib/content"
+import type { Lang } from "@/lib/meta"
 
 export interface FooterColumnLink {
   label: string
@@ -89,7 +89,7 @@ export function Footer({ lang, data }: FooterProps) {
       <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* 左侧：企业品牌介绍与直连 */}
-          <div className="space-y-4 lg:col-span-4">
+          <div className="flex flex-col gap-4 lg:col-span-4">
             <div className="flex items-center gap-2.5">
               <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
                 <Printer className="size-5" />
@@ -139,11 +139,11 @@ export function Footer({ lang, data }: FooterProps) {
           {/* 中间：四列结构化导航 */}
           <div className="grid grid-cols-2 gap-6 sm:grid-cols-4 lg:col-span-5">
             {data.columns?.map((col, colIdx) => (
-              <div key={colIdx} className="space-y-3">
+              <div key={colIdx} className="flex flex-col gap-3">
                 <h4 className="text-xs font-semibold text-foreground uppercase tracking-wider">
                   {col.title}
                 </h4>
-                <ul className="space-y-2 text-xs">
+                <ul className="flex flex-col gap-2 text-xs">
                   {col.links.map((link, lIdx) => (
                     <li key={lIdx}>
                       <a
@@ -160,11 +160,11 @@ export function Footer({ lang, data }: FooterProps) {
           </div>
 
           {/* 右侧：联系方式卡片 */}
-          <div className="space-y-3 lg:col-span-3">
+          <div className="flex flex-col gap-3 lg:col-span-3">
             <h4 className="text-xs font-semibold text-foreground uppercase tracking-wider">
               {lang === "zh" ? "服务与工务支持" : "Support & Contacts"}
             </h4>
-            <div className="rounded-lg border border-border/60 bg-card p-4 space-y-3 text-xs shadow-xs">
+            <div className="rounded-lg border border-border/60 bg-card p-4 flex flex-col gap-3 text-xs shadow-xs">
               {data.phone && (
                 <div className="flex items-start gap-2.5">
                   <Phone className="size-4 shrink-0 text-primary mt-0.5" />

@@ -12,7 +12,8 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Badge } from "@/components/ui/badge"
-import type { Lang } from "@/lib/content"
+import { Field, FieldLabel } from "@/components/ui/field"
+import type { Lang } from "@/lib/meta"
 
 export interface InquiryDialogProps {
   lang: Lang
@@ -45,7 +46,7 @@ export function InquiryDialog({
     triggerText ||
     (lang === "zh" ? "申请免费打样 & 询价" : "Request Free Proof & Quote")
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault()
     // 模拟提交
     setSubmitted(true)
@@ -71,7 +72,7 @@ export function InquiryDialog({
       </DialogTrigger>
 
       <DialogContent className="max-w-lg p-6">
-        <DialogHeader className="text-left space-y-1">
+        <DialogHeader className="text-left flex flex-col gap-1">
           <div className="flex items-center gap-2">
             <Badge variant="secondary" className="text-xs">
               {lang === "zh" ? "工务快速通道" : "Direct Factory Support"}
@@ -97,7 +98,7 @@ export function InquiryDialog({
         </DialogHeader>
 
         {submitted ? (
-          <div className="flex flex-col items-center justify-center py-8 text-center space-y-3">
+          <div className="flex flex-col items-center justify-center py-8 text-center gap-3">
             <div className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
               <CheckCircle2 className="size-6" />
             </div>
@@ -111,12 +112,12 @@ export function InquiryDialog({
             </p>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4 pt-2">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-4 pt-2">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="space-y-1">
-                <label className="text-xs font-medium text-foreground">
+              <Field className="gap-1">
+                <FieldLabel className="text-xs font-medium text-foreground">
                   {lang === "zh" ? "您的姓名 *" : "Contact Name *"}
-                </label>
+                </FieldLabel>
                 <Input
                   required
                   placeholder={lang === "zh" ? "例如：张经理" : "e.g. John Doe"}
@@ -126,11 +127,11 @@ export function InquiryDialog({
                   }
                   className="h-9 text-xs"
                 />
-              </div>
-              <div className="space-y-1">
-                <label className="text-xs font-medium text-foreground">
+              </Field>
+              <Field className="gap-1">
+                <FieldLabel className="text-xs font-medium text-foreground">
                   {lang === "zh" ? "联系电话 / 微信 *" : "Phone / Mobile *"}
-                </label>
+                </FieldLabel>
                 <Input
                   required
                   placeholder={
@@ -142,14 +143,14 @@ export function InquiryDialog({
                   }
                   className="h-9 text-xs"
                 />
-              </div>
+              </Field>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="space-y-1">
-                <label className="text-xs font-medium text-foreground">
+              <Field className="gap-1">
+                <FieldLabel className="text-xs font-medium text-foreground">
                   {lang === "zh" ? "企业 / 机构名称" : "Company / Organization"}
-                </label>
+                </FieldLabel>
                 <Input
                   placeholder={
                     lang === "zh" ? "企业全称" : "Company legal name"
@@ -160,11 +161,11 @@ export function InquiryDialog({
                   }
                   className="h-9 text-xs"
                 />
-              </div>
-              <div className="space-y-1">
-                <label className="text-xs font-medium text-foreground">
+              </Field>
+              <Field className="gap-1">
+                <FieldLabel className="text-xs font-medium text-foreground">
                   {lang === "zh" ? "预估印量 (本/套)" : "Estimated Quantity"}
-                </label>
+                </FieldLabel>
                 <Input
                   placeholder={lang === "zh" ? "如：500本" : "e.g. 1,000 pcs"}
                   value={formData.quantity}
@@ -173,15 +174,15 @@ export function InquiryDialog({
                   }
                   className="h-9 text-xs"
                 />
-              </div>
+              </Field>
             </div>
 
-            <div className="space-y-1">
-              <label className="text-xs font-medium text-foreground">
+            <Field className="gap-1">
+              <FieldLabel className="text-xs font-medium text-foreground">
                 {lang === "zh"
                   ? "定制需求与特殊工艺备注"
                   : "Specifications & Custom Requirements"}
-              </label>
+              </FieldLabel>
               <Textarea
                 rows={3}
                 placeholder={
@@ -195,7 +196,7 @@ export function InquiryDialog({
                 }
                 className="text-xs resize-none"
               />
-            </div>
+            </Field>
 
             <div className="flex items-center justify-between pt-2 border-t border-border/60">
               <a

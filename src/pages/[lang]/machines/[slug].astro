@@ -3,6 +3,7 @@ import Layout from "@/layouts/main.astro"
 import { ProductGallery } from "@/components/products/ProductGallery"
 import { MachineCard } from "@/components/machines/MachineCard"
 import { InquiryDialog } from "@/components/common/InquiryDialog"
+import { MachineVideoPlayer } from "@/components/machines/MachineVideoPlayer"
 import {
   getMachineBySlug,
   getMachineCategoryBySlug,
@@ -35,7 +36,6 @@ import {
   Calendar,
   Phone,
   ShieldCheck,
-  Video,
   Wrench,
 } from "lucide-react"
 
@@ -136,7 +136,7 @@ const machineSpecs = [
     <!-- 2. 核心 Hero 双分栏区 -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mb-16">
       <!-- 左侧：多图画廊与运转演示 (7 列) -->
-      <div class="lg:col-span-7 space-y-4">
+      <div class="lg:col-span-7 flex flex-col gap-4">
         <ProductGallery
           client:load
           cover={m.cover}
@@ -144,35 +144,18 @@ const machineSpecs = [
         />
 
         {m.video && (
-          <div class="rounded-xl border border-border/70 bg-muted/40 p-3.5 flex items-center justify-between text-xs">
-            <div class="flex items-center gap-2.5">
-              <div class="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <Video className="size-4" />
-              </div>
-              <div>
-                <span class="font-medium text-foreground block">
-                  {m.video.title || (lang === "zh" ? "机台高速运转实况高清视频" : "Pressroom High-Speed Operation Demo")}
-                </span>
-                <span class="text-[11px] text-muted-foreground">
-                  {lang === "zh" ? "支持 1080P 高清工业工况实录" : "1080P Full HD industrial press demo"}
-                </span>
-              </div>
-            </div>
-            <a
-              href={m.video.src || "#"}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="rounded-md bg-background px-3 py-1.5 font-medium text-foreground hover:bg-muted border border-border/80 transition-colors shrink-0"
-            >
-              {lang === "zh" ? "播放视频 ↗" : "Watch Demo ↗"}
-            </a>
-          </div>
+          <MachineVideoPlayer
+            client:load
+            lang={lang}
+            video={m.video}
+            coverImage={m.cover.image}
+          />
         )}
       </div>
 
       <!-- 右侧：商务决策、看样与打样入口 (5 列) -->
-      <div class="lg:col-span-5 flex flex-col justify-center space-y-5">
-        <div class="space-y-2">
+      <div class="lg:col-span-5 flex flex-col justify-center gap-5">
+        <div class="flex flex-col gap-2">
           <div class="flex flex-wrap items-center gap-2">
             {m.brand && (
               <Badge className="bg-primary/95 text-primary-foreground text-xs font-semibold shadow-xs">
@@ -250,7 +233,7 @@ const machineSpecs = [
         </div>
 
         <!-- 行动号召按钮组 -->
-        <div class="space-y-3 pt-2">
+        <div class="flex flex-col gap-3 pt-2">
           <InquiryDialog
             client:load
             lang={lang}
@@ -284,7 +267,7 @@ const machineSpecs = [
     </div>
 
     <!-- 3. 核心参数指标明细表 (Shadcn Table) -->
-    <div class="mb-16 space-y-4">
+    <div class="mb-16 flex flex-col gap-4">
       <div class="border-b border-border/60 pb-3">
         <h2 class="text-xl font-bold text-foreground">
           {lang === "zh" ? "工业级技术参数与工程配置" : "Industrial Specifications & Engineering Data"}
@@ -316,7 +299,7 @@ const machineSpecs = [
 
     <!-- 4. 正文机台工艺说明与品控 (Markdown via render(entry)) -->
     {machine.body && (
-      <div class="mb-16 space-y-4">
+      <div class="mb-16 flex flex-col gap-4">
         <div class="border-b border-border/60 pb-3">
           <h2 class="text-xl font-bold text-foreground">
             {lang === "zh" ? "设备制造亮点与现场实景说明" : "Operational Highlights & Quality Assurance"}
@@ -330,7 +313,7 @@ const machineSpecs = [
 
     <!-- 5. 同类别推荐机组 -->
     {relatedMachines.length > 0 && (
-      <div class="space-y-6 pt-4 border-t border-border/60">
+      <div class="flex flex-col gap-6 pt-4 border-t border-border/60">
         <div class="flex items-center justify-between">
           <h2 class="text-xl font-bold text-foreground">
             {lang === "zh" ? "车间同类别先进机台推荐" : "Related Machines in Pressroom"}

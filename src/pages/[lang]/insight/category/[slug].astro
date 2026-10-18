@@ -77,8 +77,8 @@ const pageDesc = category.data.description || category.data.seo?.description || 
 
     <!-- 2. 分类专属横幅 -->
     <div class="relative overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-muted/60 via-background to-muted/20 p-8 sm:p-10 mb-10 shadow-xs">
-      <div class="max-w-3xl space-y-3">
-        <Badge variant="outline" className="bg-background text-primary border-primary/30">
+      <div class="max-w-3xl flex flex-col gap-3">
+        <Badge variant="outline" className="bg-background text-primary border-primary/30 w-fit">
           <Newspaper className="mr-1.5 size-3.5" />
           {lang === "zh" ? "专栏专题" : "Insight Topic"}
         </Badge>
@@ -99,7 +99,7 @@ const pageDesc = category.data.description || category.data.seo?.description || 
     </div>
 
     <!-- 3. 该专栏分类下的所有文章网格 -->
-    <div class="space-y-4">
+    <div class="flex flex-col gap-4">
       <div class="flex items-center justify-between pb-2 border-b border-border/60">
         <h2 class="text-lg font-bold text-foreground">
           {lang === "zh" ? "专栏深度解读与技术文章" : "Topic Articles & Analysis"}

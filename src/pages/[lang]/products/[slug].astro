@@ -137,8 +137,8 @@ const customSpecs = p.specs?.custom_specs ? Object.entries(p.specs.custom_specs)
       </div>
 
       <!-- 右侧：商务决策与打样咨询 (5 列) -->
-      <div class="lg:col-span-5 flex flex-col justify-center space-y-5">
-        <div class="space-y-2">
+      <div class="lg:col-span-5 flex flex-col justify-center gap-5">
+        <div class="flex flex-col gap-2">
           <div class="flex flex-wrap items-center gap-2">
             {category && (
               <Badge variant="outline" className="text-xs bg-muted/50 border-border/70">
@@ -222,7 +222,7 @@ const customSpecs = p.specs?.custom_specs ? Object.entries(p.specs.custom_specs)
         </div>
 
         <!-- 行动号召按钮组 -->
-        <div class="space-y-3 pt-2">
+        <div class="flex flex-col gap-3 pt-2">
           <InquiryDialog
             client:load
             lang={lang}
@@ -255,7 +255,7 @@ const customSpecs = p.specs?.custom_specs ? Object.entries(p.specs.custom_specs)
     </div>
 
     <!-- 3. 详细规格参数明细表 (Shadcn Table) -->
-    <div class="mb-16 space-y-4">
+    <div class="mb-16 flex flex-col gap-4">
       <div class="border-b border-border/60 pb-3">
         <h2 class="text-xl font-bold text-foreground">
           {lang === "zh" ? "工艺配置与工业级规格清单" : "Technical Specifications & Materials"}
@@ -293,7 +293,7 @@ const customSpecs = p.specs?.custom_specs ? Object.entries(p.specs.custom_specs)
 
     <!-- 4. 正文工艺解析 (Markdown Content via render(entry)) -->
     {product.body && (
-      <div class="mb-16 space-y-4">
+      <div class="mb-16 flex flex-col gap-4">
         <div class="border-b border-border/60 pb-3">
           <h2 class="text-xl font-bold text-foreground">
             {lang === "zh" ? "工艺制造解析与业务场景" : "Manufacturing Highlights & Applications"}
@@ -307,7 +307,7 @@ const customSpecs = p.specs?.custom_specs ? Object.entries(p.specs.custom_specs)
 
     <!-- 5. 同类关联推荐产品 -->
     {relatedProducts.length > 0 && (
-      <div class="space-y-6 pt-4 border-t border-border/60">
+      <div class="flex flex-col gap-6 pt-4 border-t border-border/60">
         <div class="flex items-center justify-between">
           <h2 class="text-xl font-bold text-foreground">
             {lang === "zh" ? "同类推荐工艺与相关样册" : "Related Publications & Finishes"}

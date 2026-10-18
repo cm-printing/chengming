@@ -1,7 +1,7 @@
 import fs from "node:fs/promises"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { fakerZH_CN, fakerEN_US } from "@faker-js/faker"
+import { fakerEN_US } from "@faker-js/faker"
 import { stringify } from "yaml"
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))

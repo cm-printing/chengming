@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Globe, Menu, Phone, Printer, Sparkles } from "lucide-react"
 import { resolveNavUrl, type MenuItem, type SubMenuItem } from "@/lib/nav"
-import type { Lang } from "@/lib/content"
+import type { Lang } from "@/lib/meta"
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -236,7 +236,7 @@ export function Header({
               </SheetHeader>
 
               {/* 移动端菜单列表滚动区 */}
-              <div className="flex-1 overflow-y-auto p-4 space-y-4">
+              <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-4">
                 {navigation.menu.map((item, idx) => {
                   if (item.type === "single_link") {
                     return (
@@ -254,7 +254,7 @@ export function Header({
 
                   // Dropdown Group in Mobile
                   return (
-                    <div key={idx} className="space-y-2 border-b border-border/50 pb-3">
+                    <div key={idx} className="flex flex-col gap-2 border-b border-border/50 pb-3">
                       <div className="flex items-center justify-between">
                         <span className="text-sm font-semibold text-foreground/70">
                           {item.label}
@@ -290,7 +290,7 @@ export function Header({
               </div>
 
               {/* 移动端底部快捷联系区 */}
-              <div className="border-t border-border p-4 bg-muted/30 space-y-3">
+              <div className="border-t border-border p-4 bg-muted/30 flex flex-col gap-3">
                 <Button
                   className="w-full"
                   render={

@@ -8,8 +8,8 @@ import {
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import type { Lang, ArticleEntry } from "@/lib/content"
-import { parseEntryId } from "@/lib/content"
+import { parseEntryId, type Lang } from "@/lib/meta"
+import type { ArticleEntry } from "@/lib/content"
 
 export interface ArticleCardProps {
   lang: Lang
@@ -62,7 +62,7 @@ export function ArticleCard({ lang, article, categoryName }: ArticleCardProps) {
       </a>
 
       {/* 标题与日期 */}
-      <CardHeader className="p-4 pb-2 space-y-1.5">
+      <CardHeader className="p-4 pb-2 flex flex-col gap-1.5">
         <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
           <span className="flex items-center gap-1">
             <Calendar className="size-3 text-primary" />

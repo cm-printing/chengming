@@ -8,8 +8,8 @@ import {
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import type { Lang, ProductEntry } from "@/lib/content"
-import { parseEntryId } from "@/lib/content"
+import { parseEntryId, type Lang } from "@/lib/meta"
+import type { ProductEntry } from "@/lib/content"
 
 export interface ProductCardProps {
   lang: Lang
@@ -51,7 +51,7 @@ export function ProductCard({ lang, product, categoryName }: ProductCardProps) {
       </a>
 
       {/* 标题与描述 */}
-      <CardHeader className="p-4 pb-2 space-y-1.5">
+      <CardHeader className="p-4 pb-2 flex flex-col gap-1.5">
         {p.sku && (
           <span className="font-mono text-[11px] text-muted-foreground uppercase tracking-wider">
             {p.sku}

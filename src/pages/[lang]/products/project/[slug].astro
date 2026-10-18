@@ -81,7 +81,7 @@ const pageDesc = project.data.description || project.data.seo?.description || ""
 
     <!-- 2. 项目案例 Header 横幅 -->
     <div class="relative overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-muted/60 via-background to-muted/20 p-8 sm:p-10 mb-10 shadow-xs">
-      <div class="max-w-3xl space-y-4">
+      <div class="max-w-3xl flex flex-col gap-4">
         <div class="flex flex-wrap items-center gap-2">
           {project.data.category && (
             <Badge variant="outline" className="bg-background text-primary border-primary/30">
@@ -132,7 +132,7 @@ const pageDesc = project.data.description || project.data.seo?.description || ""
     </div>
 
     <!-- 3. 该项目案例下的所有印制成品与出版物 -->
-    <div class="space-y-4">
+    <div class="flex flex-col gap-4">
       <div class="flex items-center justify-between pb-2 border-b border-border/60">
         <h2 class="text-lg font-bold text-foreground">
           {lang === "zh" ? "该项目定制实物成果与出版物" : "Project Deliverables & Print Collateral"}

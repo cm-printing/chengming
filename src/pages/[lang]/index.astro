@@ -1,20 +1,318 @@
 ---
 import Layout from "@/layouts/main.astro"
+import { ProductCard } from "@/components/products/ProductCard"
+import { MachineCard } from "@/components/machines/MachineCard"
+import { ArticleCard } from "@/components/insight/ArticleCard"
+import { InquiryDialog } from "@/components/common/InquiryDialog"
+import {
+  getProducts,
+  getProductCategories,
+  getMachines,
+  getMachineCategories,
+  getArticles,
+  getArticleCategories,
+  parseEntryId,
+  type Lang,
+} from "@/lib/content"
+import { Badge } from "@/components/ui/badge"
+import { buttonVariants } from "@/components/ui/button"
+import {
+  Factory,
+  ShieldCheck,
+  CheckCircle2,
+  Sparkles,
+  ArrowRight,
+  BookOpen,
+  Cpu,
+  Newspaper,
+  Phone,
+} from "lucide-react"
 
 export async function getStaticPaths() {
   return [{ params: { lang: "zh" } }, { params: { lang: "en" } }]
 }
 
-const { lang } = Astro.params
+const { lang } = Astro.params as { lang: Lang }
+
+const featuredProducts = await getProducts(lang, { limit: 4 })
+const productCategories = await getProductCategories(lang)
+const prodCatMap = new Map(productCategories.map((c) => [parseEntryId(c.id).slug, c.data.title]))
+
+const featuredMachines = await getMachines(lang, { limit: 3 })
+const machineCategories = await getMachineCategories(lang)
+const machineCatMap = new Map(machineCategories.map((c) => [parseEntryId(c.id).slug, c.data.title]))
+
+const latestArticles = await getArticles(lang, { limit: 3 })
+const articleCategories = await getArticleCategories(lang)
+const articleCatMap = new Map(articleCategories.map((c) => [parseEntryId(c.id).slug, c.data.title]))
+
+const pageTitle = lang === "zh"
+  ? "佛山市诚铭印刷有限公司 · 高端精装画册与工业包装定制源头工厂"
+  : "Foshan Chengming Printing · Industrial Hardcover Books & Custom Packaging"
+
+const pageDesc = lang === "zh"
+  ? "诚铭印刷 20 余年精工智印，配备德国海德堡速霸对开八色胶印机、日本小森商业轮转机与瑞士马天尼全自动胶装线，严格执行 ISO 12647-2 色彩标准，提供高品质画册、精装书籍与礼盒包装定制生产。"
+  : "With 20+ years of precision printing expertise, Chengming operates Heidelberg 8-color presses and Muller Martini automated binding lines, delivering color-certified publications worldwide."
 ---
 
-<Layout>
-  <div class="py-16">
-    <h1 class="text-4xl font-extrabold tracking-tight">
-      {lang === "zh" ? "佛山市诚铭印刷有限公司" : "Foshan Chengming Printing Co., Ltd."}
-    </h1>
-    <p class="mt-4 text-xl text-muted-foreground">
-      {lang === "zh" ? "精工智印 · 毫厘质感 · 全球交付" : "Precision Print Engineering · Certified Color Fidelity · Global Delivery"}
-    </p>
-  </div>
+<Layout
+  lang={lang}
+  title={pageTitle}
+  description={pageDesc}
+  seo={{
+    title: pageTitle,
+    description: pageDesc,
+    og_image: featuredProducts[0]?.data.cover.image,
+  }}
+>
+  {/* 1. 顶部 Hero Banner */}
+  <section class="relative overflow-hidden border-b border-border/80 bg-gradient-to-b from-muted/60 via-background to-background py-16 sm:py-24">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center flex flex-col items-center gap-6">
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <Badge variant="outline" className="bg-background text-primary border-primary/30 text-xs px-3 py-1">
+            <Factory className="mr-1.5 size-3.5" />
+            {lang === "zh" ? "佛山现代化工业级印刷智造园区" : "Industrial Print Manufacturing Campus"}
+          </Badge>
+          <Badge variant="secondary" className="text-xs">
+            <ShieldCheck className="mr-1 size-3.5 text-primary" />
+            ISO 12647-2 / FSC
+          </Badge>
+        </div>
+
+        <h1 class="font-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground leading-[1.15]">
+          {lang === "zh" ? (
+            <>
+              精工智印 · 毫厘质感 <br class="hidden sm:inline" />
+              <span class="text-primary">全球出版与包装解决方案</span>
+            </>
+          ) : (
+            <>
+              Precision Print Engineering <br class="hidden sm:inline" />
+              <span class="text-primary">Global Books & Packaging Excellence</span>
+            </>
+          )}
+        </h1>
+
+        <p class="max-w-2xl text-sm sm:text-base text-muted-foreground leading-relaxed">
+          {pageDesc}
+        </p>
+
+        {/* 行动号召组 */}
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <InquiryDialog
+            client:load
+            lang={lang}
+            triggerText={lang === "zh" ? "申请免费打样 & 商务询价" : "Request Free Dummy & Quote"}
+            triggerClassName="h-11 px-6 font-semibold shadow-sm"
+          />
+          <a
+            href={`/${lang}/products`}
+            class={buttonVariants({ variant: "outline", className: "h-11 px-6 font-medium gap-1.5 border-border/80" })}
+          >
+            <span>{lang === "zh" ? "浏览工艺实样" : "Explore Products"}</span>
+            <ArrowRight className="size-4" />
+          </a>
+        </div>
+
+        {/* 关键保障背书 */}
+        <div class="flex flex-wrap items-center justify-center gap-6 pt-4 text-xs text-muted-foreground">
+          <span class="flex items-center gap-1.5">
+            <CheckCircle2 className="size-4 text-primary" />
+            {lang === "zh" ? "海德堡原装闭环分光校色" : "Closed-Loop Color Spectrophotometry"}
+          </span>
+          <span class="flex items-center gap-1.5">
+            <CheckCircle2 className="size-4 text-primary" />
+            {lang === "zh" ? "2 小时急速工务方案响应" : "2-Hour Fast Technical Response"}
+          </span>
+          <span class="flex items-center gap-1.5">
+            <CheckCircle2 className="size-4 text-primary" />
+            {lang === "zh" ? "支持全球海运与空运专线" : "Worldwide Freight & Port Delivery"}
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* 2. 四大制造实力看板 */}
+  <section class="border-b border-border/60 bg-muted/20 py-8">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+        <div class="flex flex-col gap-1 p-4 rounded-xl border border-border/40 bg-card/60">
+          <span class="font-heading text-2xl sm:text-4xl font-extrabold text-foreground">20+</span>
+          <span class="text-xs text-muted-foreground font-medium">{lang === "zh" ? "年工业印刷工艺沉淀" : "Years Industry Experience"}</span>
+        </div>
+        <div class="flex flex-col gap-1 p-4 rounded-xl border border-border/40 bg-card/60">
+          <span class="font-heading text-2xl sm:text-4xl font-extrabold text-foreground">18,000</span>
+          <span class="text-xs text-muted-foreground font-medium">{lang === "zh" ? "对开最高印速 (印张/时)" : "Max Print Speed (Sheets/Hr)"}</span>
+        </div>
+        <div class="flex flex-col gap-1 p-4 rounded-xl border border-border/40 bg-card/60">
+          <span class="font-heading text-2xl sm:text-4xl font-extrabold text-foreground">ΔE &lt; 1.5</span>
+          <span class="text-xs text-muted-foreground font-medium">{lang === "zh" ? "ISO 12647-2 色彩宽容度" : "Color Tolerance Benchmark"}</span>
+        </div>
+        <div class="flex flex-col gap-1 p-4 rounded-xl border border-border/40 bg-card/60">
+          <span class="font-heading text-2xl sm:text-4xl font-extrabold text-foreground">100%</span>
+          <span class="text-xs text-muted-foreground font-medium">{lang === "zh" ? "德日进口机组与全自动联动线" : "Imported Press & Binding Lines"}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* 3. 精品出版物与包装样例 */}
+  <section class="py-16 sm:py-20 border-b border-border/60">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-4 border-b border-border/60">
+        <div class="flex flex-col gap-2 max-w-2xl">
+          <div class="flex items-center gap-2">
+            <BookOpen className="size-4 text-primary" />
+            <span class="text-xs font-semibold text-primary uppercase tracking-wider">
+              {lang === "zh" ? "产品工艺体系" : "Product Capabilities"}
+            </span>
+          </div>
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+            {lang === "zh" ? "精选出版物画册与特种包装" : "Selected Publications & Packaging"}
+          </h2>
+          <p class="text-xs sm:text-sm text-muted-foreground">
+            {lang === "zh"
+              ? "涵盖精装书籍、无线胶装、PUR耐候高强度胶订、精品礼盒及特种特异型工艺成品。"
+              : "Hardcover monographs, PUR high-durability catalogs, luxury rigid packaging and corporate collateral."}
+          </p>
+        </div>
+
+        <a
+          href={`/${lang}/products`}
+          class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline shrink-0"
+        >
+          <span>{lang === "zh" ? "查看全部 200+ 款工艺样品 →" : "View All 200+ Products →"}</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {featuredProducts.map((p) => (
+          <ProductCard
+            lang={lang}
+            product={p}
+            categoryName={prodCatMap.get(p.data.category)}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* 4. 德日重型机台与制造车间 */}
+  <section class="py-16 sm:py-20 bg-muted/30 border-b border-border/60">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-4 border-b border-border/60">
+        <div class="flex flex-col gap-2 max-w-2xl">
+          <div class="flex items-center gap-2">
+            <Cpu className="size-4 text-primary" />
+            <span class="text-xs font-semibold text-primary uppercase tracking-wider">
+              {lang === "zh" ? "现代制造装备" : "Modern Pressroom Fleet"}
+            </span>
+          </div>
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+            {lang === "zh" ? "德日重型胶印与全自动后道联动线" : "Industrial Offset & Automated Post-Press Lines"}
+          </h2>
+          <p class="text-xs sm:text-sm text-muted-foreground">
+            {lang === "zh"
+              ? "车间核心在役海德堡速霸、小森轮转机与瑞士马天尼胶装线，保障工业级交付。"
+              : "Equipped with Heidelberg Speedmaster, Komori web presses, and Muller Martini automated binding systems."}
+          </p>
+        </div>
+
+        <a
+          href={`/${lang}/machines`}
+          class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline shrink-0"
+        >
+          <span>{lang === "zh" ? "查看全部车间机组 →" : "Explore Machinery Fleet →"}</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {featuredMachines.map((m) => (
+          <MachineCard
+            lang={lang}
+            machine={m}
+            categoryName={machineCatMap.get(m.data.category)}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* 5. 技术专栏与行业深度洞察 */}
+  <section class="py-16 sm:py-20">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-4 border-b border-border/60">
+        <div class="flex flex-col gap-2 max-w-2xl">
+          <div class="flex items-center gap-2">
+            <Newspaper className="size-4 text-primary" />
+            <span class="text-xs font-semibold text-primary uppercase tracking-wider">
+              {lang === "zh" ? "技术专栏" : "Technical Insights"}
+            </span>
+          </div>
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+            {lang === "zh" ? "印刷前沿工艺与行业深度洞察" : "Print Engineering & Market Trends"}
+          </h2>
+          <p class="text-xs sm:text-sm text-muted-foreground">
+            {lang === "zh"
+              ? "汇集资深印务工程师针对纸浆行情、色彩管理体系与印前规范的技术解读。"
+              : "Technical articles on pulp markets, prepress guidelines, and color standardization."}
+          </p>
+        </div>
+
+        <a
+          href={`/${lang}/insight`}
+          class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline shrink-0"
+        >
+          <span>{lang === "zh" ? "查看更多技术文章 →" : "Read More Insights →"}</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {latestArticles.map((a) => (
+          <ArticleCard
+            lang={lang}
+            article={a}
+            categoryName={articleCatMap.get(a.data.category)}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* 6. 底部行动号召打样卡片 */}
+  <section class="pb-16 sm:pb-24">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="relative overflow-hidden rounded-2xl border border-border/80 bg-gradient-to-r from-primary/10 via-background to-muted/60 p-8 sm:p-12 shadow-sm text-center flex flex-col items-center gap-4">
+        <Badge variant="outline" className="bg-background text-primary border-primary/30">
+          <Sparkles className="mr-1 size-3.5" />
+          {lang === "zh" ? "高标准实物打样与色样寄送" : "Precision Proofing & Physical Dummies"}
+        </Badge>
+        <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground">
+          {lang === "zh" ? "准备启动您的下一个高标准印刷项目？" : "Ready to Start Your Next Premium Print Project?"}
+        </h2>
+        <p class="max-w-xl text-xs sm:text-sm text-muted-foreground">
+          {lang === "zh"
+            ? "欢迎联系诚铭印刷工务团队。提交规格后，我们将提供纸张克重选型、烫金版建议及 1:1 白样实体打样。"
+            : "Contact our technical team for custom dummy samples, paper selection, and precision production quotes."}
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+          <InquiryDialog
+            client:load
+            lang={lang}
+            triggerText={lang === "zh" ? "立即申请免费白样 / 色谱" : "Request Free Sample Proof"}
+            triggerClassName="h-11 px-6 font-semibold shadow-sm"
+          />
+          <a
+            href="tel:+8675788886666"
+            class="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground font-medium"
+          >
+            <Phone className="size-3.5 text-primary" />
+            <span>+86 (757) 8888-6666</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 </Layout>
