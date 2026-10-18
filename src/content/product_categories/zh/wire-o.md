@@ -8,6 +8,8 @@ description: 金属双线圈活页装订，360 度顺畅翻转，常用于企业
 seo:
   title: 精装双线圈台历画册 (Wire-O Binding) 定制印刷厂家与工艺选型 - 诚铭印刷
   description: 金属双线圈活页装订，360 度顺畅翻转，常用于企业商务台历、操作说明指南与培训记事本。
+  og_image: https://picsum.photos/seed/cat-prd-wire-o/1200/800.webp
+  no_index: false
 ---
 
 ## 金属线圈装订特点

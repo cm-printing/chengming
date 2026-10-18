@@ -34,6 +34,8 @@ specs:
 seo:
   title: 特种纸深压纹与烫金防伪典藏册 [NO.055] 定制印刷报价与工艺选型 - 诚铭印刷
   description: 提供 特种纸深压纹与烫金防伪典藏册 [NO.055] 的专业印刷定制服务，支持免费色彩打样与全国极速送货。选用优质环保纸张，通过国际色彩标准认证。
+  og_image: https://picsum.photos/seed/cm-prd-55/1200/800.webp
+  no_index: false
 ---
 
 ## 产品工艺亮点与选型建议

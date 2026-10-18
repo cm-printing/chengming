@@ -18,6 +18,8 @@ description: "Comprehensive analysis covering Green Printing Manifesto: Bio Soy 
 seo:
   title: "Green Printing Manifesto: Bio Soy Inks and Waterless Offset Innovation | Chengming Printing Tech Guide"
   description: "Expert insights into Green Printing Manifesto: Bio Soy Inks and Waterless Offset Innovation. Practical specifications, workflow tips, and ISO compliance standards from Chengming master pressmen."
+  og_image: https://picsum.photos/seed/cm-art-5/1200/800.webp
+  no_index: false
 ---
 
 ## Executive Overview

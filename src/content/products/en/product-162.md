@@ -1,7 +1,7 @@
 ---
 title: Fine Art Photography & Curated Masterpieces Monograph [NO.162]
 description: Manufactured on German Heidelberg presses with 280gsm Eco Recycled Virgin Pulp Stock and 120gsm Uncoated Woodfree. Hand-crafted via Twin-Loop Metallic Wire-O Spiral with vivid color fidelity and crisp typography.
-category: hardcover
+category: perfect-binding
 project: mercedes-benz-centenary-vip
 sku: CM-PRD-162
 brand: Chengming Printing
@@ -35,6 +35,8 @@ specs:
 seo:
   title: Fine Art Photography & Curated Masterpieces Monograph [NO.162] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Fine Art Photography & Curated Masterpieces Monograph [NO.162]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-162/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

@@ -1,7 +1,7 @@
 ---
 title: 高频电子消费品说明指南与说明书 [NO.036]
 description: 采用德国海德堡工业级对开印刷设备印制，精选280g 雅致环保原浆纯质纸及120g 纯质双胶纸，通过金属双线圈活页装订精制而成。全书色彩丰盈通透，文字锐利清晰。
-category: hardcover
+category: pur-binding
 project: beijing-universal-resort-brochures
 sku: CM-PRD-036
 brand: 诚铭印刷
@@ -35,6 +35,8 @@ specs:
 seo:
   title: 高频电子消费品说明指南与说明书 [NO.036] 定制印刷报价与工艺选型 - 诚铭印刷
   description: 提供 高频电子消费品说明指南与说明书 [NO.036] 的专业印刷定制服务，支持免费色彩打样与全国极速送货。选用优质环保纸张，通过国际色彩标准认证。
+  og_image: https://picsum.photos/seed/cm-prd-36/1200/800.webp
+  no_index: false
 ---
 
 ## 产品工艺亮点与选型建议

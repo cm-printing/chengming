@@ -1,6 +1,6 @@
 ---
 title: "Folding Carton Die-Cutting: Preventing Score Cracking in Heavy Paperboards (Part 2)"
-category: eco-friendly
+category: tech-insights
 tags:
   - Print Engineering
   - Color Management
@@ -18,6 +18,8 @@ description: "Comprehensive analysis covering Folding Carton Die-Cutting: Preven
 seo:
   title: "Folding Carton Die-Cutting: Preventing Score Cracking in Heavy Paperboards (Part 2) | Chengming Printing Tech Guide"
   description: "Expert insights into Folding Carton Die-Cutting: Preventing Score Cracking in Heavy Paperboards (Part 2). Practical specifications, workflow tips, and ISO compliance standards from Chengming master pressmen."
+  og_image: https://picsum.photos/seed/cm-art-44/1200/800.webp
+  no_index: false
 ---
 
 ## Executive Overview

@@ -29,6 +29,8 @@ specs:
 seo:
   title: 瑞士马天尼 Alegro 全自动工业级无线胶订联动线 设备性能参数与生产能力 - 诚铭印刷
   description: 配有 16 组智能配页机与自动厚度检测，支持 EVA 及 PUR 双胶槽切换，书背成型刚直挺拔。
+  og_image: https://picsum.photos/seed/mac-cover-muller-martini-alegro-perfect-binder/1200/800.webp
+  no_index: false
 ---
 
 ## 设备性能与工艺亮点

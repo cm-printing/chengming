@@ -35,6 +35,8 @@ specs:
 seo:
   title: Executive Wire-O Planner & Desktop Art Calendar [NO.111] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Executive Wire-O Planner & Desktop Art Calendar [NO.111]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-111/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

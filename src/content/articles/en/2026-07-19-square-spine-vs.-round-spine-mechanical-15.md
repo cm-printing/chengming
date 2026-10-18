@@ -1,6 +1,6 @@
 ---
 title: "Square Spine vs. Round Spine: Mechanical Complexity and Aesthetic Heritage"
-category: company-news
+category: design-prep
 tags:
   - Print Engineering
   - Color Management
@@ -19,6 +19,8 @@ description: "Comprehensive analysis covering Square Spine vs. Round Spine: Mech
 seo:
   title: "Square Spine vs. Round Spine: Mechanical Complexity and Aesthetic Heritage | Chengming Printing Tech Guide"
   description: "Expert insights into Square Spine vs. Round Spine: Mechanical Complexity and Aesthetic Heritage. Practical specifications, workflow tips, and ISO compliance standards from Chengming master pressmen."
+  og_image: https://picsum.photos/seed/cm-art-15/1200/800.webp
+  no_index: false
 ---
 
 ## Executive Overview

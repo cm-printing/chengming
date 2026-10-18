@@ -1,7 +1,7 @@
 ---
 title: Lay-Flat Smyth Sewn Corporate Quarterly Magazine [NO.009]
 description: Manufactured on German Heidelberg presses with 240gsm German Tactile Textured Stock and 140gsm Volume Tactile Paper. Hand-crafted via PUR High-Durability Polyurethane Bound with vivid color fidelity and crisp typography.
-category: perfect-binding
+category: hardcover
 project: huawei-flagship-packaging-solution
 sku: CM-PRD-009
 brand: Chengming Printing
@@ -35,6 +35,8 @@ specs:
 seo:
   title: Lay-Flat Smyth Sewn Corporate Quarterly Magazine [NO.009] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Lay-Flat Smyth Sewn Corporate Quarterly Magazine [NO.009]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-9/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

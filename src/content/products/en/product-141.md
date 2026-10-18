@@ -1,7 +1,7 @@
 ---
 title: Executive Corporate Brand Profile & Annual Portfolio [NO.141]
 description: Manufactured on German Heidelberg presses with 240gsm German Tactile Textured Stock and 140gsm Volume Tactile Paper. Hand-crafted via PUR High-Durability Polyurethane Bound with vivid color fidelity and crisp typography.
-category: hardcover
+category: saddle-stitch
 project: gugong-cultural-heritage-series
 sku: CM-PRD-141
 brand: Chengming Printing
@@ -35,6 +35,8 @@ specs:
 seo:
   title: Executive Corporate Brand Profile & Annual Portfolio [NO.141] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Executive Corporate Brand Profile & Annual Portfolio [NO.141]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-141/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

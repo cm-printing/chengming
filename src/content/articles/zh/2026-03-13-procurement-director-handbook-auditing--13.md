@@ -1,6 +1,6 @@
 ---
 title: 企业采购负责人必看：如何快速审核印刷供应商的打样与品控标准
-category: design-prep
+category: industry-trends
 tags:
   - 印刷技术
   - 色彩管理
@@ -18,6 +18,8 @@ description: 深入探讨企业采购负责人必看：如何快速审核印刷�
 seo:
   title: 企业采购负责人必看：如何快速审核印刷供应商的打样与品控标准 - 诚铭印刷专业指南
   description: 深度解析企业采购负责人必看：如何快速审核印刷供应商的打样与品控标准，包含实战参数、行业标准及工艺避坑要点。由诚铭印刷资深色彩与装订工程师编写。
+  og_image: https://picsum.photos/seed/cm-art-13/1200/800.webp
+  no_index: false
 ---
 
 ## 核心议题导读

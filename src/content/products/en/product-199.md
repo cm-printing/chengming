@@ -1,7 +1,7 @@
 ---
 title: Cultural Heritage Artifacts & Artisanal Craft Monograph [NO.199]
 description: Manufactured on German Heidelberg presses with 250gsm Sun Premium Coated Artboard and 157gsm Gloss Art Paper. Hand-crafted via Case Bound Smyth Sewn (Square Spine) with vivid color fidelity and crisp typography.
-category: pur-binding
+category: wire-o
 sku: CM-PRD-199
 brand: Chengming Printing
 inquiry_status: 可快速交付现品
@@ -34,6 +34,8 @@ specs:
 seo:
   title: Cultural Heritage Artifacts & Artisanal Craft Monograph [NO.199] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Cultural Heritage Artifacts & Artisanal Craft Monograph [NO.199]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-199/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

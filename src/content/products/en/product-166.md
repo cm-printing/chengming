@@ -34,6 +34,8 @@ specs:
 seo:
   title: Precision Industrial Equipment & Machinery Catalog [NO.166] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Precision Industrial Equipment & Machinery Catalog [NO.166]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-166/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

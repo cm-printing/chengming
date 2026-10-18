@@ -29,6 +29,8 @@ specs:
 seo:
   title: 高斯冷固型报业与商业期刊轮转印刷机组 设备性能参数与生产能力 - 诚铭印刷
   description: 经典高速冷固轮转机，运行稳定，适合各类大中型期刊与报纸印刷，欢迎考察转让。
+  og_image: https://picsum.photos/seed/mac-cover-goss-community-coldset-web/1200/800.webp
+  no_index: false
 ---
 
 ## 设备性能与工艺亮点

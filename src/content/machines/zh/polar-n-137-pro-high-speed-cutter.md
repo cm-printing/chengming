@@ -29,6 +29,8 @@ specs:
 seo:
   title: 德国波拉 POLAR N 137 PRO 电脑程控全自动切纸机组 设备性能参数与生产能力 - 诚铭印刷
   description: 配备自动送纸、升降台与齐纸机的专业切纸裁切系统，裁切尺寸误差小于 0.1 毫米。
+  og_image: https://picsum.photos/seed/mac-cover-polar-n-137-pro-high-speed-cutter/1200/800.webp
+  no_index: false
 ---
 
 ## 设备性能与工艺亮点

@@ -1,6 +1,6 @@
 ---
 title: 诚铭印刷新一代海德堡速霸 XL 106 八色平张机正式投产剪彩纪实
-category: company-news
+category: tech-insights
 tags:
   - 印刷技术
   - 色彩管理
@@ -18,6 +18,8 @@ description: 深入探讨诚铭印刷新一代海德堡速霸 XL 106 八色平�
 seo:
   title: 诚铭印刷新一代海德堡速霸 XL 106 八色平张机正式投产剪彩纪实 - 诚铭印刷专业指南
   description: 深度解析诚铭印刷新一代海德堡速霸 XL 106 八色平张机正式投产剪彩纪实，包含实战参数、行业标准及工艺避坑要点。由诚铭印刷资深色彩与装订工程师编写。
+  og_image: https://picsum.photos/seed/cm-art-20/1200/800.webp
+  no_index: false
 ---
 
 ## 核心议题导读

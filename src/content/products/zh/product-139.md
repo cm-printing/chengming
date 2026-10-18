@@ -1,7 +1,7 @@
 ---
 title: 国家非遗传统技艺图录与手工册 [NO.139]
 description: 采用德国海德堡工业级对开印刷设备印制，精选250g 太阳高白铜版纸及157g 高光铜版纸，通过精装锁线 (荷兰灰板方脊装订)精制而成。全书色彩丰盈通透，文字锐利清晰。
-category: wire-o
+category: smyth-sewn
 sku: CM-PRD-139
 brand: 诚铭印刷
 inquiry_status: 可快速交付现品
@@ -34,6 +34,8 @@ specs:
 seo:
   title: 国家非遗传统技艺图录与手工册 [NO.139] 定制印刷报价与工艺选型 - 诚铭印刷
   description: 提供 国家非遗传统技艺图录与手工册 [NO.139] 的专业印刷定制服务，支持免费色彩打样与全国极速送货。选用优质环保纸张，通过国际色彩标准认证。
+  og_image: https://picsum.photos/seed/cm-prd-139/1200/800.webp
+  no_index: false
 ---
 
 ## 产品工艺亮点与选型建议

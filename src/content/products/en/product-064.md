@@ -1,7 +1,7 @@
 ---
 title: Luxury Electric Vehicle Owner Handbook & Guide [NO.064]
 description: Manufactured on German Heidelberg presses with Greyboard Mounted with Cotton Velvet Stock and 150gsm Royal Fine Uncoated. Hand-crafted via Saddle Stitched with Stainless Steel Wire with vivid color fidelity and crisp typography.
-category: hardcover
+category: corporate-collateral
 sku: CM-PRD-064
 brand: Chengming Printing
 inquiry_status: 支持免费打样 & 按需定制
@@ -34,6 +34,8 @@ specs:
 seo:
   title: Luxury Electric Vehicle Owner Handbook & Guide [NO.064] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Luxury Electric Vehicle Owner Handbook & Guide [NO.064]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-64/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

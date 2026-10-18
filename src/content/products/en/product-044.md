@@ -1,7 +1,7 @@
 ---
 title: Luxury Electric Vehicle Owner Handbook & Guide [NO.044]
 description: Manufactured on German Heidelberg presses with 300gsm Japanese Silk Matte Board and 128gsm Eye-Care Silk Matte. Hand-crafted via Industrial Perfect Bound (Hot-Melt Adhesive) with vivid color fidelity and crisp typography.
-category: perfect-binding
+category: pur-binding
 sku: CM-PRD-044
 brand: Chengming Printing
 inquiry_status: 支持免费打样 & 按需定制
@@ -34,6 +34,8 @@ specs:
 seo:
   title: Luxury Electric Vehicle Owner Handbook & Guide [NO.044] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Luxury Electric Vehicle Owner Handbook & Guide [NO.044]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-44/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

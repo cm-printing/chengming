@@ -29,6 +29,8 @@ specs:
 seo:
   title: 意大利阿斯达 Aster PRO 高速全自动锁线机 设备性能参数与生产能力 - 诚铭印刷
   description: 精装画册与辞书书芯锁线的精密核心，最高转速 12,000 针/小时，针脚紧密平整永不松线。
+  og_image: https://picsum.photos/seed/mac-cover-aster-pro-automatic-book-sewing/1200/800.webp
+  no_index: false
 ---
 
 ## 设备性能与工艺亮点

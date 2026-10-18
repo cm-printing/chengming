@@ -1,6 +1,6 @@
 ---
 title: 外销印刷品海运集装箱防潮防霉除湿干燥剂投放计算标准
-category: design-prep
+category: company-news
 tags:
   - 印刷技术
   - 色彩管理
@@ -18,6 +18,8 @@ description: 深入探讨外销印刷品海运集装箱防潮防霉除湿干燥�
 seo:
   title: 外销印刷品海运集装箱防潮防霉除湿干燥剂投放计算标准 - 诚铭印刷专业指南
   description: 深度解析外销印刷品海运集装箱防潮防霉除湿干燥剂投放计算标准，包含实战参数、行业标准及工艺避坑要点。由诚铭印刷资深色彩与装订工程师编写。
+  og_image: https://picsum.photos/seed/cm-art-23/1200/800.webp
+  no_index: false
 ---
 
 ## 核心议题导读

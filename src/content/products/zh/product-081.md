@@ -1,7 +1,7 @@
 ---
 title: 高端商务尊享企业形象画册 [NO.081]
 description: 采用德国海德堡工业级对开印刷设备印制，精选240g 德国特种超感艺术纸及140g 超感轻型纸，通过PUR 高耐候环保强力胶装精制而成。全书色彩丰盈通透，文字锐利清晰。
-category: saddle-stitch
+category: hardcover
 project: gugong-cultural-heritage-series
 sku: CM-PRD-081
 brand: 诚铭印刷
@@ -35,6 +35,8 @@ specs:
 seo:
   title: 高端商务尊享企业形象画册 [NO.081] 定制印刷报价与工艺选型 - 诚铭印刷
   description: 提供 高端商务尊享企业形象画册 [NO.081] 的专业印刷定制服务，支持免费色彩打样与全国极速送货。选用优质环保纸张，通过国际色彩标准认证。
+  og_image: https://picsum.photos/seed/cm-prd-81/1200/800.webp
+  no_index: false
 ---
 
 ## 产品工艺亮点与选型建议

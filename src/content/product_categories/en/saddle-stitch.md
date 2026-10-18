@@ -8,6 +8,8 @@ description: Lightweight, wire-stitched booklets opening 180° flat, perfect for
 seo:
   title: Saddle-Stitched Booklets & Brochures Custom Manufacturing | Chengming
   description: Lightweight, wire-stitched booklets opening 180° flat, perfect for marketing handbooks, trade show brochures, and annual guides.
+  og_image: https://picsum.photos/seed/cat-prd-saddle-stitch/1200/800.webp
+  no_index: false
 ---
 
 ## Swift Saddle Stitching

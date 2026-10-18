@@ -1,7 +1,7 @@
 ---
 title: Fine Art Photography & Curated Masterpieces Monograph [NO.062]
 description: Manufactured on German Heidelberg presses with 300gsm Japanese Silk Matte Board and 128gsm Eye-Care Silk Matte. Hand-crafted via Industrial Perfect Bound (Hot-Melt Adhesive) with vivid color fidelity and crisp typography.
-category: wire-o
+category: packaging-box
 sku: CM-PRD-062
 brand: Chengming Printing
 inquiry_status: 特种工艺专项服务
@@ -34,6 +34,8 @@ specs:
 seo:
   title: Fine Art Photography & Curated Masterpieces Monograph [NO.062] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Fine Art Photography & Curated Masterpieces Monograph [NO.062]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-62/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

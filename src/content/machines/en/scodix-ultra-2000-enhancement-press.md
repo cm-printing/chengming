@@ -29,6 +29,8 @@ specs:
 seo:
   title: Scodix Ultra 2000 Industrial Digital Enhancement Press Specifications & Production Capacity | Chengming
   description: Toolless digital 3D spot UV polymer enhancement, digital hot foil, and variable textures in a single pass.
+  og_image: https://picsum.photos/seed/mac-cover-scodix-ultra-2000-enhancement-press/1200/800.webp
+  no_index: false
 ---
 
 ## Mechanical Performance & Technology

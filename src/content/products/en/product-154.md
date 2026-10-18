@@ -1,7 +1,7 @@
 ---
 title: Boutique Hospitality & Global Luxury Resort Directory [NO.154]
 description: Manufactured on German Heidelberg presses with Greyboard Mounted with Cotton Velvet Stock and 150gsm Royal Fine Uncoated. Hand-crafted via Saddle Stitched with Stainless Steel Wire with vivid color fidelity and crisp typography.
-category: corporate-collateral
+category: perfect-binding
 sku: CM-PRD-154
 brand: Chengming Printing
 inquiry_status: 特种工艺专项服务
@@ -34,6 +34,8 @@ specs:
 seo:
   title: Boutique Hospitality & Global Luxury Resort Directory [NO.154] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Boutique Hospitality & Global Luxury Resort Directory [NO.154]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-154/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

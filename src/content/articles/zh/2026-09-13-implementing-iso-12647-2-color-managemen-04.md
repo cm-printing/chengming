@@ -18,6 +18,8 @@ description: 深入探讨ISO 12647-2 国际色彩标准在胶印车间的落地�
 seo:
   title: ISO 12647-2 国际色彩标准在胶印车间的落地实践手册 - 诚铭印刷专业指南
   description: 深度解析ISO 12647-2 国际色彩标准在胶印车间的落地实践手册，包含实战参数、行业标准及工艺避坑要点。由诚铭印刷资深色彩与装订工程师编写。
+  og_image: https://picsum.photos/seed/cm-art-4/1200/800.webp
+  no_index: false
 ---
 
 ## 核心议题导读

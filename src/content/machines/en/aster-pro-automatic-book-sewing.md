@@ -29,6 +29,8 @@ specs:
 seo:
   title: Meccanotecnica Aster PRO Automatic Book Sewing Machine Specifications & Production Capacity | Chengming
   description: Italian master thread-sewing machine delivering tight, lay-flat stitching blocks with zero loose threads.
+  og_image: https://picsum.photos/seed/mac-cover-aster-pro-automatic-book-sewing/1200/800.webp
+  no_index: false
 ---
 
 ## Mechanical Performance & Technology

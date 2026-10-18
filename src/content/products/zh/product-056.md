@@ -34,6 +34,8 @@ specs:
 seo:
   title: 高频电子消费品说明指南与说明书 [NO.056] 定制印刷报价与工艺选型 - 诚铭印刷
   description: 提供 高频电子消费品说明指南与说明书 [NO.056] 的专业印刷定制服务，支持免费色彩打样与全国极速送货。选用优质环保纸张，通过国际色彩标准认证。
+  og_image: https://picsum.photos/seed/cm-prd-56/1200/800.webp
+  no_index: false
 ---
 
 ## 产品工艺亮点与选型建议

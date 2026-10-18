@@ -29,6 +29,8 @@ specs:
 seo:
   title: Muller Martini Primera PRO Automated Saddle Stitcher Specifications & Production Capacity | Chengming
   description: High-speed saddle stitcher with ASIR3 optical recognition sensors, automatic caliper thickness detection, and inline trimmer.
+  og_image: https://picsum.photos/seed/mac-cover-muller-martini-primera-pro-stitcher/1200/800.webp
+  no_index: false
 ---
 
 ## Mechanical Performance & Technology

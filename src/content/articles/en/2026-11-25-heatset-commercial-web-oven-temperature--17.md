@@ -1,6 +1,6 @@
 ---
 title: Heatset Commercial Web Oven Temperature Balancing to Prevent Paper Waves
-category: tech-insights
+category: company-news
 tags:
   - Print Engineering
   - Color Management
@@ -18,6 +18,8 @@ description: Comprehensive analysis covering Heatset Commercial Web Oven Tempera
 seo:
   title: Heatset Commercial Web Oven Temperature Balancing to Prevent Paper Waves | Chengming Printing Tech Guide
   description: Expert insights into Heatset Commercial Web Oven Temperature Balancing to Prevent Paper Waves. Practical specifications, workflow tips, and ISO compliance standards from Chengming master pressmen.
+  og_image: https://picsum.photos/seed/cm-art-17/1200/800.webp
+  no_index: false
 ---
 
 ## Executive Overview

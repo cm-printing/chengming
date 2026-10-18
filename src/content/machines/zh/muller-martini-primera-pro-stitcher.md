@@ -29,6 +29,8 @@ specs:
 seo:
   title: 瑞士马天尼 Primera PRO 高速全自动骑马订联动线 设备性能参数与生产能力 - 诚铭印刷
   description: 配有影像识别防重张与错帖监控，配备在线环切三面刀，确保宣传画册切口光洁平滑。
+  og_image: https://picsum.photos/seed/mac-cover-muller-martini-primera-pro-stitcher/1200/800.webp
+  no_index: false
 ---
 
 ## 设备性能与工艺亮点

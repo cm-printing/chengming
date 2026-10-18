@@ -1,7 +1,7 @@
 ---
 title: Specialty Paper Blind Embossed & Gold Foil Monograph [NO.015]
 description: Manufactured on German Heidelberg presses with 240gsm German Tactile Textured Stock and 140gsm Volume Tactile Paper. Hand-crafted via PUR High-Durability Polyurethane Bound with vivid color fidelity and crisp typography.
-category: hardcover
+category: wire-o
 project: tencent-annual-esg-publication
 sku: CM-PRD-015
 brand: Chengming Printing
@@ -35,6 +35,8 @@ specs:
 seo:
   title: Specialty Paper Blind Embossed & Gold Foil Monograph [NO.015] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Specialty Paper Blind Embossed & Gold Foil Monograph [NO.015]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-15/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

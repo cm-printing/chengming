@@ -1,6 +1,6 @@
 ---
 title: Selecting Saddle-Stitch, Smyth Sewn, or PUR for Diverse Page Counts (Part 2)
-category: tech-insights
+category: company-news
 tags:
   - Print Engineering
   - Color Management
@@ -18,6 +18,8 @@ description: Comprehensive analysis covering Selecting Saddle-Stitch, Smyth Sewn
 seo:
   title: Selecting Saddle-Stitch, Smyth Sewn, or PUR for Diverse Page Counts (Part 2) | Chengming Printing Tech Guide
   description: Expert insights into Selecting Saddle-Stitch, Smyth Sewn, or PUR for Diverse Page Counts (Part 2). Practical specifications, workflow tips, and ISO compliance standards from Chengming master pressmen.
+  og_image: https://picsum.photos/seed/cm-art-47/1200/800.webp
+  no_index: false
 ---
 
 ## Executive Overview

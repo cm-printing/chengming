@@ -100,7 +100,7 @@ export const settingsCollection = {
       ],
     },
 
-    // --- 2. 顶部导航栏 (多态/可变类型) ---
+    // --- 2. 顶部导航栏 (多态/智能分段拼接) ---
     {
       name: "navigation",
       label: "顶部导航栏 (Navigation)",
@@ -113,6 +113,7 @@ export const settingsCollection = {
           widget: "list",
           i18n: true,
           types: [
+            // 类型 1：直达链接 (如首页、关于我们、联系我们)
             {
               label: "直达链接 (Single Link)",
               name: "single_link",
@@ -129,11 +130,13 @@ export const settingsCollection = {
                   widget: "string",
                   required: true,
                   i18n: "duplicate",
+                  hint: "例如：/about-us 或 /contact",
                 },
               ],
             },
+            // 类型 2：智能下拉菜单 (支持 base_path 及子项 category/project 智能拼接)
             {
-              label: "下拉菜单 (Dropdown Menu)",
+              label: "智能下拉菜单 (Dropdown Menu)",
               name: "dropdown",
               fields: [
                 {
@@ -141,26 +144,96 @@ export const settingsCollection = {
                   name: "label",
                   widget: "string",
                   i18n: true,
+                  hint: "例如：产品中心 (Products) 或 机器设备 (Machines)",
                 },
                 {
-                  label: "下拉子菜单 (Sub-items)",
+                  label: "模块基础路径 (Base Path)",
+                  name: "base_path",
+                  widget: "string",
+                  required: true,
+                  default: "/products",
+                  i18n: "duplicate",
+                  hint: "输入根目录路径，例如：/products 或 /machines。子项将在此路径基础上自动拼接",
+                },
+                {
+                  label: "总览入口名称 (Overview Link Label)",
+                  name: "overview_label",
+                  widget: "string",
+                  required: false,
+                  i18n: true,
+                  hint: "例如：查看全部 (View All)。若填写，下拉菜单顶部将输出直达 {base_path} 的总览链接",
+                },
+                {
+                  label: "下拉子菜单列表 (Sub-items)",
                   name: "sub_menu",
                   widget: "list",
                   min: 1,
                   i18n: true,
-                  fields: [
+                  types: [
+                    // 子项类型 A：分类直连 (/category/{slug})
                     {
-                      label: "子菜单名称",
-                      name: "label",
-                      widget: "string",
-                      i18n: true,
+                      label: "分类直连 (Category Link)",
+                      name: "category_link",
+                      fields: [
+                        {
+                          label: "分类显示名 (Label)",
+                          name: "label",
+                          widget: "string",
+                          i18n: true,
+                          hint: "例如：精装画册 (Hardcover)",
+                        },
+                        {
+                          label: "分类别名 (Category Slug)",
+                          name: "slug",
+                          widget: "string",
+                          required: true,
+                          i18n: "duplicate",
+                          hint: "填写分类别名（如 hardcover），将自动拼成 {base_path}/category/{slug}",
+                        },
+                      ],
                     },
+                    // 子项类型 B：项目直连 (/project/{slug})
                     {
-                      label: "子菜单链接",
-                      name: "url",
-                      widget: "string",
-                      required: true,
-                      i18n: "duplicate",
+                      label: "项目直连 (Project Link)",
+                      name: "project_link",
+                      fields: [
+                        {
+                          label: "项目显示名 (Label)",
+                          name: "label",
+                          widget: "string",
+                          i18n: true,
+                          hint: "例如：故宫文创典藏项目",
+                        },
+                        {
+                          label: "项目别名 (Project Slug)",
+                          name: "slug",
+                          widget: "string",
+                          required: true,
+                          i18n: "duplicate",
+                          hint: "填写项目别名（如 gugong-cultural-heritage-series），将自动拼成 {base_path}/project/{slug}",
+                        },
+                      ],
+                    },
+                    // 子项类型 C：自定义子链接
+                    {
+                      label: "自定义链接 (Custom Sublink)",
+                      name: "custom_link",
+                      fields: [
+                        {
+                          label: "链接显示名 (Label)",
+                          name: "label",
+                          widget: "string",
+                          i18n: true,
+                        },
+                        {
+                          label: "链接地址 (Path / URL)",
+                          name: "url",
+                          widget: "string",
+                          required: true,
+                          i18n: "duplicate",
+                          hint: "以 / 或 http 开头则独立生效；否则自动拼接为 {base_path}/{url}",
+                        },
+                      ],
                     },
                   ],
                 },
@@ -171,20 +244,68 @@ export const settingsCollection = {
       ],
     },
 
-    // --- 3. 页脚设置 ---
+    // --- 3. 页脚设置 (全面结构化与分栏) ---
     {
       name: "footer",
       label: "页脚设置 (Footer)",
       file: "src/content/settings/footer.json",
       i18n: true,
       fields: [
+        // 品牌定位与公司简述
         {
-          label: "版权信息 (Copyright)",
-          name: "copyright",
+          label: "企业品牌 Slogan",
+          name: "slogan",
           widget: "string",
           i18n: true,
-          hint: "例如：© 2026 诚铭印刷. All rights reserved.",
+          default: "精工智印 · 毫厘质感 · 全球交付",
+          hint: "展示在页脚品牌名称下方的一句话定位",
         },
+        {
+          label: "企业简述 (Company Bio)",
+          name: "company_intro",
+          widget: "text",
+          i18n: true,
+          hint: "简要介绍公司核心主营、设备实力与历史，有助于提升 E-E-A-T 专精权威度与关键词关联",
+        },
+        // 底部分栏导航组
+        {
+          label: "底部分栏导航 (Navigation Columns)",
+          name: "columns",
+          widget: "list",
+          i18n: true,
+          fields: [
+            {
+              label: "分栏标题 (Column Title)",
+              name: "title",
+              widget: "string",
+              i18n: true,
+              hint: "例如：产品与服务、先进设备、关于诚铭、技术动态",
+            },
+            {
+              label: "分栏链接列表 (Links)",
+              name: "links",
+              widget: "list",
+              i18n: true,
+              fields: [
+                {
+                  label: "链接名称 (Label)",
+                  name: "label",
+                  widget: "string",
+                  i18n: true,
+                },
+                {
+                  label: "跳转链接 (URL)",
+                  name: "url",
+                  widget: "string",
+                  required: true,
+                  i18n: "duplicate",
+                  hint: "例如：/products/category/hardcover 或 /about-us",
+                },
+              ],
+            },
+          ],
+        },
+        // 联系方式与服务时间
         {
           label: "联系邮箱 (Email)",
           name: "email",
@@ -193,21 +314,39 @@ export const settingsCollection = {
           i18n: "duplicate",
         },
         {
-          label: "联系电话 (Phone)",
+          label: "服务热线 (Phone)",
           name: "phone",
           widget: "string",
           required: false,
           i18n: "duplicate",
         },
         {
-          label: "公司地址 (Address)",
+          label: "服务时间 (Business Hours)",
+          name: "business_hours",
+          widget: "string",
+          required: false,
+          i18n: true,
+          hint: "例如：周一至周六 08:30 - 18:00 (GMT+8)",
+        },
+        {
+          label: "工厂/企业地址 (Address)",
           name: "address",
           widget: "string",
           required: false,
           i18n: true,
         },
+        // 权威认证徽章
         {
-          label: "社交媒体 (Social Links)",
+          label: "资质与认证列表 (Certifications)",
+          name: "certifications",
+          widget: "list",
+          required: false,
+          i18n: true,
+          hint: "例如：ISO 9001 质量管理体系认证、FSC 绿色森林认证、ISO 12647 色彩标准",
+        },
+        // 社交媒体与即时通讯
+        {
+          label: "社交媒体与即时通讯 (Socials)",
           name: "socials",
           widget: "list",
           required: false,
@@ -218,15 +357,55 @@ export const settingsCollection = {
               name: "platform",
               widget: "string",
               i18n: true,
-              hint: "如：WhatsApp, LinkedIn, WeChat",
+              hint: "如：WhatsApp, WeChat, LinkedIn, YouTube",
             },
             {
-              label: "平台链接",
+              label: "平台链接 (URL)",
               name: "url",
               widget: "string",
               i18n: "duplicate",
             },
           ],
+        },
+        // 合规备案与版权
+        {
+          label: "版权信息 (Copyright)",
+          name: "copyright",
+          widget: "string",
+          i18n: true,
+          hint: "例如：© 2026 佛山市诚铭印刷有限公司. All rights reserved.",
+        },
+        {
+          label: "ICP 备案号 (ICP Number)",
+          name: "icp_beian",
+          widget: "string",
+          required: false,
+          i18n: "duplicate",
+          hint: "例如：粤ICP备2026001234号-1",
+        },
+        {
+          label: "公安联网备案号 (Public Security Beian)",
+          name: "gongan_beian",
+          widget: "string",
+          required: false,
+          i18n: "duplicate",
+          hint: "例如：粤公网安备 44060502000000号",
+        },
+        {
+          label: "隐私政策链接 (Privacy Policy URL)",
+          name: "privacy_url",
+          widget: "string",
+          default: "/privacy",
+          required: false,
+          i18n: "duplicate",
+        },
+        {
+          label: "服务条款链接 (Terms of Service URL)",
+          name: "terms_url",
+          widget: "string",
+          default: "/terms",
+          required: false,
+          i18n: "duplicate",
         },
       ],
     },

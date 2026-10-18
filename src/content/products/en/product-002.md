@@ -34,6 +34,8 @@ specs:
 seo:
   title: Fine Art Photography & Curated Masterpieces Monograph [NO.002] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Fine Art Photography & Curated Masterpieces Monograph [NO.002]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-2/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

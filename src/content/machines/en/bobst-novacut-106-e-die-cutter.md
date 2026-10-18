@@ -29,6 +29,8 @@ specs:
 seo:
   title: Bobst NOVACUT 106 E Automated Die-Cutter Specifications & Production Capacity | Chengming
   description: Swiss precision die-cutting system for luxury folding cartons with ±0.05mm register accuracy and inline stripping.
+  og_image: https://picsum.photos/seed/mac-cover-bobst-novacut-106-e-die-cutter/1200/800.webp
+  no_index: false
 ---
 
 ## Mechanical Performance & Technology

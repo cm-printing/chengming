@@ -1,7 +1,7 @@
 ---
 title: Luxury Leathercraft & Haute Couture Atelier Catalog [NO.033]
 description: Manufactured on German Heidelberg presses with 240gsm German Tactile Textured Stock and 140gsm Volume Tactile Paper. Hand-crafted via PUR High-Durability Polyurethane Bound with vivid color fidelity and crisp typography.
-category: packaging-box
+category: hardcover
 project: dji-global-product-manuals
 sku: CM-PRD-033
 brand: Chengming Printing
@@ -35,6 +35,8 @@ specs:
 seo:
   title: Luxury Leathercraft & Haute Couture Atelier Catalog [NO.033] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Luxury Leathercraft & Haute Couture Atelier Catalog [NO.033]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-33/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

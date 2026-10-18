@@ -29,6 +29,8 @@ specs:
 seo:
   title: Komori Lithrone G40 Advance 6-Color H-UV Press Specifications & Production Capacity | Chengming
   description: High-productivity 6-color offset press equipped with instant H-UV curing for coated and specialty stocks.
+  og_image: https://picsum.photos/seed/mac-cover-komori-lithrone-g40-advance/1200/800.webp
+  no_index: false
 ---
 
 ## Mechanical Performance & Technology

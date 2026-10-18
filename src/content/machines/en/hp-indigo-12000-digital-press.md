@@ -29,6 +29,8 @@ specs:
 seo:
   title: HP Indigo 12000 HD Digital Sheetfed Press Specifications & Production Capacity | Chengming
   description: Liquid ElectroInk technology delivering offset-matching dot fidelity with 7-color wide gamut and opaque white.
+  og_image: https://picsum.photos/seed/mac-cover-hp-indigo-12000-digital-press/1200/800.webp
+  no_index: false
 ---
 
 ## Mechanical Performance & Technology

@@ -29,6 +29,8 @@ specs:
 seo:
   title: 德国海德堡 M600 商业热固型轮转印刷机 设备性能参数与生产能力 - 诚铭印刷
   description: 每小时 50,000 份高速双面全彩轮转机，配备高效烘箱与自动张力控制，专攻超大批量书刊。
+  og_image: https://picsum.photos/seed/mac-cover-heidelberg-m600-commercial-web/1200/800.webp
+  no_index: false
 ---
 
 ## 设备性能与工艺亮点

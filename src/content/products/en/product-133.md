@@ -1,7 +1,7 @@
 ---
 title: Luxury Leathercraft & Haute Couture Atelier Catalog [NO.133]
 description: Manufactured on German Heidelberg presses with 250gsm Sun Premium Coated Artboard and 157gsm Gloss Art Paper. Hand-crafted via Case Bound Smyth Sewn (Square Spine) with vivid color fidelity and crisp typography.
-category: corporate-collateral
+category: saddle-stitch
 sku: CM-PRD-133
 brand: Chengming Printing
 inquiry_status: 大宗批量定制
@@ -34,6 +34,8 @@ specs:
 seo:
   title: Luxury Leathercraft & Haute Couture Atelier Catalog [NO.133] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Luxury Leathercraft & Haute Couture Atelier Catalog [NO.133]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-133/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

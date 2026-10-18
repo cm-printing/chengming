@@ -1,7 +1,7 @@
 ---
 title: Lay-Flat Smyth Sewn Corporate Quarterly Magazine [NO.149]
 description: Manufactured on German Heidelberg presses with 350gsm Metallic Card with Drip-Off UV and 157gsm Matte Coated. Hand-crafted via Handmade Rigid Telescopic Box Casing with vivid color fidelity and crisp typography.
-category: perfect-binding
+category: saddle-stitch
 sku: CM-PRD-149
 brand: Chengming Printing
 inquiry_status: 大宗批量定制
@@ -34,6 +34,8 @@ specs:
 seo:
   title: Lay-Flat Smyth Sewn Corporate Quarterly Magazine [NO.149] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Lay-Flat Smyth Sewn Corporate Quarterly Magazine [NO.149]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-149/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

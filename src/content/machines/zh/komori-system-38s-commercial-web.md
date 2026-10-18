@@ -29,6 +29,8 @@ specs:
 seo:
   title: 日本小森 System 38S 商业热固轮转印刷机 设备性能参数与生产能力 - 诚铭印刷
   description: 自动化水平极高的 16P 商业轮转机组，支持快速换卷与联机高速针孔折页成型。
+  og_image: https://picsum.photos/seed/mac-cover-komori-system-38s-commercial-web/1200/800.webp
+  no_index: false
 ---
 
 ## 设备性能与工艺亮点

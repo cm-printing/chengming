@@ -34,6 +34,8 @@ specs:
 seo:
   title: Luxury Electric Vehicle Owner Handbook & Guide [NO.164] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Luxury Electric Vehicle Owner Handbook & Guide [NO.164]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-164/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

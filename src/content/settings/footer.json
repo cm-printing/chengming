@@ -1,42 +1,304 @@
 {
   "zh": {
-    "copyright": "@cheng",
-    "email": "123123123@gmail.com",
-    "phone": "13123123123",
-    "address": "123123123",
+    "slogan": "精工智印 · 毫厘质感 · 全球交付",
+    "company_intro": "佛山市诚铭印刷有限公司 20 余年专注高品质画册、精装书籍、精品包装礼盒与商务印刷品制造。拥有德国海德堡对开八色胶印机、瑞士马天尼全自动胶装线与无尘数智化车间，严格遵循 ISO 12647-2 色彩标准与 FSC 环保认证，致力于为全球品牌提供卓越的印制体验与稳定交付。",
+    "columns": [
+      {
+        "title": "产品定制与工艺",
+        "links": [
+          {
+            "label": "精装画册与艺术图集",
+            "url": "/products/category/hardcover"
+          },
+          {
+            "label": "无线胶装杂志画册",
+            "url": "/products/category/perfect-binding"
+          },
+          {
+            "label": "锁线胶装书刊画册",
+            "url": "/products/category/smyth-sewn"
+          },
+          {
+            "label": "PUR 高耐候胶装画册",
+            "url": "/products/category/pur-binding"
+          },
+          {
+            "label": "骑马钉宣传折页单本",
+            "url": "/products/category/saddle-stitch"
+          },
+          {
+            "label": "定制精品包装礼盒",
+            "url": "/products/category/packaging-box"
+          },
+          {
+            "label": "企业商务封套与物料",
+            "url": "/products/category/corporate-collateral"
+          }
+        ]
+      },
+      {
+        "title": "生产车间与机组",
+        "links": [
+          {
+            "label": "海德堡速霸 XL 106 八色胶印机",
+            "url": "/machines"
+          },
+          {
+            "label": "小森超级丽色龙 GL-640 H-UV",
+            "url": "/machines"
+          },
+          {
+            "label": "瑞士马天尼 Alegro 胶订联动线",
+            "url": "/machines"
+          },
+          {
+            "label": "德国柯尔布斯 BF 530 精装生产线",
+            "url": "/machines"
+          },
+          {
+            "label": "视高迪 Ultra 2000 数字增效机",
+            "url": "/machines"
+          }
+        ]
+      },
+      {
+        "title": "技术规范与指南",
+        "links": [
+          {
+            "label": "纸浆行情与大宗原纸采购",
+            "url": "/insight/category/industry-trends"
+          },
+          {
+            "label": "印刷工艺与色彩管理解析",
+            "url": "/insight/category/tech-insights"
+          },
+          {
+            "label": "印前文件规范与出血指南",
+            "url": "/insight/category/design-prep"
+          },
+          {
+            "label": "绿色印刷与 FSC 产销链认证",
+            "url": "/insight/category/eco-friendly"
+          },
+          {
+            "label": "公司参展纪实与重点快讯",
+            "url": "/insight/category/company-news"
+          },
+          {
+            "label": "展会与行业技术交流峰会",
+            "url": "/insight/category/exhibitions"
+          }
+        ]
+      },
+      {
+        "title": "关于诚铭与服务",
+        "links": [
+          {
+            "label": "公司概况与品牌故事",
+            "url": "/about-us"
+          },
+          {
+            "label": "厂区实景与智能车间",
+            "url": "/about-us#factory"
+          },
+          {
+            "label": "国际权威资质认证",
+            "url": "/certifications"
+          },
+          {
+            "label": "质量检测与校色保障",
+            "url": "/quality"
+          },
+          {
+            "label": "联系我们与免费打样申请",
+            "url": "/contact"
+          }
+        ]
+      }
+    ],
+    "email": "contact@chengmingprint.com",
+    "phone": "+86 (757) 8888-6666",
+    "business_hours": "周一至周六 08:30 - 18:00 (GMT+8)",
+    "address": "广东省佛山市南海区诚铭现代印刷工业园 1-3 号厂区",
+    "certifications": [
+      "ISO 9001 质量管理体系认证",
+      "ISO 14001 环境管理体系",
+      "FSC 森林产销链认证 (Chain of Custody)",
+      "ISO 12647-2 国际色彩印刷认证"
+    ],
     "socials": [
       {
-        "platform": "Twitter",
-        "url": "/"
+        "platform": "WeChat 官方微信",
+        "url": "/contact#wechat"
       },
       {
-        "platform": "YouTube",
-        "url": "/"
+        "platform": "WhatsApp 在线咨询",
+        "url": "https://wa.me/8613800000000"
       },
       {
-        "platform": "Facebook",
-        "url": "/"
+        "platform": "LinkedIn 企业主页",
+        "url": "https://linkedin.com/company/chengming-printing"
+      },
+      {
+        "platform": "YouTube 视频展厅",
+        "url": "https://youtube.com/@chengming-printing"
       }
-    ]
+    ],
+    "copyright": "© 2026 佛山市诚铭印刷有限公司 (Foshan Chengming Printing Co., Ltd.). All rights reserved.",
+    "icp_beian": "粤ICP备2026018888号-1",
+    "gongan_beian": "粤公网安备 44060502001888号",
+    "privacy_url": "/privacy",
+    "terms_url": "/terms"
   },
   "en": {
-    "copyright": "@ciron",
-    "email": "123123123@gmail.com",
-    "phone": "13123123123",
-    "address": "12312312321",
+    "slogan": "Precision Print Engineering · Certified Color Fidelity · Global Delivery",
+    "company_intro": "Foshan Chengming Printing Co., Ltd. has dedicated over two decades to manufacturing luxury hardcover books, catalogs, rigid gift packaging boxes, and corporate publications. Equipped with Heidelberg 8-color presses and Muller Martini automated binding lines, we operate in full compliance with ISO 12647-2 and FSC certification, ensuring superior print quality and prompt worldwide delivery.",
+    "columns": [
+      {
+        "title": "Products & Finishes",
+        "links": [
+          {
+            "label": "Hardcover Books & Monographs",
+            "url": "/products/category/hardcover"
+          },
+          {
+            "label": "Perfect Bound Magazines",
+            "url": "/products/category/perfect-binding"
+          },
+          {
+            "label": "Smyth Sewn Softcover Books",
+            "url": "/products/category/smyth-sewn"
+          },
+          {
+            "label": "PUR High-Durability Binding",
+            "url": "/products/category/pur-binding"
+          },
+          {
+            "label": "Saddle-Stitched Booklets",
+            "url": "/products/category/saddle-stitch"
+          },
+          {
+            "label": "Custom Rigid Packaging Boxes",
+            "url": "/products/category/packaging-box"
+          },
+          {
+            "label": "Corporate Folders & Collateral",
+            "url": "/products/category/corporate-collateral"
+          }
+        ]
+      },
+      {
+        "title": "Machinery Fleet",
+        "links": [
+          {
+            "label": "Heidelberg Speedmaster XL 106-8+L",
+            "url": "/machines"
+          },
+          {
+            "label": "Komori Lithrone GL-640 H-UV",
+            "url": "/machines"
+          },
+          {
+            "label": "Muller Martini Alegro Binding Line",
+            "url": "/machines"
+          },
+          {
+            "label": "Kolbus BF 530 Hardcover System",
+            "url": "/machines"
+          },
+          {
+            "label": "Scodix Ultra 2000 Digital Press",
+            "url": "/machines"
+          }
+        ]
+      },
+      {
+        "title": "Technical Insights",
+        "links": [
+          {
+            "label": "Pulp Markets & Paper Purchasing",
+            "url": "/insight/category/industry-trends"
+          },
+          {
+            "label": "Print Tech & Color Science",
+            "url": "/insight/category/tech-insights"
+          },
+          {
+            "label": "Prepress Bleed Guidelines",
+            "url": "/insight/category/design-prep"
+          },
+          {
+            "label": "Sustainable FSC Printing",
+            "url": "/insight/category/eco-friendly"
+          },
+          {
+            "label": "Global Trade Expos & News",
+            "url": "/insight/category/company-news"
+          },
+          {
+            "label": "Trade Expos & Global Events",
+            "url": "/insight/category/exhibitions"
+          }
+        ]
+      },
+      {
+        "title": "Company & Contact",
+        "links": [
+          {
+            "label": "Corporate Overview",
+            "url": "/about-us"
+          },
+          {
+            "label": "Production Plant & Capacity",
+            "url": "/about-us#factory"
+          },
+          {
+            "label": "Quality Certifications",
+            "url": "/certifications"
+          },
+          {
+            "label": "Spectrophotometric Testing",
+            "url": "/quality"
+          },
+          {
+            "label": "Request a Free Proof Dummy",
+            "url": "/contact"
+          }
+        ]
+      }
+    ],
+    "email": "contact@chengmingprint.com",
+    "phone": "+86 (757) 8888-6666",
+    "business_hours": "Mon - Sat 08:30 - 18:00 (GMT+8)",
+    "address": "Chengming Printing Industrial Park, Nanhai, Foshan, Guangdong, China",
+    "certifications": [
+      "ISO 9001 Quality Management Certified",
+      "ISO 14001 Environmental Management",
+      "FSC Chain of Custody Certified",
+      "ISO 12647-2 Color Conformance Certified"
+    ],
     "socials": [
       {
-        "platform": "Twitter",
-        "url": "/"
+        "platform": "WeChat Official",
+        "url": "/contact#wechat"
       },
       {
-        "platform": "Youtube",
-        "url": "/"
+        "platform": "WhatsApp Inquiry",
+        "url": "https://wa.me/8613800000000"
       },
       {
-        "platform": "Facebook",
-        "url": "/"
+        "platform": "LinkedIn Company",
+        "url": "https://linkedin.com/company/chengming-printing"
+      },
+      {
+        "platform": "YouTube Showroom",
+        "url": "https://youtube.com/@chengming-printing"
       }
-    ]
+    ],
+    "copyright": "© 2026 Foshan Chengming Printing Co., Ltd. All rights reserved.",
+    "icp_beian": "Yue ICP No. 2026018888-1",
+    "gongan_beian": "Public Security Beian 44060502001888",
+    "privacy_url": "/privacy",
+    "terms_url": "/terms"
   }
 }

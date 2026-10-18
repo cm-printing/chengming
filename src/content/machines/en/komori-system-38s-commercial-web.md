@@ -29,6 +29,8 @@ specs:
 seo:
   title: Komori System 38S Commercial Web Press Specifications & Production Capacity | Chengming
   description: Fully automated 16-page commercial web press designed for rapid roll splicing and high-speed inline folding.
+  og_image: https://picsum.photos/seed/mac-cover-komori-system-38s-commercial-web/1200/800.webp
+  no_index: false
 ---
 
 ## Mechanical Performance & Technology

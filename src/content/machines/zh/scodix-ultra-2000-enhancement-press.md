@@ -29,6 +29,8 @@ specs:
 seo:
   title: 以色列视高迪 Scodix Ultra 2000 工业级数字上光增效机 设备性能参数与生产能力 - 诚铭印刷
   description: 数字 3D 浮雕光油、局部数字烫金与盲文一次性成型，免开版即刻呈现奢华质感。
+  og_image: https://picsum.photos/seed/mac-cover-scodix-ultra-2000-enhancement-press/1200/800.webp
+  no_index: false
 ---
 
 ## 设备性能与工艺亮点

@@ -1,7 +1,7 @@
 ---
 title: Autumn/Winter Fashion Runway Editorial Lookbook [NO.077]
 description: Manufactured on German Heidelberg presses with 350gsm Metallic Card with Drip-Off UV and 157gsm Matte Coated. Hand-crafted via Handmade Rigid Telescopic Box Casing with vivid color fidelity and crisp typography.
-category: corporate-collateral
+category: saddle-stitch
 sku: CM-PRD-077
 brand: Chengming Printing
 inquiry_status: 大宗批量定制
@@ -34,6 +34,8 @@ specs:
 seo:
   title: Autumn/Winter Fashion Runway Editorial Lookbook [NO.077] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Autumn/Winter Fashion Runway Editorial Lookbook [NO.077]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-77/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

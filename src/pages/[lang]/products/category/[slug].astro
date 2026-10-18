@@ -1,0 +1,30 @@
+---
+import Layout from "@/layouts/main.astro"
+
+export async function getStaticPaths() {
+  const files = import.meta.glob("/src/content/product_categories/*/*.md")
+  return Object.keys(files).map((filePath) => {
+    const parts = filePath.split("/")
+    const lang = parts[parts.length - 2]
+    const slug = parts[parts.length - 1].replace(".md", "")
+    return { params: { lang, slug } }
+  })
+}
+
+const { lang, slug } = Astro.params
+---
+
+<Layout>
+  <div class="py-12">
+    <div class="text-sm text-muted-foreground mb-4">
+      <a href={`/${lang}/products`}>{lang === "zh" ? "产品中心" : "Products"}</a>
+      <span class="mx-2">/</span>
+      <span>{lang === "zh" ? "分类" : "Category"}</span>
+      <span class="mx-2">/</span>
+      <span class="text-foreground font-medium">{slug}</span>
+    </div>
+    <h1 class="text-3xl font-bold tracking-tight">
+      {lang === "zh" ? `产品分类: ${slug}` : `Product Category: ${slug}`}
+    </h1>
+  </div>
+</Layout>

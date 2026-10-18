@@ -1,7 +1,7 @@
 ---
 title: Executive Wire-O Planner & Desktop Art Calendar [NO.011]
 description: Manufactured on German Heidelberg presses with 350gsm Metallic Card with Drip-Off UV and 157gsm Matte Coated. Hand-crafted via Handmade Rigid Telescopic Box Casing with vivid color fidelity and crisp typography.
-category: saddle-stitch
+category: smyth-sewn
 sku: CM-PRD-011
 brand: Chengming Printing
 inquiry_status: 可快速交付现品
@@ -34,6 +34,8 @@ specs:
 seo:
   title: Executive Wire-O Planner & Desktop Art Calendar [NO.011] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Executive Wire-O Planner & Desktop Art Calendar [NO.011]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-11/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

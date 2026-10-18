@@ -1,7 +1,7 @@
 ---
 title: 现代科技智慧城市综合解决方案集 [NO.120]
 description: 采用德国海德堡工业级对开印刷设备印制，精选280g 雅致环保原浆纯质纸及120g 纯质双胶纸，通过金属双线圈活页装订精制而成。全书色彩丰盈通透，文字锐利清晰。
-category: hardcover
+category: corporate-collateral
 project: harbin-ice-snow-tourism-album
 sku: CM-PRD-120
 brand: 诚铭印刷
@@ -38,6 +38,8 @@ specs:
 seo:
   title: 现代科技智慧城市综合解决方案集 [NO.120] 定制印刷报价与工艺选型 - 诚铭印刷
   description: 提供 现代科技智慧城市综合解决方案集 [NO.120] 的专业印刷定制服务，支持免费色彩打样与全国极速送货。选用优质环保纸张，通过国际色彩标准认证。
+  og_image: https://picsum.photos/seed/cm-prd-120/1200/800.webp
+  no_index: false
 ---
 
 ## 产品工艺亮点与选型建议

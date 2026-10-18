@@ -34,6 +34,8 @@ specs:
 seo:
   title: High-End Jewelry & Watchmaker Heritage Chronicle [NO.167] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for High-End Jewelry & Watchmaker Heritage Chronicle [NO.167]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-167/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

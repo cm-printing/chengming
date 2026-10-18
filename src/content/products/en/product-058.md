@@ -34,6 +34,8 @@ specs:
 seo:
   title: Academic Institution Centennial Anniversary Yearbook [NO.058] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Academic Institution Centennial Anniversary Yearbook [NO.058]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-58/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

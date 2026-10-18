@@ -29,6 +29,8 @@ specs:
 seo:
   title: 日本小森超级丽色龙 GL-640+H-UV 智慧平张胶印机 设备性能参数与生产能力 - 诚铭印刷
   description: 配备 H-UV 快速固化系统的高精度 6 色平张机，即印即干，专为特种纸与高精画册打造。
+  og_image: https://picsum.photos/seed/mac-cover-komori-lithrone-g40-advance/1200/800.webp
+  no_index: false
 ---
 
 ## 设备性能与工艺亮点

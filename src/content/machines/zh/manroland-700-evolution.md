@@ -29,6 +29,8 @@ specs:
 seo:
   title: 德国曼罗兰 ROLAND 700 Evolution 卓越版五色机 设备性能参数与生产能力 - 诚铭印刷
   description: 享誉全球的墨色均匀度控制系统，具备出色的大面积重色网点平服性与坚固耐磨结构。
+  og_image: https://picsum.photos/seed/mac-cover-manroland-700-evolution/1200/800.webp
+  no_index: false
 ---
 
 ## 设备性能与工艺亮点

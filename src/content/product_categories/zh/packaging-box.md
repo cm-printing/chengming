@@ -8,6 +8,8 @@ description: 定制天地盖、书型翻盖、抽屉式卡盒包装，提供一�
 seo:
   title: 精品包装礼盒 (Rigid Packaging Boxes) 定制印刷厂家与工艺选型 - 诚铭印刷
   description: 定制天地盖、书型翻盖、抽屉式卡盒包装，提供一体化结构设计、打样与精工组装。
+  og_image: https://picsum.photos/seed/cat-prd-packaging-box/1200/800.webp
+  no_index: false
 ---
 
 ## 高端精品包装定制

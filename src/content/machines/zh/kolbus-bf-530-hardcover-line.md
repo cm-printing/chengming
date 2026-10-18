@@ -29,6 +29,8 @@ specs:
 seo:
   title: 德国柯尔布斯 KOLBUS BF 530 全自动精装书刊生产线 设备性能参数与生产能力 - 诚铭印刷
   description: 全球精装行业标杆设备，从书芯压平、三面修切、起脊圆脊到上壳扫衬全流程自动化一贯作业。
+  og_image: https://picsum.photos/seed/mac-cover-kolbus-bf-530-hardcover-line/1200/800.webp
+  no_index: false
 ---
 
 ## 设备性能与工艺亮点

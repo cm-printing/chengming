@@ -29,6 +29,8 @@ specs:
 seo:
   title: 德国海德堡速霸 XL 106 八色加联线上光平张胶印机 设备性能参数与生产能力 - 诚铭印刷
   description: 工业级对开八色胶印旗舰，最高时速达 18,000 张，支持双面 8 色一次完成并联线上光干燥。
+  og_image: https://picsum.photos/seed/mac-cover-heidelberg-speedmaster-xl-106-8-l/1200/800.webp
+  no_index: false
 ---
 
 ## 设备性能与工艺亮点

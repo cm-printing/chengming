@@ -1,7 +1,7 @@
 ---
 title: Academic Institution Centennial Anniversary Yearbook [NO.138]
 description: Manufactured on German Heidelberg presses with 280gsm Eco Recycled Virgin Pulp Stock and 120gsm Uncoated Woodfree. Hand-crafted via Twin-Loop Metallic Wire-O Spiral with vivid color fidelity and crisp typography.
-category: packaging-box
+category: perfect-binding
 project: shanghai-museum-bronze-masterpieces
 sku: CM-PRD-138
 brand: Chengming Printing
@@ -35,6 +35,8 @@ specs:
 seo:
   title: Academic Institution Centennial Anniversary Yearbook [NO.138] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Academic Institution Centennial Anniversary Yearbook [NO.138]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-138/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

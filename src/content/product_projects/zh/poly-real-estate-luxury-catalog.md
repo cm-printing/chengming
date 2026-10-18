@@ -11,6 +11,8 @@ description: 横开大度八开巨幅画册，双面超高精度微米上光，�
 seo:
   title: 保利天悦湾顶级滨海豪宅推介画册 案例全景解析 - 诚铭印刷
   description: 横开大度八开巨幅画册，双面超高精度微米上光，呈现震撼海景视野。
+  og_image: https://picsum.photos/seed/project-poly-real-estate-luxury-catalog/1200/800.webp
+  no_index: false
 ---
 
 运用专色海蓝联线上光工艺，大跨页平摊无缝折合，完美复刻天际线海景与建筑精工细节。

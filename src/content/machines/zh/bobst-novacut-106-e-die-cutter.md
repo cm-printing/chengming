@@ -29,6 +29,8 @@ specs:
 seo:
   title: 瑞士博斯特 BOBST NOVACUT 106 E 全自动高速模切机 设备性能参数与生产能力 - 诚铭印刷
   description: 包装彩盒与异形图册裁切的精密机组，套准公差 ±0.05 mm，支持卡纸与厚瓦楞纸联线清废。
+  og_image: https://picsum.photos/seed/mac-cover-bobst-novacut-106-e-die-cutter/1200/800.webp
+  no_index: false
 ---
 
 ## 设备性能与工艺亮点

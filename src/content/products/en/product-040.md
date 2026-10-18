@@ -1,7 +1,7 @@
 ---
 title: Smart Metropolis Future Infrastructure Solutions Atlas [NO.040]
 description: Manufactured on German Heidelberg presses with Greyboard Mounted with Cotton Velvet Stock and 150gsm Royal Fine Uncoated. Hand-crafted via Saddle Stitched with Stainless Steel Wire with vivid color fidelity and crisp typography.
-category: packaging-box
+category: corporate-collateral
 sku: CM-PRD-040
 brand: Chengming Printing
 inquiry_status: 支持免费打样 & 按需定制
@@ -37,6 +37,8 @@ specs:
 seo:
   title: Smart Metropolis Future Infrastructure Solutions Atlas [NO.040] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Smart Metropolis Future Infrastructure Solutions Atlas [NO.040]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-40/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

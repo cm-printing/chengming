@@ -1,6 +1,6 @@
 ---
 title: "Gloss Artboard vs. Silk Matte: Comparative Dynamic Range Testing"
-category: tech-insights
+category: exhibitions
 tags:
   - Print Engineering
   - Color Management
@@ -19,6 +19,8 @@ description: "Comprehensive analysis covering Gloss Artboard vs. Silk Matte: Com
 seo:
   title: "Gloss Artboard vs. Silk Matte: Comparative Dynamic Range Testing | Chengming Printing Tech Guide"
   description: "Expert insights into Gloss Artboard vs. Silk Matte: Comparative Dynamic Range Testing. Practical specifications, workflow tips, and ISO compliance standards from Chengming master pressmen."
+  og_image: https://picsum.photos/seed/cm-art-12/1200/800.webp
+  no_index: false
 ---
 
 ## Executive Overview

@@ -1,6 +1,6 @@
 ---
 title: 全自动高速骑马钉联动线常见错帖、咬口歪斜故障排查与调校
-category: eco-friendly
+category: design-prep
 tags:
   - 印刷技术
   - 色彩管理
@@ -19,6 +19,8 @@ description: 深入探讨全自动高速骑马钉联动线常见错帖、咬口�
 seo:
   title: 全自动高速骑马钉联动线常见错帖、咬口歪斜故障排查与调校 - 诚铭印刷专业指南
   description: 深度解析全自动高速骑马钉联动线常见错帖、咬口歪斜故障排查与调校，包含实战参数、行业标准及工艺避坑要点。由诚铭印刷资深色彩与装订工程师编写。
+  og_image: https://picsum.photos/seed/cm-art-9/1200/800.webp
+  no_index: false
 ---
 
 ## 核心议题导读

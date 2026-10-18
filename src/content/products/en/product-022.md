@@ -1,7 +1,7 @@
 ---
 title: Fine Art Photography & Curated Masterpieces Monograph [NO.022]
 description: Manufactured on German Heidelberg presses with Greyboard Mounted with Cotton Velvet Stock and 150gsm Royal Fine Uncoated. Hand-crafted via Saddle Stitched with Stainless Steel Wire with vivid color fidelity and crisp typography.
-category: hardcover
+category: packaging-box
 sku: CM-PRD-022
 brand: Chengming Printing
 inquiry_status: 特种工艺专项服务
@@ -34,6 +34,8 @@ specs:
 seo:
   title: Fine Art Photography & Curated Masterpieces Monograph [NO.022] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Fine Art Photography & Curated Masterpieces Monograph [NO.022]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-22/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

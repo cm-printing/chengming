@@ -1,7 +1,7 @@
 ---
 title: Panoramic 180-Degree Saddle-Stitched Exhibition Brochure [NO.070]
 description: Manufactured on German Heidelberg presses with Greyboard Mounted with Cotton Velvet Stock and 150gsm Royal Fine Uncoated. Hand-crafted via Saddle Stitched with Stainless Steel Wire with vivid color fidelity and crisp typography.
-category: corporate-collateral
+category: packaging-box
 sku: CM-PRD-070
 brand: Chengming Printing
 inquiry_status: 特种工艺专项服务
@@ -37,6 +37,8 @@ specs:
 seo:
   title: Panoramic 180-Degree Saddle-Stitched Exhibition Brochure [NO.070] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Panoramic 180-Degree Saddle-Stitched Exhibition Brochure [NO.070]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-70/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

@@ -29,6 +29,8 @@ specs:
 seo:
   title: 惠普 HP Indigo 12000 高清对开数码印刷机 设备性能参数与生产能力 - 诚铭印刷
   description: 电子油墨技术（ElectroInk），媲美传统胶印的细腻网点，支持特种艺术纸快速打样与可变防伪印刷。
+  og_image: https://picsum.photos/seed/mac-cover-hp-indigo-12000-digital-press/1200/800.webp
+  no_index: false
 ---
 
 ## 设备性能与工艺亮点

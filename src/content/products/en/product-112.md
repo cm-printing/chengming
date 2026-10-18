@@ -34,6 +34,8 @@ specs:
 seo:
   title: Biomedical Research Whitepaper & Healthcare Guide [NO.112] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Biomedical Research Whitepaper & Healthcare Guide [NO.112]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-112/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

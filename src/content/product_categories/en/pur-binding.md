@@ -8,6 +8,8 @@ description: Engineered with polyurethane reactive adhesive for unmatched fold e
 seo:
   title: PUR Heavy-Duty Bound Catalogs Custom Manufacturing | Chengming
   description: Engineered with polyurethane reactive adhesive for unmatched fold endurance and temperature resistance across heavyweight stocks.
+  og_image: https://picsum.photos/seed/cat-prd-pur-binding/1200/800.webp
+  no_index: false
 ---
 
 ## The Strength of PUR Binding

@@ -1,6 +1,6 @@
 ---
 title: Double-Page Spread Alignment in Precision Bookbinding Layouts (Part 2)
-category: industry-trends
+category: eco-friendly
 tags:
   - Print Engineering
   - Color Management
@@ -18,6 +18,8 @@ description: Comprehensive analysis covering Double-Page Spread Alignment in Pre
 seo:
   title: Double-Page Spread Alignment in Precision Bookbinding Layouts (Part 2) | Chengming Printing Tech Guide
   description: Expert insights into Double-Page Spread Alignment in Precision Bookbinding Layouts (Part 2). Practical specifications, workflow tips, and ISO compliance standards from Chengming master pressmen.
+  og_image: https://picsum.photos/seed/cm-art-46/1200/800.webp
+  no_index: false
 ---
 
 ## Executive Overview

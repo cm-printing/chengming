@@ -1,7 +1,7 @@
 ---
 title: 柯达超胜 KODAK MAGNUS Q800 超高速全自动制版机 (CTP)
 description: 配备方形光点热敏激光成像系统，输出 2400 dpi 高保真网点，每小时制版达 70 张。
-category: finishing-equipment
+category: other-equipment
 brand: 柯达 (Kodak)
 tags:
   - 工业印刷机
@@ -29,6 +29,8 @@ specs:
 seo:
   title: 柯达超胜 KODAK MAGNUS Q800 超高速全自动制版机 (CTP) 设备性能参数与生产能力 - 诚铭印刷
   description: 配备方形光点热敏激光成像系统，输出 2400 dpi 高保真网点，每小时制版达 70 张。
+  og_image: https://picsum.photos/seed/mac-cover-kodak-magnus-q800-ctp/1200/800.webp
+  no_index: false
 ---
 
 ## 设备性能与工艺亮点

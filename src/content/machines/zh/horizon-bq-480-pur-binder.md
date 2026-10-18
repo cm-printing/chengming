@@ -29,6 +29,8 @@ specs:
 seo:
   title: 日本好利用 Horizon BQ-480 PUR 智慧四夹胶装机 设备性能参数与生产能力 - 诚铭印刷
   description: 紧凑型全伺服控制胶装机，快速规格切换仅需数十秒，特别适合短版精工画册与样书制作。
+  og_image: https://picsum.photos/seed/mac-cover-horizon-bq-480-pur-binder/1200/800.webp
+  no_index: false
 ---
 
 ## 设备性能与工艺亮点

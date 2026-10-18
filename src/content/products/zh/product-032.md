@@ -1,7 +1,7 @@
 ---
 title: 医疗健康与生物制药前沿白皮书 [NO.032]
 description: 采用德国海德堡工业级对开印刷设备印制，精选300g 进口日本金东哑粉纸及128g 哑粉纸 (柔和护眼)，通过无线胶装 (进口环保热熔胶)精制而成。全书色彩丰盈通透，文字锐利清晰。
-category: saddle-stitch
+category: corporate-collateral
 sku: CM-PRD-032
 brand: 诚铭印刷
 inquiry_status: 支持免费打样 & 按需定制
@@ -34,6 +34,8 @@ specs:
 seo:
   title: 医疗健康与生物制药前沿白皮书 [NO.032] 定制印刷报价与工艺选型 - 诚铭印刷
   description: 提供 医疗健康与生物制药前沿白皮书 [NO.032] 的专业印刷定制服务，支持免费色彩打样与全国极速送货。选用优质环保纸张，通过国际色彩标准认证。
+  og_image: https://picsum.photos/seed/cm-prd-32/1200/800.webp
+  no_index: false
 ---
 
 ## 产品工艺亮点与选型建议

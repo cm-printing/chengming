@@ -1,6 +1,6 @@
 ---
 title: 企业画册封面触感膜（Soft-Touch）耐磨刮擦寿命加速老化实验
-category: company-news
+category: industry-trends
 tags:
   - 印刷技术
   - 色彩管理
@@ -18,6 +18,8 @@ description: 深入探讨企业画册封面触感膜（Soft-Touch）耐磨刮擦
 seo:
   title: 企业画册封面触感膜（Soft-Touch）耐磨刮擦寿命加速老化实验 - 诚铭印刷专业指南
   description: 深度解析企业画册封面触感膜（Soft-Touch）耐磨刮擦寿命加速老化实验，包含实战参数、行业标准及工艺避坑要点。由诚铭印刷资深色彩与装订工程师编写。
+  og_image: https://picsum.photos/seed/cm-art-25/1200/800.webp
+  no_index: false
 ---
 
 ## 核心议题导读

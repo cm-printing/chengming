@@ -1,6 +1,6 @@
 ---
 title: Accelerated Aging Resistance Testing on Soft-Touch Velvet Matte Laminates (Part 2)
-category: company-news
+category: tech-insights
 tags:
   - Print Engineering
   - Color Management
@@ -18,6 +18,8 @@ description: Comprehensive analysis covering Accelerated Aging Resistance Testin
 seo:
   title: Accelerated Aging Resistance Testing on Soft-Touch Velvet Matte Laminates (Part 2) | Chengming Printing Tech Guide
   description: Expert insights into Accelerated Aging Resistance Testing on Soft-Touch Velvet Matte Laminates (Part 2). Practical specifications, workflow tips, and ISO compliance standards from Chengming master pressmen.
+  og_image: https://picsum.photos/seed/cm-art-50/1200/800.webp
+  no_index: false
 ---
 
 ## Executive Overview

@@ -1,7 +1,7 @@
 ---
 title: Enterprise Sustainable Development & Financial Report [NO.163]
 description: Manufactured on German Heidelberg presses with 250gsm Sun Premium Coated Artboard and 157gsm Gloss Art Paper. Hand-crafted via Case Bound Smyth Sewn (Square Spine) with vivid color fidelity and crisp typography.
-category: perfect-binding
+category: smyth-sewn
 sku: CM-PRD-163
 brand: Chengming Printing
 inquiry_status: 可快速交付现品
@@ -34,6 +34,8 @@ specs:
 seo:
   title: Enterprise Sustainable Development & Financial Report [NO.163] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Enterprise Sustainable Development & Financial Report [NO.163]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-163/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

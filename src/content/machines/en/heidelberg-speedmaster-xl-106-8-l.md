@@ -29,6 +29,8 @@ specs:
 seo:
   title: Heidelberg Speedmaster XL 106-8+L Offset Press Specifications & Production Capacity | Chengming
   description: Flagship 8-color format 106 press with inline coater, running up to 18,000 sph with simultaneous inking.
+  og_image: https://picsum.photos/seed/mac-cover-heidelberg-speedmaster-xl-106-8-l/1200/800.webp
+  no_index: false
 ---
 
 ## Mechanical Performance & Technology

@@ -34,6 +34,8 @@ specs:
 seo:
   title: Smart Consumer Electronics User Operations Guide [NO.056] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Smart Consumer Electronics User Operations Guide [NO.056]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-56/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

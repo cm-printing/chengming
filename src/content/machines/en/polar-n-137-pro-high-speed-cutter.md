@@ -29,6 +29,8 @@ specs:
 seo:
   title: Polar N 137 PRO Computer-Controlled Guillotine System Specifications & Production Capacity | Chengming
   description: Complete cutting system with automated jogger, stack lifter, and optical scale accuracy down to 0.1mm.
+  og_image: https://picsum.photos/seed/mac-cover-polar-n-137-pro-high-speed-cutter/1200/800.webp
+  no_index: false
 ---
 
 ## Mechanical Performance & Technology

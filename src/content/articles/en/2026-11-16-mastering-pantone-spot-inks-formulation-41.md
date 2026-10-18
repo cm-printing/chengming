@@ -1,6 +1,6 @@
 ---
 title: "Mastering Pantone Spot Inks: Formulation Weighing and Delta E Control (Part 2)"
-category: industry-trends
+category: company-news
 tags:
   - Print Engineering
   - Color Management
@@ -18,6 +18,8 @@ description: "Comprehensive analysis covering Mastering Pantone Spot Inks: Formu
 seo:
   title: "Mastering Pantone Spot Inks: Formulation Weighing and Delta E Control (Part 2) | Chengming Printing Tech Guide"
   description: "Expert insights into Mastering Pantone Spot Inks: Formulation Weighing and Delta E Control (Part 2). Practical specifications, workflow tips, and ISO compliance standards from Chengming master pressmen."
+  og_image: https://picsum.photos/seed/cm-art-41/1200/800.webp
+  no_index: false
 ---
 
 ## Executive Overview

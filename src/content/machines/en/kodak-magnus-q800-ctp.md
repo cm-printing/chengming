@@ -1,7 +1,7 @@
 ---
 title: Kodak MAGNUS Q800 Direct-to-Plate (CTP) System
 description: Equipped with SQUAREspot thermal imaging technology delivering 2400 dpi photorealistic offset printing plates.
-category: finishing-equipment
+category: other-equipment
 brand: 柯达 (Kodak)
 tags:
   - Industrial Press
@@ -29,6 +29,8 @@ specs:
 seo:
   title: Kodak MAGNUS Q800 Direct-to-Plate (CTP) System Specifications & Production Capacity | Chengming
   description: Equipped with SQUAREspot thermal imaging technology delivering 2400 dpi photorealistic offset printing plates.
+  og_image: https://picsum.photos/seed/mac-cover-kodak-magnus-q800-ctp/1200/800.webp
+  no_index: false
 ---
 
 ## Mechanical Performance & Technology

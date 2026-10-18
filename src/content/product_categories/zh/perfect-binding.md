@@ -8,6 +8,8 @@ description: 高效率工业无线胶装，书脊平整方正，适合月刊期�
 seo:
   title: 无线胶装杂志画册 (Perfect Binding) 定制印刷厂家与工艺选型 - 诚铭印刷
   description: 高效率工业无线胶装，书脊平整方正，适合月刊期刊、企业产品手册与商业产品目录批量印制。
+  og_image: https://picsum.photos/seed/cat-prd-perfect-binding/1200/800.webp
+  no_index: false
 ---
 
 ## 无线胶装工艺特色

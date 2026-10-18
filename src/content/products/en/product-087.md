@@ -1,7 +1,7 @@
 ---
 title: High-End Jewelry & Watchmaker Heritage Chronicle [NO.087]
 description: Manufactured on German Heidelberg presses with 240gsm German Tactile Textured Stock and 140gsm Volume Tactile Paper. Hand-crafted via PUR High-Durability Polyurethane Bound with vivid color fidelity and crisp typography.
-category: pur-binding
+category: wire-o
 project: china-national-geography-monographs
 sku: CM-PRD-087
 brand: Chengming Printing
@@ -35,6 +35,8 @@ specs:
 seo:
   title: High-End Jewelry & Watchmaker Heritage Chronicle [NO.087] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for High-End Jewelry & Watchmaker Heritage Chronicle [NO.087]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-87/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

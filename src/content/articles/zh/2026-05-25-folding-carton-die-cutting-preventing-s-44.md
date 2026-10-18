@@ -1,6 +1,6 @@
 ---
 title: 包装彩盒模切压痕中的弹胶条配比与纸板爆线防裂关键技巧 (第2篇)
-category: eco-friendly
+category: tech-insights
 tags:
   - 印刷技术
   - 色彩管理
@@ -18,6 +18,8 @@ description: 深入探讨包装彩盒模切压痕中的弹胶条配比与纸板�
 seo:
   title: 包装彩盒模切压痕中的弹胶条配比与纸板爆线防裂关键技巧 (第2篇) - 诚铭印刷专业指南
   description: 深度解析包装彩盒模切压痕中的弹胶条配比与纸板爆线防裂关键技巧 (第2篇)，包含实战参数、行业标准及工艺避坑要点。由诚铭印刷资深色彩与装订工程师编写。
+  og_image: https://picsum.photos/seed/cm-art-44/1200/800.webp
+  no_index: false
 ---
 
 ## 核心议题导读

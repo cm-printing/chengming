@@ -1,6 +1,6 @@
 ---
 title: 特种纸深压纹与烫金工艺在奢侈品画册中的复合应用解析
-category: company-news
+category: eco-friendly
 tags:
   - 印刷技术
   - 色彩管理
@@ -18,6 +18,8 @@ description: 深入探讨特种纸深压纹与烫金工艺在奢侈品画册中�
 seo:
   title: 特种纸深压纹与烫金工艺在奢侈品画册中的复合应用解析 - 诚铭印刷专业指南
   description: 深度解析特种纸深压纹与烫金工艺在奢侈品画册中的复合应用解析，包含实战参数、行业标准及工艺避坑要点。由诚铭印刷资深色彩与装订工程师编写。
+  og_image: https://picsum.photos/seed/cm-art-10/1200/800.webp
+  no_index: false
 ---
 
 ## 核心议题导读

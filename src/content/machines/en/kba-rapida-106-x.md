@@ -29,6 +29,8 @@ specs:
 seo:
   title: Koenig & Bauer Rapida 106 X Ultra High-Speed Press Specifications & Production Capacity | Chengming
   description: World benchmark in production speed operating at 20,000 sheets/hour with inline QualiTronic closed-loop color scanning.
+  og_image: https://picsum.photos/seed/mac-cover-kba-rapida-106-x/1200/800.webp
+  no_index: false
 ---
 
 ## Mechanical Performance & Technology

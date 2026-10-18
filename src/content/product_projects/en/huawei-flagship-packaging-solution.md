@@ -1,6 +1,6 @@
 ---
 title: Huawei Executive Foldable Device Packaging Suite
-category: Tech Innovation
+category: 科技创新
 status: 持续服务
 client: Huawei Device Corp
 year: 2026
@@ -11,6 +11,8 @@ description: Ultra-precision rigid box engineering with acoustic-damped opening 
 seo:
   title: Huawei Executive Foldable Device Packaging Suite Case Study | Chengming Printing
   description: Ultra-precision rigid box engineering with acoustic-damped opening experience.
+  og_image: https://picsum.photos/seed/project-huawei-flagship-packaging-solution/1200/800.webp
+  no_index: false
 ---
 
 Crafted with ±0.2mm tight tolerance mitering and metallic brushed exterior wrap for flagship devices.

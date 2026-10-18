@@ -29,6 +29,8 @@ specs:
 seo:
   title: 德国 MBO K8 RS 全自动高速复合折页机 设备性能参数与生产能力 - 诚铭印刷
   description: 最高折页时速达 275 米/分钟，配备全自动伺服调刀，杜绝纸张起褶、折痕开裂现象。
+  og_image: https://picsum.photos/seed/mac-cover-mbo-k8-rs-combination-folder/1200/800.webp
+  no_index: false
 ---
 
 ## 设备性能与工艺亮点

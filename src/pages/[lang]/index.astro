@@ -1,0 +1,20 @@
+---
+import Layout from "@/layouts/main.astro"
+
+export async function getStaticPaths() {
+  return [{ params: { lang: "zh" } }, { params: { lang: "en" } }]
+}
+
+const { lang } = Astro.params
+---
+
+<Layout>
+  <div class="py-16">
+    <h1 class="text-4xl font-extrabold tracking-tight">
+      {lang === "zh" ? "佛山市诚铭印刷有限公司" : "Foshan Chengming Printing Co., Ltd."}
+    </h1>
+    <p class="mt-4 text-xl text-muted-foreground">
+      {lang === "zh" ? "精工智印 · 毫厘质感 · 全球交付" : "Precision Print Engineering · Certified Color Fidelity · Global Delivery"}
+    </p>
+  </div>
+</Layout>

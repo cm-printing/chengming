@@ -1,7 +1,7 @@
 ---
 title: Precision Industrial Equipment & Machinery Catalog [NO.106]
 description: Manufactured on German Heidelberg presses with Greyboard Mounted with Cotton Velvet Stock and 150gsm Royal Fine Uncoated. Hand-crafted via Saddle Stitched with Stainless Steel Wire with vivid color fidelity and crisp typography.
-category: hardcover
+category: perfect-binding
 sku: CM-PRD-106
 brand: Chengming Printing
 inquiry_status: 特种工艺专项服务
@@ -34,6 +34,8 @@ specs:
 seo:
   title: Precision Industrial Equipment & Machinery Catalog [NO.106] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Precision Industrial Equipment & Machinery Catalog [NO.106]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-106/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

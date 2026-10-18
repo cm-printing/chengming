@@ -29,6 +29,8 @@ specs:
 seo:
   title: Heidelberg Speedmaster CD 102 4-Color Press (For Sale) Specifications & Production Capacity | Chengming
   description: Classic durable 4-color offset press in pristine operational condition, handles lightweight papers and rigid boards.
+  og_image: https://picsum.photos/seed/mac-cover-heidelberg-speedmaster-cd-102-4/1200/800.webp
+  no_index: false
 ---
 
 ## Mechanical Performance & Technology

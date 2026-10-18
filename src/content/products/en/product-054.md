@@ -35,6 +35,8 @@ specs:
 seo:
   title: Boutique Hospitality & Global Luxury Resort Directory [NO.054] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Boutique Hospitality & Global Luxury Resort Directory [NO.054]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-54/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

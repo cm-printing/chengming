@@ -19,6 +19,8 @@ description: Comprehensive analysis covering Spine Thickness Calculation Formula
 seo:
   title: Spine Thickness Calculation Formula and Bleed Margin Prepress Guide | Chengming Printing Tech Guide
   description: Expert insights into Spine Thickness Calculation Formula and Bleed Margin Prepress Guide. Practical specifications, workflow tips, and ISO compliance standards from Chengming master pressmen.
+  og_image: https://picsum.photos/seed/cm-art-3/1200/800.webp
+  no_index: false
 ---
 
 ## Executive Overview

@@ -1,6 +1,6 @@
 ---
 title: 热固型商业轮转印刷机烘箱温度曲线对纸张起翘波浪纹的调控 (第2篇)
-category: tech-insights
+category: exhibitions
 tags:
   - 印刷技术
   - 色彩管理
@@ -19,6 +19,8 @@ description: 深入探讨热固型商业轮转印刷机烘箱温度曲线对纸�
 seo:
   title: 热固型商业轮转印刷机烘箱温度曲线对纸张起翘波浪纹的调控 (第2篇) - 诚铭印刷专业指南
   description: 深度解析热固型商业轮转印刷机烘箱温度曲线对纸张起翘波浪纹的调控 (第2篇)，包含实战参数、行业标准及工艺避坑要点。由诚铭印刷资深色彩与装订工程师编写。
+  og_image: https://picsum.photos/seed/cm-art-42/1200/800.webp
+  no_index: false
 ---
 
 ## 核心议题导读

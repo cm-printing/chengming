@@ -8,6 +8,8 @@ description: Premium case-bound books with square or round spine, ideal for corp
 seo:
   title: Hardcover Books & Luxury Catalogs Custom Manufacturing | Chengming
   description: Premium case-bound books with square or round spine, ideal for corporate annuals, art portfolios, and real estate monographs.
+  og_image: https://picsum.photos/seed/cat-prd-hardcover/1200/800.webp
+  no_index: false
 ---
 
 ## Master Hardcover Binding

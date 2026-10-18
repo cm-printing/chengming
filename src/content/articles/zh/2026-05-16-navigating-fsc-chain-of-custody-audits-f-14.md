@@ -1,6 +1,6 @@
 ---
 title: FSC 森林产销监管链认证对出口包装印刷企业的合规应对要点
-category: eco-friendly
+category: tech-insights
 tags:
   - 印刷技术
   - 色彩管理
@@ -18,6 +18,8 @@ description: 深入探讨FSC 森林产销监管链认证对出口包装印刷企
 seo:
   title: FSC 森林产销监管链认证对出口包装印刷企业的合规应对要点 - 诚铭印刷专业指南
   description: 深度解析FSC 森林产销监管链认证对出口包装印刷企业的合规应对要点，包含实战参数、行业标准及工艺避坑要点。由诚铭印刷资深色彩与装订工程师编写。
+  og_image: https://picsum.photos/seed/cm-art-14/1200/800.webp
+  no_index: false
 ---
 
 ## 核心议题导读

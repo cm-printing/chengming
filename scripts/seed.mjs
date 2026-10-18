@@ -20,6 +20,321 @@ async function writeMarkdown(filePath, frontmatter, body) {
   await fs.writeFile(filePath, content, "utf-8")
 }
 
+// 辅助函数：写入 JSON 文件
+async function writeJson(filePath, data) {
+  await fs.writeFile(filePath, JSON.stringify(data, null, 2) + "\n", "utf-8")
+}
+
+// 0. 全局设置定义 (Global Settings: site_info, navigation, footer)
+const siteInfoData = {
+  zh: {
+    site_name: "佛山市诚铭印刷有限公司",
+    legal_name: "佛山市诚铭印刷有限公司",
+    site_url: "https://www.chengmingprint.com",
+    title_template: "| 诚铭印刷 (Chengming Printing)",
+    seo_title: "诚铭印刷 - 高端精装画册与包装定制源头工厂",
+    seo_description: "佛山市诚铭印刷有限公司专注高品质精装画册、无线胶装画册、高端包装礼盒与商务印刷定制，配备德国海德堡八色胶印机与瑞士马天尼全自动装订线，ISO 12647 色彩标准认证。",
+    seo_image: {
+      image: "https://picsum.photos/seed/cm-og-cover/1200/630.webp",
+      alt: "佛山市诚铭印刷有限公司 - 现代化数智印刷车间",
+    },
+    webmaster_verify: {
+      google: "google-site-verification=SAMPLE_GSC_TOKEN_CHENGMING",
+      bing: "SAMPLE_BING_VERIFICATION_TOKEN",
+      baidu: "SAMPLE_BAIDU_TOKEN_CHENGMING",
+    },
+  },
+  en: {
+    site_name: "Chengming Printing Co., Ltd.",
+    legal_name: "Foshan Chengming Printing Co., Ltd.",
+    site_url: "https://www.chengmingprint.com",
+    title_template: "| Chengming Printing",
+    seo_title: "Chengming Printing | High-End Hardcover Books & Packaging Manufacturing",
+    seo_description: "Foshan Chengming Printing specializes in high-fidelity hardcover books, perfect-bound catalogs, luxury rigid packaging boxes and global commercial printing. Equipped with Heidelberg 8-color presses and Muller Martini automated binding lines.",
+    seo_image: {
+      image: "https://picsum.photos/seed/cm-og-cover/1200/630.webp",
+      alt: "Foshan Chengming Printing Co., Ltd. - Smart Pressroom Facility",
+    },
+    webmaster_verify: {
+      google: "google-site-verification=SAMPLE_GSC_TOKEN_CHENGMING",
+      bing: "SAMPLE_BING_VERIFICATION_TOKEN",
+      baidu: "SAMPLE_BAIDU_TOKEN_CHENGMING",
+    },
+  },
+}
+
+const navigationData = {
+  zh: {
+    menu: [
+      {
+        type: "dropdown",
+        label: "产品中心",
+        base_path: "/products",
+        overview_label: "全部产品概览",
+        sub_menu: [
+          { type: "category_link", label: "精装画册与书籍", slug: "hardcover" },
+          { type: "category_link", label: "无线胶装杂志", slug: "perfect-binding" },
+          { type: "category_link", label: "锁线胶装画册", slug: "smyth-sewn" },
+          { type: "category_link", label: "PUR高耐候胶装", slug: "pur-binding" },
+          { type: "category_link", label: "骑马钉宣传折页", slug: "saddle-stitch" },
+          { type: "category_link", label: "精品包装礼盒", slug: "packaging-box" },
+          { type: "category_link", label: "精装双线圈画册", slug: "wire-o" },
+          { type: "category_link", label: "企业商务物料与封套", slug: "corporate-collateral" },
+          { type: "project_link", label: "故宫文创典藏项目", slug: "gugong-cultural-heritage-series" },
+          { type: "project_link", label: "大疆旗舰无人机操作指南", slug: "dji-global-product-manuals" },
+          { type: "project_link", label: "梅赛德斯迈巴赫贵宾图册", slug: "mercedes-benz-centenary-vip" },
+        ],
+      },
+      {
+        type: "dropdown",
+        label: "机器设备",
+        base_path: "/machines",
+        overview_label: "全部车间设备",
+        sub_menu: [
+          { type: "category_link", label: "平张胶印机 (Sheetfed)", slug: "sheetfed-press" },
+          { type: "category_link", label: "商业轮转机 (Web Press)", slug: "web-press" },
+          { type: "category_link", label: "数字直印与打样机", slug: "digital-press" },
+          { type: "category_link", label: "印后装订联动线 (Post-Press)", slug: "post-press" },
+          { type: "category_link", label: "特种工艺与裁切机", slug: "finishing-equipment" },
+          { type: "category_link", label: "辅助与质检系统", slug: "other-equipment" },
+        ],
+      },
+      {
+        type: "dropdown",
+        label: "技术动态",
+        base_path: "/insight",
+        overview_label: "全部专栏文章",
+        sub_menu: [
+          { type: "category_link", label: "印刷行业动态与行情", slug: "industry-trends" },
+          { type: "category_link", label: "印刷工艺与色彩管理", slug: "tech-insights" },
+          { type: "category_link", label: "印前规范与设计指南", slug: "design-prep" },
+          { type: "category_link", label: "绿色印刷与环保认证", slug: "eco-friendly" },
+          { type: "category_link", label: "公司新闻与重点快讯", slug: "company-news" },
+          { type: "category_link", label: "展会与行业盛会", slug: "exhibitions" },
+        ],
+      },
+      {
+        type: "dropdown",
+        label: "关于诚铭",
+        base_path: "/about-us",
+        overview_label: "企业概况",
+        sub_menu: [
+          { type: "custom_link", label: "车间实景与产能", url: "#factory" },
+          { type: "custom_link", label: "国际资质认证", url: "/certifications" },
+          { type: "custom_link", label: "色彩质量保证", url: "/quality" },
+          { type: "custom_link", label: "联系我们与打样咨询", url: "/contact" },
+        ],
+      },
+    ],
+  },
+  en: {
+    menu: [
+      {
+        type: "dropdown",
+        label: "Products",
+        base_path: "/products",
+        overview_label: "All Products",
+        sub_menu: [
+          { type: "category_link", label: "Hardcover Books", slug: "hardcover" },
+          { type: "category_link", label: "Perfect Bound Catalogs", slug: "perfect-binding" },
+          { type: "category_link", label: "Smyth Sewn Softcover", slug: "smyth-sewn" },
+          { type: "category_link", label: "PUR High-Durability Binding", slug: "pur-binding" },
+          { type: "category_link", label: "Saddle-Stitched Booklets", slug: "saddle-stitch" },
+          { type: "category_link", label: "Rigid Gift & Packaging Boxes", slug: "packaging-box" },
+          { type: "category_link", label: "Wire-O Calendars & Manuals", slug: "wire-o" },
+          { type: "category_link", label: "Corporate Folders & Collateral", slug: "corporate-collateral" },
+          { type: "project_link", label: "Forbidden City Heritage Monograph", slug: "gugong-cultural-heritage-series" },
+          { type: "project_link", label: "DJI Global Drone Manuals", slug: "dji-global-product-manuals" },
+          { type: "project_link", label: "Mercedes-Maybach VIP Edition", slug: "mercedes-benz-centenary-vip" },
+        ],
+      },
+      {
+        type: "dropdown",
+        label: "Machinery",
+        base_path: "/machines",
+        overview_label: "All Machines",
+        sub_menu: [
+          { type: "category_link", label: "Sheetfed Offset Presses", slug: "sheetfed-press" },
+          { type: "category_link", label: "Commercial Web Presses", slug: "web-press" },
+          { type: "category_link", label: "Digital Presses & Prototyping", slug: "digital-press" },
+          { type: "category_link", label: "Post-Press & Binding Lines", slug: "post-press" },
+          { type: "category_link", label: "Surface Finishing & Cutting", slug: "finishing-equipment" },
+          { type: "category_link", label: "Ancillary & QA Systems", slug: "other-equipment" },
+        ],
+      },
+      {
+        type: "dropdown",
+        label: "Insights",
+        base_path: "/insight",
+        overview_label: "All Articles",
+        sub_menu: [
+          { type: "category_link", label: "Industry Trends & Pulp Market", slug: "industry-trends" },
+          { type: "category_link", label: "Print Tech & Color Science", slug: "tech-insights" },
+          { type: "category_link", label: "Prepress Guidelines & Specs", slug: "design-prep" },
+          { type: "category_link", label: "Sustainable & Green Printing", slug: "eco-friendly" },
+          { type: "category_link", label: "Company News & Events", slug: "company-news" },
+          { type: "category_link", label: "Trade Expos & Events", slug: "exhibitions" },
+        ],
+      },
+      {
+        type: "dropdown",
+        label: "Company",
+        base_path: "/about-us",
+        overview_label: "Company Overview",
+        sub_menu: [
+          { type: "custom_link", label: "Plant & Production Capacity", url: "#factory" },
+          { type: "custom_link", label: "Quality Certifications", url: "/certifications" },
+          { type: "custom_link", label: "Quality Assurance Process", url: "/quality" },
+          { type: "custom_link", label: "Contact & Request a Proof", url: "/contact" },
+        ],
+      },
+    ],
+  },
+}
+
+const footerData = {
+  zh: {
+    slogan: "精工智印 · 毫厘质感 · 全球交付",
+    company_intro: "佛山市诚铭印刷有限公司 20 余年专注高品质画册、精装书籍、精品包装礼盒与商务印刷品制造。拥有德国海德堡对开八色胶印机、瑞士马天尼全自动胶装线与无尘数智化车间，严格遵循 ISO 12647-2 色彩标准与 FSC 环保认证，致力于为全球品牌提供卓越的印制体验与稳定交付。",
+    columns: [
+      {
+        title: "产品定制与工艺",
+        links: [
+          { label: "精装画册与艺术图集", url: "/products/category/hardcover" },
+          { label: "无线胶装杂志画册", url: "/products/category/perfect-binding" },
+          { label: "锁线胶装书刊画册", url: "/products/category/smyth-sewn" },
+          { label: "PUR 高耐候胶装画册", url: "/products/category/pur-binding" },
+          { label: "骑马钉宣传折页单本", url: "/products/category/saddle-stitch" },
+          { label: "定制精品包装礼盒", url: "/products/category/packaging-box" },
+          { label: "企业商务封套与物料", url: "/products/category/corporate-collateral" },
+        ],
+      },
+      {
+        title: "生产车间与机组",
+        links: [
+          { label: "海德堡速霸 XL 106 八色胶印机", url: "/machines" },
+          { label: "小森超级丽色龙 GL-640 H-UV", url: "/machines" },
+          { label: "瑞士马天尼 Alegro 胶订联动线", url: "/machines" },
+          { label: "德国柯尔布斯 BF 530 精装生产线", url: "/machines" },
+          { label: "视高迪 Ultra 2000 数字增效机", url: "/machines" },
+        ],
+      },
+      {
+        title: "技术规范与指南",
+        links: [
+          { label: "纸浆行情与大宗原纸采购", url: "/insight/category/industry-trends" },
+          { label: "印刷工艺与色彩管理解析", url: "/insight/category/tech-insights" },
+          { label: "印前文件规范与出血指南", url: "/insight/category/design-prep" },
+          { label: "绿色印刷与 FSC 产销链认证", url: "/insight/category/eco-friendly" },
+          { label: "公司参展纪实与重点快讯", url: "/insight/category/company-news" },
+          { label: "展会与行业技术交流峰会", url: "/insight/category/exhibitions" },
+        ],
+      },
+      {
+        title: "关于诚铭与服务",
+        links: [
+          { label: "公司概况与品牌故事", url: "/about-us" },
+          { label: "厂区实景与智能车间", url: "/about-us#factory" },
+          { label: "国际权威资质认证", url: "/certifications" },
+          { label: "质量检测与校色保障", url: "/quality" },
+          { label: "联系我们与免费打样申请", url: "/contact" },
+        ],
+      },
+    ],
+    email: "contact@chengmingprint.com",
+    phone: "+86 (757) 8888-6666",
+    business_hours: "周一至周六 08:30 - 18:00 (GMT+8)",
+    address: "广东省佛山市南海区诚铭现代印刷工业园 1-3 号厂区",
+    certifications: [
+      "ISO 9001 质量管理体系认证",
+      "ISO 14001 环境管理体系",
+      "FSC 森林产销链认证 (Chain of Custody)",
+      "ISO 12647-2 国际色彩印刷认证",
+    ],
+    socials: [
+      { platform: "WeChat 官方微信", url: "/contact#wechat" },
+      { platform: "WhatsApp 在线咨询", url: "https://wa.me/8613800000000" },
+      { platform: "LinkedIn 企业主页", url: "https://linkedin.com/company/chengming-printing" },
+      { platform: "YouTube 视频展厅", url: "https://youtube.com/@chengming-printing" },
+    ],
+    copyright: "© 2026 佛山市诚铭印刷有限公司 (Foshan Chengming Printing Co., Ltd.). All rights reserved.",
+    icp_beian: "粤ICP备2026018888号-1",
+    gongan_beian: "粤公网安备 44060502001888号",
+    privacy_url: "/privacy",
+    terms_url: "/terms",
+  },
+  en: {
+    slogan: "Precision Print Engineering · Certified Color Fidelity · Global Delivery",
+    company_intro: "Foshan Chengming Printing Co., Ltd. has dedicated over two decades to manufacturing luxury hardcover books, catalogs, rigid gift packaging boxes, and corporate publications. Equipped with Heidelberg 8-color presses and Muller Martini automated binding lines, we operate in full compliance with ISO 12647-2 and FSC certification, ensuring superior print quality and prompt worldwide delivery.",
+    columns: [
+      {
+        title: "Products & Finishes",
+        links: [
+          { label: "Hardcover Books & Monographs", url: "/products/category/hardcover" },
+          { label: "Perfect Bound Magazines", url: "/products/category/perfect-binding" },
+          { label: "Smyth Sewn Softcover Books", url: "/products/category/smyth-sewn" },
+          { label: "PUR High-Durability Binding", url: "/products/category/pur-binding" },
+          { label: "Saddle-Stitched Booklets", url: "/products/category/saddle-stitch" },
+          { label: "Custom Rigid Packaging Boxes", url: "/products/category/packaging-box" },
+          { label: "Corporate Folders & Collateral", url: "/products/category/corporate-collateral" },
+        ],
+      },
+      {
+        title: "Machinery Fleet",
+        links: [
+          { label: "Heidelberg Speedmaster XL 106-8+L", url: "/machines" },
+          { label: "Komori Lithrone GL-640 H-UV", url: "/machines" },
+          { label: "Muller Martini Alegro Binding Line", url: "/machines" },
+          { label: "Kolbus BF 530 Hardcover System", url: "/machines" },
+          { label: "Scodix Ultra 2000 Digital Press", url: "/machines" },
+        ],
+      },
+      {
+        title: "Technical Insights",
+        links: [
+          { label: "Pulp Markets & Paper Purchasing", url: "/insight/category/industry-trends" },
+          { label: "Print Tech & Color Science", url: "/insight/category/tech-insights" },
+          { label: "Prepress Bleed Guidelines", url: "/insight/category/design-prep" },
+          { label: "Sustainable FSC Printing", url: "/insight/category/eco-friendly" },
+          { label: "Global Trade Expos & News", url: "/insight/category/company-news" },
+          { label: "Trade Expos & Global Events", url: "/insight/category/exhibitions" },
+        ],
+      },
+      {
+        title: "Company & Contact",
+        links: [
+          { label: "Corporate Overview", url: "/about-us" },
+          { label: "Production Plant & Capacity", url: "/about-us#factory" },
+          { label: "Quality Certifications", url: "/certifications" },
+          { label: "Spectrophotometric Testing", url: "/quality" },
+          { label: "Request a Free Proof Dummy", url: "/contact" },
+        ],
+      },
+    ],
+    email: "contact@chengmingprint.com",
+    phone: "+86 (757) 8888-6666",
+    business_hours: "Mon - Sat 08:30 - 18:00 (GMT+8)",
+    address: "Chengming Printing Industrial Park, Nanhai, Foshan, Guangdong, China",
+    certifications: [
+      "ISO 9001 Quality Management Certified",
+      "ISO 14001 Environmental Management",
+      "FSC Chain of Custody Certified",
+      "ISO 12647-2 Color Conformance Certified",
+    ],
+    socials: [
+      { platform: "WeChat Official", url: "/contact#wechat" },
+      { platform: "WhatsApp Inquiry", url: "https://wa.me/8613800000000" },
+      { platform: "LinkedIn Company", url: "https://linkedin.com/company/chengming-printing" },
+      { platform: "YouTube Showroom", url: "https://youtube.com/@chengming-printing" },
+    ],
+    copyright: "© 2026 Foshan Chengming Printing Co., Ltd. All rights reserved.",
+    icp_beian: "Yue ICP No. 2026018888-1",
+    gongan_beian: "Public Security Beian 44060502001888",
+    privacy_url: "/privacy",
+    terms_url: "/terms",
+  },
+}
+
 // 1. 分类定义 (Categories Definition)
 const productCategoriesData = [
   {
@@ -48,6 +363,20 @@ const productCategoriesData = [
       title: "Perfect Bound Catalogs & Magazines",
       description: "Cost-effective, square-spine industrial perfect binding engineered for high-volume catalogs, product directories, and periodicals.",
       body: "## Industrial Perfect Binding\n\nPowered by Muller Martini high-speed automated binding lines, ensuring robust spine adhesion, crisp trim lines, and swift mass turnarounds.",
+    },
+  },
+  {
+    slug: "smyth-sewn",
+    weight: 25,
+    zh: {
+      title: "锁线胶装书刊画册 (Smyth Sewn)",
+      description: "精密穿线锁缝与热熔胶结合，可 180 度平摊翻阅，专为学术典籍、艺术作品集与厚本画册打造。",
+      body: "## 锁线胶装工艺特色\n\n锁线胶装将折手内页通过高强度线绳串联锁紧后再涂胶包壳，杜绝长时间翻阅掉页风险。支持大跨页图纸无缝衔接展现，兼具牢固性与舒畅翻阅体验。",
+    },
+    en: {
+      title: "Smyth Sewn Softcover Books",
+      description: "Thread-sewn signatures reinforced with adhesive for 180° lay-flat reading, designed for monographs, academic texts, and art portfolios.",
+      body: "## Smyth Sewn Binding Excellence\n\nSmyth sewing stitches folded signatures with high-tensile threads before gluing, preventing page fallout over decades of use while ensuring true lay-flat panoramic views.",
     },
   },
   {
@@ -193,6 +522,20 @@ const machineCategoriesData = [
       body: "Delivering tactile 3D relief stamping, deep blind debossing, optical holographic foils, and micron-accurate die-cuts.",
     },
   },
+  {
+    slug: "other-equipment",
+    weight: 60,
+    zh: {
+      title: "辅助与质检系统 (Ancillary & QA Systems)",
+      description: "数字 CTP 激光直接制版机、大幅面爱普生数码打样机及专业分光光度质检系统。",
+      body: "## 印前与质检辅助设备\n\n配备柯达全自动免冲洗 CTP 制版系统与爱色丽分光测色仪，从版材曝光网点到印刷成品实现全程微米级数字化管控。",
+    },
+    en: {
+      title: "Ancillary & Quality Assurance Systems",
+      description: "Direct-to-plate thermal CTP units, contract digital proofing engines, and closed-loop spectrophotometric testing instruments.",
+      body: "## Precision Prepress & Metrology Fleet\n\nEquipped with automated process-free thermal CTP platemakers and X-Rite spectrophotometers, securing micron-level control from prepress imaging to press runs.",
+    },
+  },
 ]
 
 const articleCategoriesData = [
@@ -264,6 +607,20 @@ const articleCategoriesData = [
       title: "Company News & Global Expos",
       description: "Equipment commissioning announcements, international trade expo reports, and corporate partnership highlights.",
       body: "Chronicles of Chengming Printing's technological innovations, new equipment investments, and worldwide partnerships.",
+    },
+  },
+  {
+    slug: "exhibitions",
+    weight: 60,
+    zh: {
+      title: "展会与行业盛会 (Expos & Events)",
+      description: "全球知名国际印刷展会、德国德鲁巴展、法兰克福书展参展速递与行业技术交流峰会报道。",
+      body: "## 诚铭全球展会足迹\n\n追踪全球印刷包装前沿展会，展示诚铭印刷最新工艺成果与绿色智造方案，与全球出版品牌共商合作。",
+    },
+    en: {
+      title: "Trade Expos & Global Events",
+      description: "Reports from major international print expos, Drupa, Frankfurt Book Fair, and global publishing summits.",
+      body: "## Global Exhibition Highlights\n\nHighlighting Chengming's innovations at premier international trade events and sharing green manufacturing breakthroughs with global partners.",
     },
   },
 ]
@@ -988,7 +1345,7 @@ const machinesSeedData = [
   },
   {
     slug: "kodak-magnus-q800-ctp",
-    category: "finishing-equipment",
+    category: "other-equipment",
     brand: "柯达 (Kodak)",
     year: 2024,
     for_sale: false,
@@ -1210,6 +1567,8 @@ function generateProducts() {
         seo: {
           title: `${titleZh} 定制印刷报价与工艺选型 - 诚铭印刷`,
           description: `提供 ${titleZh} 的专业印刷定制服务，支持免费色彩打样与全国极速送货。选用优质环保纸张，通过国际色彩标准认证。`,
+          og_image: seedImg,
+          no_index: false,
         },
       },
       en: {
@@ -1234,6 +1593,8 @@ function generateProducts() {
         seo: {
           title: `${titleEn} Custom Printing & Manufacturing | Chengming`,
           description: `High-fidelity custom printing for ${titleEn}. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.`,
+          og_image: seedImg,
+          no_index: false,
         },
       },
     })
@@ -1344,6 +1705,8 @@ function generateArticles() {
         seo: {
           title: `${titleZh} - 诚铭印刷专业指南`,
           description: `深度解析${titleZh}，包含实战参数、行业标准及工艺避坑要点。由诚铭印刷资深色彩与装订工程师编写。`,
+          og_image: seedCover,
+          no_index: false,
         },
       },
       en: {
@@ -1355,6 +1718,8 @@ function generateArticles() {
         seo: {
           title: `${titleEn} | Chengming Printing Tech Guide`,
           description: `Expert insights into ${titleEn}. Practical specifications, workflow tips, and ISO compliance standards from Chengming master pressmen.`,
+          og_image: seedCover,
+          no_index: false,
         },
       },
     })
@@ -1366,6 +1731,13 @@ function generateArticles() {
 // 主执行入口
 async function main() {
   console.log("🚀 开始生成全量演示数据 (Starting SEED generation)...")
+
+  // 0. 写入全局配置 (Settings: site_info, navigation, footer)
+  console.log("⚙️ 正在写入全局配置 (Settings: site_info, navigation, footer)...")
+  await ensureDir(path.join(CONTENT_DIR, "settings"))
+  await writeJson(path.join(CONTENT_DIR, "settings", "site_info.json"), siteInfoData)
+  await writeJson(path.join(CONTENT_DIR, "settings", "navigation.json"), navigationData)
+  await writeJson(path.join(CONTENT_DIR, "settings", "footer.json"), footerData)
 
   // 1. 生成产品分类 (Product Categories)
   console.log("📦 正在写入产品分类 (Product Categories)...")
@@ -1381,6 +1753,8 @@ async function main() {
       seo: {
         title: `${cat.zh.title} 定制印刷厂家与工艺选型 - 诚铭印刷`,
         description: cat.zh.description,
+        og_image: seedImg,
+        no_index: false,
       },
     }
     const fmEn = {
@@ -1391,6 +1765,8 @@ async function main() {
       seo: {
         title: `${cat.en.title} Custom Manufacturing | Chengming`,
         description: cat.en.description,
+        og_image: seedImg,
+        no_index: false,
       },
     }
     await writeMarkdown(path.join(CONTENT_DIR, "product_categories", "zh", `${cat.slug}.md`), fmZh, cat.zh.body)
@@ -1411,6 +1787,8 @@ async function main() {
       seo: {
         title: `${cat.zh.title} 印刷生产线与产能设备 - 诚铭印刷`,
         description: cat.zh.description,
+        og_image: seedImg,
+        no_index: false,
       },
     }
     const fmEn = {
@@ -1421,6 +1799,8 @@ async function main() {
       seo: {
         title: `${cat.en.title} Industrial Printing Fleet | Chengming`,
         description: cat.en.description,
+        og_image: seedImg,
+        no_index: false,
       },
     }
     await writeMarkdown(path.join(CONTENT_DIR, "machine_categories", "zh", `${cat.slug}.md`), fmZh, cat.zh.body)
@@ -1441,6 +1821,8 @@ async function main() {
       seo: {
         title: `${cat.zh.title} 印刷知识专栏与行业报道 - 诚铭印刷`,
         description: cat.zh.description,
+        og_image: seedImg,
+        no_index: false,
       },
     }
     const fmEn = {
@@ -1451,6 +1833,8 @@ async function main() {
       seo: {
         title: `${cat.en.title} Editorial & Technical Articles | Chengming`,
         description: cat.en.description,
+        og_image: seedImg,
+        no_index: false,
       },
     }
     await writeMarkdown(path.join(CONTENT_DIR, "article_categories", "zh", `${cat.slug}.md`), fmZh, cat.zh.body)
@@ -1474,12 +1858,14 @@ async function main() {
       seo: {
         title: `${p.zh.title} 案例全景解析 - 诚铭印刷`,
         description: p.zh.description,
+        og_image: seedImg,
+        no_index: false,
       },
     }
     const fmEn = {
       title: p.en.title,
-      category: p.en.category_en,
-      status: p.status === "已结案" ? "已结案" : "持续服务",
+      category: p.category,
+      status: p.status,
       client: p.en.client_en,
       year: p.year,
       cover: { image: seedImg, alt: `${p.en.title} - Finished Case Showcase` },
@@ -1487,6 +1873,8 @@ async function main() {
       seo: {
         title: `${p.en.title} Case Study | Chengming Printing`,
         description: p.en.description,
+        og_image: seedImg,
+        no_index: false,
       },
     }
     await writeMarkdown(path.join(CONTENT_DIR, "product_projects", "zh", `${p.slug}.md`), fmZh, p.zh.body)
@@ -1520,6 +1908,8 @@ async function main() {
       seo: {
         title: `${m.zh.title} 设备性能参数与生产能力 - 诚铭印刷`,
         description: m.zh.description,
+        og_image: seedCover,
+        no_index: false,
       },
     }
 
@@ -1540,6 +1930,8 @@ async function main() {
       seo: {
         title: `${m.en.title} Specifications & Production Capacity | Chengming`,
         description: m.en.description,
+        og_image: seedCover,
+        no_index: false,
       },
     }
 
@@ -1637,11 +2029,12 @@ async function main() {
   }
 
   console.log("🎉 全量 SEED 演示数据生成完成！")
+  console.log(`- 全局设置: site_info.json, navigation.json, footer.json (全双语中英覆盖)`)
   console.log(`- 产品总数: ${productsList.length * 2} (中英双语各 ${productsList.length} 个)`)
   console.log(`- 机器总数: ${machinesSeedData.length * 2} (中英双语各 ${machinesSeedData.length} 台)`)
   console.log(`- 文章总数: ${articlesList.length * 2} (中英双语各 ${articlesList.length} 篇)`)
   console.log(`- 项目总数: ${projectsData.length * 2} (中英双语各 ${projectsData.length} 个)`)
-  console.log(`- 分类总数: 8个产品分类 + 5个设备分类 + 5个文章分类 (全双语绑定)`)
+  console.log(`- 分类总数: ${productCategoriesData.length}个产品分类 + ${machineCategoriesData.length}个设备分类 + ${articleCategoriesData.length}个文章分类 (全双语绑定)`)
 }
 
 main().catch((err) => {

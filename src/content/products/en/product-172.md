@@ -1,7 +1,7 @@
 ---
 title: Biomedical Research Whitepaper & Healthcare Guide [NO.172]
 description: Manufactured on German Heidelberg presses with Greyboard Mounted with Cotton Velvet Stock and 150gsm Royal Fine Uncoated. Hand-crafted via Saddle Stitched with Stainless Steel Wire with vivid color fidelity and crisp typography.
-category: saddle-stitch
+category: pur-binding
 sku: CM-PRD-172
 brand: Chengming Printing
 inquiry_status: 支持免费打样 & 按需定制
@@ -34,6 +34,8 @@ specs:
 seo:
   title: Biomedical Research Whitepaper & Healthcare Guide [NO.172] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Biomedical Research Whitepaper & Healthcare Guide [NO.172]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-172/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

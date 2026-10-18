@@ -3,112 +3,167 @@
     "menu": [
       {
         "type": "dropdown",
-        "label": "Products",
+        "label": "产品中心",
+        "base_path": "/products",
+        "overview_label": "全部产品概览",
         "sub_menu": [
           {
-            "label": "All",
-            "url": "/products"
+            "type": "category_link",
+            "label": "精装画册与书籍",
+            "slug": "hardcover"
           },
           {
-            "label": "精装",
-            "url": "/products/category/hardcover"
+            "type": "category_link",
+            "label": "无线胶装杂志",
+            "slug": "perfect-binding"
           },
           {
-            "label": "无线胶装",
-            "url": "/products/category/perfect-binding"
+            "type": "category_link",
+            "label": "锁线胶装画册",
+            "slug": "smyth-sewn"
           },
           {
-            "label": "锁线胶装",
-            "url": "/products/category/smyth-sewn"
+            "type": "category_link",
+            "label": "PUR高耐候胶装",
+            "slug": "pur-binding"
           },
           {
-            "label": "骑马钉",
-            "url": "/products/category/saddle-stitch"
+            "type": "category_link",
+            "label": "骑马钉宣传折页",
+            "slug": "saddle-stitch"
           },
           {
-            "label": "YO线圈",
-            "url": "/products/category/wire-o"
+            "type": "category_link",
+            "label": "精品包装礼盒",
+            "slug": "packaging-box"
           },
           {
-            "label": "PUR胶装",
-            "url": "/products/category/pur-binding"
+            "type": "category_link",
+            "label": "精装双线圈画册",
+            "slug": "wire-o"
+          },
+          {
+            "type": "category_link",
+            "label": "企业商务物料与封套",
+            "slug": "corporate-collateral"
+          },
+          {
+            "type": "project_link",
+            "label": "故宫文创典藏项目",
+            "slug": "gugong-cultural-heritage-series"
+          },
+          {
+            "type": "project_link",
+            "label": "大疆旗舰无人机操作指南",
+            "slug": "dji-global-product-manuals"
+          },
+          {
+            "type": "project_link",
+            "label": "梅赛德斯迈巴赫贵宾图册",
+            "slug": "mercedes-benz-centenary-vip"
           }
         ]
       },
       {
         "type": "dropdown",
-        "label": "Machines",
+        "label": "机器设备",
+        "base_path": "/machines",
+        "overview_label": "全部车间设备",
         "sub_menu": [
           {
-            "label": "All Machines",
-            "url": "/machines"
+            "type": "category_link",
+            "label": "平张胶印机 (Sheetfed)",
+            "slug": "sheetfed-press"
           },
           {
-            "label": "平张机 (Sheetfed)",
-            "url": "/machines/category/sheetfed-press"
+            "type": "category_link",
+            "label": "商业轮转机 (Web Press)",
+            "slug": "web-press"
           },
           {
-            "label": "轮转机 (Web Press)",
-            "url": "/machines/category/web-press"
+            "type": "category_link",
+            "label": "数字直印与打样机",
+            "slug": "digital-press"
           },
           {
-            "label": "装订设备 (Post-Press)",
-            "url": "/machines/category/post-press"
+            "type": "category_link",
+            "label": "印后装订联动线 (Post-Press)",
+            "slug": "post-press"
           },
           {
-            "label": "其他与制版设备",
-            "url": "/machines/category/other-equipment"
+            "type": "category_link",
+            "label": "特种工艺与裁切机",
+            "slug": "finishing-equipment"
+          },
+          {
+            "type": "category_link",
+            "label": "辅助与质检系统",
+            "slug": "other-equipment"
           }
         ]
       },
       {
         "type": "dropdown",
-        "label": "Insight",
+        "label": "技术动态",
+        "base_path": "/insight",
+        "overview_label": "全部专栏文章",
         "sub_menu": [
           {
-            "label": "All",
-            "url": "/insight"
+            "type": "category_link",
+            "label": "印刷行业动态与行情",
+            "slug": "industry-trends"
           },
           {
-            "label": "公司新闻",
-            "url": "/insight/category/company-news"
+            "type": "category_link",
+            "label": "印刷工艺与色彩管理",
+            "slug": "tech-insights"
           },
           {
-            "label": "行业动态",
-            "url": "/insight/category/industry-trends"
+            "type": "category_link",
+            "label": "印前规范与设计指南",
+            "slug": "design-prep"
           },
           {
-            "label": "技术干货",
-            "url": "/insight/category/tech-insights"
+            "type": "category_link",
+            "label": "绿色印刷与环保认证",
+            "slug": "eco-friendly"
           },
           {
-            "label": "展会信息",
-            "url": "/insight/category/exhibitions"
+            "type": "category_link",
+            "label": "公司新闻与重点快讯",
+            "slug": "company-news"
+          },
+          {
+            "type": "category_link",
+            "label": "展会与行业盛会",
+            "slug": "exhibitions"
           }
         ]
       },
       {
         "type": "dropdown",
-        "label": "Company",
+        "label": "关于诚铭",
+        "base_path": "/about-us",
+        "overview_label": "企业概况",
         "sub_menu": [
           {
-            "label": "About Us",
-            "url": "/about-us"
+            "type": "custom_link",
+            "label": "车间实景与产能",
+            "url": "#factory"
           },
           {
-            "label": "Factory & Capacity",
-            "url": "/about-us#factory"
-          },
-          {
-            "label": "Certifications",
+            "type": "custom_link",
+            "label": "国际资质认证",
             "url": "/certifications"
           },
           {
-            "label": "Quality Assurance",
+            "type": "custom_link",
+            "label": "色彩质量保证",
             "url": "/quality"
           },
           {
-            "label": "Contact Us",
+            "type": "custom_link",
+            "label": "联系我们与打样咨询",
             "url": "/contact"
           }
         ]
@@ -120,111 +175,166 @@
       {
         "type": "dropdown",
         "label": "Products",
+        "base_path": "/products",
+        "overview_label": "All Products",
         "sub_menu": [
           {
-            "label": "All",
-            "url": "/products"
+            "type": "category_link",
+            "label": "Hardcover Books",
+            "slug": "hardcover"
           },
           {
-            "label": "Hardcover",
-            "url": "/products/category/hardcover"
+            "type": "category_link",
+            "label": "Perfect Bound Catalogs",
+            "slug": "perfect-binding"
           },
           {
-            "label": "Wireless Perfect Binding",
-            "url": "/products/category/perfect-binding"
+            "type": "category_link",
+            "label": "Smyth Sewn Softcover",
+            "slug": "smyth-sewn"
           },
           {
-            "label": "Smyth-sewn",
-            "url": "/products/category/smyth-sewn"
+            "type": "category_link",
+            "label": "PUR High-Durability Binding",
+            "slug": "pur-binding"
           },
           {
-            "label": "Saddle stitching",
-            "url": "/products/category/saddle-stitch"
+            "type": "category_link",
+            "label": "Saddle-Stitched Booklets",
+            "slug": "saddle-stitch"
           },
           {
-            "label": "Wire-O Coil",
-            "url": "/products/category/wire-o"
+            "type": "category_link",
+            "label": "Rigid Gift & Packaging Boxes",
+            "slug": "packaging-box"
           },
           {
-            "label": "PUR Binding",
-            "url": "/products/category/pur-binding"
+            "type": "category_link",
+            "label": "Wire-O Calendars & Manuals",
+            "slug": "wire-o"
+          },
+          {
+            "type": "category_link",
+            "label": "Corporate Folders & Collateral",
+            "slug": "corporate-collateral"
+          },
+          {
+            "type": "project_link",
+            "label": "Forbidden City Heritage Monograph",
+            "slug": "gugong-cultural-heritage-series"
+          },
+          {
+            "type": "project_link",
+            "label": "DJI Global Drone Manuals",
+            "slug": "dji-global-product-manuals"
+          },
+          {
+            "type": "project_link",
+            "label": "Mercedes-Maybach VIP Edition",
+            "slug": "mercedes-benz-centenary-vip"
           }
         ]
       },
       {
         "type": "dropdown",
-        "label": "Machines",
+        "label": "Machinery",
+        "base_path": "/machines",
+        "overview_label": "All Machines",
         "sub_menu": [
           {
-            "label": "All Machines",
-            "url": "/machines"
+            "type": "category_link",
+            "label": "Sheetfed Offset Presses",
+            "slug": "sheetfed-press"
           },
           {
-            "label": "Sheet-fed Offset Presses",
-            "url": "/machines/category/sheetfed-press"
+            "type": "category_link",
+            "label": "Commercial Web Presses",
+            "slug": "web-press"
           },
           {
-            "label": "Web Offset Presses",
-            "url": "/machines/category/web-press"
+            "type": "category_link",
+            "label": "Digital Presses & Prototyping",
+            "slug": "digital-press"
           },
           {
-            "label": "Post-Press & Binding",
-            "url": "/machines/category/post-press"
+            "type": "category_link",
+            "label": "Post-Press & Binding Lines",
+            "slug": "post-press"
           },
           {
-            "label": "Pre-press & Specialty",
-            "url": "/machines/category/other-equipment"
+            "type": "category_link",
+            "label": "Surface Finishing & Cutting",
+            "slug": "finishing-equipment"
+          },
+          {
+            "type": "category_link",
+            "label": "Ancillary & QA Systems",
+            "slug": "other-equipment"
           }
         ]
       },
       {
         "type": "dropdown",
-        "label": "Insight",
+        "label": "Insights",
+        "base_path": "/insight",
+        "overview_label": "All Articles",
         "sub_menu": [
           {
-            "label": "All",
-            "url": "/insight"
+            "type": "category_link",
+            "label": "Industry Trends & Pulp Market",
+            "slug": "industry-trends"
           },
           {
-            "label": "Company News",
-            "url": "/insight/category/company-news"
+            "type": "category_link",
+            "label": "Print Tech & Color Science",
+            "slug": "tech-insights"
           },
           {
-            "label": "Industry Trends",
-            "url": "/insight/category/industry-trends"
+            "type": "category_link",
+            "label": "Prepress Guidelines & Specs",
+            "slug": "design-prep"
           },
           {
-            "label": "Technical Insights",
-            "url": "/insight/category/tech-insights"
+            "type": "category_link",
+            "label": "Sustainable & Green Printing",
+            "slug": "eco-friendly"
           },
           {
-            "label": "Exhibitions & Events",
-            "url": "/insight/category/exhibitions"
+            "type": "category_link",
+            "label": "Company News & Events",
+            "slug": "company-news"
+          },
+          {
+            "type": "category_link",
+            "label": "Trade Expos & Events",
+            "slug": "exhibitions"
           }
         ]
       },
       {
         "type": "dropdown",
         "label": "Company",
+        "base_path": "/about-us",
+        "overview_label": "Company Overview",
         "sub_menu": [
           {
-            "label": "About Us",
-            "url": "/about-us"
+            "type": "custom_link",
+            "label": "Plant & Production Capacity",
+            "url": "#factory"
           },
           {
-            "label": "Factory & Capacity",
-            "url": "/about-us#factory"
-          },
-          {
-            "label": "Certifications",
+            "type": "custom_link",
+            "label": "Quality Certifications",
             "url": "/certifications"
           },
           {
-            "label": "Quality Assurance",
+            "type": "custom_link",
+            "label": "Quality Assurance Process",
             "url": "/quality"
           },
           {
-            "label": "Contact Us",
+            "type": "custom_link",
+            "label": "Contact & Request a Proof",
             "url": "/contact"
           }
         ]

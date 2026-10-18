@@ -1,6 +1,6 @@
 ---
 title: "Automated Saddle Stitching: Troubleshooting Signature Jams and Skews"
-category: eco-friendly
+category: design-prep
 tags:
   - Print Engineering
   - Color Management
@@ -19,6 +19,8 @@ description: "Comprehensive analysis covering Automated Saddle Stitching: Troubl
 seo:
   title: "Automated Saddle Stitching: Troubleshooting Signature Jams and Skews | Chengming Printing Tech Guide"
   description: "Expert insights into Automated Saddle Stitching: Troubleshooting Signature Jams and Skews. Practical specifications, workflow tips, and ISO compliance standards from Chengming master pressmen."
+  og_image: https://picsum.photos/seed/cm-art-9/1200/800.webp
+  no_index: false
 ---
 
 ## Executive Overview

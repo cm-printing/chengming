@@ -1,7 +1,7 @@
 ---
 title: Luxury Electric Vehicle Owner Handbook & Guide [NO.144]
 description: Manufactured on German Heidelberg presses with 280gsm Eco Recycled Virgin Pulp Stock and 120gsm Uncoated Woodfree. Hand-crafted via Twin-Loop Metallic Wire-O Spiral with vivid color fidelity and crisp typography.
-category: saddle-stitch
+category: corporate-collateral
 project: poly-real-estate-luxury-catalog
 sku: CM-PRD-144
 brand: Chengming Printing
@@ -35,6 +35,8 @@ specs:
 seo:
   title: Luxury Electric Vehicle Owner Handbook & Guide [NO.144] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Luxury Electric Vehicle Owner Handbook & Guide [NO.144]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-144/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

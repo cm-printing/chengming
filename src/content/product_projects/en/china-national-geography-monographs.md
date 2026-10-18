@@ -1,6 +1,6 @@
 ---
 title: China National Geography Photographic Masterwork
-category: Cultural Arts
+category: 文化艺术
 status: 已结案
 client: China National Geography Press
 year: 2024
@@ -11,6 +11,8 @@ description: Stochastic FM 10-micron screening delivering hyper-detailed gradati
 seo:
   title: China National Geography Photographic Masterwork Case Study | Chengming Printing
   description: Stochastic FM 10-micron screening delivering hyper-detailed gradation across natural landscapes.
+  og_image: https://picsum.photos/seed/project-china-national-geography-monographs/1200/800.webp
+  no_index: false
 ---
 
 Eliminating dot rosettes to recreate mountain textures, deep twilight shadows, and glacial ice clarity.

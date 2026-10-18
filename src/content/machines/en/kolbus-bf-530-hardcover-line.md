@@ -29,6 +29,8 @@ specs:
 seo:
   title: Kolbus BF 530 Automated Hardcover Book Production Line Specifications & Production Capacity | Chengming
   description: The gold standard in luxury case binding, automating smashing, rounding, backing, headbanding, and casing-in.
+  og_image: https://picsum.photos/seed/mac-cover-kolbus-bf-530-hardcover-line/1200/800.webp
+  no_index: false
 ---
 
 ## Mechanical Performance & Technology

@@ -35,6 +35,8 @@ specs:
 seo:
   title: Architectural Panorama & Prime Real Estate Monograph [NO.165] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Architectural Panorama & Prime Real Estate Monograph [NO.165]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-165/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

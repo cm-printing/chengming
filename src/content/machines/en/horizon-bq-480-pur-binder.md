@@ -29,6 +29,8 @@ specs:
 seo:
   title: Horizon BQ-480 Automated 4-Clamp PUR Binder Specifications & Production Capacity | Chengming
   description: Full touchscreen servo-automated binder with quick automated size changeovers within 40 seconds.
+  og_image: https://picsum.photos/seed/mac-cover-horizon-bq-480-pur-binder/1200/800.webp
+  no_index: false
 ---
 
 ## Mechanical Performance & Technology

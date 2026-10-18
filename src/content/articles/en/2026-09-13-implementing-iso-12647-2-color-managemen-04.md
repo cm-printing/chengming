@@ -18,6 +18,8 @@ description: Comprehensive analysis covering Implementing ISO 12647-2 Color Mana
 seo:
   title: Implementing ISO 12647-2 Color Management on the Offset Pressroom Floor | Chengming Printing Tech Guide
   description: Expert insights into Implementing ISO 12647-2 Color Management on the Offset Pressroom Floor. Practical specifications, workflow tips, and ISO compliance standards from Chengming master pressmen.
+  og_image: https://picsum.photos/seed/cm-art-4/1200/800.webp
+  no_index: false
 ---
 
 ## Executive Overview

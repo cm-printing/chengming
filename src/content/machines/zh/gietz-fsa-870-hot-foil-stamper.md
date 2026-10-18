@@ -29,6 +29,8 @@ specs:
 seo:
   title: 瑞士吉特 GIETZ FSA 870 高精度平压平烫金模切机 设备性能参数与生产能力 - 诚铭印刷
   description: 高端奢华包装与画册封面的烫金王者，支持微米级全息定位烫、多色箔同步烫印及深压纹。
+  og_image: https://picsum.photos/seed/mac-cover-gietz-fsa-870-hot-foil-stamper/1200/800.webp
+  no_index: false
 ---
 
 ## 设备性能与工艺亮点

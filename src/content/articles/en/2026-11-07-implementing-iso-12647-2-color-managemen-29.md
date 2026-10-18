@@ -1,6 +1,6 @@
 ---
 title: Implementing ISO 12647-2 Color Management on the Offset Pressroom Floor (Part 2)
-category: eco-friendly
+category: company-news
 tags:
   - Print Engineering
   - Color Management
@@ -18,6 +18,8 @@ description: Comprehensive analysis covering Implementing ISO 12647-2 Color Mana
 seo:
   title: Implementing ISO 12647-2 Color Management on the Offset Pressroom Floor (Part 2) | Chengming Printing Tech Guide
   description: Expert insights into Implementing ISO 12647-2 Color Management on the Offset Pressroom Floor (Part 2). Practical specifications, workflow tips, and ISO compliance standards from Chengming master pressmen.
+  og_image: https://picsum.photos/seed/cm-art-29/1200/800.webp
+  no_index: false
 ---
 
 ## Executive Overview

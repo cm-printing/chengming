@@ -29,6 +29,8 @@ specs:
 seo:
   title: 德国高宝利必达 Rapida 106 X 超高速六色加UV上光机 设备性能参数与生产能力 - 诚铭印刷
   description: 最高速度达 20,000 印张/小时的世界级生产力胶印机，配备 QualiTronic 联机闭环色彩检测仪。
+  og_image: https://picsum.photos/seed/mac-cover-kba-rapida-106-x/1200/800.webp
+  no_index: false
 ---
 
 ## 设备性能与工艺亮点

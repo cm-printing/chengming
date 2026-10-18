@@ -1,6 +1,6 @@
 ---
 title: Drip-Off Hybrid Granular UV Curing Energy Benchmarks on Metalized Boards (Part 2)
-category: eco-friendly
+category: industry-trends
 tags:
   - Print Engineering
   - Color Management
@@ -18,6 +18,8 @@ description: Comprehensive analysis covering Drip-Off Hybrid Granular UV Curing 
 seo:
   title: Drip-Off Hybrid Granular UV Curing Energy Benchmarks on Metalized Boards (Part 2) | Chengming Printing Tech Guide
   description: Expert insights into Drip-Off Hybrid Granular UV Curing Energy Benchmarks on Metalized Boards (Part 2). Practical specifications, workflow tips, and ISO compliance standards from Chengming master pressmen.
+  og_image: https://picsum.photos/seed/cm-art-49/1200/800.webp
+  no_index: false
 ---
 
 ## Executive Overview

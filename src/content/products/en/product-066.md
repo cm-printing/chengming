@@ -1,7 +1,7 @@
 ---
 title: Precision Industrial Equipment & Machinery Catalog [NO.066]
 description: Manufactured on German Heidelberg presses with 280gsm Eco Recycled Virgin Pulp Stock and 120gsm Uncoated Woodfree. Hand-crafted via Twin-Loop Metallic Wire-O Spiral with vivid color fidelity and crisp typography.
-category: pur-binding
+category: perfect-binding
 project: beijing-universal-resort-brochures
 sku: CM-PRD-066
 brand: Chengming Printing
@@ -35,6 +35,8 @@ specs:
 seo:
   title: Precision Industrial Equipment & Machinery Catalog [NO.066] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Precision Industrial Equipment & Machinery Catalog [NO.066]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-66/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

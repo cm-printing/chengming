@@ -1,6 +1,6 @@
 ---
 title: 精装书圆脊与方脊造型在机械加工难度与审美意象上的对比探讨 (第2篇)
-category: company-news
+category: eco-friendly
 tags:
   - 印刷技术
   - 色彩管理
@@ -18,6 +18,8 @@ description: 深入探讨精装书圆脊与方脊造型在机械加工难度与�
 seo:
   title: 精装书圆脊与方脊造型在机械加工难度与审美意象上的对比探讨 (第2篇) - 诚铭印刷专业指南
   description: 深度解析精装书圆脊与方脊造型在机械加工难度与审美意象上的对比探讨 (第2篇)，包含实战参数、行业标准及工艺避坑要点。由诚铭印刷资深色彩与装订工程师编写。
+  og_image: https://picsum.photos/seed/cm-art-40/1200/800.webp
+  no_index: false
 ---
 
 ## 核心议题导读

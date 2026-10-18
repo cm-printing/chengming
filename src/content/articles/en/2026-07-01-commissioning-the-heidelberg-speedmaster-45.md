@@ -1,6 +1,6 @@
 ---
 title: Commissioning the Heidelberg Speedmaster XL 106 8-Color Flagship at Chengming (Part 2)
-category: company-news
+category: design-prep
 tags:
   - Print Engineering
   - Color Management
@@ -19,6 +19,8 @@ description: Comprehensive analysis covering Commissioning the Heidelberg Speedm
 seo:
   title: Commissioning the Heidelberg Speedmaster XL 106 8-Color Flagship at Chengming (Part 2) | Chengming Printing Tech Guide
   description: Expert insights into Commissioning the Heidelberg Speedmaster XL 106 8-Color Flagship at Chengming (Part 2). Practical specifications, workflow tips, and ISO compliance standards from Chengming master pressmen.
+  og_image: https://picsum.photos/seed/cm-art-45/1200/800.webp
+  no_index: false
 ---
 
 ## Executive Overview

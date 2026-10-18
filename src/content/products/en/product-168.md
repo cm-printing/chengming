@@ -35,6 +35,8 @@ specs:
 seo:
   title: Bespoke Rigid Gift Packaging & Clamshell Box Set [NO.168] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Bespoke Rigid Gift Packaging & Clamshell Box Set [NO.168]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-168/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

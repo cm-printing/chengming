@@ -29,6 +29,8 @@ specs:
 seo:
   title: 德国海德堡速霸 CD 102 四色平张胶印机 (对外转让/销售) 设备性能参数与生产能力 - 诚铭印刷
   description: 经典耐用对开四色胶印机，车况极佳，支持厚薄纸通用印刷，现诚意对外销售。
+  og_image: https://picsum.photos/seed/mac-cover-heidelberg-speedmaster-cd-102-4/1200/800.webp
+  no_index: false
 ---
 
 ## 设备性能与工艺亮点

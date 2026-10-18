@@ -1,6 +1,6 @@
 ---
 title: How Paper Grain Direction Dictates Hardcover Binding Tensile Strength
-category: tech-insights
+category: industry-trends
 tags:
   - Print Engineering
   - Color Management
@@ -18,6 +18,8 @@ description: Comprehensive analysis covering How Paper Grain Direction Dictates 
 seo:
   title: How Paper Grain Direction Dictates Hardcover Binding Tensile Strength | Chengming Printing Tech Guide
   description: Expert insights into How Paper Grain Direction Dictates Hardcover Binding Tensile Strength. Practical specifications, workflow tips, and ISO compliance standards from Chengming master pressmen.
+  og_image: https://picsum.photos/seed/cm-art-7/1200/800.webp
+  no_index: false
 ---
 
 ## Executive Overview

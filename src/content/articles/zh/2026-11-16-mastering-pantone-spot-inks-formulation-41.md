@@ -1,6 +1,6 @@
 ---
 title: 潘通 (Pantone) 专色油墨调配中的配方称量与联机分光测色容差 (第2篇)
-category: industry-trends
+category: company-news
 tags:
   - 印刷技术
   - 色彩管理
@@ -18,6 +18,8 @@ description: 深入探讨潘通 (Pantone) 专色油墨调配中的配方称量�
 seo:
   title: 潘通 (Pantone) 专色油墨调配中的配方称量与联机分光测色容差 (第2篇) - 诚铭印刷专业指南
   description: 深度解析潘通 (Pantone) 专色油墨调配中的配方称量与联机分光测色容差 (第2篇)，包含实战参数、行业标准及工艺避坑要点。由诚铭印刷资深色彩与装订工程师编写。
+  og_image: https://picsum.photos/seed/cm-art-41/1200/800.webp
+  no_index: false
 ---
 
 ## 核心议题导读

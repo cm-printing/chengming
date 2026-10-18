@@ -1,6 +1,6 @@
 ---
 title: "Break-Even Analysis: Comparing Digital Presses with High-Speed Offset (Part 2)"
-category: industry-trends
+category: exhibitions
 tags:
   - Print Engineering
   - Color Management
@@ -19,6 +19,8 @@ description: "Comprehensive analysis covering Break-Even Analysis: Comparing Dig
 seo:
   title: "Break-Even Analysis: Comparing Digital Presses with High-Speed Offset (Part 2) | Chengming Printing Tech Guide"
   description: "Expert insights into Break-Even Analysis: Comparing Digital Presses with High-Speed Offset (Part 2). Practical specifications, workflow tips, and ISO compliance standards from Chengming master pressmen."
+  og_image: https://picsum.photos/seed/cm-art-36/1200/800.webp
+  no_index: false
 ---
 
 ## Executive Overview

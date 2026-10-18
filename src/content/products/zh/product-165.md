@@ -35,6 +35,8 @@ specs:
 seo:
   title: 滨海豪宅建筑与室内设计推介书 [NO.165] 定制印刷报价与工艺选型 - 诚铭印刷
   description: 提供 滨海豪宅建筑与室内设计推介书 [NO.165] 的专业印刷定制服务，支持免费色彩打样与全国极速送货。选用优质环保纸张，通过国际色彩标准认证。
+  og_image: https://picsum.photos/seed/cm-prd-165/1200/800.webp
+  no_index: false
 ---
 
 ## 产品工艺亮点与选型建议

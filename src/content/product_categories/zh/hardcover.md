@@ -8,6 +8,8 @@ description: 高端锁线精装、方脊圆脊灰板装订，适用于企业形�
 seo:
   title: 精装画册与书籍 (Hardcover) 定制印刷厂家与工艺选型 - 诚铭印刷
   description: 高端锁线精装、方脊圆脊灰板装订，适用于企业形象年鉴、艺术藏品图集及奢华品牌楼书。
+  og_image: https://picsum.photos/seed/cat-prd-hardcover/1200/800.webp
+  no_index: false
 ---
 
 ## 精装画册装订工艺

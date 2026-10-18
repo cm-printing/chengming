@@ -18,6 +18,8 @@ description: 深入探讨绿色低碳印刷倡议：大豆植物油墨与无水�
 seo:
   title: 绿色低碳印刷倡议：大豆植物油墨与无水胶印技术全景扫描 - 诚铭印刷专业指南
   description: 深度解析绿色低碳印刷倡议：大豆植物油墨与无水胶印技术全景扫描，包含实战参数、行业标准及工艺避坑要点。由诚铭印刷资深色彩与装订工程师编写。
+  og_image: https://picsum.photos/seed/cm-art-5/1200/800.webp
+  no_index: false
 ---
 
 ## 核心议题导读

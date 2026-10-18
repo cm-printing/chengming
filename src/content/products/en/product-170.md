@@ -37,6 +37,8 @@ specs:
 seo:
   title: Panoramic 180-Degree Saddle-Stitched Exhibition Brochure [NO.170] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Panoramic 180-Degree Saddle-Stitched Exhibition Brochure [NO.170]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-170/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

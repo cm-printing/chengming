@@ -1,7 +1,7 @@
 ---
 title: 高频电子消费品说明指南与说明书 [NO.136]
 description: 采用德国海德堡工业级对开印刷设备印制，精选150g 荷兰灰板裱纯棉触感特种纸及150g 伯爵特种纸，通过骑马钉 (德国防锈不锈钢扁丝)精制而成。全书色彩丰盈通透，文字锐利清晰。
-category: pur-binding
+category: corporate-collateral
 sku: CM-PRD-136
 brand: 诚铭印刷
 inquiry_status: 支持免费打样 & 按需定制
@@ -34,6 +34,8 @@ specs:
 seo:
   title: 高频电子消费品说明指南与说明书 [NO.136] 定制印刷报价与工艺选型 - 诚铭印刷
   description: 提供 高频电子消费品说明指南与说明书 [NO.136] 的专业印刷定制服务，支持免费色彩打样与全国极速送货。选用优质环保纸张，通过国际色彩标准认证。
+  og_image: https://picsum.photos/seed/cm-prd-136/1200/800.webp
+  no_index: false
 ---
 
 ## 产品工艺亮点与选型建议

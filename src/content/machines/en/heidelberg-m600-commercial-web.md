@@ -29,6 +29,8 @@ specs:
 seo:
   title: Heidelberg M600 Commercial Heatset Web Press Specifications & Production Capacity | Chengming
   description: 50,000 iph commercial heatset web press featuring automated web tension control for million-copy publications.
+  og_image: https://picsum.photos/seed/mac-cover-heidelberg-m600-commercial-web/1200/800.webp
+  no_index: false
 ---
 
 ## Mechanical Performance & Technology

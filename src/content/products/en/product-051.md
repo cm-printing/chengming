@@ -1,7 +1,7 @@
 ---
 title: Executive Wire-O Planner & Desktop Art Calendar [NO.051]
 description: Manufactured on German Heidelberg presses with 240gsm German Tactile Textured Stock and 140gsm Volume Tactile Paper. Hand-crafted via PUR High-Durability Polyurethane Bound with vivid color fidelity and crisp typography.
-category: perfect-binding
+category: smyth-sewn
 project: gugong-cultural-heritage-series
 sku: CM-PRD-051
 brand: Chengming Printing
@@ -35,6 +35,8 @@ specs:
 seo:
   title: Executive Wire-O Planner & Desktop Art Calendar [NO.051] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Executive Wire-O Planner & Desktop Art Calendar [NO.051]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-51/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

@@ -1,7 +1,7 @@
 ---
 title: Executive Wire-O Planner & Desktop Art Calendar [NO.091]
 description: Manufactured on German Heidelberg presses with 250gsm Sun Premium Coated Artboard and 157gsm Gloss Art Paper. Hand-crafted via Case Bound Smyth Sewn (Square Spine) with vivid color fidelity and crisp typography.
-category: corporate-collateral
+category: smyth-sewn
 sku: CM-PRD-091
 brand: Chengming Printing
 inquiry_status: 可快速交付现品
@@ -34,6 +34,8 @@ specs:
 seo:
   title: Executive Wire-O Planner & Desktop Art Calendar [NO.091] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Executive Wire-O Planner & Desktop Art Calendar [NO.091]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-91/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

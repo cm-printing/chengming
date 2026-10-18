@@ -29,6 +29,8 @@ specs:
 seo:
   title: Gietz FSA 870 High-Precision Hot Foil Stamper Specifications & Production Capacity | Chengming
   description: Swiss flagship flatbed hot foil stamping and embossing platen press for luxury brand packaging and covers.
+  og_image: https://picsum.photos/seed/mac-cover-gietz-fsa-870-hot-foil-stamper/1200/800.webp
+  no_index: false
 ---
 
 ## Mechanical Performance & Technology

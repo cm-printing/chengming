@@ -1,6 +1,6 @@
 ---
 title: Ocean Freight Container Anti-Humidity Packaging Standards for Print Exports (Part 2)
-category: design-prep
+category: exhibitions
 tags:
   - Print Engineering
   - Color Management
@@ -19,6 +19,8 @@ description: Comprehensive analysis covering Ocean Freight Container Anti-Humidi
 seo:
   title: Ocean Freight Container Anti-Humidity Packaging Standards for Print Exports (Part 2) | Chengming Printing Tech Guide
   description: Expert insights into Ocean Freight Container Anti-Humidity Packaging Standards for Print Exports (Part 2). Practical specifications, workflow tips, and ISO compliance standards from Chengming master pressmen.
+  og_image: https://picsum.photos/seed/cm-art-48/1200/800.webp
+  no_index: false
 ---
 
 ## Executive Overview

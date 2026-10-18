@@ -1,7 +1,7 @@
 ---
 title: Boutique Hospitality & Global Luxury Resort Directory [NO.074]
 description: Manufactured on German Heidelberg presses with 300gsm Japanese Silk Matte Board and 128gsm Eye-Care Silk Matte. Hand-crafted via Industrial Perfect Bound (Hot-Melt Adhesive) with vivid color fidelity and crisp typography.
-category: saddle-stitch
+category: perfect-binding
 sku: CM-PRD-074
 brand: Chengming Printing
 inquiry_status: 特种工艺专项服务
@@ -34,6 +34,8 @@ specs:
 seo:
   title: Boutique Hospitality & Global Luxury Resort Directory [NO.074] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Boutique Hospitality & Global Luxury Resort Directory [NO.074]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-74/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

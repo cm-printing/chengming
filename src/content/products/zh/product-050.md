@@ -1,7 +1,7 @@
 ---
 title: 全景跨页平摊骑马钉会展宣传折页 [NO.050]
 description: 采用德国海德堡工业级对开印刷设备印制，精选300g 进口日本金东哑粉纸及128g 哑粉纸 (柔和护眼)，通过无线胶装 (进口环保热熔胶)精制而成。全书色彩丰盈通透，文字锐利清晰。
-category: hardcover
+category: perfect-binding
 sku: CM-PRD-050
 brand: 诚铭印刷
 inquiry_status: 特种工艺专项服务
@@ -37,6 +37,8 @@ specs:
 seo:
   title: 全景跨页平摊骑马钉会展宣传折页 [NO.050] 定制印刷报价与工艺选型 - 诚铭印刷
   description: 提供 全景跨页平摊骑马钉会展宣传折页 [NO.050] 的专业印刷定制服务，支持免费色彩打样与全国极速送货。选用优质环保纸张，通过国际色彩标准认证。
+  og_image: https://picsum.photos/seed/cm-prd-50/1200/800.webp
+  no_index: false
 ---
 
 ## 产品工艺亮点与选型建议

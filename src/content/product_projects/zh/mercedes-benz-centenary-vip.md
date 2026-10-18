@@ -11,6 +11,8 @@ description: 深黑触感膜结合局部 3D 浮雕亮光，呈现顶级奢华座
 seo:
   title: 梅赛德斯-奔驰迈巴赫贵宾典藏图册 案例全景解析 - 诚铭印刷
   description: 深黑触感膜结合局部 3D 浮雕亮光，呈现顶级奢华座驾的非凡质感。
+  og_image: https://picsum.photos/seed/project-mercedes-benz-centenary-vip/1200/800.webp
+  no_index: false
 ---
 
 采用德国海德堡 XL106 八色胶印机印制，黑色墨层浓郁深邃。配合精密天地盖礼盒，为车主带来尊贵的开箱仪式感。

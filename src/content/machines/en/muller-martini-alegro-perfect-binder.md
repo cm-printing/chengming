@@ -29,6 +29,8 @@ specs:
 seo:
   title: Muller Martini Alegro Industrial Perfect Binding Line Specifications & Production Capacity | Chengming
   description: Equipped with 16 gathering stations, dynamic optical barcode readers, and dual EVA/PUR adhesive tanks.
+  og_image: https://picsum.photos/seed/mac-cover-muller-martini-alegro-perfect-binder/1200/800.webp
+  no_index: false
 ---
 
 ## Mechanical Performance & Technology

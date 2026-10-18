@@ -18,6 +18,8 @@ description: 深入探讨从 RGB 到 CMYK：跨色域图像分色转谱保真最
 seo:
   title: 从 RGB 到 CMYK：跨色域图像分色转谱保真最佳操作流程 (第2篇) - 诚铭印刷专业指南
   description: 深度解析从 RGB 到 CMYK：跨色域图像分色转谱保真最佳操作流程 (第2篇)，包含实战参数、行业标准及工艺避坑要点。由诚铭印刷资深色彩与装订工程师编写。
+  og_image: https://picsum.photos/seed/cm-art-31/1200/800.webp
+  no_index: false
 ---
 
 ## 核心议题导读

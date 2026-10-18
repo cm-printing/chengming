@@ -1,7 +1,7 @@
 ---
 title: 特种纸深压纹与烫金防伪典藏册 [NO.095]
 description: 采用德国海德堡工业级对开印刷设备印制，精选350g 金银卡纸 (局部逆向UV)及157g 哑粉纸，通过天地盖硬质手工精装盒成型精制而成。全书色彩丰盈通透，文字锐利清晰。
-category: saddle-stitch
+category: wire-o
 sku: CM-PRD-095
 brand: 诚铭印刷
 inquiry_status: 可快速交付现品
@@ -34,6 +34,8 @@ specs:
 seo:
   title: 特种纸深压纹与烫金防伪典藏册 [NO.095] 定制印刷报价与工艺选型 - 诚铭印刷
   description: 提供 特种纸深压纹与烫金防伪典藏册 [NO.095] 的专业印刷定制服务，支持免费色彩打样与全国极速送货。选用优质环保纸张，通过国际色彩标准认证。
+  og_image: https://picsum.photos/seed/cm-prd-95/1200/800.webp
+  no_index: false
 ---
 
 ## 产品工艺亮点与选型建议

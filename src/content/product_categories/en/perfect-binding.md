@@ -8,6 +8,8 @@ description: Cost-effective, square-spine industrial perfect binding engineered 
 seo:
   title: Perfect Bound Catalogs & Magazines Custom Manufacturing | Chengming
   description: Cost-effective, square-spine industrial perfect binding engineered for high-volume catalogs, product directories, and periodicals.
+  og_image: https://picsum.photos/seed/cat-prd-perfect-binding/1200/800.webp
+  no_index: false
 ---
 
 ## Industrial Perfect Binding

@@ -8,6 +8,8 @@ description: Business presentation folders, accordion brochures, stationery, and
 seo:
   title: Corporate Collateral & Presentation Folders Custom Manufacturing | Chengming
   description: Business presentation folders, accordion brochures, stationery, and certificates aligned with rigorous enterprise brand guidelines.
+  og_image: https://picsum.photos/seed/cat-prd-corporate-collateral/1200/800.webp
+  no_index: false
 ---
 
 ## Standardized Brand Color Fidelity

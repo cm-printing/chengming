@@ -29,6 +29,8 @@ specs:
 seo:
   title: MBO K8 RS Automated High-Speed Combination Folder Specifications & Production Capacity | Chengming
   description: Reaching web speeds of 275 m/min with automated servo slitter shafts, preventing paper wrinkling and spine cracking.
+  og_image: https://picsum.photos/seed/mac-cover-mbo-k8-rs-combination-folder/1200/800.webp
+  no_index: false
 ---
 
 ## Mechanical Performance & Technology

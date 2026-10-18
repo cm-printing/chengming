@@ -1,6 +1,6 @@
 ---
 title: "Inline UV Coating vs. Traditional Film Lamination: Eco Policies & ROI (Part 2)"
-category: tech-insights
+category: design-prep
 tags:
   - Print Engineering
   - Color Management
@@ -19,6 +19,8 @@ description: "Comprehensive analysis covering Inline UV Coating vs. Traditional 
 seo:
   title: "Inline UV Coating vs. Traditional Film Lamination: Eco Policies & ROI (Part 2) | Chengming Printing Tech Guide"
   description: "Expert insights into Inline UV Coating vs. Traditional Film Lamination: Eco Policies & ROI (Part 2). Practical specifications, workflow tips, and ISO compliance standards from Chengming master pressmen."
+  og_image: https://picsum.photos/seed/cm-art-27/1200/800.webp
+  no_index: false
 ---
 
 ## Executive Overview

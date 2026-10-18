@@ -1,6 +1,6 @@
 ---
 title: 2026德国杜塞尔多夫德鲁巴 (Drupa) 国际印刷展前沿技术亮点速递
-category: design-prep
+category: tech-insights
 tags:
   - 印刷技术
   - 色彩管理
@@ -18,6 +18,8 @@ description: 深入探讨2026德国杜塞尔多夫德鲁巴 (Drupa) 国际印刷
 seo:
   title: 2026德国杜塞尔多夫德鲁巴 (Drupa) 国际印刷展前沿技术亮点速递 - 诚铭印刷专业指南
   description: 深度解析2026德国杜塞尔多夫德鲁巴 (Drupa) 国际印刷展前沿技术亮点速递，包含实战参数、行业标准及工艺避坑要点。由诚铭印刷资深色彩与装订工程师编写。
+  og_image: https://picsum.photos/seed/cm-art-8/1200/800.webp
+  no_index: false
 ---
 
 ## 核心议题导读

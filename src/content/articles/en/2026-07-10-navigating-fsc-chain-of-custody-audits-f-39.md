@@ -1,6 +1,6 @@
 ---
 title: Navigating FSC Chain of Custody Audits for Global Packaging Exporters (Part 2)
-category: eco-friendly
+category: design-prep
 tags:
   - Print Engineering
   - Color Management
@@ -19,6 +19,8 @@ description: Comprehensive analysis covering Navigating FSC Chain of Custody Aud
 seo:
   title: Navigating FSC Chain of Custody Audits for Global Packaging Exporters (Part 2) | Chengming Printing Tech Guide
   description: Expert insights into Navigating FSC Chain of Custody Audits for Global Packaging Exporters (Part 2). Practical specifications, workflow tips, and ISO compliance standards from Chengming master pressmen.
+  og_image: https://picsum.photos/seed/cm-art-39/1200/800.webp
+  no_index: false
 ---
 
 ## Executive Overview

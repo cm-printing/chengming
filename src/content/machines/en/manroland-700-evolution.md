@@ -29,6 +29,8 @@ specs:
 seo:
   title: Manroland ROLAND 700 Evolution 5-Color Press Specifications & Production Capacity | Chengming
   description: World-class inking stability delivering flat solid reproduction and exceptional mechanical longevity.
+  og_image: https://picsum.photos/seed/mac-cover-manroland-700-evolution/1200/800.webp
+  no_index: false
 ---
 
 ## Mechanical Performance & Technology

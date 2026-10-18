@@ -1,7 +1,7 @@
 ---
 title: Autumn/Winter Fashion Runway Editorial Lookbook [NO.157]
 description: Manufactured on German Heidelberg presses with 250gsm Sun Premium Coated Artboard and 157gsm Gloss Art Paper. Hand-crafted via Case Bound Smyth Sewn (Square Spine) with vivid color fidelity and crisp typography.
-category: pur-binding
+category: saddle-stitch
 sku: CM-PRD-157
 brand: Chengming Printing
 inquiry_status: 大宗批量定制
@@ -34,6 +34,8 @@ specs:
 seo:
   title: Autumn/Winter Fashion Runway Editorial Lookbook [NO.157] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Autumn/Winter Fashion Runway Editorial Lookbook [NO.157]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-157/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

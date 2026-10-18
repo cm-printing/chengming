@@ -1,7 +1,7 @@
 ---
 title: Enterprise Sustainable Development & Financial Report [NO.143]
 description: Manufactured on German Heidelberg presses with 350gsm Metallic Card with Drip-Off UV and 157gsm Matte Coated. Hand-crafted via Handmade Rigid Telescopic Box Casing with vivid color fidelity and crisp typography.
-category: pur-binding
+category: wire-o
 sku: CM-PRD-143
 brand: Chengming Printing
 inquiry_status: 可快速交付现品
@@ -34,6 +34,8 @@ specs:
 seo:
   title: Enterprise Sustainable Development & Financial Report [NO.143] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Enterprise Sustainable Development & Financial Report [NO.143]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.
+  og_image: https://picsum.photos/seed/cm-prd-143/1200/800.webp
+  no_index: false
 ---
 
 ## Craftsmanship Highlights & Material Specs

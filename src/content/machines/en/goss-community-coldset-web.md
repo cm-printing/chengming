@@ -29,6 +29,8 @@ specs:
 seo:
   title: Goss Community Coldset Web Press (Available For Sale) Specifications & Production Capacity | Chengming
   description: Time-tested coldset web printing system, ideal for regional newspapers, directories, and trade gazettes.
+  og_image: https://picsum.photos/seed/mac-cover-goss-community-coldset-web/1200/800.webp
+  no_index: false
 ---
 
 ## Mechanical Performance & Technology

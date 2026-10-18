@@ -8,6 +8,8 @@ description: 采用进口 PUR 反应型热熔胶装订，耐高低温翻折，�
 seo:
   title: PUR 高耐候胶装画册 (PUR Binding) 定制印刷厂家与工艺选型 - 诚铭印刷
   description: 采用进口 PUR 反应型热熔胶装订，耐高低温翻折，极适合加厚铜版纸与特种纸跨页图册。
+  og_image: https://picsum.photos/seed/cat-prd-pur-binding/1200/800.webp
+  no_index: false
 ---
 
 ## PUR 强力胶装优势

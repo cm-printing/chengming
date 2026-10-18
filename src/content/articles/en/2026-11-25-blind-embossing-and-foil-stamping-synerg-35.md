@@ -18,6 +18,8 @@ description: Comprehensive analysis covering Blind Embossing and Foil Stamping S
 seo:
   title: Blind Embossing and Foil Stamping Synergy in Luxury Haute Couture Books (Part 2) | Chengming Printing Tech Guide
   description: Expert insights into Blind Embossing and Foil Stamping Synergy in Luxury Haute Couture Books (Part 2). Practical specifications, workflow tips, and ISO compliance standards from Chengming master pressmen.
+  og_image: https://picsum.photos/seed/cm-art-35/1200/800.webp
+  no_index: false
 ---
 
 ## Executive Overview

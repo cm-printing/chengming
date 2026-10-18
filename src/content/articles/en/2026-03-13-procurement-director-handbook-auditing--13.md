@@ -1,6 +1,6 @@
 ---
 title: "Procurement Director Handbook: Auditing Press Proofs and Tolerances"
-category: design-prep
+category: industry-trends
 tags:
   - Print Engineering
   - Color Management
@@ -18,6 +18,8 @@ description: "Comprehensive analysis covering Procurement Director Handbook: Aud
 seo:
   title: "Procurement Director Handbook: Auditing Press Proofs and Tolerances | Chengming Printing Tech Guide"
   description: "Expert insights into Procurement Director Handbook: Auditing Press Proofs and Tolerances. Practical specifications, workflow tips, and ISO compliance standards from Chengming master pressmen."
+  og_image: https://picsum.photos/seed/cm-art-13/1200/800.webp
+  no_index: false
 ---
 
 ## Executive Overview

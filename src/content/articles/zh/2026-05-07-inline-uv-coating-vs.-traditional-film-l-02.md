@@ -18,6 +18,8 @@ description: 深入探讨UV上光与传统覆膜深度对比：环保政策与�
 seo:
   title: UV上光与传统覆膜深度对比：环保政策与成本效益全面解析 - 诚铭印刷专业指南
   description: 深度解析UV上光与传统覆膜深度对比：环保政策与成本效益全面解析，包含实战参数、行业标准及工艺避坑要点。由诚铭印刷资深色彩与装订工程师编写。
+  og_image: https://picsum.photos/seed/cm-art-2/1200/800.webp
+  no_index: false
 ---
 
 ## 核心议题导读
