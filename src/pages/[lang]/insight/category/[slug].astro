@@ -1,30 +1,129 @@
 ---
 import Layout from "@/layouts/main.astro"
+import { ArticleCard } from "@/components/insight/ArticleCard"
+import {
+  getArticleCategoryBySlug,
+  getArticles,
+  parseEntryId,
+  type Lang,
+} from "@/lib/content"
+import { getCollection, render } from "astro:content"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+import { Badge } from "@/components/ui/badge"
+import { Newspaper } from "lucide-react"
 
 export async function getStaticPaths() {
-  const files = import.meta.glob("/src/content/article_categories/*/*.md")
-  return Object.keys(files).map((filePath) => {
-    const parts = filePath.split("/")
-    const lang = parts[parts.length - 2]
-    const slug = parts[parts.length - 1].replace(".md", "")
+  const categories = await getCollection("article_categories")
+  return categories.map((cat) => {
+    const { lang, slug } = parseEntryId(cat.id)
     return { params: { lang, slug } }
   })
 }
 
-const { lang, slug } = Astro.params
+const { lang, slug } = Astro.params as { lang: Lang; slug: string }
+
+const category = await getArticleCategoryBySlug(lang, slug)
+if (!category) {
+  return Astro.redirect(`/${lang}/insight`)
+}
+
+const articles = await getArticles(lang, { category: slug })
+const { Content } = await render(category)
+
+const pageTitle = `${category.data.title} - ${lang === "zh" ? "技术专栏" : "Insights"} | 诚铭印刷`
+const pageDesc = category.data.description || category.data.seo?.description || ""
 ---
 
-<Layout>
-  <div class="py-12">
-    <div class="text-sm text-muted-foreground mb-4">
-      <a href={`/${lang}/insight`}>{lang === "zh" ? "技术动态" : "Insights"}</a>
-      <span class="mx-2">/</span>
-      <span>{lang === "zh" ? "专栏分类" : "Category"}</span>
-      <span class="mx-2">/</span>
-      <span class="text-foreground font-medium">{slug}</span>
+<Layout
+  lang={lang}
+  title={pageTitle}
+  description={pageDesc}
+  seo={{
+    title: category.data.seo?.title || pageTitle,
+    description: pageDesc,
+    og_image: category.data.cover?.image || articles[0]?.data.cover.image,
+  }}
+>
+  <div class="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
+    <!-- 1. 面包屑导航 -->
+    <nav aria-label="Breadcrumb" class="mb-6">
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink href={`/${lang}`}>
+              {lang === "zh" ? "首页" : "Home"}
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbLink href={`/${lang}/insight`}>
+              {lang === "zh" ? "技术动态" : "Insights"}
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>{category.data.title}</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+    </nav>
+
+    <!-- 2. 分类专属横幅 -->
+    <div class="relative overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-muted/60 via-background to-muted/20 p-8 sm:p-10 mb-10 shadow-xs">
+      <div class="max-w-3xl space-y-3">
+        <Badge variant="outline" className="bg-background text-primary border-primary/30">
+          <Newspaper className="mr-1.5 size-3.5" />
+          {lang === "zh" ? "专栏专题" : "Insight Topic"}
+        </Badge>
+        <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+          {category.data.title}
+        </h1>
+        {category.data.description && (
+          <p class="text-sm sm:text-base text-muted-foreground leading-relaxed">
+            {category.data.description}
+          </p>
+        )}
+        {category.body && (
+          <div class="prose prose-sm dark:prose-invert max-w-none pt-2 text-muted-foreground border-t border-border/40">
+            <Content />
+          </div>
+        )}
+      </div>
     </div>
-    <h1 class="text-3xl font-bold tracking-tight">
-      {lang === "zh" ? `专栏分类: ${slug}` : `Article Category: ${slug}`}
-    </h1>
+
+    <!-- 3. 该专栏分类下的所有文章网格 -->
+    <div class="space-y-4">
+      <div class="flex items-center justify-between pb-2 border-b border-border/60">
+        <h2 class="text-lg font-bold text-foreground">
+          {lang === "zh" ? "专栏深度解读与技术文章" : "Topic Articles & Analysis"}
+        </h2>
+        <span class="text-xs text-muted-foreground">
+          {lang === "zh" ? `共 ${articles.length} 篇专栏内容` : `${articles.length} articles`}
+        </span>
+      </div>
+
+      {articles.length === 0 ? (
+        <div class="py-16 text-center text-muted-foreground">
+          <p>{lang === "zh" ? "该专栏暂无发布文章，欢迎订阅后续动态。" : "No articles found in this category."}</p>
+        </div>
+      ) : (
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-4">
+          {articles.map((article) => (
+            <ArticleCard
+              lang={lang}
+              article={article}
+              categoryName={category.data.title}
+            />
+          ))}
+        </div>
+      )}
+    </div>
   </div>
 </Layout>
