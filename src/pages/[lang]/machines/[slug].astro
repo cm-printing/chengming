@@ -1,0 +1,360 @@
+---
+import Layout from "@/layouts/main.astro"
+import { ProductGallery } from "@/components/products/ProductGallery"
+import { MachineCard } from "@/components/machines/MachineCard"
+import { InquiryDialog } from "@/components/common/InquiryDialog"
+import {
+  getMachineBySlug,
+  getMachineCategoryBySlug,
+  getMachines,
+  parseEntryId,
+  type Lang,
+} from "@/lib/content"
+import { getCollection, render } from "astro:content"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+import { Badge } from "@/components/ui/badge"
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table"
+import {
+  Gauge,
+  Maximize2,
+  Palette,
+  Calendar,
+  Phone,
+  ShieldCheck,
+  Video,
+  Wrench,
+} from "lucide-react"
+
+export async function getStaticPaths() {
+  const machines = await getCollection("machines")
+  return machines.map((item) => {
+    const { lang, slug } = parseEntryId(item.id)
+    return { params: { lang, slug } }
+  })
+}
+
+const { lang, slug } = Astro.params as { lang: Lang; slug: string }
+
+const machine = await getMachineBySlug(lang, slug)
+if (!machine) {
+  return Astro.redirect(`/${lang}/machines`)
+}
+
+const m = machine.data
+const category = await getMachineCategoryBySlug(lang, m.category)
+const allCategoryMachines = await getMachines(lang, { category: m.category })
+const relatedMachines = allCategoryMachines
+  .filter((item) => parseEntryId(item.id).slug !== slug)
+  .slice(0, 3)
+
+const { Content } = await render(machine)
+
+const pageTitle = m.seo?.title || `${m.title} - ${m.brand || ""} | 诚铭印刷`
+const pageDesc = m.seo?.description || m.description || ""
+const ogImage = m.seo?.og_image || m.cover.image
+
+// 规格明细清单
+const machineSpecs = [
+  { label: lang === "zh" ? "制造厂商 / 品牌" : "Manufacturer / Brand", value: m.brand },
+  { label: lang === "zh" ? "机型代码 / 型号" : "Machine Model", value: m.specs?.model },
+  { label: lang === "zh" ? "最大进纸 / 承印幅面" : "Max Sheet / Web Size", value: m.specs?.max_size },
+  { label: lang === "zh" ? "印刷色数 / 联线单元" : "Colors / Inline Units", value: m.specs?.colors },
+  { label: lang === "zh" ? "最高额定生产速度" : "Max Production Speed", value: m.specs?.speed },
+  {
+    label: lang === "zh" ? "设备出厂年份" : "Manufacture Year",
+    value: m.specs?.year ? `${m.specs.year} ${lang === "zh" ? "年" : ""}` : undefined,
+  },
+  {
+    label: lang === "zh" ? "机台服务状态" : "Availability / Status",
+    value: m.for_sale
+      ? (lang === "zh" ? "现机对外转让/销售中" : "Available for Purchase / Transfer")
+      : (lang === "zh" ? "数智化车间核心在役机组" : "Active In-House Production Line"),
+  },
+].filter((item) => Boolean(item.value))
+---
+
+<Layout
+  lang={lang}
+  title={pageTitle}
+  description={pageDesc}
+  seo={{
+    title: pageTitle,
+    description: pageDesc,
+    og_image: ogImage,
+    canonical_url: m.seo?.canonical_url,
+    no_index: m.seo?.no_index,
+  }}
+>
+  <div class="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
+    <!-- 1. 面包屑导航 -->
+    <nav aria-label="Breadcrumb" class="mb-6">
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink href={`/${lang}`}>
+              {lang === "zh" ? "首页" : "Home"}
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbLink href={`/${lang}/machines`}>
+              {lang === "zh" ? "机器设备" : "Machines"}
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          {category && (
+            <>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbLink href={`/${lang}/machines/category/${m.category}`}>
+                  {category.data.title}
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+            </>
+          )}
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>{m.title}</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+    </nav>
+
+    <!-- 2. 核心 Hero 双分栏区 -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mb-16">
+      <!-- 左侧：多图画廊与运转演示 (7 列) -->
+      <div class="lg:col-span-7 space-y-4">
+        <ProductGallery
+          client:load
+          cover={m.cover}
+          gallery={m.gallery}
+        />
+
+        {m.video && (
+          <div class="rounded-xl border border-border/70 bg-muted/40 p-3.5 flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2.5">
+              <div class="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <Video className="size-4" />
+              </div>
+              <div>
+                <span class="font-medium text-foreground block">
+                  {m.video.title || (lang === "zh" ? "机台高速运转实况高清视频" : "Pressroom High-Speed Operation Demo")}
+                </span>
+                <span class="text-[11px] text-muted-foreground">
+                  {lang === "zh" ? "支持 1080P 高清工业工况实录" : "1080P Full HD industrial press demo"}
+                </span>
+              </div>
+            </div>
+            <a
+              href={m.video.src || "#"}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-md bg-background px-3 py-1.5 font-medium text-foreground hover:bg-muted border border-border/80 transition-colors shrink-0"
+            >
+              {lang === "zh" ? "播放视频 ↗" : "Watch Demo ↗"}
+            </a>
+          </div>
+        )}
+      </div>
+
+      <!-- 右侧：商务决策、看样与打样入口 (5 列) -->
+      <div class="lg:col-span-5 flex flex-col justify-center space-y-5">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            {m.brand && (
+              <Badge className="bg-primary/95 text-primary-foreground text-xs font-semibold shadow-xs">
+                {m.brand}
+              </Badge>
+            )}
+            {category && (
+              <Badge variant="outline" className="text-xs bg-muted/50 border-border/70">
+                {category.data.title}
+              </Badge>
+            )}
+            {m.for_sale && (
+              <Badge variant="outline" className="bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30 text-xs">
+                {lang === "zh" ? "对外销售中" : "Available for Purchase"}
+              </Badge>
+            )}
+          </div>
+
+          <h1 class="font-heading text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground leading-snug">
+            {m.title}
+          </h1>
+
+          {m.specs?.model && (
+            <p class="font-mono text-xs text-muted-foreground">
+              {lang === "zh" ? "机型标准代码：" : "Standard Model: "}
+              <strong class="text-foreground">{m.specs.model}</strong>
+            </p>
+          )}
+        </div>
+
+        {m.description && (
+          <p class="text-sm text-muted-foreground leading-relaxed">
+            {m.description}
+          </p>
+        )}
+
+        <!-- 4 大核心参数卡片 -->
+        <div class="grid grid-cols-2 gap-2.5 rounded-lg border border-border/60 bg-card p-3.5 text-xs shadow-xs">
+          {m.specs?.speed && (
+            <div class="flex items-start gap-2">
+              <Gauge className="size-4 text-primary shrink-0 mt-0.5" />
+              <div>
+                <span class="text-[10px] text-muted-foreground uppercase block">{lang === "zh" ? "最高车速" : "Max Speed"}</span>
+                <span class="font-semibold text-foreground">{m.specs.speed}</span>
+              </div>
+            </div>
+          )}
+          {m.specs?.max_size && (
+            <div class="flex items-start gap-2">
+              <Maximize2 className="size-4 text-primary shrink-0 mt-0.5" />
+              <div>
+                <span class="text-[10px] text-muted-foreground uppercase block">{lang === "zh" ? "最大幅面" : "Max Format"}</span>
+                <span class="font-semibold text-foreground">{m.specs.max_size}</span>
+              </div>
+            </div>
+          )}
+          {m.specs?.colors && (
+            <div class="flex items-start gap-2">
+              <Palette className="size-4 text-primary shrink-0 mt-0.5" />
+              <div>
+                <span class="text-[10px] text-muted-foreground uppercase block">{lang === "zh" ? "印刷色组" : "Color Units"}</span>
+                <span class="font-semibold text-foreground">{m.specs.colors}</span>
+              </div>
+            </div>
+          )}
+          {m.specs?.year && (
+            <div class="flex items-start gap-2">
+              <Calendar className="size-4 text-primary shrink-0 mt-0.5" />
+              <div>
+                <span class="text-[10px] text-muted-foreground uppercase block">{lang === "zh" ? "制造年份" : "Year"}</span>
+                <span class="font-semibold text-foreground">{m.specs.year}</span>
+              </div>
+            </div>
+          )}
+        </div>
+
+        <!-- 行动号召按钮组 -->
+        <div class="space-y-3 pt-2">
+          <InquiryDialog
+            client:load
+            lang={lang}
+            productTitle={m.title}
+            sku={m.specs?.model}
+            triggerText={lang === "zh" ? "预约实地看机 / 安排机台打样" : "Book Factory Visit & Proofing"}
+            triggerClassName="w-full h-11 text-sm font-semibold shadow-sm"
+          />
+
+          <div class="flex items-center justify-center gap-2 text-xs text-muted-foreground">
+            <Phone className="size-3.5 text-primary" />
+            <span>{lang === "zh" ? "车间工务直通热线：" : "Pressroom Hotline: "}</span>
+            <a href="tel:+8675788886666" class="font-medium text-foreground hover:text-primary transition-colors">
+              +86 (757) 8888-6666
+            </a>
+          </div>
+        </div>
+
+        <!-- 制造背书 -->
+        <div class="flex flex-wrap items-center gap-3 pt-3 border-t border-border/50 text-[11px] text-muted-foreground">
+          <span class="flex items-center gap-1">
+            <ShieldCheck className="size-3.5 text-primary" />
+            {lang === "zh" ? "原厂定期精密保养与校准" : "Factory-Certified Maintenance"}
+          </span>
+          <span class="flex items-center gap-1">
+            <Wrench className="size-3.5 text-primary" />
+            {lang === "zh" ? "支持 24 小时大单应急排产" : "24/7 Peak Shift Production"}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. 核心参数指标明细表 (Shadcn Table) -->
+    <div class="mb-16 space-y-4">
+      <div class="border-b border-border/60 pb-3">
+        <h2 class="text-xl font-bold text-foreground">
+          {lang === "zh" ? "工业级技术参数与工程配置" : "Industrial Specifications & Engineering Data"}
+        </h2>
+        <p class="text-xs text-muted-foreground pt-0.5">
+          {lang === "zh" ? "机台各项指标均通过国家印刷机械监督检验中心及德国 DIN 标准检测。" : "Compliant with German DIN standards and international print engineering benchmarks."}
+        </p>
+      </div>
+
+      <div class="rounded-xl border border-border/80 bg-card overflow-hidden shadow-xs">
+        <Table>
+          <TableHeader className="bg-muted/40">
+            <TableRow>
+              <TableHead className="w-1/3 text-xs font-semibold">{lang === "zh" ? "参数指标项目" : "Specification Parameter"}</TableHead>
+              <TableHead className="w-2/3 text-xs font-semibold">{lang === "zh" ? "技术性能数据 / 承印能力" : "Technical Capability"}</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {machineSpecs.map((item) => (
+              <TableRow>
+                <TableCell className="font-medium text-xs text-foreground/80">{item.label}</TableCell>
+                <TableCell className="text-xs text-foreground font-mono">{item.value}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+    </div>
+
+    <!-- 4. 正文机台工艺说明与品控 (Markdown via render(entry)) -->
+    {machine.body && (
+      <div class="mb-16 space-y-4">
+        <div class="border-b border-border/60 pb-3">
+          <h2 class="text-xl font-bold text-foreground">
+            {lang === "zh" ? "设备制造亮点与现场实景说明" : "Operational Highlights & Quality Assurance"}
+          </h2>
+        </div>
+        <div class="prose prose-sm dark:prose-invert max-w-none text-muted-foreground leading-relaxed rounded-xl border border-border/70 bg-card/60 p-6 sm:p-8">
+          <Content />
+        </div>
+      </div>
+    )}
+
+    <!-- 5. 同类别推荐机组 -->
+    {relatedMachines.length > 0 && (
+      <div class="space-y-6 pt-4 border-t border-border/60">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-bold text-foreground">
+            {lang === "zh" ? "车间同类别先进机台推荐" : "Related Machines in Pressroom"}
+          </h2>
+          {category && (
+            <a
+              href={`/${lang}/machines/category/${m.category}`}
+              class="text-xs font-medium text-primary hover:underline"
+            >
+              {lang === "zh" ? "查看全部机组 →" : "View All →"}
+            </a>
+          )}
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {relatedMachines.map((rel) => (
+            <MachineCard
+              lang={lang}
+              machine={rel}
+              categoryName={category?.data.title}
+            />
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+</Layout>

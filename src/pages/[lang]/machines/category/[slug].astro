@@ -1,30 +1,129 @@
 ---
 import Layout from "@/layouts/main.astro"
+import { MachineCard } from "@/components/machines/MachineCard"
+import {
+  getMachineCategoryBySlug,
+  getMachines,
+  parseEntryId,
+  type Lang,
+} from "@/lib/content"
+import { getCollection, render } from "astro:content"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+import { Badge } from "@/components/ui/badge"
+import { Cpu } from "lucide-react"
 
 export async function getStaticPaths() {
-  const files = import.meta.glob("/src/content/machine_categories/*/*.md")
-  return Object.keys(files).map((filePath) => {
-    const parts = filePath.split("/")
-    const lang = parts[parts.length - 2]
-    const slug = parts[parts.length - 1].replace(".md", "")
+  const categories = await getCollection("machine_categories")
+  return categories.map((cat) => {
+    const { lang, slug } = parseEntryId(cat.id)
     return { params: { lang, slug } }
   })
 }
 
-const { lang, slug } = Astro.params
+const { lang, slug } = Astro.params as { lang: Lang; slug: string }
+
+const category = await getMachineCategoryBySlug(lang, slug)
+if (!category) {
+  return Astro.redirect(`/${lang}/machines`)
+}
+
+const machines = await getMachines(lang, { category: slug })
+const { Content } = await render(category)
+
+const pageTitle = `${category.data.title} - ${lang === "zh" ? "先进设备中心" : "Machinery Fleet"} | 诚铭印刷`
+const pageDesc = category.data.description || category.data.seo?.description || ""
 ---
 
-<Layout>
-  <div class="py-12">
-    <div class="text-sm text-muted-foreground mb-4">
-      <a href={`/${lang}/machines`}>{lang === "zh" ? "机器设备" : "Machines"}</a>
-      <span class="mx-2">/</span>
-      <span>{lang === "zh" ? "分类" : "Category"}</span>
-      <span class="mx-2">/</span>
-      <span class="text-foreground font-medium">{slug}</span>
+<Layout
+  lang={lang}
+  title={pageTitle}
+  description={pageDesc}
+  seo={{
+    title: category.data.seo?.title || pageTitle,
+    description: pageDesc,
+    og_image: category.data.cover?.image || machines[0]?.data.cover.image,
+  }}
+>
+  <div class="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
+    <!-- 1. 面包屑导航 -->
+    <nav aria-label="Breadcrumb" class="mb-6">
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink href={`/${lang}`}>
+              {lang === "zh" ? "首页" : "Home"}
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbLink href={`/${lang}/machines`}>
+              {lang === "zh" ? "机器设备" : "Machines"}
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>{category.data.title}</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+    </nav>
+
+    <!-- 2. 分类专属横幅 -->
+    <div class="relative overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-muted/60 via-background to-muted/20 p-8 sm:p-10 mb-10 shadow-xs">
+      <div class="max-w-3xl space-y-3">
+        <Badge variant="outline" className="bg-background text-primary border-primary/30">
+          <Cpu className="mr-1.5 size-3.5" />
+          {lang === "zh" ? "工业机组类别" : "Machinery Category"}
+        </Badge>
+        <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+          {category.data.title}
+        </h1>
+        {category.data.description && (
+          <p class="text-sm sm:text-base text-muted-foreground leading-relaxed">
+            {category.data.description}
+          </p>
+        )}
+        {category.body && (
+          <div class="prose prose-sm dark:prose-invert max-w-none pt-2 text-muted-foreground border-t border-border/40">
+            <Content />
+          </div>
+        )}
+      </div>
     </div>
-    <h1 class="text-3xl font-bold tracking-tight">
-      {lang === "zh" ? `设备分类: ${slug}` : `Machine Category: ${slug}`}
-    </h1>
+
+    <!-- 3. 该设备类别下的机台网格 -->
+    <div class="space-y-4">
+      <div class="flex items-center justify-between pb-2 border-b border-border/60">
+        <h2 class="text-lg font-bold text-foreground">
+          {lang === "zh" ? "在役主力机型及技术指标" : "Active Equipment & Specifications"}
+        </h2>
+        <span class="text-xs text-muted-foreground">
+          {lang === "zh" ? `共 ${machines.length} 台设备` : `${machines.length} units`}
+        </span>
+      </div>
+
+      {machines.length === 0 ? (
+        <div class="py-16 text-center text-muted-foreground">
+          <p>{lang === "zh" ? "该分类暂未收录机器设备，欢迎联系咨询车间机组情况。" : "No machines found in this category."}</p>
+        </div>
+      ) : (
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-4">
+          {machines.map((machine) => (
+            <MachineCard
+              lang={lang}
+              machine={machine}
+              categoryName={category.data.title}
+            />
+          ))}
+        </div>
+      )}
+    </div>
   </div>
 </Layout>
