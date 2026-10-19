@@ -1,9 +1,28 @@
 "use client"
 
 import * as React from "react"
-import { Search, X, SlidersHorizontal, BookOpen } from "lucide-react"
+import {
+  Search,
+  X,
+  SlidersHorizontal,
+  BookOpen,
+  FolderGit2,
+  Tag,
+  Check,
+  RotateCcw,
+} from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+  SheetFooter,
+  SheetClose,
+} from "@/components/ui/sheet"
 import {
   Pagination,
   PaginationContent,
@@ -16,6 +35,7 @@ import {
 import { ProductCard } from "./ProductCard"
 import { parseEntryId, type Lang } from "@/lib/meta"
 import type { ProductEntry } from "@/lib/content"
+import { cn } from "@/lib/utils"
 
 export interface CategoryOption {
   slug: string
@@ -23,24 +43,51 @@ export interface CategoryOption {
   count: number
 }
 
+export interface ProjectOption {
+  slug: string
+  title: string
+  count: number
+}
+
+export interface TagOption {
+  tag: string
+  count: number
+}
+
 export interface ProductCatalogProps {
   lang: Lang
   initialProducts: ProductEntry[]
   categories: CategoryOption[]
+  projects: ProjectOption[]
+  tags: TagOption[]
   categoryMap: Record<string, string>
+  projectMap?: Record<string, string>
 }
 
 export function ProductCatalog({
   lang,
   initialProducts,
   categories,
+  projects,
+  tags,
   categoryMap,
+  projectMap = {},
 }: ProductCatalogProps) {
   const [selectedCategory, setSelectedCategory] = React.useState<string>("all")
+  const [selectedProject, setSelectedProject] = React.useState<string>("all")
+  const [selectedTags, setSelectedTags] = React.useState<string[]>([])
   const [searchQuery, setSearchQuery] = React.useState<string>("")
   const [sortBy, setSortBy] = React.useState<string>("default")
   const [currentPage, setCurrentPage] = React.useState<number>(1)
+  const [mobileSheetOpen, setMobileSheetOpen] = React.useState<boolean>(false)
   const pageSize = 16
+
+  // 切换 Tag 选中状态
+  const toggleTag = (tag: string) => {
+    setSelectedTags((prev) =>
+      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
+    )
+  }
 
   // 过滤产品列表
   const filteredProducts = React.useMemo(() => {
@@ -48,6 +95,16 @@ export function ProductCatalog({
 
     if (selectedCategory !== "all") {
       list = list.filter((item) => item.data.category === selectedCategory)
+    }
+
+    if (selectedProject !== "all") {
+      list = list.filter((item) => item.data.project === selectedProject)
+    }
+
+    if (selectedTags.length > 0) {
+      list = list.filter((item) =>
+        selectedTags.every((t) => item.data.tags?.includes(t))
+      )
     }
 
     if (searchQuery.trim()) {
@@ -68,7 +125,10 @@ export function ProductCatalog({
     } else if (sortBy === "title-desc") {
       sorted.sort((a, b) => b.data.title.localeCompare(a.data.title))
     } else if (sortBy === "pages-desc") {
-      sorted.sort((a, b) => (b.data.specs?.page_count ?? 0) - (a.data.specs?.page_count ?? 0))
+      sorted.sort(
+        (a, b) =>
+          (b.data.specs?.page_count ?? 0) - (a.data.specs?.page_count ?? 0)
+      )
     } else {
       // 默认按 SKU 升序
       sorted.sort((a, b) =>
@@ -77,12 +137,34 @@ export function ProductCatalog({
     }
 
     return sorted
-  }, [initialProducts, selectedCategory, searchQuery, sortBy])
+  }, [
+    initialProducts,
+    selectedCategory,
+    selectedProject,
+    selectedTags,
+    searchQuery,
+    sortBy,
+  ])
 
   // 当筛选条件变更时重置回第一页
   React.useEffect(() => {
     setCurrentPage(1)
-  }, [selectedCategory, searchQuery, sortBy])
+  }, [selectedCategory, selectedProject, selectedTags, searchQuery, sortBy])
+
+  // 活跃过滤项数量（用于移动端 Sheet 触发按钮角标）
+  const activeFiltersCount =
+    (selectedCategory !== "all" ? 1 : 0) +
+    (selectedProject !== "all" ? 1 : 0) +
+    selectedTags.length
+
+  const handleReset = () => {
+    setSelectedCategory("all")
+    setSelectedProject("all")
+    setSelectedTags([])
+    setSearchQuery("")
+    setSortBy("default")
+    setCurrentPage(1)
+  }
 
   // 分页计算
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / pageSize))
@@ -123,58 +205,57 @@ export function ProductCatalog({
     }
   }
 
-  const isFiltered = selectedCategory !== "all" || searchQuery.trim() !== "" || sortBy !== "default"
-
-  const handleReset = () => {
-    setSelectedCategory("all")
-    setSearchQuery("")
-    setSortBy("default")
-    setCurrentPage(1)
-  }
-
-  return (
-    <div className="flex flex-col gap-8">
-      {/* 1. 筛选交互区 (React Island) */}
-      <div className="flex flex-col gap-4 rounded-xl border border-border/80 bg-card p-4 sm:p-6 shadow-xs">
-        {/* 顶部标题与统计 */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-3">
-          <div className="flex items-center gap-2">
-            <BookOpen className="size-4 text-primary" />
-            <h2 className="text-base font-bold text-foreground">
-              {lang === "zh" ? "工艺与装订分类筛选" : "Binding & Finishing Filter"}
-            </h2>
-          </div>
-          <div className="flex items-center gap-3 text-xs text-muted-foreground">
-            <span>
-              {lang === "zh"
-                ? `筛选显示 ${filteredProducts.length} 款 / 共 ${initialProducts.length} 款产品`
-                : `Showing ${filteredProducts.length} of ${initialProducts.length} products`}
-            </span>
-            {isFiltered && (
-              <Button
-                variant="ghost"
-                size="xs"
-                onClick={handleReset}
-                className="h-6 text-xs text-destructive hover:text-destructive hover:bg-destructive/10"
-              >
-                {lang === "zh" ? "重置所有筛选" : "Reset Filters"}
-              </Button>
-            )}
-          </div>
+  // 封装统一的筛选面板内容组件 (供桌面端侧边栏与移动端 Sheet 抽屉双向复用)
+  const FilterContent = (
+    <div className="flex flex-col gap-6 text-sm">
+      {/* 头部状态与重置 */}
+      <div className="flex items-center justify-between pb-3 border-b border-border/60">
+        <div className="flex items-center gap-2 font-bold text-foreground">
+          <SlidersHorizontal className="size-4 text-primary" />
+          <span>{lang === "zh" ? "综合属性筛选" : "Filter Products"}</span>
         </div>
+        {activeFiltersCount > 0 && (
+          <button
+            type="button"
+            onClick={handleReset}
+            className="flex items-center gap-1 text-xs text-primary hover:underline cursor-pointer"
+          >
+            <RotateCcw className="size-3" />
+            <span>{lang === "zh" ? "重置" : "Reset"}</span>
+          </button>
+        )}
+      </div>
 
-        {/* 分类药丸切换栏 */}
-        <div className="flex flex-wrap gap-2">
+      {/* 1. 装订与工艺分类 (Category) */}
+      <div className="flex flex-col gap-2.5">
+        <div className="flex items-center justify-between text-xs font-semibold text-foreground/80">
+          <div className="flex items-center gap-1.5">
+            <BookOpen className="size-3.5 text-primary" />
+            <span>{lang === "zh" ? "装订与工艺分类" : "Binding Style"}</span>
+          </div>
+          {selectedCategory !== "all" && (
+            <button
+              type="button"
+              onClick={() => setSelectedCategory("all")}
+              className="text-[11px] text-muted-foreground hover:text-foreground"
+            >
+              {lang === "zh" ? "清除" : "Clear"}
+            </button>
+          )}
+        </div>
+        <div className="flex flex-col gap-1">
           <button
             type="button"
             onClick={() => setSelectedCategory("all")}
-            className={`rounded-full px-3.5 py-1 text-xs font-semibold transition-all ${
+            className={cn(
+              "flex items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition-colors cursor-pointer text-left",
               selectedCategory === "all"
-                ? "bg-primary text-primary-foreground shadow-xs"
-                : "border border-border/80 bg-background text-muted-foreground hover:border-primary/50 hover:bg-muted hover:text-foreground"
-            }`}
+                ? "bg-primary text-primary-foreground font-semibold shadow-xs"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground"
+            )}
           >
-            {lang === "zh" ? "全部产品" : "All Products"} ({initialProducts.length})
+            <span>{lang === "zh" ? "全部装订分类" : "All Categories"}</span>
+            <span className="text-[10px] opacity-80">{initialProducts.length}</span>
           </button>
           {categories.map((cat) => {
             const isSelected = selectedCategory === cat.slug
@@ -183,159 +264,458 @@ export function ProductCatalog({
                 key={cat.slug}
                 type="button"
                 onClick={() => setSelectedCategory(cat.slug)}
-                className={`rounded-full px-3.5 py-1 text-xs font-medium transition-all ${
+                className={cn(
+                  "flex items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition-colors cursor-pointer text-left",
                   isSelected
-                    ? "bg-primary text-primary-foreground shadow-xs font-semibold"
-                    : "border border-border/80 bg-background text-muted-foreground hover:border-primary/50 hover:bg-muted hover:text-foreground"
-                }`}
+                    ? "bg-primary text-primary-foreground font-semibold shadow-xs"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                )}
               >
-                {cat.title} ({cat.count})
+                <span className="truncate pr-2">{cat.title}</span>
+                <span className="text-[10px] opacity-80 shrink-0">
+                  {cat.count}
+                </span>
               </button>
             )
           })}
         </div>
+      </div>
 
-        {/* 搜索框与排序选择器 */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2 border-t border-border/40">
-          <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-            <Input
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={
-                lang === "zh"
-                  ? "按产品名、SKU、工艺或标签实时搜索..."
-                  : "Search by title, SKU, binding style, or keyword..."
-              }
-              className="h-9 pl-9 pr-8 text-xs bg-background"
-            />
-            {searchQuery && (
+      {/* 2. 所属项目案例 (Projects) */}
+      {projects && projects.length > 0 && (
+        <div className="flex flex-col gap-2.5 pt-4 border-t border-border/50">
+          <div className="flex items-center justify-between text-xs font-semibold text-foreground/80">
+            <div className="flex items-center gap-1.5">
+              <FolderGit2 className="size-3.5 text-primary" />
+              <span>{lang === "zh" ? "所属重点项目" : "Project Series"}</span>
+            </div>
+            {selectedProject !== "all" && (
               <button
                 type="button"
-                onClick={() => setSearchQuery("")}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                aria-label="Clear search"
+                onClick={() => setSelectedProject("all")}
+                className="text-[11px] text-muted-foreground hover:text-foreground"
               >
-                <X className="size-3.5" />
+                {lang === "zh" ? "清除" : "Clear"}
               </button>
             )}
           </div>
-
-          <div className="flex items-center gap-2 self-end sm:self-auto">
-            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-              <SlidersHorizontal className="size-3.5" />
-              <span>{lang === "zh" ? "排序方式：" : "Sort by:"}</span>
-            </div>
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
-              className="h-9 rounded-md border border-border bg-background px-2.5 py-1 text-xs text-foreground outline-none focus:border-primary focus:ring-1 focus:ring-primary cursor-pointer"
+          <div className="flex flex-col gap-1 max-h-48 overflow-y-auto pr-1">
+            <button
+              type="button"
+              onClick={() => setSelectedProject("all")}
+              className={cn(
+                "flex items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition-colors cursor-pointer text-left",
+                selectedProject === "all"
+                  ? "bg-primary text-primary-foreground font-semibold shadow-xs"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
+              )}
             >
-              <option value="default">{lang === "zh" ? "默认 (SKU 升序)" : "Default (SKU Asc)"}</option>
-              <option value="title-asc">{lang === "zh" ? "产品名称 (A - Z)" : "Title (A - Z)"}</option>
-              <option value="title-desc">{lang === "zh" ? "产品名称 (Z - A)" : "Title (Z - A)"}</option>
-              <option value="pages-desc">{lang === "zh" ? "印制页数从多到少" : "Page Count (High to Low)"}</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      {/* 2. 响应式产品网格 */}
-      <div id="product-catalog-grid" className="scroll-mt-24">
-        {paginatedProducts.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-border/80 p-12 text-center flex flex-col items-center justify-center gap-3">
-            <p className="text-sm text-muted-foreground">
-              {lang === "zh"
-                ? "未检索到匹配当前条件的产品。您可以尝试调整关键词或重置筛选。"
-                : "No products found matching your current filter criteria."}
-            </p>
-            <Button variant="outline" size="sm" onClick={handleReset}>
-              {lang === "zh" ? "清空搜索条件" : "Clear Filters"}
-            </Button>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {paginatedProducts.map((product) => {
-              const { slug } = parseEntryId(product.id)
+              <span>{lang === "zh" ? "全部项目" : "All Projects"}</span>
+              <span className="text-[10px] opacity-80">{initialProducts.length}</span>
+            </button>
+            {projects.map((proj) => {
+              const isSelected = selectedProject === proj.slug
               return (
-                <ProductCard
-                  key={slug}
-                  lang={lang}
-                  product={product}
-                  categoryName={categoryMap[product.data.category]}
-                />
+                <button
+                  key={proj.slug}
+                  type="button"
+                  onClick={() => setSelectedProject(proj.slug)}
+                  className={cn(
+                    "flex items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition-colors cursor-pointer text-left",
+                    isSelected
+                      ? "bg-primary text-primary-foreground font-semibold shadow-xs"
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                  )}
+                >
+                  <span className="truncate pr-2">{proj.title}</span>
+                  <span className="text-[10px] opacity-80 shrink-0">
+                    {proj.count}
+                  </span>
+                </button>
               )
             })}
           </div>
-        )}
-      </div>
-
-      {/* 3. 分页控制栏 (Shadcn UI Pagination) */}
-      {totalPages > 1 && (
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-border/60">
-          <span className="text-xs text-muted-foreground">
-            {lang === "zh"
-              ? `第 ${currentPage} 页 / 共 ${totalPages} 页（每页 ${pageSize} 款）`
-              : `Page ${currentPage} of ${totalPages} (${pageSize} per page)`}
-          </span>
-
-          <Pagination className="mx-0 w-auto">
-            <PaginationContent>
-              <PaginationItem>
-                <PaginationPrevious
-                  href="#product-catalog-grid"
-                  text={lang === "zh" ? "上一页" : "Previous"}
-                  onClick={(e) => {
-                    e.preventDefault()
-                    handlePageChange(currentPage - 1)
-                  }}
-                  className={currentPage <= 1 ? "pointer-events-none opacity-40" : "cursor-pointer"}
-                />
-              </PaginationItem>
-
-              {pageNumbers.map((p, idx) => {
-                if (p === "ellipsis") {
-                  return (
-                    <PaginationItem key={`ellipsis-${idx}`}>
-                      <PaginationEllipsis />
-                    </PaginationItem>
-                  )
-                }
-
-                const pageNum = p as number
-                const isActive = pageNum === currentPage
-                return (
-                  <PaginationItem key={pageNum}>
-                    <PaginationLink
-                      href="#product-catalog-grid"
-                      isActive={isActive}
-                      onClick={(e) => {
-                        e.preventDefault()
-                        handlePageChange(pageNum)
-                      }}
-                      className="cursor-pointer"
-                    >
-                      {pageNum}
-                    </PaginationLink>
-                  </PaginationItem>
-                )
-              })}
-
-              <PaginationItem>
-                <PaginationNext
-                  href="#product-catalog-grid"
-                  text={lang === "zh" ? "下一页" : "Next"}
-                  onClick={(e) => {
-                    e.preventDefault()
-                    handlePageChange(currentPage + 1)
-                  }}
-                  className={currentPage >= totalPages ? "pointer-events-none opacity-40" : "cursor-pointer"}
-                />
-              </PaginationItem>
-            </PaginationContent>
-          </Pagination>
         </div>
       )}
+
+      {/* 3. 核心工艺标签 (Tags) */}
+      {tags && tags.length > 0 && (
+        <div className="flex flex-col gap-2.5 pt-4 border-t border-border/50">
+          <div className="flex items-center justify-between text-xs font-semibold text-foreground/80">
+            <div className="flex items-center gap-1.5">
+              <Tag className="size-3.5 text-primary" />
+              <span>{lang === "zh" ? "核心工艺标签" : "Process Tags"}</span>
+            </div>
+            {selectedTags.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setSelectedTags([])}
+                className="text-[11px] text-muted-foreground hover:text-foreground"
+              >
+                {lang === "zh" ? "清空" : "Clear"}
+              </button>
+            )}
+          </div>
+          <div className="flex flex-wrap gap-1.5 max-h-52 overflow-y-auto pr-1">
+            {tags.map((t) => {
+              const active = selectedTags.includes(t.tag)
+              return (
+                <button
+                  key={t.tag}
+                  type="button"
+                  onClick={() => toggleTag(t.tag)}
+                  className={cn(
+                    "inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs transition-all cursor-pointer",
+                    active
+                      ? "bg-primary text-primary-foreground font-semibold shadow-xs"
+                      : "border border-border/80 bg-background text-muted-foreground hover:border-primary/50 hover:bg-muted hover:text-foreground"
+                  )}
+                >
+                  {active && <Check className="size-3" />}
+                  <span>{t.tag}</span>
+                  <span className="text-[10px] opacity-70">({t.count})</span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+
+  return (
+    <div className="flex flex-col gap-6">
+      {/* 移动端与平板端 (< lg) 粘性工具条：保留搜索 + 排序在外部，其余通过 Sheet 抽屉展示 */}
+      <div className="lg:hidden sticky top-16 z-30 -mx-4 px-4 sm:-mx-6 sm:px-6 py-3 border-b border-border bg-background/95 backdrop-blur-md shadow-xs flex flex-wrap items-center justify-between gap-3">
+        {/* 搜索框 */}
+        <div className="relative flex-1 min-w-[200px]">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+          <Input
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder={
+              lang === "zh"
+                ? "搜索产品、SKU或工艺..."
+                : "Search products or SKU..."
+            }
+            className="h-9 pl-9 pr-8 text-xs bg-background"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+              aria-label="Clear search"
+            >
+              <X className="size-3.5" />
+            </button>
+          )}
+        </div>
+
+        {/* 排序与移动端筛选触发按钮 */}
+        <div className="flex items-center gap-2 shrink-0">
+          <select
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value)}
+            className="h-9 rounded-md border border-border bg-background px-2.5 py-1 text-xs text-foreground outline-none focus:border-primary cursor-pointer"
+          >
+            <option value="default">
+              {lang === "zh" ? "默认排序" : "Default"}
+            </option>
+            <option value="title-asc">A - Z</option>
+            <option value="title-desc">Z - A</option>
+            <option value="pages-desc">
+              {lang === "zh" ? "P数从多到少" : "Pages ↓"}
+            </option>
+          </select>
+
+          {/* 筛选按钮 (唤起移动端 Sheet 抽屉) */}
+          <Sheet open={mobileSheetOpen} onOpenChange={setMobileSheetOpen}>
+            <SheetTrigger
+              render={
+                <Button
+                  variant={activeFiltersCount > 0 ? "default" : "outline"}
+                  className="h-9 gap-1.5 px-3 text-xs font-medium"
+                />
+              }
+            >
+              <SlidersHorizontal className="size-3.5" />
+              <span>{lang === "zh" ? "筛选" : "Filters"}</span>
+              {activeFiltersCount > 0 && (
+                <span className="flex size-4 items-center justify-center rounded-full bg-background text-primary text-[10px] font-bold">
+                  {activeFiltersCount}
+                </span>
+              )}
+            </SheetTrigger>
+            <SheetContent side="right" className="w-[320px] sm:w-[380px] p-0 flex flex-col">
+              <SheetHeader className="p-4 border-b border-border text-left">
+                <SheetTitle className="text-base font-bold text-foreground">
+                  {lang === "zh" ? "产品分类与参数筛选" : "Filter Products"}
+                </SheetTitle>
+              </SheetHeader>
+              <div className="flex-1 overflow-y-auto p-4">{FilterContent}</div>
+              <SheetFooter className="p-4 border-t border-border bg-muted/30 flex flex-row items-center justify-between gap-3">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleReset}
+                  className="w-1/2"
+                >
+                  {lang === "zh" ? "重置筛选" : "Reset"}
+                </Button>
+                <SheetClose
+                  render={
+                    <Button
+                      size="sm"
+                      className="w-1/2"
+                      onClick={() => setMobileSheetOpen(false)}
+                    />
+                  }
+                >
+                  {lang === "zh" ? "确认" : "Done"}
+                </SheetClose>
+              </SheetFooter>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </div>
+
+      {/* 桌面端 (>= lg): 5 列栅格布局 (筛选栏占 1 列，产品卡片占 4 列) */}
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
+        {/* 左侧筛选侧边栏 (占 1/5 比例，滑动时 Sticky 悬停在顶栏下方) */}
+        <aside className="hidden lg:flex flex-col gap-6 sticky top-20 z-20 max-h-[calc(100vh-6rem)] overflow-y-auto pr-3 border-r border-border/70 pb-8">
+          {FilterContent}
+        </aside>
+
+        {/* 右侧产品展示与操作区 (占 4/5 比例) */}
+        <main className="lg:col-span-4 flex flex-col gap-6">
+          {/* 桌面端工具栏 (Sticky 悬停，包含实时搜索、排序、活跃筛选标签) */}
+          <div className="sticky top-16 z-20 hidden lg:flex flex-wrap items-center justify-between gap-4 py-3 bg-background/95 backdrop-blur-md border-b border-border/60">
+            {/* 搜索框 */}
+            <div className="relative flex-1 max-w-md">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+              <Input
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={
+                  lang === "zh"
+                    ? "按产品名、SKU、工艺或标签搜索..."
+                    : "Search by title, SKU, binding style, or keyword..."
+                }
+                className="h-9 pl-9 pr-8 text-xs bg-background"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
+                  aria-label="Clear search"
+                >
+                  <X className="size-3.5" />
+                </button>
+              )}
+            </div>
+
+            {/* 结果数量与排序选择 */}
+            <div className="flex items-center gap-4 text-xs text-muted-foreground">
+              <span>
+                {lang === "zh"
+                  ? `共找到 ${filteredProducts.length} 款产品`
+                  : `${filteredProducts.length} products found`}
+              </span>
+
+              <div className="flex items-center gap-1.5">
+                <span className="shrink-0">
+                  {lang === "zh" ? "排序：" : "Sort:"}
+                </span>
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value)}
+                  className="h-9 rounded-md border border-border bg-background px-2.5 py-1 text-xs text-foreground outline-none focus:border-primary cursor-pointer"
+                >
+                  <option value="default">
+                    {lang === "zh" ? "默认 (SKU 升序)" : "Default (SKU Asc)"}
+                  </option>
+                  <option value="title-asc">
+                    {lang === "zh" ? "产品名称 (A - Z)" : "Title (A - Z)"}
+                  </option>
+                  <option value="title-desc">
+                    {lang === "zh" ? "产品名称 (Z - A)" : "Title (Z - A)"}
+                  </option>
+                  <option value="pages-desc">
+                    {lang === "zh" ? "印制页数从多到少" : "Page Count ↓"}
+                  </option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          {/* 活跃筛选气泡展示区 */}
+          {activeFiltersCount > 0 && (
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="text-muted-foreground">
+                {lang === "zh" ? "当前筛选：" : "Active Filters:"}
+              </span>
+
+              {selectedCategory !== "all" && (
+                <Badge
+                  variant="secondary"
+                  className="gap-1 px-2 py-0.5 text-xs font-normal"
+                >
+                  <span>
+                    {categoryMap[selectedCategory] || selectedCategory}
+                  </span>
+                  <X
+                    className="size-3 cursor-pointer opacity-70 hover:opacity-100"
+                    onClick={() => setSelectedCategory("all")}
+                  />
+                </Badge>
+              )}
+
+              {selectedProject !== "all" && (
+                <Badge
+                  variant="secondary"
+                  className="gap-1 px-2 py-0.5 text-xs font-normal"
+                >
+                  <span>{projectMap[selectedProject] || selectedProject}</span>
+                  <X
+                    className="size-3 cursor-pointer opacity-70 hover:opacity-100"
+                    onClick={() => setSelectedProject("all")}
+                  />
+                </Badge>
+              )}
+
+              {selectedTags.map((tag) => (
+                <Badge
+                  key={tag}
+                  variant="secondary"
+                  className="gap-1 px-2 py-0.5 text-xs font-normal"
+                >
+                  <span>{tag}</span>
+                  <X
+                    className="size-3 cursor-pointer opacity-70 hover:opacity-100"
+                    onClick={() => toggleTag(tag)}
+                  />
+                </Badge>
+              ))}
+
+              <Button
+                variant="ghost"
+                size="xs"
+                onClick={handleReset}
+                className="h-6 text-xs text-destructive hover:bg-destructive/10"
+              >
+                {lang === "zh" ? "清空全部" : "Clear all"}
+              </Button>
+            </div>
+          )}
+
+          {/* 响应式产品网格 */}
+          <div id="product-catalog-grid" className="scroll-mt-24">
+            {paginatedProducts.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-border/80 p-12 text-center flex flex-col items-center justify-center gap-3 bg-muted/10">
+                <p className="text-sm text-muted-foreground">
+                  {lang === "zh"
+                    ? "未检索到匹配当前条件的产品。您可以尝试调整关键词或重置筛选。"
+                    : "No products found matching your current filter criteria."}
+                </p>
+                <Button variant="outline" size="sm" onClick={handleReset}>
+                  {lang === "zh" ? "清空搜索条件" : "Clear Filters"}
+                </Button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
+                {paginatedProducts.map((product) => {
+                  const { slug } = parseEntryId(product.id)
+                  return (
+                    <ProductCard
+                      key={slug}
+                      lang={lang}
+                      product={product}
+                      categoryName={categoryMap[product.data.category]}
+                    />
+                  )
+                })}
+              </div>
+            )}
+          </div>
+
+          {/* 分页控制栏 (Shadcn UI Pagination) */}
+          {totalPages > 1 && (
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-border/60">
+              <span className="text-xs text-muted-foreground">
+                {lang === "zh"
+                  ? `第 ${currentPage} 页 / 共 ${totalPages} 页（每页 ${pageSize} 款）`
+                  : `Page ${currentPage} of ${totalPages} (${pageSize} per page)`}
+              </span>
+
+              <Pagination className="mx-0 w-auto">
+                <PaginationContent>
+                  <PaginationItem>
+                    <PaginationPrevious
+                      href="#product-catalog-grid"
+                      text={lang === "zh" ? "上一页" : "Previous"}
+                      onClick={(e) => {
+                        e.preventDefault()
+                        handlePageChange(currentPage - 1)
+                      }}
+                      className={
+                        currentPage <= 1
+                          ? "pointer-events-none opacity-40"
+                          : "cursor-pointer"
+                      }
+                    />
+                  </PaginationItem>
+
+                  {pageNumbers.map((p, idx) => {
+                    if (p === "ellipsis") {
+                      return (
+                        <PaginationItem key={`ellipsis-${idx}`}>
+                          <PaginationEllipsis />
+                        </PaginationItem>
+                      )
+                    }
+
+                    const pageNum = p as number
+                    const isActive = pageNum === currentPage
+                    return (
+                      <PaginationItem key={pageNum}>
+                        <PaginationLink
+                          href="#product-catalog-grid"
+                          isActive={isActive}
+                          onClick={(e) => {
+                            e.preventDefault()
+                            handlePageChange(pageNum)
+                          }}
+                          className="cursor-pointer"
+                        >
+                          {pageNum}
+                        </PaginationLink>
+                      </PaginationItem>
+                    )
+                  })}
+
+                  <PaginationItem>
+                    <PaginationNext
+                      href="#product-catalog-grid"
+                      text={lang === "zh" ? "下一页" : "Next"}
+                      onClick={(e) => {
+                        e.preventDefault()
+                        handlePageChange(currentPage + 1)
+                      }}
+                      className={
+                        currentPage >= totalPages
+                          ? "pointer-events-none opacity-40"
+                          : "cursor-pointer"
+                      }
+                    />
+                  </PaginationItem>
+                </PaginationContent>
+              </Pagination>
+            </div>
+          )}
+        </main>
+      </div>
     </div>
   )
 }

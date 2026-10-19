@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Printer, Mail, Phone, Clock, MapPin } from "lucide-react"
+import { Printer } from "lucide-react"
 import type { Lang } from "@/lib/meta"
 import { cn } from "@/lib/utils"
 
