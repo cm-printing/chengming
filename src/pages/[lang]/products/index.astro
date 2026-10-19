@@ -1,7 +1,13 @@
 ---
 import Layout from "@/layouts/main.astro"
 import { ProductCatalog } from "@/components/products/ProductCatalog"
-import { getProducts, getProductCategories, parseEntryId, type Lang } from "@/lib/content"
+import {
+  getProducts,
+  getProductCategories,
+  getProductProjects,
+  parseEntryId,
+  type Lang,
+} from "@/lib/content"
 import { Badge } from "@/components/ui/badge"
 import { Factory } from "lucide-react"
 
@@ -13,6 +19,8 @@ const { lang } = Astro.params as { lang: Lang }
 
 const products = await getProducts(lang)
 const categories = await getProductCategories(lang)
+const projects = await getProductProjects(lang)
+
 const categoryRecord: Record<string, string> = {}
 categories.forEach((c) => {
   categoryRecord[parseEntryId(c.id).slug] = c.data.title
@@ -27,6 +35,35 @@ const categoryOptions = categories.map((c) => {
     count,
   }
 })
+
+const projectRecord: Record<string, string> = {}
+projects.forEach((proj) => {
+  projectRecord[parseEntryId(proj.id).slug] = proj.data.title
+})
+
+const projectOptions = projects.map((proj) => {
+  const { slug } = parseEntryId(proj.id)
+  const count = products.filter((p) => p.data.project === slug).length
+  return {
+    slug,
+    title: proj.data.title,
+    count,
+  }
+})
+
+// 提取所有唯一 tags 并统计频次
+const tagCountMap: Record<string, number> = {}
+products.forEach((p) => {
+  p.data.tags?.forEach((t) => {
+    if (t) {
+      tagCountMap[t] = (tagCountMap[t] || 0) + 1
+    }
+  })
+})
+
+const tagOptions = Object.entries(tagCountMap)
+  .map(([tag, count]) => ({ tag, count }))
+  .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag))
 
 const pageTitle = lang === "zh" ? "产品中心 · 高端精装画册与包装定制" : "Product Catalog · High-End Hardcover Books & Packaging"
 const pageDesc = lang === "zh" 
@@ -81,13 +118,16 @@ const pageDesc = lang === "zh"
       </div>
     </div>
 
-    <!-- 2. 交互式产品中心 (React Island: 分类切换、实时搜索、排序、分页) -->
+    <!-- 2. 交互式产品中心 (React Island: 5列栅格、Sticky侧边栏与工具条、移动端Sheet抽屉筛选、实时搜索、排序、分页) -->
     <ProductCatalog
       client:load
       lang={lang}
       initialProducts={products}
       categories={categoryOptions}
+      projects={projectOptions}
+      tags={tagOptions}
       categoryMap={categoryRecord}
+      projectMap={projectRecord}
     />
   </div>
 </Layout>
