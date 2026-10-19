@@ -38,20 +38,18 @@ export interface FooterProps {
   data: FooterData
 }
 
-// 10 大社交媒体矢量图标与专属品牌主题色定义
+// 10 大受支持的社交媒体矢量图标与专属品牌主题色库
 interface SocialBrandDef {
   key: string
   label: string
-  defaultUrl: string
   hoverClass: string
   icon: React.ReactNode
 }
 
-const SOCIAL_BRANDS: SocialBrandDef[] = [
+const SUPPORTED_SOCIAL_BRANDS: SocialBrandDef[] = [
   {
     key: "linkedin",
     label: "LinkedIn",
-    defaultUrl: "https://linkedin.com/company/chengming-printing",
     hoverClass: "hover:bg-[#0A66C2] hover:text-white hover:border-[#0A66C2] hover:shadow-sm hover:shadow-[#0A66C2]/30",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="size-3.5" aria-hidden="true">
@@ -62,7 +60,6 @@ const SOCIAL_BRANDS: SocialBrandDef[] = [
   {
     key: "whatsapp",
     label: "WhatsApp",
-    defaultUrl: "https://wa.me/8613800000000",
     hoverClass: "hover:bg-[#25D366] hover:text-white hover:border-[#25D366] hover:shadow-sm hover:shadow-[#25D366]/30",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="size-3.5" aria-hidden="true">
@@ -73,7 +70,6 @@ const SOCIAL_BRANDS: SocialBrandDef[] = [
   {
     key: "wechat",
     label: "WeChat",
-    defaultUrl: "/contact#wechat",
     hoverClass: "hover:bg-[#07C160] hover:text-white hover:border-[#07C160] hover:shadow-sm hover:shadow-[#07C160]/30",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="size-3.5" aria-hidden="true">
@@ -84,7 +80,6 @@ const SOCIAL_BRANDS: SocialBrandDef[] = [
   {
     key: "qq",
     label: "QQ",
-    defaultUrl: "https://wpa.qq.com",
     hoverClass: "hover:bg-[#12B7F5] hover:text-white hover:border-[#12B7F5] hover:shadow-sm hover:shadow-[#12B7F5]/30",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="size-3.5" aria-hidden="true">
@@ -95,7 +90,6 @@ const SOCIAL_BRANDS: SocialBrandDef[] = [
   {
     key: "red",
     label: "小红书",
-    defaultUrl: "https://www.xiaohongshu.com",
     hoverClass: "hover:bg-[#FF2442] hover:text-white hover:border-[#FF2442] hover:shadow-sm hover:shadow-[#FF2442]/30",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="size-3.5" aria-hidden="true">
@@ -106,7 +100,6 @@ const SOCIAL_BRANDS: SocialBrandDef[] = [
   {
     key: "douyin",
     label: "抖音",
-    defaultUrl: "https://www.douyin.com",
     hoverClass: "hover:bg-[#FE2C55] hover:text-white hover:border-[#FE2C55] hover:shadow-sm hover:shadow-[#FE2C55]/30",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="size-3.5" aria-hidden="true">
@@ -117,7 +110,6 @@ const SOCIAL_BRANDS: SocialBrandDef[] = [
   {
     key: "youtube",
     label: "YouTube",
-    defaultUrl: "https://youtube.com/@chengming-printing",
     hoverClass: "hover:bg-[#FF0000] hover:text-white hover:border-[#FF0000] hover:shadow-sm hover:shadow-[#FF0000]/30",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="size-3.5" aria-hidden="true">
@@ -128,7 +120,6 @@ const SOCIAL_BRANDS: SocialBrandDef[] = [
   {
     key: "facebook",
     label: "Facebook",
-    defaultUrl: "https://facebook.com",
     hoverClass: "hover:bg-[#1877F2] hover:text-white hover:border-[#1877F2] hover:shadow-sm hover:shadow-[#1877F2]/30",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="size-3.5" aria-hidden="true">
@@ -139,7 +130,6 @@ const SOCIAL_BRANDS: SocialBrandDef[] = [
   {
     key: "instagram",
     label: "Instagram",
-    defaultUrl: "https://instagram.com",
     hoverClass: "hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:text-white hover:border-transparent hover:shadow-sm hover:shadow-[#DD2A7B]/30",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="size-3.5" aria-hidden="true">
@@ -150,7 +140,6 @@ const SOCIAL_BRANDS: SocialBrandDef[] = [
   {
     key: "x",
     label: "X",
-    defaultUrl: "https://x.com",
     hoverClass: "hover:bg-black dark:hover:bg-white hover:text-white dark:hover:text-black hover:border-black dark:hover:border-white hover:shadow-sm hover:shadow-black/20",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="size-3" aria-hidden="true">
@@ -159,6 +148,38 @@ const SOCIAL_BRANDS: SocialBrandDef[] = [
     ),
   },
 ]
+
+function resolveSocialBrand(platform: string): SocialBrandDef {
+  const p = platform.toLowerCase()
+  const matched = SUPPORTED_SOCIAL_BRANDS.find((brand) => {
+    if (brand.key === "linkedin" && (p.includes("linkedin") || p.includes("领英"))) return true
+    if (brand.key === "whatsapp" && p.includes("whatsapp")) return true
+    if (brand.key === "wechat" && (p.includes("wechat") || p.includes("微信"))) return true
+    if (brand.key === "qq" && p.includes("qq")) return true
+    if (brand.key === "red" && (p.includes("小红书") || p.includes("red"))) return true
+    if (brand.key === "douyin" && (p.includes("抖音") || p.includes("tiktok") || p.includes("douyin"))) return true
+    if (brand.key === "youtube" && p.includes("youtube")) return true
+    if (brand.key === "facebook" && (p.includes("facebook") || p.includes("fb"))) return true
+    if (brand.key === "instagram" && (p.includes("instagram") || p.includes("ins"))) return true
+    if (brand.key === "x" && (p.includes("twitter") || p === "x" || p.includes("推特"))) return true
+    return false
+  })
+
+  return (
+    matched ?? {
+      key: "generic",
+      label: platform,
+      hoverClass: "hover:bg-primary hover:text-primary-foreground hover:border-primary hover:shadow-sm",
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-3.5" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="2" y1="12" x2="22" y2="12" />
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+        </svg>
+      ),
+    }
+  )
+}
 
 export function Footer({ lang, data }: FooterProps) {
   const formatUrl = (url: string) => {
@@ -173,83 +194,65 @@ export function Footer({ lang, data }: FooterProps) {
     return `/${lang}${clean}`
   }
 
-  // 映射并解析 10 大社媒真实链接
-  const resolvedSocials = SOCIAL_BRANDS.map((brand) => {
-    const match = data.socials?.find((s) => {
-      const p = s.platform.toLowerCase()
-      if (brand.key === "linkedin" && (p.includes("linkedin") || p.includes("领英"))) return true
-      if (brand.key === "whatsapp" && p.includes("whatsapp")) return true
-      if (brand.key === "wechat" && (p.includes("wechat") || p.includes("微信"))) return true
-      if (brand.key === "qq" && p.includes("qq")) return true
-      if (brand.key === "red" && (p.includes("小红书") || p.includes("red"))) return true
-      if (brand.key === "douyin" && (p.includes("抖音") || p.includes("tiktok") || p.includes("douyin"))) return true
-      if (brand.key === "youtube" && p.includes("youtube")) return true
-      if (brand.key === "facebook" && (p.includes("facebook") || p.includes("fb"))) return true
-      if (brand.key === "instagram" && (p.includes("instagram") || p.includes("ins"))) return true
-      if (brand.key === "x" && (p.includes("twitter") || p === "x" || p.includes("推特"))) return true
-      return false
-    })
-
-    return {
-      ...brand,
-      url: match ? match.url : brand.defaultUrl,
-    }
-  })
-
   return (
     <footer className="w-full border-t border-border bg-muted/20 text-foreground">
-      {/* 主体多栏导航与布局 */}
       <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
-          {/* 左侧：企业品牌标识与 10 大社交媒体专属图标 (占 3 列) */}
-          <div className="flex flex-col gap-5 lg:col-span-3">
+        {/* 严格按照 2 : 6 : 2 比例划分的 10 列栅格系统 */}
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-10 items-start">
+          {/* 左侧：企业品牌标识与用户配置的社交平台 (占 2/10 比例) */}
+          <div className="flex flex-col gap-4 lg:col-span-2">
             <div className="flex items-center gap-2.5">
               <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
                 <Printer className="size-5" />
               </div>
 
               <div className="flex flex-col">
-                <h3 className="font-heading text-base leading-tight font-bold text-foreground">
+                <h3 className="font-heading text-sm leading-tight font-bold text-foreground">
                   {lang === "zh"
                     ? "佛山市诚铭印刷有限公司"
                     : "Foshan Chengming Printing Co., Ltd."}
                 </h3>
                 {data.slogan && (
-                  <span className="text-[11px] text-muted-foreground mt-0.5">
+                  <span className="text-[11px] text-muted-foreground mt-0.5 leading-snug">
                     {data.slogan}
                   </span>
                 )}
               </div>
             </div>
 
-            {/* 10 大社交媒体与即时通讯图标网格 (Hover 显示专属品牌色) */}
-            <div className="flex flex-col gap-2.5 pt-1">
-              <span className="text-[11px] font-semibold text-foreground/80 tracking-wide uppercase">
-                {lang === "zh" ? "官方社交平台与即时咨询" : "Follow & Connect"}
-              </span>
-              <div className="flex flex-wrap gap-1.5">
-                {resolvedSocials.map((social) => (
-                  <a
-                    key={social.key}
-                    href={formatUrl(social.url)}
-                    target={social.url.startsWith("http") ? "_blank" : undefined}
-                    rel={social.url.startsWith("http") ? "noopener noreferrer" : undefined}
-                    title={social.label}
-                    aria-label={social.label}
-                    className={cn(
-                      "flex size-8 items-center justify-center rounded-md border border-border/70 bg-background text-muted-foreground transition-all duration-200 cursor-pointer",
-                      social.hoverClass
-                    )}
-                  >
-                    {social.icon}
-                  </a>
-                ))}
+            {/* 仅展示用户在 CMS 中配置的社交平台 */}
+            {data.socials && data.socials.length > 0 && (
+              <div className="flex flex-col gap-2 pt-1">
+                <span className="text-[11px] font-semibold text-foreground/80 tracking-wide uppercase">
+                  {lang === "zh" ? "关注与联络" : "Follow Us"}
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {data.socials.map((social, idx) => {
+                    const brand = resolveSocialBrand(social.platform)
+                    return (
+                      <a
+                        key={idx}
+                        href={formatUrl(social.url)}
+                        target={social.url.startsWith("http") ? "_blank" : undefined}
+                        rel={social.url.startsWith("http") ? "noopener noreferrer" : undefined}
+                        title={social.platform}
+                        aria-label={social.platform}
+                        className={cn(
+                          "flex size-8 items-center justify-center rounded-md border border-border/70 bg-background text-muted-foreground transition-all duration-200 cursor-pointer",
+                          brand.hoverClass
+                        )}
+                      >
+                        {brand.icon}
+                      </a>
+                    )
+                  })}
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
-          {/* 中间：多栏结构化导航 (占据大部分空间：6 列) */}
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-6">
+          {/* 中间：多栏结构化导航 (占据大部分空间：占 6/10 比例) */}
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-4 lg:col-span-6 px-0 lg:px-4">
             {data.columns?.map((col, colIdx) => (
               <div key={colIdx} className="flex flex-col gap-3">
                 <h4 className="text-xs font-semibold tracking-wider text-foreground uppercase">
@@ -260,7 +263,7 @@ export function Footer({ lang, data }: FooterProps) {
                     <li key={lIdx}>
                       <a
                         href={formatUrl(link.url)}
-                        className="link-underline-slide text-muted-foreground transition-colors hover:text-foreground"
+                        className="link-underline-slide text-muted-foreground transition-colors hover:text-primary"
                       >
                         <span>{link.label}</span>
                       </a>
@@ -271,22 +274,22 @@ export function Footer({ lang, data }: FooterProps) {
             ))}
           </div>
 
-          {/* 右侧：服务与工务支持卡片 (占 3 列) */}
-          <div className="flex flex-col gap-3 lg:col-span-3">
+          {/* 右侧：服务与工务支持卡片 (占 2/10 比例) */}
+          <div className="flex flex-col gap-3 lg:col-span-2">
             <h4 className="text-xs font-semibold tracking-wider text-foreground uppercase">
               {lang === "zh" ? "服务与工务支持" : "Support & Contacts"}
             </h4>
-            <div className="flex flex-col gap-3 rounded-lg border border-border/60 bg-card p-4 text-xs shadow-xs">
+            <div className="flex flex-col gap-3 rounded-lg border border-border/60 bg-card p-3.5 text-xs shadow-xs">
               {data.phone && (
-                <div className="flex items-start gap-2.5">
-                  <Phone className="mt-0.5 size-4 shrink-0 text-primary" />
+                <div className="flex items-start gap-2">
+                  <Phone className="mt-0.5 size-3.5 shrink-0 text-primary" />
                   <div>
                     <span className="block text-[10px] text-muted-foreground uppercase">
                       {lang === "zh" ? "服务专线" : "Service Hotline"}
                     </span>
                     <a
                       href={`tel:${data.phone.replace(/[^0-9+]/g, "")}`}
-                      className="font-medium text-foreground transition-colors hover:text-primary"
+                      className="font-medium text-foreground transition-colors hover:text-primary text-[11px]"
                     >
                       {data.phone}
                     </a>
@@ -295,15 +298,15 @@ export function Footer({ lang, data }: FooterProps) {
               )}
 
               {data.email && (
-                <div className="flex items-start gap-2.5">
-                  <Mail className="mt-0.5 size-4 shrink-0 text-primary" />
-                  <div>
+                <div className="flex items-start gap-2">
+                  <Mail className="mt-0.5 size-3.5 shrink-0 text-primary" />
+                  <div className="min-w-0">
                     <span className="block text-[10px] text-muted-foreground uppercase">
-                      {lang === "zh" ? "业务接单与询价" : "Inquiries Email"}
+                      {lang === "zh" ? "接单与询价" : "Inquiries"}
                     </span>
                     <a
                       href={`mailto:${data.email}`}
-                      className="font-medium text-foreground transition-colors hover:text-primary"
+                      className="font-medium text-foreground transition-colors hover:text-primary text-[11px] break-all"
                     >
                       {data.email}
                     </a>
@@ -312,13 +315,13 @@ export function Footer({ lang, data }: FooterProps) {
               )}
 
               {data.business_hours && (
-                <div className="flex items-start gap-2.5">
-                  <Clock className="mt-0.5 size-4 shrink-0 text-primary" />
+                <div className="flex items-start gap-2">
+                  <Clock className="mt-0.5 size-3.5 shrink-0 text-primary" />
                   <div>
                     <span className="block text-[10px] text-muted-foreground uppercase">
-                      {lang === "zh" ? "工作响应时间" : "Business Hours"}
+                      {lang === "zh" ? "响应时间" : "Hours"}
                     </span>
-                    <span className="text-muted-foreground">
+                    <span className="text-muted-foreground text-[11px] leading-tight block">
                       {data.business_hours}
                     </span>
                   </div>
@@ -326,9 +329,9 @@ export function Footer({ lang, data }: FooterProps) {
               )}
 
               {data.address && (
-                <div className="flex items-start gap-2.5 border-t border-border/50 pt-2">
-                  <MapPin className="mt-0.5 size-4 shrink-0 text-primary" />
-                  <span className="leading-relaxed text-muted-foreground">
+                <div className="flex items-start gap-2 border-t border-border/50 pt-2">
+                  <MapPin className="mt-0.5 size-3.5 shrink-0 text-primary" />
+                  <span className="leading-relaxed text-muted-foreground text-[10px]">
                     {data.address}
                   </span>
                 </div>
