@@ -1,9 +1,10 @@
 "use client"
 
 import * as React from "react"
-import { Globe, Menu, Phone, Printer, Sparkles } from "lucide-react"
+import { Menu, Phone, Printer, Sparkles, ChevronDown, Check } from "lucide-react"
 import { resolveNavUrl, type MenuItem, type SubMenuItem } from "@/lib/nav"
 import type { Lang } from "@/lib/meta"
+import { cn } from "@/lib/utils"
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -13,6 +14,13 @@ import {
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu"
 import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  DropdownMenuGroup,
+} from "@/components/ui/dropdown-menu"
+import {
   Sheet,
   SheetContent,
   SheetHeader,
@@ -21,6 +29,43 @@ import {
 } from "@/components/ui/sheet"
 import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "./ThemeToggle"
+
+// 高清矢量国旗组件 (确保跨平台与 Windows 系统绝对一致展示)
+export function ChinaFlag({ className = "size-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 16"
+      className={cn("rounded-[2px] shadow-xs shrink-0 overflow-hidden", className)}
+      aria-hidden="true"
+    >
+      <rect width="24" height="16" fill="#DE2910" />
+      <polygon
+        points="4.8,2.4 5.3,3.8 6.7,3.8 5.6,4.6 6.0,6.0 4.8,5.1 3.6,6.0 4.0,4.6 2.9,3.8 4.3,3.8"
+        fill="#FFDE00"
+      />
+      <circle cx="8" cy="2" r="0.7" fill="#FFDE00" />
+      <circle cx="9.5" cy="3.5" r="0.7" fill="#FFDE00" />
+      <circle cx="9.5" cy="5.8" r="0.7" fill="#FFDE00" />
+      <circle cx="8" cy="7.2" r="0.7" fill="#FFDE00" />
+    </svg>
+  )
+}
+
+export function UKFlag({ className = "size-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 16"
+      className={cn("rounded-[2px] shadow-xs shrink-0 overflow-hidden", className)}
+      aria-hidden="true"
+    >
+      <rect width="24" height="16" fill="#012169" />
+      <path d="M0,0 L24,16 M24,0 L0,16" stroke="#FFFFFF" strokeWidth="3" />
+      <path d="M0,0 L24,16 M24,0 L0,16" stroke="#C8102E" strokeWidth="1.5" />
+      <path d="M12,0 V16 M0,8 H24" stroke="#FFFFFF" strokeWidth="5" />
+      <path d="M12,0 V16 M0,8 H24" stroke="#C8102E" strokeWidth="2.8" />
+    </svg>
+  )
+}
 
 export interface HeaderProps {
   lang: Lang
@@ -40,13 +85,13 @@ export function Header({
   const [mobileOpen, setMobileOpen] = React.useState(false)
 
   // 计算语言切换目标链接
-  const switchLangTarget = React.useMemo(() => {
-    const targetLang = lang === "zh" ? "en" : "zh"
+  const getLangSwitchUrl = (targetLang: Lang) => {
+    if (targetLang === lang) return currentPath
     if (currentPath.startsWith(`/${lang}`)) {
       return currentPath.replace(`/${lang}`, `/${targetLang}`)
     }
     return `/${targetLang}`
-  }, [lang, currentPath])
+  }
 
   // 拼接多语言 URL
   const formatUrl = React.useCallback(
@@ -79,6 +124,11 @@ export function Header({
     },
     [lang]
   )
+
+  const handleLangNavigate = (targetLang: Lang) => {
+    const targetUrl = getLangSwitchUrl(targetLang)
+    window.location.href = targetUrl
+  }
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur-md">
@@ -174,41 +224,106 @@ export function Header({
           </nav>
         </div>
 
-        {/* 3. 桌面端右侧操作区 (lg & xl) */}
-        <div className="hidden lg:flex items-center gap-2 sm:gap-3">
-          {/* 语言切换 */}
-          <a
-            href={switchLangTarget}
-            className="inline-flex h-9 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            title={lang === "zh" ? "Switch to English" : "切换为简体中文"}
-          >
-            <Globe className="size-3.5" />
-            <span>{lang === "zh" ? "EN" : "中"}</span>
-          </a>
+        {/* 3. 桌面端右侧操作区 (高度严格统一为 h-9，极致对称体验) */}
+        <div className="hidden lg:flex items-center gap-2.5">
+          {/* 语言切换下拉菜单 (点击触发，带国旗与状态勾选) */}
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={
+                <Button
+                  variant="outline"
+                  className="h-9 gap-1.5 px-2.5 text-xs font-medium text-foreground/80 hover:text-foreground"
+                  aria-label="选择语言 (Select Language)"
+                />
+              }
+            >
+              {lang === "zh" ? <ChinaFlag /> : <UKFlag />}
+              <span>{lang === "zh" ? "简体中文" : "English"}</span>
+              <ChevronDown className="size-3 text-muted-foreground opacity-70" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-36 p-1">
+              <DropdownMenuGroup>
+                <DropdownMenuItem
+                  onClick={() => handleLangNavigate("zh")}
+                  className="flex items-center justify-between cursor-pointer text-xs"
+                >
+                  <div className="flex items-center gap-2">
+                    <ChinaFlag />
+                    <span>简体中文</span>
+                  </div>
+                  {lang === "zh" && <Check className="size-3.5 text-primary shrink-0" />}
+                </DropdownMenuItem>
 
-          {/* 暗黑/明亮模式切换 */}
+                <DropdownMenuItem
+                  onClick={() => handleLangNavigate("en")}
+                  className="flex items-center justify-between cursor-pointer text-xs"
+                >
+                  <div className="flex items-center gap-2">
+                    <UKFlag />
+                    <span>English</span>
+                  </div>
+                  {lang === "en" && <Check className="size-3.5 text-primary shrink-0" />}
+                </DropdownMenuItem>
+              </DropdownMenuGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
+
+          {/* 暗黑/明亮/系统模式切换下拉菜单 (高度严格为 h-9) */}
           <ThemeToggle />
 
-          {/* 行动号召：立即打样 / 询价 */}
+          {/* 行动号召：立即打样 / 询价 (高度严格为 h-9) */}
           <Button
-            size="sm"
-            className="font-medium shadow-sm"
+            size="default"
+            className="h-9 px-3.5 text-xs font-medium shadow-sm"
             render={<a href={`/${lang}/contact`} />}
           >
             {lang === "zh" ? "申请打样 / 询价" : "Get a Quote"}
           </Button>
         </div>
 
-        {/* 4. 移动端 (sm & md) 汉堡菜单入口 */}
+        {/* 4. 移动端 (sm & md) 汉堡菜单入口与快捷操作 */}
         <div className="flex items-center gap-2 lg:hidden">
-          {/* 移动端语言快速切换 */}
-          <a
-            href={switchLangTarget}
-            className="inline-flex h-8 items-center gap-1 rounded-md px-2 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
-          >
-            <Globe className="size-3.5" />
-            <span>{lang === "zh" ? "EN" : "中"}</span>
-          </a>
+          {/* 移动端语言切换下拉 */}
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="h-8 gap-1 px-2 text-xs font-medium"
+                  aria-label="语言切换"
+                />
+              }
+            >
+              {lang === "zh" ? <ChinaFlag className="size-3.5" /> : <UKFlag className="size-3.5" />}
+              <span>{lang === "zh" ? "中" : "EN"}</span>
+              <ChevronDown className="size-3 opacity-60" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-32 p-1">
+              <DropdownMenuGroup>
+                <DropdownMenuItem
+                  onClick={() => handleLangNavigate("zh")}
+                  className="flex items-center justify-between text-xs cursor-pointer"
+                >
+                  <div className="flex items-center gap-1.5">
+                    <ChinaFlag className="size-3.5" />
+                    <span>中文</span>
+                  </div>
+                  {lang === "zh" && <Check className="size-3 text-primary" />}
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => handleLangNavigate("en")}
+                  className="flex items-center justify-between text-xs cursor-pointer"
+                >
+                  <div className="flex items-center gap-1.5">
+                    <UKFlag className="size-3.5" />
+                    <span>English</span>
+                  </div>
+                  {lang === "en" && <Check className="size-3 text-primary" />}
+                </DropdownMenuItem>
+              </DropdownMenuGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
 
           <ThemeToggle />
 
@@ -219,7 +334,7 @@ export function Header({
                   variant="ghost"
                   size="icon-sm"
                   aria-label="Open mobile navigation"
-                  className="text-foreground"
+                  className="size-8 text-foreground"
                 />
               }
             >
