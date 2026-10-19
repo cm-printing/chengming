@@ -1,8 +1,7 @@
-import { Layers, ArrowRight } from "lucide-react"
-import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
+import { Layers } from "lucide-react"
+import { Card, CardHeader } from "@/components/ui/card"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { parseEntryId, type Lang } from "@/lib/meta"
 import type { ProductEntry } from "@/lib/content"
 
