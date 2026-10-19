@@ -1,5 +1,4 @@
-import { Layers } from "lucide-react"
-import { Card, CardHeader } from "@/components/ui/card"
+import { Card } from "@/components/ui/card"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { Badge } from "@/components/ui/badge"
 import { parseEntryId, type Lang } from "@/lib/meta"
@@ -17,9 +16,9 @@ export function ProductCard({ lang, product, categoryName }: ProductCardProps) {
   const productHref = `/${lang}/products/${slug}`
 
   return (
-    <Card className="group flex flex-col overflow-hidden border-border/70 bg-card pt-0 transition-all duration-300 hover:border-primary hover:bg-secondary hover:shadow-lg">
+    <Card className="group flex flex-col overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-xs transition-all duration-300 hover:border-primary/60 hover:shadow-md">
       {/* 封面图片区 */}
-      <a href={productHref} className="relative block overflow-hidden bg-muted">
+      <a href={productHref} className="relative block overflow-hidden rounded-t-2xl bg-muted">
         <AspectRatio ratio={3 / 2}>
           <img
             src={p.cover.image}
@@ -28,35 +27,47 @@ export function ProductCard({ lang, product, categoryName }: ProductCardProps) {
             className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         </AspectRatio>
-
-        {/* 顶部悬浮 Badge */}
       </a>
-      {/* 标题与描述 */}
-      <CardHeader className="flex flex-col gap-1 p-3 pb-2.5 sm:gap-1.5 sm:p-4 sm:pb-3">
-        <div className="flex flex-wrap gap-1 sm:top-2.5 sm:left-2.5 sm:gap-1.5">
+
+      {/* 标题与描述信息 */}
+      <div className="flex flex-1 flex-col gap-2 p-3.5 sm:p-4">
+        {/* 分类与状态标签 */}
+        <div className="flex flex-wrap items-center gap-1.5">
           {categoryName && (
-            <Badge className="bg-primary/90 px-1.5 py-0.5 text-[10px] font-medium shadow-xs backdrop-blur-md sm:px-2 sm:text-[11px]">
+            <Badge className="rounded-full bg-foreground px-2.5 py-0.5 text-[11px] font-medium text-background hover:bg-foreground/90">
               {categoryName}
             </Badge>
           )}
           {p.inquiry_status && (
             <Badge
               variant="secondary"
-              className="bg-secondary px-1.5 py-0.5 text-[9px] shadow-xs sm:px-2 sm:text-[10px]"
+              className="rounded-full bg-muted px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground hover:bg-muted"
             >
               {p.inquiry_status}
             </Badge>
           )}
         </div>
-        <h3 className="line-clamp-2 font-heading text-xs leading-snug font-bold text-foreground transition-colors group-hover:text-primary sm:text-sm">
-          <a href={productHref}>{p.title}</a>
+
+        {/* 产品标题及 SKU */}
+        <h3 className="line-clamp-2 font-heading text-xs font-bold leading-snug text-foreground transition-colors group-hover:text-primary sm:text-sm">
+          <a href={productHref}>
+            {p.title}
+            {p.sku && (
+              <span className="ml-1 font-semibold text-foreground/90 transition-colors group-hover:text-primary">
+                [{p.sku}]
+              </span>
+            )}
+          </a>
         </h3>
+
+        {/* 描述信息 */}
         {p.description && (
-          <p className="line-clamp-2 text-[11px] leading-relaxed text-muted-foreground sm:text-xs">
+          <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
             {p.description}
           </p>
         )}
-      </CardHeader>
+      </div>
     </Card>
   )
 }
+

@@ -164,12 +164,13 @@ export function ProductCatalog({
   const activeDrawerFiltersCount =
     (selectedCategory !== "all" ? 1 : 0) +
     (selectedProject !== "all" ? 1 : 0) +
-    selectedTags.length +
-    (sortBy !== "default" ? 1 : 0)
+    selectedTags.length
 
   // 总活跃筛选条件（包含关键词搜索与排序）
   const activeFiltersCount =
-    activeDrawerFiltersCount + (searchQuery.trim() !== "" ? 1 : 0)
+    activeDrawerFiltersCount +
+    (searchQuery.trim() !== "" ? 1 : 0) +
+    (sortBy !== "default" ? 1 : 0)
 
   const handleReset = () => {
     setSelectedCategory("all")
@@ -187,25 +188,27 @@ export function ProductCatalog({
     return filteredProducts.slice(start, start + pageSize)
   }, [filteredProducts, currentPage, pageSize])
 
-  // 生成页码列表
+  // 生成页码列表 (展示更多连续数字页码，方便用户快速跨页跳转)
   const pageNumbers = React.useMemo(() => {
     const pages: (number | "ellipsis")[] = []
-    if (totalPages <= 7) {
+    if (totalPages <= 9) {
       for (let i = 1; i <= totalPages; i++) pages.push(i)
     } else {
-      pages.push(1)
-      if (currentPage > 3) {
+      if (currentPage <= 5) {
+        for (let i = 1; i <= 7; i++) pages.push(i)
         pages.push("ellipsis")
-      }
-      const start = Math.max(2, currentPage - 1)
-      const end = Math.min(totalPages - 1, currentPage + 1)
-      for (let i = start; i <= end; i++) {
-        pages.push(i)
-      }
-      if (currentPage < totalPages - 2) {
+        pages.push(totalPages)
+      } else if (currentPage >= totalPages - 4) {
+        pages.push(1)
         pages.push("ellipsis")
+        for (let i = totalPages - 6; i <= totalPages; i++) pages.push(i)
+      } else {
+        pages.push(1)
+        pages.push("ellipsis")
+        for (let i = currentPage - 2; i <= currentPage + 2; i++) pages.push(i)
+        pages.push("ellipsis")
+        pages.push(totalPages)
       }
-      pages.push(totalPages)
     }
     return pages
   }, [currentPage, totalPages])
@@ -563,7 +566,7 @@ export function ProductCatalog({
         {/* 垂直分割线 */}
         <div className="h-5 w-px bg-border/70 shrink-0" aria-hidden="true" />
 
-        {/* 2. 搜索框 (全宽，占用剩余空间) */}
+        {/* 2. 搜索框 (占用剩余空间) */}
         <div className="relative flex-1 min-w-0">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
           <Input
@@ -587,6 +590,22 @@ export function ProductCatalog({
             </button>
           )}
         </div>
+
+        {/* 垂直分割线 */}
+        <div className="h-5 w-px bg-border/70 shrink-0" aria-hidden="true" />
+
+        {/* 3. 排序下拉框 (位于搜索框右侧) */}
+        <select
+          value={sortBy}
+          onChange={(e) => setSortBy(e.target.value)}
+          aria-label={lang === "zh" ? "排序方式" : "Sort By"}
+          className="h-9 shrink-0 rounded-md border border-border bg-background px-2 text-xs font-medium text-foreground outline-none focus:border-primary cursor-pointer max-w-[105px] sm:max-w-[130px] shadow-2xs"
+        >
+          <option value="default">{lang === "zh" ? "默认排序" : "Default"}</option>
+          <option value="title-asc">{lang === "zh" ? "名称 (A-Z)" : "Title (A-Z)"}</option>
+          <option value="title-desc">{lang === "zh" ? "名称 (Z-A)" : "Title (Z-A)"}</option>
+          <option value="pages-desc">{lang === "zh" ? "页数多到少" : "Pages ↓"}</option>
+        </select>
       </div>
 
       {/* 桌面端 (>= lg): 5 列栅格布局 (筛选栏占 1 列，产品卡片占 4 列) */}
@@ -598,16 +617,10 @@ export function ProductCatalog({
 
         {/* 右侧产品展示与操作区 (占 4/5 比例) */}
         <main className="lg:col-span-4 flex flex-col gap-5">
-          {/* 顶部产品状态栏：展示检索结果统计与活跃筛选标签 */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-border/60">
-            <span className="text-xs font-medium text-muted-foreground">
-              {lang === "zh"
-                ? `共找到 ${filteredProducts.length} 款产品`
-                : `${filteredProducts.length} products found`}
-            </span>
-
-            {/* 活跃筛选气泡展示区 */}
-            {activeFiltersCount > 0 && (
+          {/* 活跃筛选气泡展示区 (仅在有活跃筛选时展示) */}
+          {activeFiltersCount > 0 && (
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-border/60">
+              {/* 活跃筛选气泡展示区 */}
               <div className="flex flex-wrap items-center gap-1.5 text-xs">
                 <span className="text-muted-foreground">
                   {lang === "zh" ? "当前筛选：" : "Active Filters:"}
@@ -700,8 +713,8 @@ export function ProductCatalog({
                   <span>{lang === "zh" ? "清空全部" : "Clear all"}</span>
                 </Button>
               </div>
-            )}
-          </div>
+            </div>
+          )}
 
           {/* 响应式产品网格：默认 2 列，lg 为 3 列，xl 为 4 列 */}
           <div id="product-catalog-grid" className="scroll-mt-24">
@@ -741,15 +754,9 @@ export function ProductCatalog({
 
           {/* 分页控制栏 (Shadcn UI Pagination) */}
           {totalPages > 1 && (
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-border/60">
-              <span className="text-xs text-muted-foreground">
-                {lang === "zh"
-                  ? `第 ${currentPage} 页 / 共 ${totalPages} 页（每页 ${pageSize} 款）`
-                  : `Page ${currentPage} of ${totalPages} (${pageSize} per page)`}
-              </span>
-
-              <Pagination className="mx-0 w-auto">
-                <PaginationContent>
+            <div className="flex items-center justify-center pt-8 border-t border-border/60">
+              <Pagination className="mx-auto w-auto">
+                <PaginationContent className="flex-wrap justify-center">
                   <PaginationItem>
                     <PaginationPrevious
                       href="#product-catalog-grid"
