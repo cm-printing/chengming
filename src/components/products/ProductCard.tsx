@@ -17,7 +17,7 @@ export function ProductCard({ lang, product, categoryName }: ProductCardProps) {
   const productHref = `/${lang}/products/${slug}`
 
   return (
-    <Card className="group flex flex-col overflow-hidden border-border/70 bg-card pt-0 transition-all duration-300 hover:border-primary/40 hover:bg-secondary hover:shadow-lg">
+    <Card className="group flex flex-col overflow-hidden border-border/70 bg-card pt-0 transition-all duration-300 hover:border-primary hover:bg-secondary hover:shadow-lg">
       {/* 封面图片区 */}
       <a href={productHref} className="relative block overflow-hidden bg-muted">
         <AspectRatio ratio={3 / 2}>
@@ -30,55 +30,32 @@ export function ProductCard({ lang, product, categoryName }: ProductCardProps) {
         </AspectRatio>
 
         {/* 顶部悬浮 Badge */}
-        <div className="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 flex flex-wrap gap-1 sm:gap-1.5">
+      </a>
+      {/* 标题与描述 */}
+      <CardHeader className="flex flex-col gap-1 p-3 pb-2.5 sm:gap-1.5 sm:p-4 sm:pb-3">
+        <div className="flex flex-wrap gap-1 sm:top-2.5 sm:left-2.5 sm:gap-1.5">
           {categoryName && (
-            <Badge
-              variant="secondary"
-              className="bg-background/90 text-[10px] sm:text-[11px] font-medium shadow-xs backdrop-blur-md px-1.5 sm:px-2 py-0.5"
-            >
+            <Badge className="bg-primary/90 px-1.5 py-0.5 text-[10px] font-medium shadow-xs backdrop-blur-md sm:px-2 sm:text-[11px]">
               {categoryName}
             </Badge>
           )}
           {p.inquiry_status && (
-            <Badge className="bg-primary/90 text-[9px] sm:text-[10px] text-primary-foreground shadow-xs px-1.5 sm:px-2 py-0.5">
+            <Badge
+              variant="secondary"
+              className="bg-secondary px-1.5 py-0.5 text-[9px] shadow-xs sm:px-2 sm:text-[10px]"
+            >
               {p.inquiry_status}
             </Badge>
           )}
         </div>
-      </a>
-      {/* 标题与描述 */}
-      <CardHeader className="flex flex-col gap-1 sm:gap-1.5 p-3 sm:p-4 pb-2.5 sm:pb-3">
-        {p.sku && (
-          <span className="font-mono text-[10px] sm:text-[11px] tracking-wider text-muted-foreground uppercase">
-            {p.sku}
-          </span>
-        )}
-        <h3 className="line-clamp-2 font-heading text-xs sm:text-sm leading-snug font-bold text-foreground transition-colors group-hover:text-primary">
+        <h3 className="line-clamp-2 font-heading text-xs leading-snug font-bold text-foreground transition-colors group-hover:text-primary sm:text-sm">
           <a href={productHref}>{p.title}</a>
         </h3>
         {p.description && (
-          <p className="line-clamp-2 text-[11px] sm:text-xs leading-relaxed text-muted-foreground hidden xs:block">
+          <p className="line-clamp-2 text-[11px] leading-relaxed text-muted-foreground sm:text-xs">
             {p.description}
           </p>
         )}
-        <div className="flex flex-wrap gap-1 sm:gap-1.5 pt-1">
-          {p.specs?.binding && (
-            <span className="inline-flex items-center gap-1 rounded bg-muted px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] text-muted-foreground">
-              <Layers className="size-2.5 sm:size-3" />
-              <span className="truncate max-w-[80px] sm:max-w-none">{p.specs.binding}</span>
-            </span>
-          )}
-          {p.specs?.dimensions && (
-            <span className="rounded bg-muted px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] text-muted-foreground">
-              {p.specs.dimensions}
-            </span>
-          )}
-          {p.specs?.page_count && (
-            <span className="rounded bg-muted px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] text-muted-foreground">
-              {p.specs.page_count}P
-            </span>
-          )}
-        </div>
       </CardHeader>
     </Card>
   )
