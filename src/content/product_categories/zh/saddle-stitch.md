@@ -1,5 +1,5 @@
 ---
-title: 骑马钉宣传册 (Saddle Stitch)
+title: 骑马钉宣传册
 weight: 40
 cover:
   image: https://picsum.photos/seed/cat-prd-saddle-stitch/1200/800.webp

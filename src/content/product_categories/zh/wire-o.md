@@ -1,5 +1,5 @@
 ---
-title: 精装双线圈台历画册 (Wire-O Binding)
+title: 精装双线圈台历画册
 weight: 60
 cover:
   image: https://picsum.photos/seed/cat-prd-wire-o/1200/800.webp
