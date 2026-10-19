@@ -10,10 +10,16 @@ import {
   Tag,
   Check,
   RotateCcw,
+  ChevronDown,
 } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
+import {
+  Collapsible,
+  CollapsibleTrigger,
+  CollapsibleContent,
+} from "@/components/ui/collapsible"
 import {
   Sheet,
   SheetContent,
@@ -80,6 +86,9 @@ export function ProductCatalog({
   const [sortBy, setSortBy] = React.useState<string>("default")
   const [currentPage, setCurrentPage] = React.useState<number>(1)
   const [mobileSheetOpen, setMobileSheetOpen] = React.useState<boolean>(false)
+  const [categoryOpen, setCategoryOpen] = React.useState<boolean>(true)
+  const [projectOpen, setProjectOpen] = React.useState<boolean>(true)
+  const [tagsOpen, setTagsOpen] = React.useState<boolean>(true)
   const pageSize = 16
 
   // 切换 Tag 选中状态
@@ -207,119 +216,77 @@ export function ProductCatalog({
 
   // 封装统一的筛选面板内容组件 (供桌面端侧边栏与移动端 Sheet 抽屉双向复用)
   const FilterContent = (
-    <div className="flex flex-col gap-6 text-sm">
+    <div className="flex flex-col gap-5 text-sm">
       {/* 头部状态与重置 */}
-      <div className="flex items-center justify-between pb-3 border-b border-border/60">
+      <div className="flex items-center justify-between pb-3 border-b border-border/70">
         <div className="flex items-center gap-2 font-bold text-foreground">
           <SlidersHorizontal className="size-4 text-primary" />
           <span>{lang === "zh" ? "综合属性筛选" : "Filter Products"}</span>
         </div>
         {activeFiltersCount > 0 && (
-          <button
+          <Button
             type="button"
+            variant="secondary"
+            size="xs"
             onClick={handleReset}
-            className="flex items-center gap-1 text-xs text-primary hover:underline cursor-pointer"
+            className="h-7 gap-1 rounded-md border border-border bg-secondary text-secondary-foreground hover:bg-secondary/80 text-xs px-2.5 cursor-pointer shadow-2xs"
           >
             <RotateCcw className="size-3" />
             <span>{lang === "zh" ? "重置" : "Reset"}</span>
-          </button>
+          </Button>
         )}
       </div>
 
-      {/* 1. 装订与工艺分类 (Category) */}
-      <div className="flex flex-col gap-2.5">
+      {/* 1. 装订与工艺分类 (Category) - 可折叠模块 */}
+      <Collapsible
+        open={categoryOpen}
+        onOpenChange={setCategoryOpen}
+        className="flex flex-col gap-2.5"
+      >
         <div className="flex items-center justify-between text-xs font-semibold text-foreground/80">
-          <div className="flex items-center gap-1.5">
-            <BookOpen className="size-3.5 text-primary" />
-            <span>{lang === "zh" ? "装订与工艺分类" : "Binding Style"}</span>
-          </div>
+          <CollapsibleTrigger className="flex flex-1 items-center gap-1.5 cursor-pointer text-left py-1 text-foreground hover:text-primary transition-colors group">
+            <BookOpen className="size-3.5 text-primary shrink-0" />
+            <span className="font-semibold">{lang === "zh" ? "装订与工艺分类" : "Binding Style"}</span>
+            <ChevronDown
+              className={cn(
+                "size-3.5 text-muted-foreground transition-transform duration-200 ml-auto shrink-0",
+                categoryOpen && "rotate-180"
+              )}
+            />
+          </CollapsibleTrigger>
           {selectedCategory !== "all" && (
             <button
               type="button"
               onClick={() => setSelectedCategory("all")}
-              className="text-[11px] text-muted-foreground hover:text-foreground"
+              className="inline-flex items-center gap-1 ml-2 rounded-md border border-border bg-secondary px-2 py-0.5 text-[11px] font-medium text-secondary-foreground transition-colors hover:bg-secondary/80 cursor-pointer shadow-2xs shrink-0"
             >
-              {lang === "zh" ? "清除" : "Clear"}
+              <X className="size-3" />
+              <span>{lang === "zh" ? "清除" : "Clear"}</span>
             </button>
           )}
         </div>
-        <div className="flex flex-col gap-1">
-          <button
-            type="button"
-            onClick={() => setSelectedCategory("all")}
-            className={cn(
-              "flex items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition-colors cursor-pointer text-left",
-              selectedCategory === "all"
-                ? "bg-primary text-primary-foreground font-semibold shadow-xs"
-                : "text-muted-foreground hover:bg-muted hover:text-foreground"
-            )}
-          >
-            <span>{lang === "zh" ? "全部装订分类" : "All Categories"}</span>
-            <span className="text-[10px] opacity-80">{initialProducts.length}</span>
-          </button>
-          {categories.map((cat) => {
-            const isSelected = selectedCategory === cat.slug
-            return (
-              <button
-                key={cat.slug}
-                type="button"
-                onClick={() => setSelectedCategory(cat.slug)}
-                className={cn(
-                  "flex items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition-colors cursor-pointer text-left",
-                  isSelected
-                    ? "bg-primary text-primary-foreground font-semibold shadow-xs"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                )}
-              >
-                <span className="truncate pr-2">{cat.title}</span>
-                <span className="text-[10px] opacity-80 shrink-0">
-                  {cat.count}
-                </span>
-              </button>
-            )
-          })}
-        </div>
-      </div>
-
-      {/* 2. 所属项目案例 (Projects) */}
-      {projects && projects.length > 0 && (
-        <div className="flex flex-col gap-2.5 pt-4 border-t border-border/50">
-          <div className="flex items-center justify-between text-xs font-semibold text-foreground/80">
-            <div className="flex items-center gap-1.5">
-              <FolderGit2 className="size-3.5 text-primary" />
-              <span>{lang === "zh" ? "所属重点项目" : "Project Series"}</span>
-            </div>
-            {selectedProject !== "all" && (
-              <button
-                type="button"
-                onClick={() => setSelectedProject("all")}
-                className="text-[11px] text-muted-foreground hover:text-foreground"
-              >
-                {lang === "zh" ? "清除" : "Clear"}
-              </button>
-            )}
-          </div>
-          <div className="flex flex-col gap-1 max-h-48 overflow-y-auto pr-1">
+        <CollapsibleContent>
+          <div className="flex flex-col gap-1 pt-1">
             <button
               type="button"
-              onClick={() => setSelectedProject("all")}
+              onClick={() => setSelectedCategory("all")}
               className={cn(
                 "flex items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition-colors cursor-pointer text-left",
-                selectedProject === "all"
+                selectedCategory === "all"
                   ? "bg-primary text-primary-foreground font-semibold shadow-xs"
                   : "text-muted-foreground hover:bg-muted hover:text-foreground"
               )}
             >
-              <span>{lang === "zh" ? "全部项目" : "All Projects"}</span>
+              <span>{lang === "zh" ? "全部装订分类" : "All Categories"}</span>
               <span className="text-[10px] opacity-80">{initialProducts.length}</span>
             </button>
-            {projects.map((proj) => {
-              const isSelected = selectedProject === proj.slug
+            {categories.map((cat) => {
+              const isSelected = selectedCategory === cat.slug
               return (
                 <button
-                  key={proj.slug}
+                  key={cat.slug}
                   type="button"
-                  onClick={() => setSelectedProject(proj.slug)}
+                  onClick={() => setSelectedCategory(cat.slug)}
                   className={cn(
                     "flex items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition-colors cursor-pointer text-left",
                     isSelected
@@ -327,170 +294,257 @@ export function ProductCatalog({
                       : "text-muted-foreground hover:bg-muted hover:text-foreground"
                   )}
                 >
-                  <span className="truncate pr-2">{proj.title}</span>
+                  <span className="truncate pr-2">{cat.title}</span>
                   <span className="text-[10px] opacity-80 shrink-0">
-                    {proj.count}
+                    {cat.count}
                   </span>
                 </button>
               )
             })}
           </div>
-        </div>
+        </CollapsibleContent>
+      </Collapsible>
+
+      {/* 2. 所属项目案例 (Projects) - 可折叠模块，全部展示（无滚动条） */}
+      {projects && projects.length > 0 && (
+        <Collapsible
+          open={projectOpen}
+          onOpenChange={setProjectOpen}
+          className="flex flex-col gap-2.5 pt-4 border-t border-border/50"
+        >
+          <div className="flex items-center justify-between text-xs font-semibold text-foreground/80">
+            <CollapsibleTrigger className="flex flex-1 items-center gap-1.5 cursor-pointer text-left py-1 text-foreground hover:text-primary transition-colors group">
+              <FolderGit2 className="size-3.5 text-primary shrink-0" />
+              <span className="font-semibold">{lang === "zh" ? "所属重点项目" : "Project Series"}</span>
+              <ChevronDown
+                className={cn(
+                  "size-3.5 text-muted-foreground transition-transform duration-200 ml-auto shrink-0",
+                  projectOpen && "rotate-180"
+                )}
+              />
+            </CollapsibleTrigger>
+            {selectedProject !== "all" && (
+              <button
+                type="button"
+                onClick={() => setSelectedProject("all")}
+                className="inline-flex items-center gap-1 ml-2 rounded-md border border-border bg-secondary px-2 py-0.5 text-[11px] font-medium text-secondary-foreground transition-colors hover:bg-secondary/80 cursor-pointer shadow-2xs shrink-0"
+              >
+                <X className="size-3" />
+                <span>{lang === "zh" ? "清除" : "Clear"}</span>
+              </button>
+            )}
+          </div>
+          <CollapsibleContent>
+            {/* 全部展示，不限高度，无内部滚动条 */}
+            <div className="flex flex-col gap-1 pt-1">
+              <button
+                type="button"
+                onClick={() => setSelectedProject("all")}
+                className={cn(
+                  "flex items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition-colors cursor-pointer text-left",
+                  selectedProject === "all"
+                    ? "bg-primary text-primary-foreground font-semibold shadow-xs"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                )}
+              >
+                <span>{lang === "zh" ? "全部项目" : "All Projects"}</span>
+                <span className="text-[10px] opacity-80">{initialProducts.length}</span>
+              </button>
+              {projects.map((proj) => {
+                const isSelected = selectedProject === proj.slug
+                return (
+                  <button
+                    key={proj.slug}
+                    type="button"
+                    onClick={() => setSelectedProject(proj.slug)}
+                    className={cn(
+                      "flex items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition-colors cursor-pointer text-left",
+                      isSelected
+                        ? "bg-primary text-primary-foreground font-semibold shadow-xs"
+                        : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                    )}
+                  >
+                    <span className="truncate pr-2">{proj.title}</span>
+                    <span className="text-[10px] opacity-80 shrink-0">
+                      {proj.count}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          </CollapsibleContent>
+        </Collapsible>
       )}
 
-      {/* 3. 核心工艺标签 (Tags) */}
+      {/* 3. 核心工艺标签 (Tags) - 可折叠模块 */}
       {tags && tags.length > 0 && (
-        <div className="flex flex-col gap-2.5 pt-4 border-t border-border/50">
+        <Collapsible
+          open={tagsOpen}
+          onOpenChange={setTagsOpen}
+          className="flex flex-col gap-2.5 pt-4 border-t border-border/50"
+        >
           <div className="flex items-center justify-between text-xs font-semibold text-foreground/80">
-            <div className="flex items-center gap-1.5">
-              <Tag className="size-3.5 text-primary" />
-              <span>{lang === "zh" ? "核心工艺标签" : "Process Tags"}</span>
-            </div>
+            <CollapsibleTrigger className="flex flex-1 items-center gap-1.5 cursor-pointer text-left py-1 text-foreground hover:text-primary transition-colors group">
+              <Tag className="size-3.5 text-primary shrink-0" />
+              <span className="font-semibold">{lang === "zh" ? "核心工艺标签" : "Process Tags"}</span>
+              <ChevronDown
+                className={cn(
+                  "size-3.5 text-muted-foreground transition-transform duration-200 ml-auto shrink-0",
+                  tagsOpen && "rotate-180"
+                )}
+              />
+            </CollapsibleTrigger>
             {selectedTags.length > 0 && (
               <button
                 type="button"
                 onClick={() => setSelectedTags([])}
-                className="text-[11px] text-muted-foreground hover:text-foreground"
+                className="inline-flex items-center gap-1 ml-2 rounded-md border border-border bg-secondary px-2 py-0.5 text-[11px] font-medium text-secondary-foreground transition-colors hover:bg-secondary/80 cursor-pointer shadow-2xs shrink-0"
               >
-                {lang === "zh" ? "清空" : "Clear"}
+                <X className="size-3" />
+                <span>{lang === "zh" ? "清空" : "Clear"}</span>
               </button>
             )}
           </div>
-          <div className="flex flex-wrap gap-1.5 max-h-52 overflow-y-auto pr-1">
-            {tags.map((t) => {
-              const active = selectedTags.includes(t.tag)
-              return (
-                <button
-                  key={t.tag}
-                  type="button"
-                  onClick={() => toggleTag(t.tag)}
-                  className={cn(
-                    "inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs transition-all cursor-pointer",
-                    active
-                      ? "bg-primary text-primary-foreground font-semibold shadow-xs"
-                      : "border border-border/80 bg-background text-muted-foreground hover:border-primary/50 hover:bg-muted hover:text-foreground"
-                  )}
-                >
-                  {active && <Check className="size-3" />}
-                  <span>{t.tag}</span>
-                  <span className="text-[10px] opacity-70">({t.count})</span>
-                </button>
-              )
-            })}
-          </div>
-        </div>
+          <CollapsibleContent>
+            <div className="flex flex-wrap gap-1.5 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {tags.map((t) => {
+                const active = selectedTags.includes(t.tag)
+                return (
+                  <button
+                    key={t.tag}
+                    type="button"
+                    onClick={() => toggleTag(t.tag)}
+                    className={cn(
+                      "inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs transition-all cursor-pointer",
+                      active
+                        ? "bg-primary text-primary-foreground font-semibold shadow-xs"
+                        : "border border-border/80 bg-background text-muted-foreground hover:border-primary/50 hover:bg-muted hover:text-foreground"
+                    )}
+                  >
+                    {active && <Check className="size-3" />}
+                    <span>{t.tag}</span>
+                    <span className="text-[10px] opacity-70">({t.count})</span>
+                  </button>
+                )
+              })}
+            </div>
+          </CollapsibleContent>
+        </Collapsible>
       )}
     </div>
   )
 
   return (
     <div className="flex flex-col gap-6">
-      {/* 移动端与平板端 (< lg) 粘性工具条：保留搜索 + 排序在外部，其余通过 Sheet 抽屉展示 */}
-      <div className="lg:hidden sticky top-16 z-30 -mx-4 px-4 sm:-mx-6 sm:px-6 py-3 border-b border-border bg-background/95 backdrop-blur-md shadow-xs flex flex-wrap items-center justify-between gap-3">
-        {/* 搜索框 */}
-        <div className="relative flex-1 min-w-[200px]">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-          <Input
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={
-              lang === "zh"
-                ? "搜索产品、SKU或工艺..."
-                : "Search products or SKU..."
-            }
-            className="h-9 pl-9 pr-8 text-xs bg-background"
-          />
-          {searchQuery && (
-            <button
-              type="button"
-              onClick={() => setSearchQuery("")}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-              aria-label="Clear search"
-            >
-              <X className="size-3.5" />
-            </button>
-          )}
-        </div>
-
-        {/* 排序与移动端筛选触发按钮 */}
-        <div className="flex items-center gap-2 shrink-0">
-          <select
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value)}
-            className="h-9 rounded-md border border-border bg-background px-2.5 py-1 text-xs text-foreground outline-none focus:border-primary cursor-pointer"
-          >
-            <option value="default">
-              {lang === "zh" ? "默认排序" : "Default"}
-            </option>
-            <option value="title-asc">A - Z</option>
-            <option value="title-desc">Z - A</option>
-            <option value="pages-desc">
-              {lang === "zh" ? "P数从多到少" : "Pages ↓"}
-            </option>
-          </select>
-
-          {/* 筛选按钮 (唤起移动端 Sheet 抽屉) */}
-          <Sheet open={mobileSheetOpen} onOpenChange={setMobileSheetOpen}>
-            <SheetTrigger
-              render={
-                <Button
-                  variant={activeFiltersCount > 0 ? "default" : "outline"}
-                  className="h-9 gap-1.5 px-3 text-xs font-medium"
-                />
+      {/* 移动端与平板端 (< lg) 粘性工具条：用 border 包裹，符合主题的 rounded-xl 圆角 */}
+      <div className="lg:hidden sticky top-16 z-30 py-2.5 bg-background/95 backdrop-blur-md">
+        <div className="rounded-xl border border-border/80 bg-card p-3 shadow-2xs flex flex-wrap items-center justify-between gap-2.5">
+          {/* 搜索框 */}
+          <div className="relative flex-1 min-w-[200px]">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+            <Input
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={
+                lang === "zh"
+                  ? "搜索产品、SKU或工艺..."
+                  : "Search products or SKU..."
               }
+              className="h-9 pl-9 pr-8 text-xs bg-background"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                aria-label="Clear search"
+              >
+                <X className="size-3.5" />
+              </button>
+            )}
+          </div>
+
+          {/* 排序与移动端筛选触发按钮 */}
+          <div className="flex items-center gap-2 shrink-0">
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="h-9 rounded-md border border-border bg-background px-2.5 py-1 text-xs text-foreground outline-none focus:border-primary cursor-pointer"
             >
-              <SlidersHorizontal className="size-3.5" />
-              <span>{lang === "zh" ? "筛选" : "Filters"}</span>
-              {activeFiltersCount > 0 && (
-                <span className="flex size-4 items-center justify-center rounded-full bg-background text-primary text-[10px] font-bold">
-                  {activeFiltersCount}
-                </span>
-              )}
-            </SheetTrigger>
-            <SheetContent side="right" className="w-[320px] sm:w-[380px] p-0 flex flex-col">
-              <SheetHeader className="p-4 border-b border-border text-left">
-                <SheetTitle className="text-base font-bold text-foreground">
-                  {lang === "zh" ? "产品分类与参数筛选" : "Filter Products"}
-                </SheetTitle>
-              </SheetHeader>
-              <div className="flex-1 overflow-y-auto p-4">{FilterContent}</div>
-              <SheetFooter className="p-4 border-t border-border bg-muted/30 flex flex-row items-center justify-between gap-3">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={handleReset}
-                  className="w-1/2"
-                >
-                  {lang === "zh" ? "重置筛选" : "Reset"}
-                </Button>
-                <SheetClose
-                  render={
-                    <Button
-                      size="sm"
-                      className="w-1/2"
-                      onClick={() => setMobileSheetOpen(false)}
-                    />
-                  }
-                >
-                  {lang === "zh" ? "确认" : "Done"}
-                </SheetClose>
-              </SheetFooter>
-            </SheetContent>
-          </Sheet>
+              <option value="default">
+                {lang === "zh" ? "默认排序" : "Default"}
+              </option>
+              <option value="title-asc">A - Z</option>
+              <option value="title-desc">Z - A</option>
+              <option value="pages-desc">
+                {lang === "zh" ? "P数从多到少" : "Pages ↓"}
+              </option>
+            </select>
+
+            {/* 筛选按钮 (唤起移动端 Sheet 抽屉) */}
+            <Sheet open={mobileSheetOpen} onOpenChange={setMobileSheetOpen}>
+              <SheetTrigger
+                render={
+                  <Button
+                    variant={activeFiltersCount > 0 ? "default" : "outline"}
+                    className="h-9 gap-1.5 px-3 text-xs font-medium"
+                  />
+                }
+              >
+                <SlidersHorizontal className="size-3.5" />
+                <span>{lang === "zh" ? "筛选" : "Filters"}</span>
+                {activeFiltersCount > 0 && (
+                  <span className="flex size-4 items-center justify-center rounded-full bg-background text-primary text-[10px] font-bold">
+                    {activeFiltersCount}
+                  </span>
+                )}
+              </SheetTrigger>
+              <SheetContent side="right" className="w-[320px] sm:w-[380px] p-0 flex flex-col">
+                <SheetHeader className="p-4 border-b border-border text-left">
+                  <SheetTitle className="text-base font-bold text-foreground">
+                    {lang === "zh" ? "产品分类与参数筛选" : "Filter Products"}
+                  </SheetTitle>
+                </SheetHeader>
+                <div className="flex-1 overflow-y-auto p-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">{FilterContent}</div>
+                <SheetFooter className="p-4 border-t border-border bg-muted/30 flex flex-row items-center justify-between gap-3">
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={handleReset}
+                    className="w-1/2 gap-1.5 border border-border shadow-2xs"
+                  >
+                    <RotateCcw className="size-3.5" />
+                    <span>{lang === "zh" ? "重置筛选" : "Reset"}</span>
+                  </Button>
+                  <SheetClose
+                    render={
+                      <Button
+                        size="sm"
+                        className="w-1/2"
+                        onClick={() => setMobileSheetOpen(false)}
+                      />
+                    }
+                  >
+                    {lang === "zh" ? "确认" : "Done"}
+                  </SheetClose>
+                </SheetFooter>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       </div>
 
       {/* 桌面端 (>= lg): 5 列栅格布局 (筛选栏占 1 列，产品卡片占 4 列) */}
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
-        {/* 左侧筛选侧边栏 (占 1/5 比例，滑动时 Sticky 悬停在顶栏下方) */}
-        <aside className="hidden lg:flex flex-col gap-6 sticky top-20 z-20 max-h-[calc(100vh-6rem)] overflow-y-auto pr-3 border-r border-border/70 pb-8">
+        {/* 左侧筛选侧边栏 (用 border 包裹，有符合主题的 rounded-xl 圆角，隐藏滑动条) */}
+        <aside className="hidden lg:flex flex-col sticky top-20 z-20 max-h-[calc(100vh-6rem)] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-xl border border-border/80 bg-card p-4 shadow-2xs">
           {FilterContent}
         </aside>
 
         {/* 右侧产品展示与操作区 (占 4/5 比例) */}
         <main className="lg:col-span-4 flex flex-col gap-6">
-          {/* 桌面端工具栏 (Sticky 悬停，包含实时搜索、排序、活跃筛选标签) */}
-          <div className="sticky top-16 z-20 hidden lg:flex flex-wrap items-center justify-between gap-4 py-3 bg-background/95 backdrop-blur-md border-b border-border/60">
+          {/* 桌面端工具栏 (Sticky 悬停，用 border 包裹，符合主题的 rounded-xl 圆角) */}
+          <div className="sticky top-16 z-20 hidden lg:flex flex-wrap items-center justify-between gap-4 p-3.5 rounded-xl border border-border/80 bg-card/95 backdrop-blur-md shadow-2xs">
             {/* 搜索框 */}
             <div className="relative flex-1 max-w-md">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
@@ -600,17 +654,19 @@ export function ProductCatalog({
               ))}
 
               <Button
-                variant="ghost"
+                type="button"
+                variant="secondary"
                 size="xs"
                 onClick={handleReset}
-                className="h-6 text-xs text-destructive hover:bg-destructive/10"
+                className="h-6 gap-1 rounded-md border border-border bg-secondary text-[11px] text-secondary-foreground hover:bg-secondary/80 cursor-pointer shadow-2xs"
               >
-                {lang === "zh" ? "清空全部" : "Clear all"}
+                <RotateCcw className="size-3" />
+                <span>{lang === "zh" ? "清空全部" : "Clear all"}</span>
               </Button>
             </div>
           )}
 
-          {/* 响应式产品网格 */}
+          {/* 响应式产品网格：默认 2 列，lg 为 3 列，xl 为 4 列 */}
           <div id="product-catalog-grid" className="scroll-mt-24">
             {paginatedProducts.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-border/80 p-12 text-center flex flex-col items-center justify-center gap-3 bg-muted/10">
@@ -619,12 +675,18 @@ export function ProductCatalog({
                     ? "未检索到匹配当前条件的产品。您可以尝试调整关键词或重置筛选。"
                     : "No products found matching your current filter criteria."}
                 </p>
-                <Button variant="outline" size="sm" onClick={handleReset}>
-                  {lang === "zh" ? "清空搜索条件" : "Clear Filters"}
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={handleReset}
+                  className="gap-1.5 border border-border shadow-2xs"
+                >
+                  <RotateCcw className="size-3.5" />
+                  <span>{lang === "zh" ? "清空搜索条件" : "Clear Filters"}</span>
                 </Button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
+              <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
                 {paginatedProducts.map((product) => {
                   const { slug } = parseEntryId(product.id)
                   return (
