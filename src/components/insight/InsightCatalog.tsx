@@ -1,9 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { Search, X, Newspaper } from "lucide-react"
-import { Input } from "@/components/ui/input"
-import { Button } from "@/components/ui/button"
 import {
   Pagination,
   PaginationContent,
@@ -37,33 +34,21 @@ export function InsightCatalog({
   categoryMap,
 }: InsightCatalogProps) {
   const [selectedCategory, setSelectedCategory] = React.useState<string>("all")
-  const [searchQuery, setSearchQuery] = React.useState<string>("")
   const [currentPage, setCurrentPage] = React.useState<number>(1)
-  const pageSize = 9
+  // 每页 12 篇：整除 2 列、3 列、4 列响应式网格
+  const pageSize = 12
 
+  // 纯分类筛选（移除搜索功能）
   const filteredArticles = React.useMemo(() => {
-    let list = articles
-
-    if (selectedCategory !== "all") {
-      list = list.filter((a) => a.data.category === selectedCategory)
+    if (selectedCategory === "all") {
+      return articles
     }
-
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase().trim()
-      list = list.filter((a) => {
-        const titleMatch = a.data.title.toLowerCase().includes(q)
-        const descMatch = a.data.description?.toLowerCase().includes(q)
-        const tagMatch = a.data.tags?.some((t) => t.toLowerCase().includes(q))
-        return titleMatch || descMatch || tagMatch
-      })
-    }
-
-    return list
-  }, [articles, selectedCategory, searchQuery])
+    return articles.filter((a) => a.data.category === selectedCategory)
+  }, [articles, selectedCategory])
 
   React.useEffect(() => {
     setCurrentPage(1)
-  }, [selectedCategory, searchQuery])
+  }, [selectedCategory])
 
   const totalPages = Math.max(1, Math.ceil(filteredArticles.length / pageSize))
   const paginatedArticles = React.useMemo(() => {
@@ -71,24 +56,27 @@ export function InsightCatalog({
     return filteredArticles.slice(start, start + pageSize)
   }, [filteredArticles, currentPage, pageSize])
 
+  // 参考 Product 的多页码智能省略分页器逻辑
   const pageNumbers = React.useMemo(() => {
     const pages: (number | "ellipsis")[] = []
-    if (totalPages <= 7) {
+    if (totalPages <= 9) {
       for (let i = 1; i <= totalPages; i++) pages.push(i)
     } else {
-      pages.push(1)
-      if (currentPage > 3) {
+      if (currentPage <= 5) {
+        for (let i = 1; i <= 7; i++) pages.push(i)
         pages.push("ellipsis")
-      }
-      const start = Math.max(2, currentPage - 1)
-      const end = Math.min(totalPages - 1, currentPage + 1)
-      for (let i = start; i <= end; i++) {
-        pages.push(i)
-      }
-      if (currentPage < totalPages - 2) {
+        pages.push(totalPages)
+      } else if (currentPage >= totalPages - 4) {
+        pages.push(1)
         pages.push("ellipsis")
+        for (let i = totalPages - 6; i <= totalPages; i++) pages.push(i)
+      } else {
+        pages.push(1)
+        pages.push("ellipsis")
+        for (let i = currentPage - 2; i <= currentPage + 2; i++) pages.push(i)
+        pages.push("ellipsis")
+        pages.push(totalPages)
       }
-      pages.push(totalPages)
     }
     return pages
   }, [currentPage, totalPages])
@@ -102,32 +90,25 @@ export function InsightCatalog({
     }
   }
 
-  const handleReset = () => {
-    setSelectedCategory("all")
-    setSearchQuery("")
-    setCurrentPage(1)
-  }
-
   return (
     <div className="flex flex-col gap-8">
-      {/* 分类筛选与搜索栏 */}
-      <div className="flex flex-col gap-4 rounded-xl border border-border/80 bg-card p-4 shadow-xs sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-3">
-          <div className="flex items-center gap-2">
-            <h2 className="text-base font-bold text-foreground">
-              {lang === "zh"
-                ? "技术与行业动态专栏"
-                : "Topics & Technical Insights"}
-            </h2>
-          </div>
+      {/* 分类筛选工具栏 (圆角边框包裹，无搜索框，字体放大) */}
+      <div className="flex flex-col gap-4 rounded-xl border border-border/80 bg-card p-5 shadow-2xs sm:p-6">
+        <div className="flex items-center justify-between border-b border-border/60 pb-3">
+          <h2 className="text-lg sm:text-xl font-bold tracking-tight text-foreground">
+            {lang === "zh" ? "技术与行业动态专栏" : "Topics & Technical Insights"}
+          </h2>
+          <span className="text-sm font-medium text-muted-foreground">
+            {lang === "zh" ? `共 ${filteredArticles.length} 篇` : `${filteredArticles.length} articles`}
+          </span>
         </div>
 
-        {/* 分类药丸 */}
-        <div className="flex flex-wrap gap-2">
+        {/* 分类切换药丸按钮 */}
+        <div className="flex flex-wrap gap-2.5 pt-1">
           <button
             type="button"
             onClick={() => setSelectedCategory("all")}
-            className={`rounded-full px-3.5 py-1 text-xs font-semibold transition-all ${
+            className={`cursor-pointer rounded-full px-4 py-1.5 text-sm font-semibold transition-all shadow-2xs ${
               selectedCategory === "all"
                 ? "bg-primary text-primary-foreground shadow-xs"
                 : "border border-border/80 bg-background text-muted-foreground hover:border-primary/50 hover:bg-muted hover:text-foreground"
@@ -142,10 +123,10 @@ export function InsightCatalog({
                 key={cat.slug}
                 type="button"
                 onClick={() => setSelectedCategory(cat.slug)}
-                className={`rounded-full px-3.5 py-1 text-xs font-medium transition-all ${
+                className={`cursor-pointer rounded-full px-4 py-1.5 text-sm transition-all shadow-2xs ${
                   isSelected
                     ? "bg-primary font-semibold text-primary-foreground shadow-xs"
-                    : "border border-border/80 bg-background text-muted-foreground hover:border-primary/50 hover:bg-muted hover:text-foreground"
+                    : "border border-border/80 bg-background font-medium text-muted-foreground hover:border-primary/50 hover:bg-muted hover:text-foreground"
                 }`}
               >
                 {cat.title} ({cat.count})
@@ -153,50 +134,27 @@ export function InsightCatalog({
             )
           })}
         </div>
-
-        {/* 搜索框 */}
-        <div className="max-w-md border-t border-border/40 pt-2">
-          <div className="relative">
-            <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={
-                lang === "zh"
-                  ? "搜索文章标题、技术关键词、标签..."
-                  : "Search articles by title, keywords, or tags..."
-              }
-              className="h-9 bg-background pr-8 pl-9 text-xs"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery("")}
-                className="absolute top-1/2 right-2.5 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                aria-label="Clear search"
-              >
-                <X className="size-3.5" />
-              </button>
-            )}
-          </div>
-        </div>
       </div>
 
-      {/* 文章网格 */}
+      {/* 文章网格：响应式 2 列 (默认) -> 3 列 (lg) -> 4 列 (xl) */}
       <div id="insight-catalog-grid" className="scroll-mt-24">
         {paginatedArticles.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border/80 p-12 text-center">
-            <p className="text-sm text-muted-foreground">
+            <p className="text-base text-muted-foreground">
               {lang === "zh"
-                ? "未检索到匹配当前条件的内容。"
-                : "No articles found matching your criteria."}
+                ? "当前分类暂无文章发布。"
+                : "No articles found in this category."}
             </p>
-            <Button variant="outline" size="sm" onClick={handleReset}>
-              {lang === "zh" ? "清空搜索条件" : "Clear Filters"}
-            </Button>
+            <button
+              type="button"
+              onClick={() => setSelectedCategory("all")}
+              className="mt-2 inline-flex items-center justify-center rounded-lg border border-border bg-background px-4 py-2 text-sm font-medium text-foreground hover:bg-muted"
+            >
+              {lang === "zh" ? "查看全部文章" : "View All Articles"}
+            </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
             {paginatedArticles.map((article) => {
               const { slug } = parseEntryId(article.id)
               return (
@@ -212,17 +170,11 @@ export function InsightCatalog({
         )}
       </div>
 
-      {/* 分页控制 */}
+      {/* 分页控制：参考 Product 样式，完全居中，移除冗余提示文本 */}
       {totalPages > 1 && (
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-border/60 pt-4 sm:flex-row">
-          <span className="text-xs text-muted-foreground">
-            {lang === "zh"
-              ? `第 ${currentPage} 页 / 共 ${totalPages} 页`
-              : `Page ${currentPage} of ${totalPages}`}
-          </span>
-
-          <Pagination className="mx-0 w-auto">
-            <PaginationContent>
+        <div className="flex items-center justify-center border-t border-border/60 pt-8">
+          <Pagination className="mx-auto w-auto">
+            <PaginationContent className="flex-wrap justify-center">
               <PaginationItem>
                 <PaginationPrevious
                   href="#insight-catalog-grid"

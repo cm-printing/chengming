@@ -5,7 +5,7 @@ import { getArticles, getArticleCategories, parseEntryId, type Lang } from "@/li
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
-import { Flame, Calendar, User, ArrowRight } from "lucide-react"
+import { Calendar, ArrowRight } from "lucide-react"
 
 export async function getStaticPaths() {
   return [{ params: { lang: "zh" } }, { params: { lang: "en" } }]
@@ -79,7 +79,7 @@ const pageDesc = lang === "zh"
             </AspectRatio>
             <div class="absolute top-4 left-4 flex flex-wrap gap-2">
               {featuredArticle.data.category && (
-                <Badge variant="secondary" className="backdrop-blur-md bg-background/90 text-xs font-medium">
+                <Badge className="bg-primary text-primary-foreground text-xs font-semibold shadow-xs px-3 py-1">
                   {categoryRecord[featuredArticle.data.category] || featuredArticle.data.category}
                 </Badge>
               )}
@@ -88,29 +88,29 @@ const pageDesc = lang === "zh"
 
           <!-- 右侧介绍与直达按钮 (5 列) -->
           <div class="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-center gap-4">
-            <div class="flex items-center gap-3 text-xs text-muted-foreground">
-              <span class="flex items-center gap-1.5">
-                <Calendar className="size-3.5 text-primary" />
+            <div class="flex items-center gap-3 text-sm text-muted-foreground">
+              <span class="flex items-center gap-1.5 font-medium">
+                <Calendar className="size-4 text-primary" />
                 <time datetime={new Date(featuredArticle.data.date).toISOString()}>{featuredDate}</time>
               </span>
             </div>
 
-            <h2 class="font-heading text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-foreground leading-snug hover:text-primary transition-colors">
+            <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground leading-snug hover:text-primary transition-colors">
               <a href={`/${lang}/insight/${featuredSlug}`}>
                 {featuredArticle.data.title}
               </a>
             </h2>
 
             {featuredArticle.data.description && (
-              <p class="text-sm text-muted-foreground leading-relaxed line-clamp-3">
+              <p class="text-base text-muted-foreground leading-relaxed line-clamp-3">
                 {featuredArticle.data.description}
               </p>
             )}
 
             {featuredArticle.data.tags && featuredArticle.data.tags.length > 0 && (
-              <div class="flex flex-wrap gap-1.5 pt-1">
+              <div class="flex flex-wrap gap-2 pt-1">
                 {featuredArticle.data.tags.map((tag) => (
-                  <span class="rounded bg-muted px-2.5 py-0.5 text-xs text-muted-foreground font-medium">
+                  <span class="rounded-md bg-muted px-2.5 py-1 text-xs sm:text-sm text-muted-foreground font-medium border border-border/50">
                     #{tag}
                   </span>
                 ))}
@@ -120,7 +120,7 @@ const pageDesc = lang === "zh"
             <div class="pt-3">
               <a
                 href={`/${lang}/insight/${featuredSlug}`}
-                class={buttonVariants({ className: "font-semibold gap-2 shadow-xs" })}
+                class={buttonVariants({ className: "font-semibold gap-2 shadow-xs text-sm sm:text-base px-5 py-2.5" })}
               >
                 <span>{lang === "zh" ? "阅读头条深度解析" : "Read Full Analysis"}</span>
                 <ArrowRight className="size-4" />
