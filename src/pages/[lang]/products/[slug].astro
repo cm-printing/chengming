@@ -35,6 +35,9 @@ import {
   ShieldCheck,
   Sparkles,
   Building2,
+  BookOpen,
+  Ruler,
+  FileText,
 } from "lucide-react"
 
 export async function getStaticPaths() {
@@ -54,9 +57,7 @@ if (!product) {
 
 const p = product.data
 const category = await getProductCategoryBySlug(lang, p.category)
-const project = p.project
-  ? await getProductProjectBySlug(lang, p.project)
-  : undefined
+const project = p.project ? await getProductProjectBySlug(lang, p.project) : undefined
 const relatedProducts = await getRelatedProducts(lang, slug, p.category, 4)
 
 const { Content } = await render(product)
@@ -67,32 +68,18 @@ const ogImage = p.seo?.og_image || p.cover.image
 
 // 组装规格明细数据
 const standardSpecs = [
-  {
-    label: lang === "zh" ? "开本尺寸" : "Dimensions",
-    value: p.specs?.dimensions,
-  },
+  { label: lang === "zh" ? "开本尺寸" : "Dimensions", value: p.specs?.dimensions },
   { label: lang === "zh" ? "装订方式" : "Binding", value: p.specs?.binding },
-  {
-    label: lang === "zh" ? "封面工艺" : "Cover Finish",
-    value: p.specs?.cover_finish,
-  },
-  {
-    label: lang === "zh" ? "封面纸张" : "Cover Stock",
-    value: p.specs?.cover_paper,
-  },
-  {
-    label: lang === "zh" ? "内页纸张" : "Text Stock",
-    value: p.specs?.inner_paper,
-  },
+  { label: lang === "zh" ? "封面工艺" : "Cover Finish", value: p.specs?.cover_finish },
+  { label: lang === "zh" ? "封面纸张" : "Cover Stock", value: p.specs?.cover_paper },
+  { label: lang === "zh" ? "内页纸张" : "Text Stock", value: p.specs?.inner_paper },
   {
     label: lang === "zh" ? "总页数" : "Page Count",
     value: p.specs?.page_count ? `${p.specs.page_count}P` : undefined,
   },
 ].filter((item) => Boolean(item.value))
 
-const customSpecs = p.specs?.custom_specs
-  ? Object.entries(p.specs.custom_specs)
-  : []
+const customSpecs = p.specs?.custom_specs ? Object.entries(p.specs.custom_specs) : []
 ---
 
 <Layout
@@ -111,7 +98,7 @@ const customSpecs = p.specs?.custom_specs
     <!-- 1. 面包屑导航 -->
     <nav aria-label="Breadcrumb" class="mb-6">
       <Breadcrumb>
-        <BreadcrumbList>
+        <BreadcrumbList className="text-sm font-medium">
           <BreadcrumbItem>
             <BreadcrumbLink href={`/${lang}`}>
               {lang === "zh" ? "首页" : "Home"}
@@ -123,20 +110,16 @@ const customSpecs = p.specs?.custom_specs
               {lang === "zh" ? "产品中心" : "Products"}
             </BreadcrumbLink>
           </BreadcrumbItem>
-          {
-            category && (
-              <>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  <BreadcrumbLink
-                    href={`/${lang}/products/category/${p.category}`}
-                  >
-                    {category.data.title}
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-              </>
-            )
-          }
+          {category && (
+            <>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbLink href={`/${lang}/products/category/${p.category}`}>
+                  {category.data.title}
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+            </>
+          )}
           <BreadcrumbSeparator />
           <BreadcrumbItem>
             <BreadcrumbPage>{p.title}</BreadcrumbPage>
@@ -146,285 +129,272 @@ const customSpecs = p.specs?.custom_specs
     </nav>
 
     <!-- 2. 核心 Hero 双分栏决策区：左侧轮播画廊，中间分割线，右侧上下对齐平衡 -->
-    <div
-      class="mb-16 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-0 lg:divide-x lg:divide-border/70"
-    >
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 lg:divide-x lg:divide-border/70 mb-16 items-stretch">
       <!-- 左侧：多图画廊轮播 (7 列) -->
-      <div class="flex flex-col justify-center lg:col-span-7 lg:pr-8 xl:pr-12">
-        <ProductGallery client:load cover={p.cover} gallery={p.gallery} />
+      <div class="lg:col-span-7 lg:pr-8 xl:pr-12 flex flex-col justify-center">
+        <ProductGallery
+          client:load
+          cover={p.cover}
+          gallery={p.gallery}
+        />
       </div>
 
       <!-- 右侧：商务决策与打样咨询 (5 列，上下对齐，视觉平衡) -->
-      <div
-        class="flex flex-col justify-between gap-5 lg:col-span-5 lg:pl-8 xl:pl-12"
-      >
-        <div class="flex flex-col gap-3">
-          <div class="flex flex-wrap items-center gap-2">
-            {
-              category && (
-                <Badge
-                  variant="outline"
-                  className="text-xs bg-muted/50 border-border/70 font-normal"
-                >
-                  {category.data.title}
-                </Badge>
-              )
-            }
-            {
-              p.inquiry_status && (
-                <Badge className="bg-primary/90 text-primary-foreground text-xs shadow-2xs font-medium">
-                  <Sparkles className="mr-1 size-3" />
-                  {p.inquiry_status}
-                </Badge>
-              )
-            }
-            {
-              p.sku && (
-                <span class="ml-auto font-mono text-xs text-muted-foreground">
-                  SKU: {p.sku}
-                </span>
-              )
-            }
+      <div class="lg:col-span-5 lg:pl-8 xl:pl-12 flex flex-col justify-between gap-6">
+        <div class="flex flex-col gap-3.5">
+          {/* 1. 顶部标签行：分类是主题色强调色，状态是次要色 */}
+          <div class="flex flex-wrap items-center gap-2.5">
+            {category && (
+              <Badge className="bg-primary text-primary-foreground font-semibold px-3 py-1 text-xs sm:text-sm rounded-full shadow-xs hover:bg-primary/90 transition-colors">
+                {category.data.title}
+              </Badge>
+            )}
+            {p.inquiry_status && (
+              <Badge variant="secondary" className="bg-secondary text-secondary-foreground border border-border/70 px-3 py-1 text-xs sm:text-sm font-medium rounded-full shadow-2xs hover:bg-secondary">
+                <Sparkles className="mr-1.5 size-3.5 text-muted-foreground" />
+                {p.inquiry_status}
+              </Badge>
+            )}
+            {p.sku && (
+              <span class="font-mono text-xs sm:text-sm text-muted-foreground ml-auto font-medium">
+                SKU: {p.sku}
+              </span>
+            )}
           </div>
 
-          <h1
-            class="font-heading text-2xl leading-snug font-extrabold tracking-tight text-foreground sm:text-3xl"
-          >
+          {/* 2. 产品主标题 */}
+          <h1 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground leading-snug">
             {p.title}
           </h1>
 
-          <p
-            class="flex items-center gap-1.5 pt-0.5 text-xs text-muted-foreground"
-          >
-            <span>{lang === "zh" ? "制造厂商：" : "Manufacturer: "}</span>
-            <span class="font-medium text-foreground"
-              >{p.brand || "诚铭印刷"}</span
-            >
-          </p>
+          {/* 3. 工艺标签 Tag 展示 (替代原有的制造厂商信息) */}
+          {p.tags && p.tags.length > 0 && (
+            <div class="flex flex-wrap items-center gap-2 pt-0.5">
+              {p.tags.map((tag) => (
+                <span class="inline-flex items-center rounded-lg border border-border/80 bg-muted/40 px-2.5 py-1 text-xs sm:text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
+                  #{tag}
+                </span>
+              ))}
+            </div>
+          )}
 
-          {
-            p.description && (
-              <p class="pt-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                {p.description}
-              </p>
-            )
-          }
-        </div>
-
-        <!-- 关联案例快速提示卡片 -->
-        {
-          project && (
-            <div class="flex items-center justify-between rounded-xl border border-border/70 bg-muted/40 p-3.5 text-xs transition-colors hover:border-primary/40">
-              <div class="flex min-w-0 items-center gap-2">
-                <Building2 className="size-4 text-primary shrink-0" />
-                <span class="truncate">
+          {/* 4. 所属客户案例 (放置在 Tag 下方) */}
+          {project && (
+            <div class="rounded-xl border border-border/80 bg-muted/30 p-4 text-sm flex items-center justify-between transition-colors hover:border-primary/50 hover:bg-muted/50 mt-1">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <Building2 className="size-4.5 text-primary shrink-0" />
+                <span class="text-sm text-muted-foreground truncate">
                   {lang === "zh" ? "所属客户案例：" : "Project Case: "}
-                  <strong class="font-semibold text-foreground">
-                    {project.data.title}
-                  </strong>
+                  <strong class="text-foreground font-semibold ml-1">{project.data.title}</strong>
                 </span>
               </div>
               <a
                 href={`/${lang}/products/project/${p.project}`}
-                class="ml-2 shrink-0 font-medium text-primary hover:underline"
+                class="inline-flex items-center gap-1 text-primary hover:underline font-semibold text-xs sm:text-sm shrink-0 ml-3"
               >
                 {lang === "zh" ? "查看案例 →" : "View Case →"}
               </a>
             </div>
-          )
-        }
+          )}
 
-        <!-- 核心规格高亮小卡片 (2x2 栅格) -->
-        <div
-          class="grid grid-cols-2 gap-3 rounded-xl border border-border/70 bg-card p-4 text-xs shadow-2xs"
-        >
-          {
-            p.specs?.binding && (
-              <div>
-                <span class="text-[10px] font-medium tracking-wider text-muted-foreground uppercase">
-                  {lang === "zh" ? "装订" : "Binding"}
-                </span>
-                <p class="mt-0.5 font-semibold text-foreground">
-                  {p.specs.binding}
-                </p>
-              </div>
-            )
-          }
-          {
-            p.specs?.dimensions && (
-              <div>
-                <span class="text-[10px] font-medium tracking-wider text-muted-foreground uppercase">
-                  {lang === "zh" ? "成品尺寸" : "Size"}
-                </span>
-                <p class="mt-0.5 font-semibold text-foreground">
-                  {p.specs.dimensions}
-                </p>
-              </div>
-            )
-          }
-          {
-            p.specs?.cover_finish && (
-              <div>
-                <span class="text-[10px] font-medium tracking-wider text-muted-foreground uppercase">
-                  {lang === "zh" ? "封面工艺" : "Finish"}
-                </span>
-                <p class="mt-0.5 font-semibold text-foreground">
-                  {p.specs.cover_finish}
-                </p>
-              </div>
-            )
-          }
-          {
-            p.specs?.page_count && (
-              <div>
-                <span class="text-[10px] font-medium tracking-wider text-muted-foreground uppercase">
-                  {lang === "zh" ? "页数" : "Pages"}
-                </span>
-                <p class="mt-0.5 font-semibold text-foreground">
-                  {p.specs.page_count} P
-                </p>
-              </div>
-            )
-          }
+          {/* 5. 描述文本 */}
+          {p.description && (
+            <p class="text-sm sm:text-base text-muted-foreground leading-relaxed pt-1">
+              {p.description}
+            </p>
+          )}
         </div>
 
-        <!-- 询价 CTA 与咨询电话 -->
+        {/* 6. 强化展示的核心工业规格参数区块 (带图标与微立体卡片) */}
+        <div class="rounded-2xl border border-border/80 bg-muted/20 p-4 sm:p-5 shadow-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            {p.specs?.binding && (
+              <div class="rounded-xl border border-border/70 bg-card p-3.5 flex items-start gap-3 transition-colors hover:border-primary/40">
+                <div class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <BookOpen className="size-4.5" />
+                </div>
+                <div class="min-w-0 flex-1">
+                  <span class="text-xs font-medium text-muted-foreground block">
+                    {lang === "zh" ? "装订方式" : "Binding Method"}
+                  </span>
+                  <p class="font-bold text-sm sm:text-base text-foreground mt-0.5 leading-snug">
+                    {p.specs.binding}
+                  </p>
+                </div>
+              </div>
+            )}
+            {p.specs?.dimensions && (
+              <div class="rounded-xl border border-border/70 bg-card p-3.5 flex items-start gap-3 transition-colors hover:border-primary/40">
+                <div class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <Ruler className="size-4.5" />
+                </div>
+                <div class="min-w-0 flex-1">
+                  <span class="text-xs font-medium text-muted-foreground block">
+                    {lang === "zh" ? "成品尺寸" : "Finished Dimensions"}
+                  </span>
+                  <p class="font-bold text-sm sm:text-base text-foreground mt-0.5 leading-snug">
+                    {p.specs.dimensions}
+                  </p>
+                </div>
+              </div>
+            )}
+            {p.specs?.cover_finish && (
+              <div class="rounded-xl border border-border/70 bg-card p-3.5 flex items-start gap-3 transition-colors hover:border-primary/40">
+                <div class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <Sparkles className="size-4.5" />
+                </div>
+                <div class="min-w-0 flex-1">
+                  <span class="text-xs font-medium text-muted-foreground block">
+                    {lang === "zh" ? "封面工艺" : "Cover Treatment"}
+                  </span>
+                  <p class="font-bold text-sm sm:text-base text-foreground mt-0.5 leading-snug">
+                    {p.specs.cover_finish}
+                  </p>
+                </div>
+              </div>
+            )}
+            {p.specs?.page_count && (
+              <div class="rounded-xl border border-border/70 bg-card p-3.5 flex items-start gap-3 transition-colors hover:border-primary/40">
+                <div class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <FileText className="size-4.5" />
+                </div>
+                <div class="min-w-0 flex-1">
+                  <span class="text-xs font-medium text-muted-foreground block">
+                    {lang === "zh" ? "印制总页数" : "Total Page Count"}
+                  </span>
+                  <p class="font-bold text-sm sm:text-base text-foreground mt-0.5 leading-snug">
+                    {p.specs.page_count} P
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
 
-        <InquiryDialog
-          client:load
-          lang={lang}
-          productTitle={p.title}
-          sku={p.sku}
-          triggerClassName="w-full h-11 text-sm font-semibold shadow-2xs"
-        />
+        {/* 7. 询价 CTA 与咨询电话 */}
+        <div class="flex flex-col gap-3.5 pt-1">
+          <InquiryDialog
+            client:load
+            lang={lang}
+            productTitle={p.title}
+            sku={p.sku}
+            triggerClassName="w-full h-12 text-base font-bold shadow-sm cursor-pointer"
+          />
+
+          <div class="flex items-center justify-center gap-2 text-sm text-muted-foreground">
+            <Phone className="size-4 text-primary" />
+            <span>{lang === "zh" ? "工务咨询专线：" : "Direct Line: "}</span>
+            <a href="tel:+8675788886666" class="font-bold text-foreground hover:text-primary transition-colors">
+              +86 (757) 8888-6666
+            </a>
+          </div>
+        </div>
+
+        {/* 8. 品质背书保障标签 */}
+        <div class="flex flex-wrap items-center gap-4 pt-3.5 border-t border-border/50 text-xs sm:text-sm text-muted-foreground">
+          <span class="flex items-center gap-1.5">
+            <CheckCircle2 className="size-4 text-primary" />
+            {lang === "zh" ? "海德堡机台分光校色" : "Heidelberg Closed-Loop Color"}
+          </span>
+          <span class="flex items-center gap-1.5">
+            <ShieldCheck className="size-4 text-primary" />
+            {lang === "zh" ? "FSC 绿色环保链" : "FSC Certified"}
+          </span>
+        </div>
       </div>
     </div>
 
     <!-- 3. 详细规格参数明细表 (Shadcn Table) - 居中且在大屏限制宽度 -->
-    <div class="mx-auto mb-16 flex w-full max-w-4xl flex-col gap-4">
+    <div class="max-w-4xl mx-auto w-full mb-16 flex flex-col gap-4">
       <div class="border-b border-border/60 pb-3">
-        <h2 class="text-xl font-bold text-foreground">
-          {
-            lang === "zh"
-              ? "工艺配置与工业级规格清单"
-              : "Technical Specifications & Materials"
-          }
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+          {lang === "zh" ? "工艺配置与工业级规格清单" : "Technical Specifications & Materials"}
         </h2>
-        <p class="pt-0.5 text-xs text-muted-foreground">
-          {
-            lang === "zh"
-              ? "以下为该样品的标准参数，支持按需调整克重、开本、烫金版型及包装形式。"
-              : "Standard sample specs. Paper stock, dimensions, and finishing can be fully customized."
-          }
+        <p class="text-sm text-muted-foreground pt-1">
+          {lang === "zh" ? "以下为该样品的标准参数，支持按需调整克重、开本、烫金版型及包装形式。" : "Standard sample specs. Paper stock, dimensions, and finishing can be fully customized."}
         </p>
       </div>
 
-      <div
-        class="overflow-hidden rounded-xl border border-border/80 bg-card shadow-xs"
-      >
+      <div class="rounded-xl border border-border/80 bg-card overflow-hidden shadow-xs">
         <Table>
           <TableHeader className="bg-muted/40">
             <TableRow className="hover:bg-transparent">
-              <TableHead
-                className="w-1/3 py-3 pl-4 text-xs font-semibold text-foreground/90 sm:w-2/5 sm:pl-6"
-                >{
-                  lang === "zh" ? "规格配置项目" : "Specification Item"
-                }</TableHead
-              >
-              <TableHead
-                className="w-2/3 py-3 pr-4 text-xs font-semibold text-foreground/90 sm:w-3/5 sm:pr-6"
-                >{
-                  lang === "zh" ? "工艺详情 / 选型材质" : "Details / Materials"
-                }</TableHead
-              >
+              <TableHead className="w-1/3 sm:w-2/5 text-sm font-bold text-foreground py-3.5 pl-4 sm:pl-6">{lang === "zh" ? "规格配置项目" : "Specification Item"}</TableHead>
+              <TableHead className="w-2/3 sm:w-3/5 text-sm font-bold text-foreground py-3.5 pr-4 sm:pr-6">{lang === "zh" ? "工艺详情 / 选型材质" : "Details / Materials"}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {
-              standardSpecs.map((item) => (
-                <TableRow className="border-b border-border/50 hover:bg-muted/30 transition-colors">
-                  <TableCell className="font-medium text-xs text-muted-foreground py-3 pl-4 sm:pl-6">
-                    {item.label}
-                  </TableCell>
-                  <TableCell className="text-xs text-foreground font-medium py-3 pr-4 sm:pr-6">
-                    {item.value}
-                  </TableCell>
-                </TableRow>
-              ))
-            }
-            {
-              customSpecs.map(([key, val]) => (
-                <TableRow className="border-b border-border/50 hover:bg-muted/30 transition-colors">
-                  <TableCell className="font-medium text-xs text-muted-foreground py-3 pl-4 sm:pl-6">
-                    {key}
-                  </TableCell>
-                  <TableCell className="text-xs text-foreground font-medium py-3 pr-4 sm:pr-6">
-                    {val}
-                  </TableCell>
-                </TableRow>
-              ))
-            }
+            {standardSpecs.map((item) => (
+              <TableRow className="border-b border-border/50 hover:bg-muted/30 transition-colors">
+                <TableCell className="font-semibold text-sm text-muted-foreground py-4 pl-4 sm:pl-6">{item.label}</TableCell>
+                <TableCell className="text-sm sm:text-base text-foreground font-medium py-4 pr-4 sm:pr-6">{item.value}</TableCell>
+              </TableRow>
+            ))}
+            {customSpecs.map(([key, val]) => (
+              <TableRow className="border-b border-border/50 hover:bg-muted/30 transition-colors">
+                <TableCell className="font-semibold text-sm text-muted-foreground py-4 pl-4 sm:pl-6">{key}</TableCell>
+                <TableCell className="text-sm sm:text-base text-foreground font-medium py-4 pr-4 sm:pr-6">{val}</TableCell>
+              </TableRow>
+            ))}
           </TableBody>
         </Table>
       </div>
     </div>
 
     <!-- 4. 正文工艺解析 (Markdown Content via render(entry)) - 居中且在大屏限制宽度 -->
-    {
-      product.body && (
-        <div class="mx-auto mb-16 flex w-full max-w-4xl flex-col gap-4">
-          <div class="border-b border-border/60 pb-3">
-            <h2 class="text-xl font-bold text-foreground">
-              {lang === "zh"
-                ? "工艺制造解析与业务场景"
-                : "Manufacturing Highlights & Applications"}
-            </h2>
-            <p class="pt-0.5 text-xs text-muted-foreground">
-              {lang === "zh"
-                ? "依据工业级生产标准与印艺规范撰写的工序解析与选型指引"
-                : "Technical craftsmanship and application scenarios based on industrial standards."}
-            </p>
-          </div>
-          <div class="rounded-xl border border-border/80 bg-card p-6 shadow-xs sm:p-8">
-            <div class="prose max-w-none prose-neutral dark:prose-invert prose-headings:font-heading prose-headings:tracking-tight prose-headings:text-foreground prose-h2:mt-0 prose-h2:mb-4 prose-h2:text-lg prose-h2:font-bold sm:prose-h2:text-xl prose-h3:mt-6 prose-h3:mb-2 prose-h3:text-sm prose-h3:font-bold sm:prose-h3:text-base prose-p:my-2.5 prose-p:text-xs prose-p:leading-relaxed prose-p:text-muted-foreground sm:prose-p:text-sm prose-strong:font-semibold prose-strong:text-foreground prose-ul:my-2.5 prose-ul:ml-4 prose-ul:list-disc prose-li:my-1 prose-li:text-xs prose-li:text-muted-foreground sm:prose-li:text-sm">
-              <Content />
-            </div>
+    {product.body && (
+      <div class="max-w-4xl mx-auto w-full mb-16 flex flex-col gap-4">
+        <div class="border-b border-border/60 pb-3">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+            {lang === "zh" ? "工艺制造解析与业务场景" : "Manufacturing Highlights & Applications"}
+          </h2>
+          <p class="text-sm text-muted-foreground pt-1">
+            {lang === "zh" ? "依据工业级生产标准与印艺规范撰写的工序解析与选型指引" : "Technical craftsmanship and application scenarios based on industrial standards."}
+          </p>
+        </div>
+        <div class="rounded-xl border border-border/80 bg-card p-6 sm:p-8 shadow-xs">
+          <div class="prose prose-neutral dark:prose-invert max-w-none
+            prose-headings:font-heading prose-headings:tracking-tight prose-headings:text-foreground
+            prose-h2:text-xl sm:prose-h2:text-2xl prose-h2:font-bold prose-h2:mt-0 prose-h2:mb-4
+            prose-h3:text-base sm:prose-h3:text-lg prose-h3:font-bold prose-h3:mt-6 prose-h3:mb-3
+            prose-p:text-sm sm:prose-p:text-base prose-p:leading-relaxed prose-p:text-muted-foreground prose-p:my-3
+            prose-strong:text-foreground prose-strong:font-bold
+            prose-ul:my-3 prose-ul:ml-5 prose-ul:list-disc
+            prose-li:text-sm sm:prose-li:text-base prose-li:text-muted-foreground prose-li:my-1.5
+          ">
+            <Content />
           </div>
         </div>
-      )
-    }
+      </div>
+    )}
 
     <!-- 5. 同类关联推荐产品 -->
-    {
-      relatedProducts.length > 0 && (
-        <div class="flex flex-col gap-6 border-t border-border/60 pt-8">
-          <div class="flex items-center justify-between">
-            <h2 class="text-xl font-bold text-foreground">
-              {lang === "zh"
-                ? "同类推荐工艺与相关样册"
-                : "Related Publications & Finishes"}
-            </h2>
-            {category && (
-              <a
-                href={`/${lang}/products/category/${p.category}`}
-                class="text-xs font-medium text-primary hover:underline"
-              >
-                {lang === "zh" ? "查看更多 →" : "View More →"}
-              </a>
-            )}
-          </div>
-
-          <div class="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-            {relatedProducts.map((rel) => (
-              <ProductCard
-                lang={lang}
-                product={rel}
-                categoryName={category?.data.title}
-              />
-            ))}
-          </div>
+    {relatedProducts.length > 0 && (
+      <div class="flex flex-col gap-6 pt-8 border-t border-border/60">
+        <div class="flex items-center justify-between">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+            {lang === "zh" ? "同类推荐工艺与相关样册" : "Related Publications & Finishes"}
+          </h2>
+          {category && (
+            <a
+              href={`/${lang}/products/category/${p.category}`}
+              class="text-sm sm:text-base font-semibold text-primary hover:underline"
+            >
+              {lang === "zh" ? "查看更多 →" : "View More →"}
+            </a>
+          )}
         </div>
-      )
-    }
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          {relatedProducts.map((rel) => (
+            <ProductCard
+              lang={lang}
+              product={rel}
+              categoryName={category?.data.title}
+            />
+          ))}
+        </div>
+      </div>
+    )}
   </div>
 </Layout>
