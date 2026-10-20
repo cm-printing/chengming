@@ -20,18 +20,19 @@ gallery:
     alt: 高端文创品牌礼品彩盒与天地盖套装 [NO.048] - 内页工艺与色彩微距实拍 01
   - image: https://picsum.photos/seed/cm-prd-g2-48/1200/800.webp
     alt: 高端文创品牌礼品彩盒与天地盖套装 [NO.048] - 封面装订与材质特写 02
+video: null
 specs:
   dimensions: 大16开 (210×285mm)
   cover_finish: 环保水性光油 (低碳气味清新)
   cover_paper: 280g 雅致环保原浆纯质纸
   inner_paper: 120g 纯质双胶纸
   binding: 金属双线圈活页装订
+  page_count: 64
   custom_specs:
     色彩认证: ISO 12647-2 国际色彩认证
     建议起订量: 500 本起订
     交货周期: 打样确认后 5-7 个工作日
     环保标准: FSC 森林产销监管链认证
-  page_count: 64
 seo:
   title: 高端文创品牌礼品彩盒与天地盖套装 [NO.048] 定制印刷报价与工艺选型 - 诚铭印刷
   description: 提供 高端文创品牌礼品彩盒与天地盖套装 [NO.048] 的专业印刷定制服务，支持免费色彩打样与全国极速送货。选用优质环保纸张，通过国际色彩标准认证。

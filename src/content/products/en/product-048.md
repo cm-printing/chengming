@@ -20,18 +20,21 @@ gallery:
     alt: Bespoke Rigid Gift Packaging & Clamshell Box Set [NO.048] - Inner spread color detail 01
   - image: https://picsum.photos/seed/cm-prd-g2-48/1200/800.webp
     alt: Bespoke Rigid Gift Packaging & Clamshell Box Set [NO.048] - Cover texture and binding angle 02
+video:
+  src: https://picsum.photos/id/371/1920/1280.webp
+  title: '12321'
 specs:
   dimensions: A4 Format (210×285 mm)
   cover_finish: Eco Water-Based Protective Varnish (Odor-Free)
   cover_paper: 280gsm Eco Recycled Virgin Pulp Stock
   inner_paper: 120gsm Uncoated Woodfree
   binding: Twin-Loop Metallic Wire-O Spiral
+  page_count: 64
   custom_specs:
     Color Certification: ISO 12647-2 Certified Standards
     Minimum Order (MOQ): 500 copies
     Production Turnaround: 5-7 business days post proofing
     Eco Credentials: FSC Chain of Custody Standard
-  page_count: 64
 seo:
   title: Bespoke Rigid Gift Packaging & Clamshell Box Set [NO.048] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Bespoke Rigid Gift Packaging & Clamshell Box Set [NO.048]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.

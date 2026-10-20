@@ -19,18 +19,19 @@ gallery:
     alt: 高等学术机构学术专著与纪念年鉴 [NO.098] - 内页工艺与色彩微距实拍 01
   - image: https://picsum.photos/seed/cm-prd-g2-98/1200/800.webp
     alt: 高等学术机构学术专著与纪念年鉴 [NO.098] - 封面装订与材质特写 02
+video: null
 specs:
   dimensions: 大16开 (210×285mm)
   cover_finish: 深黑触感膜 + 局部 3D 浮雕亮光 UV
   cover_paper: 300g 进口日本金东哑粉纸
   inner_paper: 128g 哑粉纸 (柔和护眼)
   binding: 无线胶装 (进口环保热熔胶)
+  page_count: 64
   custom_specs:
     色彩认证: ISO 12647-2 国际色彩认证
     建议起订量: 500 本起订
     交货周期: 打样确认后 5-7 个工作日
     环保标准: FSC 森林产销监管链认证
-  page_count: 64
 seo:
   title: 高等学术机构学术专著与纪念年鉴 [NO.098] 定制印刷报价与工艺选型 - 诚铭印刷
   description: 提供 高等学术机构学术专著与纪念年鉴 [NO.098] 的专业印刷定制服务，支持免费色彩打样与全国极速送货。选用优质环保纸张，通过国际色彩标准认证。

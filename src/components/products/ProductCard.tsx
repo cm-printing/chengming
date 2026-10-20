@@ -37,7 +37,7 @@ export function ProductCard({ lang, product, categoryName }: ProductCardProps) {
         {/* 分类与状态标签 */}
         <div className="flex flex-wrap items-center gap-1.5">
           {categoryName && (
-            <Badge className="rounded-full bg-foreground px-2.5 py-0.5 text-[11px] font-medium text-background hover:bg-foreground/90">
+            <Badge className="items-center rounded-full bg-primary px-2.5 py-0.5 text-[11px] font-medium text-primary-foreground hover:bg-primary/80">
               {categoryName}
             </Badge>
           )}

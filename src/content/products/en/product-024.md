@@ -20,18 +20,21 @@ gallery:
     alt: Luxury Electric Vehicle Owner Handbook & Guide [NO.024] - Inner spread color detail 01
   - image: https://picsum.photos/seed/cm-prd-g2-24/1200/800.webp
     alt: Luxury Electric Vehicle Owner Handbook & Guide [NO.024] - Cover texture and binding angle 02
+video:
+  src: https://picsum.photos/id/343/1920/1280.webp
+  title: '123'
 specs:
   dimensions: A4 Format (210×285 mm)
   cover_finish: Eco Water-Based Protective Varnish (Odor-Free)
   cover_paper: 280gsm Eco Recycled Virgin Pulp Stock
   inner_paper: 120gsm Uncoated Woodfree
   binding: Twin-Loop Metallic Wire-O Spiral
+  page_count: 32
   custom_specs:
     Color Certification: ISO 12647-2 Certified Standards
     Minimum Order (MOQ): 500 copies
     Production Turnaround: 5-7 business days post proofing
     Eco Credentials: FSC Chain of Custody Standard
-  page_count: 32
 seo:
   title: Luxury Electric Vehicle Owner Handbook & Guide [NO.024] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Luxury Electric Vehicle Owner Handbook & Guide [NO.024]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.

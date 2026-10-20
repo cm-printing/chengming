@@ -113,7 +113,7 @@ export function ProductGallery({ cover, gallery = [] }: ProductGalleryProps) {
                     api?.scrollPrev()
                   }}
                   aria-label="Previous image"
-                  className="flex size-10 items-center justify-center rounded-full border border-border/80 bg-background/90 text-foreground shadow-lg backdrop-blur-md transition-all cursor-pointer hover:bg-background active:scale-90"
+                  className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-border/80 bg-background/90 text-foreground shadow-lg backdrop-blur-md transition-all hover:bg-background active:scale-90"
                 >
                   <ChevronLeft className="size-5" />
                 </button>
@@ -128,25 +128,12 @@ export function ProductGallery({ cover, gallery = [] }: ProductGalleryProps) {
                     api?.scrollNext()
                   }}
                   aria-label="Next image"
-                  className="flex size-10 items-center justify-center rounded-full border border-border/80 bg-background/90 text-foreground shadow-lg backdrop-blur-md transition-all cursor-pointer hover:bg-background active:scale-90"
+                  className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-border/80 bg-background/90 text-foreground shadow-lg backdrop-blur-md transition-all hover:bg-background active:scale-90"
                 >
                   <ChevronRight className="size-5" />
                 </button>
               </div>
             </>
-          )}
-
-          {/* 右下角点击放大提示指示器 */}
-          <div className="pointer-events-none absolute right-3 bottom-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-border/50 bg-background/80 px-2.5 py-1 text-[11px] font-medium text-foreground shadow-xs backdrop-blur-md">
-            <Maximize2 className="text-muted-foreground size-3" />
-            <span>点击放大查看</span>
-          </div>
-
-          {/* 左上角当前幻灯片索引计数 */}
-          {allImages.length > 1 && (
-            <div className="pointer-events-none absolute top-3 left-3 z-10 inline-flex items-center rounded-full border border-border/50 bg-background/80 px-2.5 py-0.5 font-mono text-xs font-medium text-foreground shadow-xs backdrop-blur-md">
-              {current + 1} / {allImages.length}
-            </div>
           )}
         </div>
 
