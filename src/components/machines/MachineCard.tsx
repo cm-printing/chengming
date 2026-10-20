@@ -7,7 +7,6 @@ import {
 } from "@/components/ui/card"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { parseEntryId, type Lang } from "@/lib/meta"
 import type { MachineEntry } from "@/lib/content"
 
@@ -23,9 +22,9 @@ export function MachineCard({ lang, machine, categoryName }: MachineCardProps) {
   const machineHref = `/${lang}/machines/${slug}`
 
   return (
-    <Card className="group flex flex-col overflow-hidden border-border/70 bg-card transition-all duration-300 hover:border-primary/40 hover:shadow-md">
-      {/* 设备封面实拍 */}
-      <a href={machineHref} className="block relative overflow-hidden bg-muted">
+    <Card className="group flex flex-col overflow-hidden rounded-xl border border-border/70 bg-card py-0 shadow-xs transition-all duration-300 hover:border-primary/40 hover:shadow-md">
+      {/* 设备封面实拍 (占位底色防 CLS，纯净展示，移除浮动徽标) */}
+      <a href={machineHref} className="relative block overflow-hidden bg-muted">
         <AspectRatio ratio={16 / 10}>
           <img
             src={m.cover.image}
@@ -34,88 +33,102 @@ export function MachineCard({ lang, machine, categoryName }: MachineCardProps) {
             className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         </AspectRatio>
+      </a>
 
-        {/* 顶部标签 */}
-        <div className="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
-          {m.brand && (
-            <Badge className="bg-primary/95 text-primary-foreground text-[10px] font-semibold shadow-xs">
-              {m.brand}
-            </Badge>
-          )}
+      {/* 头部元数据、分类 Badge 与标题 (字体放大) */}
+      <CardHeader className="flex flex-col gap-2 p-4 pb-2 sm:p-5 sm:pb-2">
+        {/* 分类 Badge 居前 (主分类高光实心)，品牌与在售次级样式 */}
+        <div className="flex flex-wrap items-center gap-1.5">
           {categoryName && (
-            <Badge variant="secondary" className="backdrop-blur-md bg-background/90 text-[11px] font-medium shadow-xs">
+            <Badge
+              variant="default"
+              className="rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground shadow-2xs hover:bg-primary/90"
+            >
               {categoryName}
             </Badge>
           )}
+          {m.brand && (
+            <Badge
+              variant="secondary"
+              className="rounded-full border border-border/70 bg-secondary px-2.5 py-0.5 text-xs font-medium text-secondary-foreground"
+            >
+              {m.brand}
+            </Badge>
+          )}
           {m.for_sale && (
-            <Badge variant="outline" className="bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30 text-[10px]">
+            <Badge
+              variant="outline"
+              className="rounded-full border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-xs font-medium text-amber-600 dark:text-amber-400"
+            >
               {lang === "zh" ? "对外销售" : "For Sale"}
             </Badge>
           )}
         </div>
-      </a>
 
-      {/* 标题与简要描述 */}
-      <CardHeader className="p-4 pb-2 flex flex-col gap-1.5">
+        {/* 机型标准型号代码 */}
         {m.specs?.model && (
-          <span className="font-mono text-[11px] text-muted-foreground uppercase tracking-wider">
+          <span className="font-mono text-xs font-medium uppercase tracking-wider text-muted-foreground">
             {m.specs.model}
           </span>
         )}
-        <h3 className="line-clamp-2 font-heading text-base font-bold leading-snug text-foreground transition-colors group-hover:text-primary">
+
+        {/* 机台主标题 */}
+        <h3 className="line-clamp-2 font-heading text-base font-bold leading-snug text-foreground transition-colors group-hover:text-primary sm:text-lg">
           <a href={machineHref}>{m.title}</a>
         </h3>
+
+        {/* 描述摘要 */}
         {m.description && (
-          <p className="line-clamp-2 text-xs text-muted-foreground leading-relaxed">
+          <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
             {m.description}
           </p>
         )}
       </CardHeader>
 
-      {/* 核心指标参数摘要 */}
-      <CardContent className="p-4 pt-1 flex-1">
-        <div className="grid grid-cols-2 gap-2 pt-2 border-t border-border/50 text-[11px]">
+      {/* 核心指标参数摘要 (放大字号层次) */}
+      <CardContent className="flex-1 p-4 pt-1 sm:p-5 sm:pt-1">
+        <div className="grid grid-cols-2 gap-2 border-t border-border/50 pt-2.5 text-xs text-muted-foreground">
           {m.specs?.speed && (
-            <div className="flex items-center gap-1.5 text-muted-foreground">
-              <Gauge className="size-3.5 text-primary shrink-0" />
-              <span className="truncate">{m.specs.speed}</span>
+            <div className="flex items-center gap-1.5">
+              <Gauge className="size-4 shrink-0 text-primary" />
+              <span className="truncate font-medium">{m.specs.speed}</span>
             </div>
           )}
           {m.specs?.max_size && (
-            <div className="flex items-center gap-1.5 text-muted-foreground">
-              <Maximize2 className="size-3.5 text-primary shrink-0" />
-              <span className="truncate">{m.specs.max_size}</span>
+            <div className="flex items-center gap-1.5">
+              <Maximize2 className="size-4 shrink-0 text-primary" />
+              <span className="truncate font-medium">{m.specs.max_size}</span>
             </div>
           )}
           {m.specs?.colors && (
-            <div className="flex items-center gap-1.5 text-muted-foreground">
-              <Palette className="size-3.5 text-primary shrink-0" />
-              <span className="truncate">{m.specs.colors}</span>
+            <div className="flex items-center gap-1.5">
+              <Palette className="size-4 shrink-0 text-primary" />
+              <span className="truncate font-medium">{m.specs.colors}</span>
             </div>
           )}
           {m.specs?.year && (
-            <div className="flex items-center gap-1.5 text-muted-foreground">
-              <Calendar className="size-3.5 text-primary shrink-0" />
-              <span className="truncate">{m.specs.year} {lang === "zh" ? "年出厂" : ""}</span>
+            <div className="flex items-center gap-1.5">
+              <Calendar className="size-4 shrink-0 text-primary" />
+              <span className="truncate font-medium">
+                {m.specs.year} {lang === "zh" ? "年出厂" : ""}
+              </span>
             </div>
           )}
         </div>
       </CardContent>
 
-      {/* 底部详情按钮 */}
-      <CardFooter className="p-4 pt-0 border-t border-border/40 mt-auto flex items-center justify-between">
-        <span className="text-xs text-muted-foreground">
+      {/* 底部行动入口 */}
+      <CardFooter className="mt-auto flex items-center justify-between border-t border-border/40 p-4 pt-0 sm:p-5 sm:pt-0">
+        <span className="text-xs font-medium text-muted-foreground">
           {lang === "zh" ? "支持车间实地看机" : "On-site Visit Ready"}
         </span>
-        <Button
-          variant="ghost"
-          size="sm"
-          className="text-xs font-semibold text-primary hover:text-primary hover:bg-primary/10 gap-1 px-2"
-          render={<a href={machineHref} />}
+        <a
+          href={machineHref}
+          className="group/link inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline sm:text-sm"
         >
           <span>{lang === "zh" ? "技术指标" : "Specs"}</span>
-          <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-        </Button>
+          <ArrowRight className="size-3.5 transition-transform group-hover/link:translate-x-0.5" />
+        </a>
       </CardFooter>
     </Card>
   )

@@ -7,6 +7,7 @@ import { MachineVideoPlayer } from "@/components/machines/MachineVideoPlayer"
 import {
   getMachineBySlug,
   getMachineCategoryBySlug,
+  getMachineCategories,
   getMachines,
   parseEntryId,
   type Lang,
@@ -56,12 +57,37 @@ if (!machine) {
 
 const m = machine.data
 const category = await getMachineCategoryBySlug(lang, m.category)
+const allCategories = await getMachineCategories(lang)
+const categoryMap = new Map(allCategories.map((c) => [parseEntryId(c.id).slug, c.data.title]))
+
+// 获取推荐机型：优先同类别，若不足 4 台则用车间其他先进机型补齐，确保展示 4 个
 const allCategoryMachines = await getMachines(lang, { category: m.category })
-const relatedMachines = allCategoryMachines
+let relatedMachines = allCategoryMachines
   .filter((item) => parseEntryId(item.id).slug !== slug)
-  .slice(0, 3)
+  .slice(0, 4)
+
+if (relatedMachines.length < 4) {
+  const allMachines = await getMachines(lang)
+  const existingIds = new Set([machine.id, ...relatedMachines.map((r) => r.id)])
+  const additional = allMachines
+    .filter((item) => !existingIds.has(item.id))
+    .slice(0, 4 - relatedMachines.length)
+  relatedMachines = [...relatedMachines, ...additional]
+}
 
 const { Content } = await render(machine)
+
+// 遵循 Vite 静态资源解析规范预加载本地视频
+const localVideos = import.meta.glob<string>(
+  "/src/assets/**/*.{mp4,webm,ogg,mov}",
+  { eager: true, query: "?url", import: "default" }
+)
+
+let resolvedVideoSrc = m.video?.src || ""
+if (resolvedVideoSrc.startsWith("@/assets/")) {
+  const normalizedKey = resolvedVideoSrc.replace(/^@\/assets\//, "/src/assets/")
+  resolvedVideoSrc = localVideos[normalizedKey] || resolvedVideoSrc
+}
 
 const pageTitle = m.seo?.title || `${m.title} - ${m.brand || ""} | 诚铭印刷`
 const pageDesc = m.seo?.description || m.description || ""
@@ -103,7 +129,7 @@ const machineSpecs = [
     <!-- 1. 面包屑导航 -->
     <nav aria-label="Breadcrumb" class="mb-6">
       <Breadcrumb>
-        <BreadcrumbList>
+        <BreadcrumbList className="text-sm">
           <BreadcrumbItem>
             <BreadcrumbLink href={`/${lang}`}>
               {lang === "zh" ? "首页" : "Home"}
@@ -127,59 +153,51 @@ const machineSpecs = [
           )}
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbPage>{m.title}</BreadcrumbPage>
+            <BreadcrumbPage className="line-clamp-1 max-w-[200px] sm:max-w-xs">{m.title}</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
     </nav>
 
     <!-- 2. 核心 Hero 双分栏区 -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mb-16">
-      <!-- 左侧：多图画廊与运转演示 (7 列) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mb-16 items-start">
+      <!-- 左侧：多图画廊 (7 列) -->
       <div class="lg:col-span-7 flex flex-col gap-4">
         <ProductGallery
           client:load
           cover={m.cover}
           gallery={m.gallery}
         />
-
-        {m.video && (
-          <MachineVideoPlayer
-            client:load
-            lang={lang}
-            video={m.video}
-            coverImage={m.cover.image}
-          />
-        )}
       </div>
 
       <!-- 右侧：商务决策、看样与打样入口 (5 列) -->
       <div class="lg:col-span-5 flex flex-col justify-center gap-5">
         <div class="flex flex-col gap-2">
+          {/* Badge 视觉层级：主分类高光实心，品牌与状态为次级样式 */}
           <div class="flex flex-wrap items-center gap-2">
-            {m.brand && (
-              <Badge className="bg-primary/95 text-primary-foreground text-xs font-semibold shadow-xs">
-                {m.brand}
-              </Badge>
-            )}
             {category && (
-              <Badge variant="outline" className="text-xs bg-muted/50 border-border/70">
+              <Badge className="bg-primary text-primary-foreground text-xs sm:text-sm font-semibold rounded-full px-3 py-1 shadow-xs hover:bg-primary/90">
                 {category.data.title}
               </Badge>
             )}
+            {m.brand && (
+              <Badge variant="secondary" className="bg-secondary text-secondary-foreground border border-border/70 text-xs sm:text-sm font-medium rounded-full px-3 py-1 shadow-2xs">
+                {m.brand}
+              </Badge>
+            )}
             {m.for_sale && (
-              <Badge variant="outline" className="bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30 text-xs">
+              <Badge variant="outline" className="bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30 text-xs sm:text-sm font-medium rounded-full px-3 py-1">
                 {lang === "zh" ? "对外销售中" : "Available for Purchase"}
               </Badge>
             )}
           </div>
 
-          <h1 class="font-heading text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground leading-snug">
+          <h1 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground leading-snug">
             {m.title}
           </h1>
 
           {m.specs?.model && (
-            <p class="font-mono text-xs text-muted-foreground">
+            <p class="font-mono text-sm text-muted-foreground">
               {lang === "zh" ? "机型标准代码：" : "Standard Model: "}
               <strong class="text-foreground">{m.specs.model}</strong>
             </p>
@@ -187,46 +205,46 @@ const machineSpecs = [
         </div>
 
         {m.description && (
-          <p class="text-sm text-muted-foreground leading-relaxed">
+          <p class="text-base sm:text-lg text-muted-foreground leading-relaxed">
             {m.description}
           </p>
         )}
 
-        <!-- 4 大核心参数卡片 -->
-        <div class="grid grid-cols-2 gap-2.5 rounded-lg border border-border/60 bg-card p-3.5 text-xs shadow-xs">
+        <!-- 4 大核心参数卡片 (适度放大字号) -->
+        <div class="grid grid-cols-2 gap-3 rounded-xl border border-border/60 bg-card p-4 text-xs sm:text-sm shadow-xs">
           {m.specs?.speed && (
-            <div class="flex items-start gap-2">
-              <Gauge className="size-4 text-primary shrink-0 mt-0.5" />
+            <div class="flex items-start gap-2.5">
+              <Gauge className="size-4 sm:size-5 text-primary shrink-0 mt-0.5" />
               <div>
-                <span class="text-[10px] text-muted-foreground uppercase block">{lang === "zh" ? "最高车速" : "Max Speed"}</span>
-                <span class="font-semibold text-foreground">{m.specs.speed}</span>
+                <span class="text-xs text-muted-foreground uppercase block font-medium">{lang === "zh" ? "最高车速" : "Max Speed"}</span>
+                <span class="font-semibold text-foreground text-sm sm:text-base">{m.specs.speed}</span>
               </div>
             </div>
           )}
           {m.specs?.max_size && (
-            <div class="flex items-start gap-2">
-              <Maximize2 className="size-4 text-primary shrink-0 mt-0.5" />
+            <div class="flex items-start gap-2.5">
+              <Maximize2 className="size-4 sm:size-5 text-primary shrink-0 mt-0.5" />
               <div>
-                <span class="text-[10px] text-muted-foreground uppercase block">{lang === "zh" ? "最大幅面" : "Max Format"}</span>
-                <span class="font-semibold text-foreground">{m.specs.max_size}</span>
+                <span class="text-xs text-muted-foreground uppercase block font-medium">{lang === "zh" ? "最大幅面" : "Max Format"}</span>
+                <span class="font-semibold text-foreground text-sm sm:text-base">{m.specs.max_size}</span>
               </div>
             </div>
           )}
           {m.specs?.colors && (
-            <div class="flex items-start gap-2">
-              <Palette className="size-4 text-primary shrink-0 mt-0.5" />
+            <div class="flex items-start gap-2.5">
+              <Palette className="size-4 sm:size-5 text-primary shrink-0 mt-0.5" />
               <div>
-                <span class="text-[10px] text-muted-foreground uppercase block">{lang === "zh" ? "印刷色组" : "Color Units"}</span>
-                <span class="font-semibold text-foreground">{m.specs.colors}</span>
+                <span class="text-xs text-muted-foreground uppercase block font-medium">{lang === "zh" ? "印刷色组" : "Color Units"}</span>
+                <span class="font-semibold text-foreground text-sm sm:text-base">{m.specs.colors}</span>
               </div>
             </div>
           )}
           {m.specs?.year && (
-            <div class="flex items-start gap-2">
-              <Calendar className="size-4 text-primary shrink-0 mt-0.5" />
+            <div class="flex items-start gap-2.5">
+              <Calendar className="size-4 sm:size-5 text-primary shrink-0 mt-0.5" />
               <div>
-                <span class="text-[10px] text-muted-foreground uppercase block">{lang === "zh" ? "制造年份" : "Year"}</span>
-                <span class="font-semibold text-foreground">{m.specs.year}</span>
+                <span class="text-xs text-muted-foreground uppercase block font-medium">{lang === "zh" ? "制造年份" : "Year"}</span>
+                <span class="font-semibold text-foreground text-sm sm:text-base">{m.specs.year}</span>
               </div>
             </div>
           )}
@@ -240,39 +258,65 @@ const machineSpecs = [
             productTitle={m.title}
             sku={m.specs?.model}
             triggerText={lang === "zh" ? "预约实地看机 / 安排机台打样" : "Book Factory Visit & Proofing"}
-            triggerClassName="w-full h-11 text-sm font-semibold shadow-sm"
+            triggerClassName="w-full h-11 sm:h-12 text-sm sm:text-base font-semibold shadow-sm"
           />
 
-          <div class="flex items-center justify-center gap-2 text-xs text-muted-foreground">
-            <Phone className="size-3.5 text-primary" />
+          <div class="flex items-center justify-center gap-2 text-xs sm:text-sm text-muted-foreground">
+            <Phone className="size-4 text-primary" />
             <span>{lang === "zh" ? "车间工务直通热线：" : "Pressroom Hotline: "}</span>
-            <a href="tel:+8675788886666" class="font-medium text-foreground hover:text-primary transition-colors">
+            <a href="tel:+8675788886666" class="font-semibold text-foreground hover:text-primary transition-colors">
               +86 (757) 8888-6666
             </a>
           </div>
         </div>
 
         <!-- 制造背书 -->
-        <div class="flex flex-wrap items-center gap-3 pt-3 border-t border-border/50 text-[11px] text-muted-foreground">
-          <span class="flex items-center gap-1">
-            <ShieldCheck className="size-3.5 text-primary" />
+        <div class="flex flex-wrap items-center gap-3 pt-3 border-t border-border/50 text-xs sm:text-sm text-muted-foreground">
+          <span class="flex items-center gap-1.5 font-medium">
+            <ShieldCheck className="size-4 text-primary" />
             {lang === "zh" ? "原厂定期精密保养与校准" : "Factory-Certified Maintenance"}
           </span>
-          <span class="flex items-center gap-1">
-            <Wrench className="size-3.5 text-primary" />
+          <span class="flex items-center gap-1.5 font-medium">
+            <Wrench className="size-4 text-primary" />
             {lang === "zh" ? "支持 24 小时大单应急排产" : "24/7 Peak Shift Production"}
           </span>
         </div>
       </div>
     </div>
 
-    <!-- 3. 核心参数指标明细表 (Shadcn Table) -->
-    <div class="mb-16 flex flex-col gap-4">
+    <!-- 2.5 运转演示视频区 (黄金阅读宽度 max-w-4xl，遵循 Vite 资产解析规范) -->
+    {m.video && (
+      <div class="max-w-4xl mx-auto w-full mb-16 flex flex-col gap-4">
+        <div class="border-b border-border/60 pb-3">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+            {m.video?.title || (lang === "zh" ? "机台高速运转实况高清工况演示" : "Pressroom High-Speed Operation Demo")}
+          </h2>
+          <p class="text-sm sm:text-base text-muted-foreground pt-1">
+            {lang === "zh"
+              ? "全方位动态呈现机台在高速工况下的送纸、印刷色组运转与飞达套准精度"
+              : "Dynamic presentation of feeder, sheet transport, and color registration in motion."}
+          </p>
+        </div>
+
+        <MachineVideoPlayer
+          client:load
+          lang={lang}
+          video={{
+            ...m.video,
+            src: resolvedVideoSrc,
+          }}
+          coverImage={m.cover.image}
+        />
+      </div>
+    )}
+
+    <!-- 3. 核心参数指标明细表 (Shadcn Table - 黄金阅读宽度 max-w-4xl) -->
+    <div class="max-w-4xl mx-auto w-full mb-16 flex flex-col gap-4">
       <div class="border-b border-border/60 pb-3">
-        <h2 class="text-xl font-bold text-foreground">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
           {lang === "zh" ? "工业级技术参数与工程配置" : "Industrial Specifications & Engineering Data"}
         </h2>
-        <p class="text-xs text-muted-foreground pt-0.5">
+        <p class="text-sm sm:text-base text-muted-foreground pt-1">
           {lang === "zh" ? "机台各项指标均通过国家印刷机械监督检验中心及德国 DIN 标准检测。" : "Compliant with German DIN standards and international print engineering benchmarks."}
         </p>
       </div>
@@ -280,16 +324,24 @@ const machineSpecs = [
       <div class="rounded-xl border border-border/80 bg-card overflow-hidden shadow-xs">
         <Table>
           <TableHeader className="bg-muted/40">
-            <TableRow>
-              <TableHead className="w-1/3 text-xs font-semibold">{lang === "zh" ? "参数指标项目" : "Specification Parameter"}</TableHead>
-              <TableHead className="w-2/3 text-xs font-semibold">{lang === "zh" ? "技术性能数据 / 承印能力" : "Technical Capability"}</TableHead>
+            <TableRow className="hover:bg-transparent">
+              <TableHead className="w-1/3 py-3.5 pl-4 sm:pl-6 text-sm sm:text-base font-bold text-foreground">
+                {lang === "zh" ? "参数指标项目" : "Specification Parameter"}
+              </TableHead>
+              <TableHead className="w-2/3 py-3.5 pr-4 sm:pr-6 text-sm sm:text-base font-bold text-foreground">
+                {lang === "zh" ? "技术性能数据 / 承印能力" : "Technical Capability"}
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {machineSpecs.map((item) => (
               <TableRow>
-                <TableCell className="font-medium text-xs text-foreground/80">{item.label}</TableCell>
-                <TableCell className="text-xs text-foreground font-mono">{item.value}</TableCell>
+                <TableCell className="font-medium text-sm sm:text-base text-foreground/80 py-3 pl-4 sm:pl-6">
+                  {item.label}
+                </TableCell>
+                <TableCell className="text-sm sm:text-base text-foreground font-mono py-3 pr-4 sm:pr-6">
+                  {item.value}
+                </TableCell>
               </TableRow>
             ))}
           </TableBody>
@@ -297,43 +349,43 @@ const machineSpecs = [
       </div>
     </div>
 
-    <!-- 4. 正文机台工艺说明与品控 (Markdown via render(entry)) -->
+    <!-- 4. 正文机台工艺说明与品控 (Markdown - 黄金阅读宽度 max-w-4xl) -->
     {machine.body && (
-      <div class="mb-16 flex flex-col gap-4">
+      <div class="max-w-4xl mx-auto w-full mb-16 flex flex-col gap-4">
         <div class="border-b border-border/60 pb-3">
-          <h2 class="text-xl font-bold text-foreground">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             {lang === "zh" ? "设备制造亮点与现场实景说明" : "Operational Highlights & Quality Assurance"}
           </h2>
         </div>
-        <div class="prose prose-sm dark:prose-invert max-w-none text-muted-foreground leading-relaxed rounded-xl border border-border/70 bg-card/60 p-6 sm:p-8">
+        <div class="prose prose-neutral dark:prose-invert max-w-none text-muted-foreground leading-relaxed rounded-xl border border-border/70 bg-card/60 p-6 sm:p-8 prose-headings:font-heading prose-headings:text-foreground prose-strong:text-foreground prose-p:text-muted-foreground prose-p:leading-relaxed prose-li:text-muted-foreground text-sm sm:text-base">
           <Content />
         </div>
       </div>
     )}
 
-    <!-- 5. 同类别推荐机组 -->
+    <!-- 5. 同类别推荐机组 (保持默认宽度，展示 4 个) -->
     {relatedMachines.length > 0 && (
-      <div class="flex flex-col gap-6 pt-4 border-t border-border/60">
+      <div class="flex flex-col gap-6 pt-8 border-t border-border/60">
         <div class="flex items-center justify-between">
-          <h2 class="text-xl font-bold text-foreground">
+          <h2 class="text-xl sm:text-2xl font-bold text-foreground">
             {lang === "zh" ? "车间同类别先进机台推荐" : "Related Machines in Pressroom"}
           </h2>
           {category && (
             <a
               href={`/${lang}/machines/category/${m.category}`}
-              class="text-xs font-medium text-primary hover:underline"
+              class="text-sm font-semibold text-primary hover:underline"
             >
               {lang === "zh" ? "查看全部机组 →" : "View All →"}
             </a>
           )}
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {relatedMachines.map((rel) => (
             <MachineCard
               lang={lang}
               machine={rel}
-              categoryName={category?.data.title}
+              categoryName={categoryMap.get(rel.data.category) || category?.data.title}
             />
           ))}
         </div>

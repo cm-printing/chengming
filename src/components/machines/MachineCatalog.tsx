@@ -1,9 +1,16 @@
 "use client"
 
 import * as React from "react"
-import { Search, X, Cpu } from "lucide-react"
-import { Input } from "@/components/ui/input"
-import { Button } from "@/components/ui/button"
+import { Cpu } from "lucide-react"
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination"
 import { MachineCard } from "./MachineCard"
 import { parseEntryId, type Lang } from "@/lib/meta"
 import type { MachineEntry } from "@/lib/content"
@@ -28,64 +35,86 @@ export function MachineCatalog({
   categoryMap,
 }: MachineCatalogProps) {
   const [selectedCategory, setSelectedCategory] = React.useState<string>("all")
-  const [searchQuery, setSearchQuery] = React.useState<string>("")
-  const [forSaleOnly, setForSaleOnly] = React.useState<boolean>(false)
+  const [currentPage, setCurrentPage] = React.useState<number>(1)
+  // 每页 12 台：可整除 2 列、3 列、4 列响应式网格
+  const pageSize = 12
 
+  // 纯分类筛选（移除搜索框，只保留分类切换药丸）
   const filteredMachines = React.useMemo(() => {
-    let list = machines
-
-    if (selectedCategory !== "all") {
-      list = list.filter((m) => m.data.category === selectedCategory)
+    if (selectedCategory === "all") {
+      return machines
     }
+    return machines.filter((m) => m.data.category === selectedCategory)
+  }, [machines, selectedCategory])
 
-    if (forSaleOnly) {
-      list = list.filter((m) => m.data.for_sale)
+  React.useEffect(() => {
+    setCurrentPage(1)
+  }, [selectedCategory])
+
+  const totalPages = Math.max(1, Math.ceil(filteredMachines.length / pageSize))
+  const paginatedMachines = React.useMemo(() => {
+    const start = (currentPage - 1) * pageSize
+    return filteredMachines.slice(start, start + pageSize)
+  }, [filteredMachines, currentPage, pageSize])
+
+  // 参考 Product 和 Insight 的多页码智能省略分页器逻辑
+  const pageNumbers = React.useMemo(() => {
+    const pages: (number | "ellipsis")[] = []
+    if (totalPages <= 9) {
+      for (let i = 1; i <= totalPages; i++) pages.push(i)
+    } else {
+      if (currentPage <= 5) {
+        for (let i = 1; i <= 7; i++) pages.push(i)
+        pages.push("ellipsis")
+        pages.push(totalPages)
+      } else if (currentPage >= totalPages - 4) {
+        pages.push(1)
+        pages.push("ellipsis")
+        for (let i = totalPages - 6; i <= totalPages; i++) pages.push(i)
+      } else {
+        pages.push(1)
+        pages.push("ellipsis")
+        for (let i = currentPage - 2; i <= currentPage + 2; i++) pages.push(i)
+        pages.push("ellipsis")
+        pages.push(totalPages)
+      }
     }
+    return pages
+  }, [currentPage, totalPages])
 
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase().trim()
-      list = list.filter((m) => {
-        const titleMatch = m.data.title.toLowerCase().includes(q)
-        const brandMatch = m.data.brand?.toLowerCase().includes(q)
-        const modelMatch = m.data.specs?.model?.toLowerCase().includes(q)
-        const descMatch = m.data.description?.toLowerCase().includes(q)
-        return titleMatch || brandMatch || modelMatch || descMatch
-      })
+  const handlePageChange = (page: number) => {
+    if (page < 1 || page > totalPages) return
+    setCurrentPage(page)
+    const element = document.getElementById("machine-catalog-grid")
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth", block: "start" })
     }
-
-    return list
-  }, [machines, selectedCategory, forSaleOnly, searchQuery])
-
-  const handleReset = () => {
-    setSelectedCategory("all")
-    setSearchQuery("")
-    setForSaleOnly(false)
   }
 
   return (
     <div className="flex flex-col gap-8">
-      {/* 筛选交互区 */}
-      <div className="flex flex-col gap-4 rounded-xl border border-border/80 bg-card p-4 sm:p-6 shadow-xs">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-3">
+      {/* 筛选交互区 (分类切换药丸/按钮，移除搜索框，字体适度放大) */}
+      <div className="flex flex-col gap-4 rounded-xl border border-border/80 bg-card p-5 shadow-2xs sm:p-6">
+        <div className="flex items-center justify-between border-b border-border/60 pb-3">
           <div className="flex items-center gap-2">
             <Cpu className="size-4 text-primary" />
-            <h2 className="text-base font-bold text-foreground">
+            <h2 className="text-lg font-bold tracking-tight text-foreground sm:text-xl">
               {lang === "zh" ? "按设备工艺分类筛选" : "Browse by Machinery Category"}
             </h2>
           </div>
-          <span className="text-xs text-muted-foreground">
+          <span className="text-sm font-medium text-muted-foreground">
             {lang === "zh"
-              ? `显示 ${filteredMachines.length} 台 / 共 ${machines.length} 台设备`
-              : `Showing ${filteredMachines.length} of ${machines.length} units`}
+              ? `共 ${filteredMachines.length} 台设备`
+              : `${filteredMachines.length} units`}
           </span>
         </div>
 
-        {/* 分类药丸与在售状态过滤 */}
-        <div className="flex flex-wrap items-center gap-2">
+        {/* 分类药丸按钮列表 */}
+        <div className="flex flex-wrap gap-2.5 pt-1">
           <button
             type="button"
             onClick={() => setSelectedCategory("all")}
-            className={`rounded-full px-3.5 py-1 text-xs font-semibold transition-all ${
+            className={`cursor-pointer rounded-full px-4 py-1.5 text-sm font-semibold transition-all shadow-2xs ${
               selectedCategory === "all"
                 ? "bg-primary text-primary-foreground shadow-xs"
                 : "border border-border/80 bg-background text-muted-foreground hover:border-primary/50 hover:bg-muted hover:text-foreground"
@@ -100,73 +129,39 @@ export function MachineCatalog({
                 key={cat.slug}
                 type="button"
                 onClick={() => setSelectedCategory(cat.slug)}
-                className={`rounded-full px-3.5 py-1 text-xs font-medium transition-all ${
+                className={`cursor-pointer rounded-full px-4 py-1.5 text-sm transition-all shadow-2xs ${
                   isSelected
-                    ? "bg-primary text-primary-foreground shadow-xs font-semibold"
-                    : "border border-border/80 bg-background text-muted-foreground hover:border-primary/50 hover:bg-muted hover:text-foreground"
+                    ? "bg-primary font-semibold text-primary-foreground shadow-xs"
+                    : "border border-border/80 bg-background font-medium text-muted-foreground hover:border-primary/50 hover:bg-muted hover:text-foreground"
                 }`}
               >
                 {cat.title} ({cat.count})
               </button>
             )
           })}
-          <button
-            type="button"
-            onClick={() => setForSaleOnly(!forSaleOnly)}
-            className={`rounded-full px-3 py-1 text-xs font-medium transition-all ml-auto ${
-              forSaleOnly
-                ? "bg-amber-500 text-white shadow-xs font-semibold"
-                : "border border-amber-500/40 text-amber-600 dark:text-amber-400 hover:bg-amber-500/10"
-            }`}
-          >
-            {lang === "zh" ? "仅看对外转让设备" : "For Sale Only"}
-          </button>
-        </div>
-
-        {/* 搜索框 */}
-        <div className="pt-2 border-t border-border/40 max-w-md">
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-            <Input
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={
-                lang === "zh"
-                  ? "按机型代码、品牌（海德堡/小森/马天尼）、工艺搜索..."
-                  : "Search by model code, brand (Heidelberg, Komori...), or specs..."
-              }
-              className="h-9 pl-9 pr-8 text-xs bg-background"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery("")}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                aria-label="Clear search"
-              >
-                <X className="size-3.5" />
-              </button>
-            )}
-          </div>
         </div>
       </div>
 
-      {/* 机台网格 */}
-      <div id="machine-catalog-grid">
-        {filteredMachines.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-border/80 p-12 text-center flex flex-col items-center justify-center gap-3">
-            <p className="text-sm text-muted-foreground">
+      {/* 机台网格：响应式 2 列 (默认) -> 3 列 (lg) -> 4 列 (xl) */}
+      <div id="machine-catalog-grid" className="scroll-mt-24">
+        {paginatedMachines.length === 0 ? (
+          <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border/80 p-12 text-center">
+            <p className="text-base text-muted-foreground">
               {lang === "zh"
-                ? "未检索到匹配的机台设备。"
-                : "No machines found matching your criteria."}
+                ? "当前分类暂未检索到机台设备。"
+                : "No machines found in this category."}
             </p>
-            <Button variant="outline" size="sm" onClick={handleReset}>
-              {lang === "zh" ? "清空搜索条件" : "Clear Filters"}
-            </Button>
+            <button
+              type="button"
+              onClick={() => setSelectedCategory("all")}
+              className="mt-2 inline-flex items-center justify-center rounded-lg border border-border bg-background px-4 py-2 text-sm font-medium text-foreground hover:bg-muted"
+            >
+              {lang === "zh" ? "查看全部机台" : "View All Machines"}
+            </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredMachines.map((machine) => {
+          <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
+            {paginatedMachines.map((machine) => {
               const { slug } = parseEntryId(machine.id)
               return (
                 <MachineCard
@@ -180,6 +175,75 @@ export function MachineCatalog({
           </div>
         )}
       </div>
+
+      {/* 分页控制：参考 Product 和 Insight 样式，完全居中，移除冗余提示文本 */}
+      {totalPages > 1 && (
+        <div className="flex items-center justify-center border-t border-border/60 pt-8">
+          <Pagination className="mx-auto w-auto">
+            <PaginationContent className="flex-wrap justify-center">
+              <PaginationItem>
+                <PaginationPrevious
+                  href="#machine-catalog-grid"
+                  text={lang === "zh" ? "上一页" : "Previous"}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    handlePageChange(currentPage - 1)
+                  }}
+                  className={
+                    currentPage <= 1
+                      ? "pointer-events-none opacity-40"
+                      : "cursor-pointer"
+                  }
+                />
+              </PaginationItem>
+
+              {pageNumbers.map((p, idx) => {
+                if (p === "ellipsis") {
+                  return (
+                    <PaginationItem key={`ellipsis-${idx}`}>
+                      <PaginationEllipsis />
+                    </PaginationItem>
+                  )
+                }
+
+                const pageNum = p as number
+                const isActive = pageNum === currentPage
+                return (
+                  <PaginationItem key={pageNum}>
+                    <PaginationLink
+                      href="#machine-catalog-grid"
+                      isActive={isActive}
+                      onClick={(e) => {
+                        e.preventDefault()
+                        handlePageChange(pageNum)
+                      }}
+                      className="cursor-pointer"
+                    >
+                      {pageNum}
+                    </PaginationLink>
+                  </PaginationItem>
+                )
+              })}
+
+              <PaginationItem>
+                <PaginationNext
+                  href="#machine-catalog-grid"
+                  text={lang === "zh" ? "下一页" : "Next"}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    handlePageChange(currentPage + 1)
+                  }}
+                  className={
+                    currentPage >= totalPages
+                      ? "pointer-events-none opacity-40"
+                      : "cursor-pointer"
+                  }
+                />
+              </PaginationItem>
+            </PaginationContent>
+          </Pagination>
+        </div>
+      )}
     </div>
   )
 }
