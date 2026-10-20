@@ -1,5 +1,5 @@
 ---
-title: 商业轮转印刷机 (Commercial Web Presses)
+title: 商业轮转印刷机
 weight: 20
 cover:
   image: https://picsum.photos/seed/cat-mac-web-press/1200/800.webp

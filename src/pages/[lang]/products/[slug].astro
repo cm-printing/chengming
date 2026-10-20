@@ -96,6 +96,33 @@ const standardSpecs = [
 const customSpecs = p.specs?.custom_specs
   ? Object.entries(p.specs.custom_specs)
   : []
+
+// 视频资源动态解析（兼容 @/assets 本地资源、public 资源以及外部 https 视频流）
+const videoModules = import.meta.glob<string>(
+  "/src/assets/**/*.{mp4,webm,ogg,mov}",
+  {
+    eager: true,
+    query: "?url",
+    import: "default",
+  }
+)
+
+function resolveVideoSrc(src?: string | null): string | undefined {
+  if (!src) return undefined
+  if (src.startsWith("http://") || src.startsWith("https://")) return src
+  let normalized = src
+  if (normalized.startsWith("@/assets/")) {
+    normalized = normalized.replace("@/assets/", "/src/assets/")
+  } else if (normalized.startsWith("src/assets/")) {
+    normalized = "/" + normalized
+  }
+  if (videoModules[normalized]) {
+    return videoModules[normalized]
+  }
+  return src
+}
+
+const resolvedVideoSrc = resolveVideoSrc(p.video?.src)
 ---
 
 <Layout
@@ -320,6 +347,46 @@ const customSpecs = p.specs?.custom_specs
         </div>
       </div>
     </div>
+
+    {/* 2.5 可选视频工艺展示区 (Video) - 有 video 就展示，无则隐藏，宽度与表格一致 */}
+    {
+      resolvedVideoSrc && (
+        <div class="mx-auto mb-16 flex w-full max-w-4xl flex-col gap-4">
+          <div class="border-b border-border/60 pb-3">
+            <h2 class="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+              {p.video?.title ||
+                (lang === "zh"
+                  ? "工艺动态展示与视频解析"
+                  : "Video Demonstration & Highlights")}
+            </h2>
+            <p class="pt-1 text-sm text-muted-foreground">
+              {lang === "zh"
+                ? "全方位动态呈现产品的精工细节、特种油墨光泽与实体打样质感"
+                : "Dynamic presentation of precision details, specialty finishes, and physical proofs."}
+            </p>
+          </div>
+
+          <div class="relative w-full aspect-video rounded-2xl border border-border/80 bg-muted/80 dark:bg-muted/30 overflow-hidden shadow-xs">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              poster={p.cover.image}
+              class="size-full object-cover rounded-2xl bg-muted"
+              width="896"
+              height="504"
+            >
+              <source src={resolvedVideoSrc} type="video/mp4" />
+              <p class="p-4 text-center text-xs text-muted-foreground">
+                {lang === "zh"
+                  ? "您的浏览器暂不支持 HTML5 视频播放。"
+                  : "Your browser does not support HTML5 video."}
+              </p>
+            </video>
+          </div>
+        </div>
+      )
+    }
 
     <!-- 3. 详细规格参数明细表 (Shadcn Table) - 居中且在大屏限制宽度 -->
     <div class="mx-auto mb-16 flex w-full max-w-4xl flex-col gap-4">

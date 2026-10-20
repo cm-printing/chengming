@@ -1,5 +1,5 @@
 ---
-title: 辅助与质检系统 (Ancillary & QA Systems)
+title: 辅助与质检系统
 weight: 60
 cover:
   image: https://picsum.photos/seed/cat-mac-other-equipment/1200/800.webp
