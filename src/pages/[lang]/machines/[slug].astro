@@ -83,11 +83,22 @@ const localVideos = import.meta.glob<string>(
   { eager: true, query: "?url", import: "default" }
 )
 
-let resolvedVideoSrc = m.video?.src || ""
-if (resolvedVideoSrc.startsWith("@/assets/")) {
-  const normalizedKey = resolvedVideoSrc.replace(/^@\/assets\//, "/src/assets/")
-  resolvedVideoSrc = localVideos[normalizedKey] || resolvedVideoSrc
+function resolveVideoSrc(src?: string | null): string | undefined {
+  if (!src) return undefined
+  if (src.startsWith("http://") || src.startsWith("https://")) return src
+  let normalized = src
+  if (normalized.startsWith("@/assets/")) {
+    normalized = normalized.replace("@/assets/", "/src/assets/")
+  } else if (normalized.startsWith("src/assets/")) {
+    normalized = "/" + normalized
+  }
+  if (localVideos[normalized]) {
+    return localVideos[normalized]
+  }
+  return src
 }
+
+const resolvedVideoSrc = resolveVideoSrc(m.video?.src)
 
 const pageTitle = m.seo?.title || `${m.title} - ${m.brand || ""} | 诚铭印刷`
 const pageDesc = m.seo?.description || m.description || ""
@@ -102,7 +113,7 @@ const machineSpecs = [
   { label: lang === "zh" ? "最高额定生产速度" : "Max Production Speed", value: m.specs?.speed },
   {
     label: lang === "zh" ? "设备出厂年份" : "Manufacture Year",
-    value: m.specs?.year ? `${m.specs.year} ${lang === "zh" ? "年" : ""}` : undefined,
+    value: m.specs?.year ? (lang === "zh" ? `${m.specs.year} 年` : `${m.specs.year}`) : undefined,
   },
   {
     label: lang === "zh" ? "机台服务状态" : "Availability / Status",
@@ -202,6 +213,16 @@ const machineSpecs = [
               <strong class="text-foreground">{m.specs.model}</strong>
             </p>
           )}
+
+          {m.tags && m.tags.length > 0 && (
+            <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+              {m.tags.map((tag) => (
+                <span class="inline-flex items-center rounded-md border border-border/70 bg-muted/50 px-2.5 py-0.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:text-sm">
+                  #{tag}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
 
         {m.description && (
@@ -256,9 +277,9 @@ const machineSpecs = [
             client:load
             lang={lang}
             productTitle={m.title}
-            sku={m.specs?.model}
+            sku={m.specs?.model ?? undefined}
             triggerText={lang === "zh" ? "预约实地看机 / 安排机台打样" : "Book Factory Visit & Proofing"}
-            triggerClassName="w-full h-11 sm:h-12 text-sm sm:text-base font-semibold shadow-sm"
+            triggerClassName="w-full h-11 sm:h-12 text-sm sm:text-base font-semibold shadow-sm cursor-pointer"
           />
 
           <div class="flex items-center justify-center gap-2 text-xs sm:text-sm text-muted-foreground">
@@ -285,7 +306,7 @@ const machineSpecs = [
     </div>
 
     <!-- 2.5 运转演示视频区 (黄金阅读宽度 max-w-4xl，遵循 Vite 资产解析规范) -->
-    {m.video && (
+    {resolvedVideoSrc && (
       <div class="max-w-4xl mx-auto w-full mb-16 flex flex-col gap-4">
         <div class="border-b border-border/60 pb-3">
           <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
@@ -335,11 +356,11 @@ const machineSpecs = [
           </TableHeader>
           <TableBody>
             {machineSpecs.map((item) => (
-              <TableRow>
-                <TableCell className="font-medium text-sm sm:text-base text-foreground/80 py-3 pl-4 sm:pl-6">
+              <TableRow className="border-b border-border/50 hover:bg-muted/30 transition-colors">
+                <TableCell className="font-semibold text-sm sm:text-base text-muted-foreground py-3.5 pl-4 sm:pl-6">
                   {item.label}
                 </TableCell>
-                <TableCell className="text-sm sm:text-base text-foreground font-mono py-3 pr-4 sm:pr-6">
+                <TableCell className="text-sm sm:text-base text-foreground font-medium py-3.5 pr-4 sm:pr-6">
                   {item.value}
                 </TableCell>
               </TableRow>
@@ -383,9 +404,10 @@ const machineSpecs = [
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {relatedMachines.map((rel) => (
             <MachineCard
+              key={parseEntryId(rel.id).slug}
               lang={lang}
               machine={rel}
-              categoryName={categoryMap.get(rel.data.category) || category?.data.title}
+              categoryName={categoryMap.get(rel.data.category) || (lang === "zh" ? "核心机组" : "Heavy Machinery")}
             />
           ))}
         </div>

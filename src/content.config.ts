@@ -115,20 +115,21 @@ const machines = defineCollection({
       .default([]),
     video: z
       .object({
-        src: z.string().optional(),
-        title: z.string().optional(),
+        src: z.string().optional().nullable(),
+        title: z.string().optional().nullable(),
       })
       .optional()
       .nullable(),
     specs: z
       .object({
-        model: z.string().optional(),
-        max_size: z.string().optional(),
-        colors: z.string().optional(),
-        speed: z.string().optional(),
-        year: z.number().optional(),
+        model: z.string().optional().nullable(),
+        max_size: z.string().optional().nullable(),
+        colors: z.string().optional().nullable(),
+        speed: z.string().optional().nullable(),
+        year: z.number().optional().nullable(),
       })
-      .optional(),
+      .optional()
+      .nullable(),
     seo: seoSchema,
   }),
 })
@@ -143,7 +144,8 @@ const machine_categories = defineCollection({
         image: z.string(),
         alt: z.string().optional(),
       })
-      .optional(),
+      .optional()
+      .nullable(),
     description: z.string().optional(),
     seo: seoSchema,
   }),
