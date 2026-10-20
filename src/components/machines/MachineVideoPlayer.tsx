@@ -10,10 +10,10 @@ import type { Lang } from "@/lib/meta"
 export interface MachineVideoProps {
   lang: Lang
   video: {
-    src?: string
-    title?: string
+    src?: string | null
+    title?: string | null
   }
-  coverImage?: string
+  coverImage?: string | null
 }
 
 export function MachineVideoPlayer({ lang, video, coverImage }: MachineVideoProps) {
@@ -31,13 +31,9 @@ export function MachineVideoPlayer({ lang, video, coverImage }: MachineVideoProp
     video.src ||
     "https://picsum.photos/seed/mac-vid/1920/1080.webp"
 
-  // 判断是否为真正可播放的视频媒体文件
+  // 判断是否为真正可播放的视频媒体文件 (大小写不敏感，兼容 query 参数)
   const isPlayableVideo = Boolean(
-    video.src &&
-      (video.src.includes(".mp4") ||
-        video.src.includes(".webm") ||
-        video.src.includes(".ogg") ||
-        video.src.includes(".mov"))
+    video.src && /\.(mp4|webm|ogg|mov|m4v)($|\?)/i.test(video.src)
   )
 
   return (
@@ -82,9 +78,9 @@ export function MachineVideoPlayer({ lang, video, coverImage }: MachineVideoProp
             </Badge>
           </div>
 
-          {/* 中间播放按钮 (支持悬浮缩放动效) */}
+          {/* 中间播放按钮 (支持悬浮与点击缩放动效) */}
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="flex size-14 items-center justify-center rounded-full bg-primary/90 text-primary-foreground shadow-lg transition-transform duration-300 group-hover:scale-110 sm:size-16">
+            <div className="flex size-14 items-center justify-center rounded-full bg-primary/90 text-primary-foreground shadow-lg transition-transform duration-300 group-hover:scale-110 active:scale-95 sm:size-16">
               <Play className="ml-1 size-7 fill-current sm:size-8" />
             </div>
           </div>

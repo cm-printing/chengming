@@ -154,7 +154,7 @@ export function MachineCatalog({
             <button
               type="button"
               onClick={() => setSelectedCategory("all")}
-              className="mt-2 inline-flex items-center justify-center rounded-lg border border-border bg-background px-4 py-2 text-sm font-medium text-foreground hover:bg-muted"
+              className="mt-2 inline-flex cursor-pointer items-center justify-center rounded-lg border border-border bg-background px-4 py-2 text-sm font-medium text-foreground hover:bg-muted"
             >
               {lang === "zh" ? "查看全部机台" : "View All Machines"}
             </button>
