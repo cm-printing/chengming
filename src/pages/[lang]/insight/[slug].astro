@@ -1,6 +1,7 @@
 ---
 import Layout from "@/layouts/main.astro"
 import { ArticleCard } from "@/components/insight/ArticleCard"
+import TableOfContents from "@/components/insight/TableOfContents.astro"
 import {
   getArticleBySlug,
   getArticleCategoryBySlug,
@@ -48,9 +49,11 @@ if (!article) {
 const a = article.data
 const category = await getArticleCategoryBySlug(lang, a.category)
 const { prev, next } = await getAdjacentArticles(lang, slug)
-const relatedArticles = await getRelatedArticles(lang, slug, a.category, 3)
+// 底部推荐文章查询 4 篇
+const relatedArticles = await getRelatedArticles(lang, slug, a.category, 4)
 
-const { Content } = await render(article)
+// 提取 Content 与 Markdown headings (供 Fuwari TOC 使用)
+const { Content, headings } = await render(article)
 
 const pageTitle = a.seo?.title || `${a.title} - ${lang === "zh" ? "诚铭技术专栏" : "Chengming Insights"}`
 const pageDesc = a.seo?.description || a.description || ""
@@ -82,11 +85,11 @@ const modDate = a.date_modified
     no_index: a.seo?.no_index,
   }}
 >
-  <article class="container mx-auto px-4 py-8 sm:px-6 lg:px-8 max-w-4xl">
-    <!-- 1. 面包屑导航 -->
-    <nav aria-label="Breadcrumb" class="mb-6">
+  <div class="container mx-auto px-4 py-8 sm:px-6 lg:px-8 max-w-7xl">
+    <!-- 1. 面包屑导航 (文字放大到 text-sm) -->
+    <nav aria-label="Breadcrumb" class="mb-6 max-w-6xl mx-auto">
       <Breadcrumb>
-        <BreadcrumbList>
+        <BreadcrumbList className="text-sm">
           <BreadcrumbItem>
             <BreadcrumbLink href={`/${lang}`}>
               {lang === "zh" ? "首页" : "Home"}
@@ -116,138 +119,164 @@ const modDate = a.date_modified
       </Breadcrumb>
     </nav>
 
-    <!-- 2. 文章标题与元数据头部 -->
-    <header class="flex flex-col gap-4 pb-8 border-b border-border/60">
-      <div class="flex flex-wrap items-center gap-2">
-        {category && (
-          <Badge variant="outline" className="text-xs bg-muted/60 border-border/80">
-            {category.data.title}
-          </Badge>
-        )}
-        {a.is_hot && (
-          <Badge className="bg-destructive text-destructive-foreground text-xs font-semibold shadow-xs">
-            <Flame className="mr-1 size-3.5 fill-current" />
-            {lang === "zh" ? "头条解析" : "Featured"}
-          </Badge>
-        )}
-      </div>
+    <!-- 2. 主体阅读区：桌面宽屏 (xl 及以上) 双栏布局，右侧挂载 Fuwari 风格 Sticky TOC -->
+    <div class="xl:grid xl:grid-cols-[minmax(0,1fr)_288px] xl:gap-12 items-start justify-center max-w-6xl mx-auto">
+      <article class="min-w-0 max-w-4xl w-full">
+        <!-- 文章标题与元数据头部 -->
+        <header class="flex flex-col gap-4 pb-8 border-b border-border/60">
+          <div class="flex flex-wrap items-center gap-2">
+            {category && (
+              <Badge className="bg-primary text-primary-foreground text-xs sm:text-sm font-semibold px-3 py-1 shadow-2xs">
+                {category.data.title}
+              </Badge>
+            )}
+            {a.is_hot && (
+              <Badge className="bg-destructive text-destructive-foreground text-xs sm:text-sm font-semibold shadow-xs px-3 py-1">
+                <Flame className="mr-1 size-3.5 fill-current" />
+                {lang === "zh" ? "头条解析" : "Featured"}
+              </Badge>
+            )}
+          </div>
 
-      <h1 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground leading-tight">
-        {a.title}
-      </h1>
+          <h1 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground leading-tight">
+            {a.title}
+          </h1>
 
-      <div class="flex flex-wrap items-center gap-4 text-xs text-muted-foreground pt-1">
-        <span class="flex items-center gap-1.5">
-          <Calendar className="size-3.5 text-primary" />
-          <time datetime={new Date(a.date).toISOString()}>{pubDate}</time>
-        </span>
-        {modDate && (
-          <span class="flex items-center gap-1.5">
-            <Clock className="size-3.5" />
-            <span>{lang === "zh" ? "修订于 " : "Updated "}{modDate}</span>
-          </span>
-        )}
-        {a.author && (
-          <span class="flex items-center gap-1.5">
-            <User className="size-3.5" />
-            <span>{a.author}</span>
-          </span>
-        )}
-      </div>
+          <div class="flex flex-wrap items-center gap-4 text-sm text-muted-foreground pt-1">
+            <span class="flex items-center gap-1.5 font-medium">
+              <Calendar className="size-4 text-primary" />
+              <time datetime={new Date(a.date).toISOString()}>{pubDate}</time>
+            </span>
+            {modDate && (
+              <span class="flex items-center gap-1.5 font-medium">
+                <Clock className="size-4" />
+                <span>{lang === "zh" ? "修订于 " : "Updated "}{modDate}</span>
+              </span>
+            )}
+            {a.author && (
+              <span class="flex items-center gap-1.5 font-medium">
+                <User className="size-4" />
+                <span>{a.author}</span>
+              </span>
+            )}
+          </div>
 
-      {a.description && (
-        <div class="rounded-xl border border-border/80 bg-muted/30 p-4 text-sm text-muted-foreground leading-relaxed italic border-l-4 border-l-primary">
-          {a.description}
+          {a.description && (
+            <div class="rounded-xl border border-border/80 bg-muted/40 p-4 sm:p-5 text-base sm:text-lg text-muted-foreground leading-relaxed italic border-l-4 border-l-primary">
+              {a.description}
+            </div>
+          )}
+        </header>
+
+        <!-- 文章头图配图 -->
+        <div class="my-8 overflow-hidden rounded-2xl border border-border/80 bg-muted shadow-xs">
+          <AspectRatio ratio={16 / 9}>
+            <img
+              src={a.cover.image}
+              alt={a.cover.alt || a.title}
+              class="size-full object-cover"
+            />
+          </AspectRatio>
         </div>
-      )}
-    </header>
 
-    <!-- 3. 文章头图配图 -->
-    <div class="my-8 overflow-hidden rounded-2xl border border-border/80 bg-muted shadow-xs">
-      <AspectRatio ratio={16 / 9}>
-        <img
-          src={a.cover.image}
-          alt={a.cover.alt || a.title}
-          class="size-full object-cover"
-        />
-      </AspectRatio>
+        <!-- 移动端 / 平板端折叠式 TOC (< xl 屏幕展示) -->
+        {headings && headings.length > 0 && (
+          <TableOfContents
+            headings={headings}
+            lang={lang}
+            variant="inline"
+            class="xl:hidden"
+          />
+        )}
+
+        <!-- 正文 Markdown 排版渲染 (render(entry))，设置标题滚动偏移 prose-headings:scroll-mt-24 -->
+        <div class="prose prose-base sm:prose-lg dark:prose-invert max-w-none text-foreground/90 leading-relaxed font-sans prose-headings:font-heading prose-headings:font-bold prose-headings:tracking-tight prose-headings:scroll-mt-24 prose-a:text-primary prose-img:rounded-xl">
+          <Content />
+        </div>
+
+        <!-- 底部标签列表 -->
+        {a.tags && a.tags.length > 0 && (
+          <div class="mt-12 pt-6 border-t border-border/60 flex flex-wrap items-center gap-2">
+            <span class="text-sm font-semibold text-muted-foreground flex items-center gap-1.5">
+              <Tag className="size-4" />
+              {lang === "zh" ? "文章标签：" : "Tags: "}
+            </span>
+            {a.tags.map((tag) => (
+              <span class="rounded-md border border-border/80 bg-muted/50 px-3 py-1 text-xs sm:text-sm text-muted-foreground font-medium">
+                #{tag}
+              </span>
+            ))}
+          </div>
+        )}
+
+        <!-- 上一篇 / 下一篇翻页导航 -->
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-border/60">
+          {prev ? (
+            <a
+              href={`/${lang}/insight/${parseEntryId(prev.id).slug}`}
+              class="group rounded-xl border border-border/70 bg-card p-4 sm:p-5 transition-colors hover:border-primary/50 hover:bg-muted/30 flex flex-col justify-between"
+            >
+              <span class="text-xs sm:text-sm text-muted-foreground flex items-center gap-1.5 mb-1.5 font-medium">
+                <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
+                {lang === "zh" ? "上一篇专栏" : "Previous Article"}
+              </span>
+              <span class="font-heading text-base font-semibold text-foreground line-clamp-2 group-hover:text-primary transition-colors">
+                {prev.data.title}
+              </span>
+            </a>
+          ) : (
+            <div class="hidden sm:block" />
+          )}
+
+          {next ? (
+            <a
+              href={`/${lang}/insight/${parseEntryId(next.id).slug}`}
+              class="group rounded-xl border border-border/70 bg-card p-4 sm:p-5 transition-colors hover:border-primary/50 hover:bg-muted/30 flex flex-col justify-between text-right sm:text-right"
+            >
+              <span class="text-xs sm:text-sm text-muted-foreground flex items-center justify-end gap-1.5 mb-1.5 font-medium">
+                {lang === "zh" ? "下一篇专栏" : "Next Article"}
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+              </span>
+              <span class="font-heading text-base font-semibold text-foreground line-clamp-2 group-hover:text-primary transition-colors">
+                {next.data.title}
+              </span>
+            </a>
+          ) : (
+            <div class="hidden sm:block" />
+          )}
+        </div>
+      </article>
+
+      <!-- 宽屏 Sticky TOC 侧边栏 (>= xl 屏幕展示，Fuwari 质感吸顶) -->
+      {headings && headings.length > 0 && (
+        <aside class="hidden xl:block sticky top-24 max-h-[calc(100vh-8rem)] w-72 shrink-0">
+          <TableOfContents
+            headings={headings}
+            lang={lang}
+            variant="sticky"
+          />
+        </aside>
+      )}
     </div>
 
-    <!-- 4. 正文 Markdown 排版渲染 (render(entry)) -->
-    <div class="prose prose-base sm:prose-lg dark:prose-invert max-w-none text-foreground/90 leading-relaxed font-sans prose-headings:font-heading prose-headings:font-bold prose-headings:tracking-tight prose-a:text-primary prose-img:rounded-xl">
-      <Content />
-    </div>
-
-    <!-- 5. 底部标签列表 -->
-    {a.tags && a.tags.length > 0 && (
-      <div class="mt-12 pt-6 border-t border-border/60 flex flex-wrap items-center gap-2">
-        <span class="text-xs font-semibold text-muted-foreground flex items-center gap-1">
-          <Tag className="size-3.5" />
-          {lang === "zh" ? "文章标签：" : "Tags: "}
-        </span>
-        {a.tags.map((tag) => (
-          <span class="rounded-md border border-border/80 bg-muted/40 px-2.5 py-1 text-xs text-muted-foreground">
-            #{tag}
-          </span>
-        ))}
-      </div>
-    )}
-
-    <!-- 6. 上一篇 / 下一篇翻页导航 -->
-    <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-border/60">
-      {prev ? (
-        <a
-          href={`/${lang}/insight/${parseEntryId(prev.id).slug}`}
-          class="group rounded-xl border border-border/70 bg-card p-4 transition-colors hover:border-primary/50 hover:bg-muted/30 flex flex-col justify-between"
-        >
-          <span class="text-xs text-muted-foreground flex items-center gap-1 mb-1">
-            <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-1" />
-            {lang === "zh" ? "上一篇专栏" : "Previous Article"}
-          </span>
-          <span class="font-heading text-sm font-semibold text-foreground line-clamp-2 group-hover:text-primary transition-colors">
-            {prev.data.title}
-          </span>
-        </a>
-      ) : (
-        <div class="hidden sm:block" />
-      )}
-
-      {next ? (
-        <a
-          href={`/${lang}/insight/${parseEntryId(next.id).slug}`}
-          class="group rounded-xl border border-border/70 bg-card p-4 transition-colors hover:border-primary/50 hover:bg-muted/30 flex flex-col justify-between text-right sm:text-right"
-        >
-          <span class="text-xs text-muted-foreground flex items-center justify-end gap-1 mb-1">
-            {lang === "zh" ? "下一篇专栏" : "Next Article"}
-            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
-          </span>
-          <span class="font-heading text-sm font-semibold text-foreground line-clamp-2 group-hover:text-primary transition-colors">
-            {next.data.title}
-          </span>
-        </a>
-      ) : (
-        <div class="hidden sm:block" />
-      )}
-    </div>
-
-    <!-- 7. 相关推荐文章卡片 -->
+    <!-- 3. 相关推荐文章卡片 (保持默认黄金阅读宽度 max-w-4xl，展示 4 个) -->
     {relatedArticles.length > 0 && (
-      <div class="mt-16 pt-8 border-t border-border/60 flex flex-col gap-6">
+      <div class="max-w-4xl mx-auto mt-16 pt-8 border-t border-border/60 flex flex-col gap-6">
         <div class="flex items-center justify-between">
-          <h3 class="text-xl font-bold text-foreground">
+          <h3 class="text-xl sm:text-2xl font-bold text-foreground">
             {lang === "zh" ? "相关推荐专栏解读" : "Related Technical Articles"}
           </h3>
           {category && (
             <a
               href={`/${lang}/insight/category/${a.category}`}
-              class="text-xs font-medium text-primary hover:underline"
+              class="text-sm font-semibold text-primary hover:underline"
             >
               {lang === "zh" ? "查看全部专栏 →" : "View Topic →"}
             </a>
           )}
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {relatedArticles.map((rel) => (
             <ArticleCard
               lang={lang}
@@ -258,5 +287,5 @@ const modDate = a.date_modified
         </div>
       </div>
     )}
-  </article>
+  </div>
 </Layout>
