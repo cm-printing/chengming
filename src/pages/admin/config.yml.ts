@@ -45,7 +45,7 @@ export async function GET() {
     i18n: {
       structure: "multiple_folders",
       locales: ["zh", "en"],
-      default_locale: "zh",
+      default_locale: "en",
     },
     // 在这里导入所有模块化集合
     collections: [

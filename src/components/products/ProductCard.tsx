@@ -16,9 +16,12 @@ export function ProductCard({ lang, product, categoryName }: ProductCardProps) {
   const productHref = `/${lang}/products/${slug}`
 
   return (
-    <Card className="group flex flex-col overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-xs transition-all duration-300 hover:border-primary/60 hover:shadow-md">
+    <Card className="group flex flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-xs transition-all duration-300 hover:border-primary/60 hover:shadow-md">
       {/* 封面图片区 */}
-      <a href={productHref} className="relative block overflow-hidden rounded-t-2xl bg-muted">
+      <a
+        href={productHref}
+        className="relative block overflow-hidden rounded-t-2xl bg-muted"
+      >
         <AspectRatio ratio={3 / 2}>
           <img
             src={p.cover.image}
@@ -49,14 +52,14 @@ export function ProductCard({ lang, product, categoryName }: ProductCardProps) {
         </div>
 
         {/* 产品标题及 SKU */}
-        <h3 className="line-clamp-2 font-heading text-xs font-bold leading-snug text-foreground transition-colors group-hover:text-primary sm:text-sm">
+        <h3 className="line-clamp-2 font-heading text-xs leading-snug font-bold text-foreground transition-colors group-hover:text-primary sm:text-sm">
           <a href={productHref}>
             {p.title}
-            {p.sku && (
+            {/* {p.sku && (
               <span className="ml-1 font-semibold text-foreground/90 transition-colors group-hover:text-primary">
                 [{p.sku}]
               </span>
-            )}
+            )} */}
           </a>
         </h3>
 
@@ -70,4 +73,3 @@ export function ProductCard({ lang, product, categoryName }: ProductCardProps) {
     </Card>
   )
 }
-
