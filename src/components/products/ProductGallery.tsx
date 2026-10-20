@@ -5,14 +5,12 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
   type CarouselApi,
 } from "@/components/ui/carousel"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { PhotoProvider, PhotoView } from "react-photo-view"
 import "react-photo-view/dist/react-photo-view.css"
-import { Maximize2 } from "lucide-react"
+import { Maximize2, ChevronLeft, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 export interface GalleryItem {
@@ -101,23 +99,55 @@ export function ProductGallery({ cover, gallery = [] }: ProductGalleryProps) {
                 </CarouselItem>
               ))}
             </CarouselContent>
-
-            {/* 左右切换箭头按钮 (仅在多图时显示，靠内定位避免溢出) */}
-            {allImages.length > 1 && (
-              <>
-                <CarouselPrevious
-                  type="button"
-                  aria-label="Previous image"
-                  className="top-1/2 left-3 z-10 size-9 -translate-y-1/2 cursor-pointer rounded-full border border-border/80 bg-background/80 shadow-md backdrop-blur-xs transition-opacity hover:bg-background sm:opacity-90 sm:group-hover:opacity-100"
-                />
-                <CarouselNext
-                  type="button"
-                  aria-label="Next image"
-                  className="top-1/2 right-3 z-10 size-9 -translate-y-1/2 cursor-pointer rounded-full border border-border/80 bg-background/80 shadow-md backdrop-blur-xs transition-opacity hover:bg-background sm:opacity-90 sm:group-hover:opacity-100"
-                />
-              </>
-            )}
           </Carousel>
+
+          {/* 左右切换箭头按钮 (仅在多图且 hover 时浮现，绝对居中且点击不偏移) */}
+          {allImages.length > 1 && (
+            <>
+              <div className="pointer-events-none absolute top-1/2 left-3.5 z-20 -translate-y-1/2 opacity-0 transition-opacity duration-200 group-hover:pointer-events-auto group-hover:opacity-100">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    e.stopPropagation()
+                    api?.scrollPrev()
+                  }}
+                  aria-label="Previous image"
+                  className="flex size-10 items-center justify-center rounded-full border border-border/80 bg-background/90 text-foreground shadow-lg backdrop-blur-md transition-all cursor-pointer hover:bg-background active:scale-90"
+                >
+                  <ChevronLeft className="size-5" />
+                </button>
+              </div>
+
+              <div className="pointer-events-none absolute top-1/2 right-3.5 z-20 -translate-y-1/2 opacity-0 transition-opacity duration-200 group-hover:pointer-events-auto group-hover:opacity-100">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    e.stopPropagation()
+                    api?.scrollNext()
+                  }}
+                  aria-label="Next image"
+                  className="flex size-10 items-center justify-center rounded-full border border-border/80 bg-background/90 text-foreground shadow-lg backdrop-blur-md transition-all cursor-pointer hover:bg-background active:scale-90"
+                >
+                  <ChevronRight className="size-5" />
+                </button>
+              </div>
+            </>
+          )}
+
+          {/* 右下角点击放大提示指示器 */}
+          <div className="pointer-events-none absolute right-3 bottom-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-border/50 bg-background/80 px-2.5 py-1 text-[11px] font-medium text-foreground shadow-xs backdrop-blur-md">
+            <Maximize2 className="text-muted-foreground size-3" />
+            <span>点击放大查看</span>
+          </div>
+
+          {/* 左上角当前幻灯片索引计数 */}
+          {allImages.length > 1 && (
+            <div className="pointer-events-none absolute top-3 left-3 z-10 inline-flex items-center rounded-full border border-border/50 bg-background/80 px-2.5 py-0.5 font-mono text-xs font-medium text-foreground shadow-xs backdrop-blur-md">
+              {current + 1} / {allImages.length}
+            </div>
+          )}
         </div>
 
         {/* 2. 缩略图横向导航栏 (点击直接跳转到对应幻灯片) */}
