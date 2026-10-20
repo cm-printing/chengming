@@ -1,5 +1,5 @@
 ---
-title: 展会与行业盛会 (Expos & Events)
+title: 展会与行业盛会
 weight: 60
 cover:
   image: https://picsum.photos/seed/cat-art-exhibitions/1200/800.webp

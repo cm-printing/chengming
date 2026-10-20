@@ -1,5 +1,5 @@
 ---
-title: 诚铭动态与展会纪实 (Company News & Events)
+title: 诚铭动态与展会纪实
 weight: 50
 cover:
   image: https://picsum.photos/seed/cat-art-company-news/1200/800.webp

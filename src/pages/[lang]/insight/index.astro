@@ -97,15 +97,7 @@ const pageDesc = lang === "zh"
                 <Calendar className="size-3.5 text-primary" />
                 <time datetime={new Date(featuredArticle.data.date).toISOString()}>{featuredDate}</time>
               </span>
-              {featuredArticle.data.author && (
-                <>
-                  <span>•</span>
-                  <span class="flex items-center gap-1.5">
-                    <User className="size-3.5" />
-                    <span>{featuredArticle.data.author}</span>
-                  </span>
-                </>
-              )}
+       
             </div>
 
             <h2 class="font-heading text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-foreground leading-snug hover:text-primary transition-colors">

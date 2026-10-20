@@ -1,5 +1,5 @@
 ---
-title: 印前规范与设计指南 (Prepress Guidelines)
+title: 印前规范与设计指南
 weight: 30
 cover:
   image: https://picsum.photos/seed/cat-art-design-prep/1200/800.webp

@@ -1,5 +1,5 @@
 ---
-title: 绿色印刷与环保认证 (Green Printing)
+title: 绿色印刷与环保认证
 weight: 40
 cover:
   image: https://picsum.photos/seed/cat-art-eco-friendly/1200/800.webp
