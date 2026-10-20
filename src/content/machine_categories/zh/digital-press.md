@@ -1,5 +1,5 @@
 ---
-title: 数字直印与打样机 (Digital & Prototyping Presses)
+title: 数字直印与打样机
 weight: 30
 cover:
   image: https://picsum.photos/seed/cat-mac-digital-press/1200/800.webp

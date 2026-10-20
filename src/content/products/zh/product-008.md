@@ -12,25 +12,26 @@ tags:
   - 特种工艺
   - 企业定制
 cover:
-  image: https://picsum.photos/seed/cm-prd-8/1200/800.webp
+  image: https://picsum.photos/id/164/1920/1280.webp
   alt: 高端文创品牌礼品彩盒与天地盖套装 [NO.008] - 高清工业成品效果图
 gallery:
   - image: https://picsum.photos/seed/cm-prd-g1-8/1200/800.webp
     alt: 高端文创品牌礼品彩盒与天地盖套装 [NO.008] - 内页工艺与色彩微距实拍 01
   - image: https://picsum.photos/seed/cm-prd-g2-8/1200/800.webp
     alt: 高端文创品牌礼品彩盒与天地盖套装 [NO.008] - 封面装订与材质特写 02
+video: null
 specs:
   dimensions: 大16开 (210×285mm)
   cover_finish: 深黑触感膜 + 局部 3D 浮雕亮光 UV
   cover_paper: 300g 进口日本金东哑粉纸
   inner_paper: 128g 哑粉纸 (柔和护眼)
   binding: 无线胶装 (进口环保热熔胶)
+  page_count: 64
   custom_specs:
     色彩认证: ISO 12647-2 国际色彩认证
     建议起订量: 500 本起订
     交货周期: 打样确认后 5-7 个工作日
     环保标准: FSC 森林产销监管链认证
-  page_count: 64
 seo:
   title: 高端文创品牌礼品彩盒与天地盖套装 [NO.008] 定制印刷报价与工艺选型 - 诚铭印刷
   description: 提供 高端文创品牌礼品彩盒与天地盖套装 [NO.008] 的专业印刷定制服务，支持免费色彩打样与全国极速送货。选用优质环保纸张，通过国际色彩标准认证。

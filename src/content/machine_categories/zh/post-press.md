@@ -1,5 +1,5 @@
 ---
-title: 印后装订联动线 (Automated Post-Press Lines)
+title: 印后装订联动线
 weight: 40
 cover:
   image: https://picsum.photos/seed/cat-mac-post-press/1200/800.webp

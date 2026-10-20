@@ -40,7 +40,8 @@ const products = defineCollection({
         src: z.string().optional(),
         title: z.string().optional(),
       })
-      .optional(),
+      .optional()
+      .nullable(),
     specs: z
       .object({
         dimensions: z.string().optional(),
@@ -117,7 +118,8 @@ const machines = defineCollection({
         src: z.string().optional(),
         title: z.string().optional(),
       })
-      .optional(),
+      .optional()
+      .nullable(),
     specs: z
       .object({
         model: z.string().optional(),

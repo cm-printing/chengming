@@ -1,5 +1,5 @@
 ---
-title: 特种工艺与裁切设备 (Surface Finishing & Cutting)
+title: 特种工艺与裁切设备
 weight: 50
 cover:
   image: https://picsum.photos/seed/cat-mac-finishing-equipment/1200/800.webp
