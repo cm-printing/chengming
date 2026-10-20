@@ -21,7 +21,7 @@ gallery:
     alt: Bespoke Rigid Gift Packaging & Clamshell Box Set [NO.008] - Cover texture and binding angle 02
 video:
   src: '@/assets/media/a704098d623ae8c266e06d552df2ad.mp4'
-  title: asdasd
+  title: '123'
 specs:
   dimensions: A4 Format (210×285 mm)
   cover_finish: Soft-Touch Velvet Film + 3D Spot Gloss Varnish

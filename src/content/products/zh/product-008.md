@@ -19,7 +19,9 @@ gallery:
     alt: 高端文创品牌礼品彩盒与天地盖套装 [NO.008] - 内页工艺与色彩微距实拍 01
   - image: https://picsum.photos/seed/cm-prd-g2-8/1200/800.webp
     alt: 高端文创品牌礼品彩盒与天地盖套装 [NO.008] - 封面装订与材质特写 02
-video: null
+video:
+  src: '@/assets/media/a704098d623ae8c266e06d552df2ad.mp4'
+  title: '123'
 specs:
   dimensions: 大16开 (210×285mm)
   cover_finish: 深黑触感膜 + 局部 3D 浮雕亮光 UV

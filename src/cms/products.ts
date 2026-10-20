@@ -171,9 +171,24 @@ export const productsCollection = {
       i18n: true,
       fields: [
         { label: "成品尺寸", name: "dimensions", widget: "string", i18n: true },
-        { label: "封面工艺", name: "cover_finish", widget: "string", i18n: true },
-        { label: "封面用纸", name: "cover_paper", widget: "string", i18n: true },
-        { label: "内页用纸", name: "inner_paper", widget: "string", i18n: true },
+        {
+          label: "封面工艺",
+          name: "cover_finish",
+          widget: "string",
+          i18n: true,
+        },
+        {
+          label: "封面用纸",
+          name: "cover_paper",
+          widget: "string",
+          i18n: true,
+        },
+        {
+          label: "内页用纸",
+          name: "inner_paper",
+          widget: "string",
+          i18n: true,
+        },
         { label: "装订方式", name: "binding", widget: "string", i18n: true },
         {
           label: "P数/页数",
