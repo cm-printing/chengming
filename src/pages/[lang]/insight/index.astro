@@ -78,10 +78,6 @@ const pageDesc = lang === "zh"
               />
             </AspectRatio>
             <div class="absolute top-4 left-4 flex flex-wrap gap-2">
-              <Badge className="bg-destructive text-destructive-foreground text-xs font-semibold shadow-sm">
-                <Flame className="mr-1 size-3.5 fill-current" />
-                {lang === "zh" ? "重点行业头条" : "Featured Insight"}
-              </Badge>
               {featuredArticle.data.category && (
                 <Badge variant="secondary" className="backdrop-blur-md bg-background/90 text-xs font-medium">
                   {categoryRecord[featuredArticle.data.category] || featuredArticle.data.category}
@@ -97,7 +93,6 @@ const pageDesc = lang === "zh"
                 <Calendar className="size-3.5 text-primary" />
                 <time datetime={new Date(featuredArticle.data.date).toISOString()}>{featuredDate}</time>
               </span>
-       
             </div>
 
             <h2 class="font-heading text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-foreground leading-snug hover:text-primary transition-colors">
