@@ -201,16 +201,6 @@ const settings = defineCollection({
   schema: z.record(z.string(), z.any()),
 })
 
-const pages = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/pages" }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string().optional().nullable(),
-    blocks: z.array(z.record(z.string(), z.any())).optional().nullable(),
-    seo: seoSchema,
-  }),
-})
-
 export const collections = {
   products,
   product_categories,
