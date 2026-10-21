@@ -29,12 +29,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import {
-  Gauge,
-  Maximize2,
-  Palette,
-  Calendar,
-} from "lucide-react"
+import { Gauge, Maximize2, Palette, Calendar } from "lucide-react"
 
 export async function getStaticPaths() {
   const machines = await getCollection("machines")
@@ -54,7 +49,9 @@ if (!machine) {
 const m = machine.data
 const category = await getMachineCategoryBySlug(lang, m.category)
 const allCategories = await getMachineCategories(lang)
-const categoryMap = new Map(allCategories.map((c) => [parseEntryId(c.id).slug, c.data.title]))
+const categoryMap = new Map(
+  allCategories.map((c) => [parseEntryId(c.id).slug, c.data.title])
+)
 
 // 获取推荐机型：优先同类别，若不足 4 台则用车间其他先进机型补齐，确保展示 4 个
 const allCategoryMachines = await getMachines(lang, { category: m.category })
@@ -106,20 +103,43 @@ const ogImage = m.seo?.og_image || m.cover.image
 
 // 规格明细清单
 const machineSpecs = [
-  { label: lang === "zh" ? "制造厂商 / 品牌" : "Manufacturer / Brand", value: m.brand },
-  { label: lang === "zh" ? "机型代码 / 型号" : "Machine Model", value: m.specs?.model },
-  { label: lang === "zh" ? "最大进纸 / 承印幅面" : "Max Sheet / Web Size", value: m.specs?.max_size },
-  { label: lang === "zh" ? "印刷色数 / 联线单元" : "Colors / Inline Units", value: m.specs?.colors },
-  { label: lang === "zh" ? "最高额定生产速度" : "Max Production Speed", value: m.specs?.speed },
+  {
+    label: lang === "zh" ? "制造厂商 / 品牌" : "Manufacturer / Brand",
+    value: m.brand,
+  },
+  {
+    label: lang === "zh" ? "机型代码 / 型号" : "Machine Model",
+    value: m.specs?.model,
+  },
+  {
+    label: lang === "zh" ? "最大进纸 / 承印幅面" : "Max Sheet / Web Size",
+    value: m.specs?.max_size,
+  },
+  {
+    label: lang === "zh" ? "印刷色数 / 联线单元" : "Colors / Inline Units",
+    value: m.specs?.colors,
+  },
+  {
+    label: lang === "zh" ? "最高额定生产速度" : "Max Production Speed",
+    value: m.specs?.speed,
+  },
   {
     label: lang === "zh" ? "设备出厂年份" : "Manufacture Year",
-    value: m.specs?.year ? (lang === "zh" ? `${m.specs.year} 年出厂` : `${m.specs.year}`) : undefined,
+    value: m.specs?.year
+      ? lang === "zh"
+        ? `${m.specs.year} 年出厂`
+        : `${m.specs.year}`
+      : undefined,
   },
   {
     label: lang === "zh" ? "机台服务状态" : "Availability / Status",
     value: m.for_sale
-      ? (lang === "zh" ? "现机对外转让/销售中" : "Available for Purchase / Transfer")
-      : (lang === "zh" ? "数智化车间核心在役机组" : "Active In-House Production Line"),
+      ? lang === "zh"
+        ? "现机对外转让/销售中"
+        : "Available for Purchase / Transfer"
+      : lang === "zh"
+        ? "数智化车间核心在役机组"
+        : "Active In-House Production Line",
   },
 ].filter((item) => Boolean(item.value))
 ---
@@ -188,7 +208,9 @@ const machineSpecs = [
         class="flex flex-col justify-between gap-6 lg:col-span-5 lg:pl-8 xl:pl-12"
       >
         <div class="flex flex-col gap-3.5">
-          {/* 1. 顶部标签行：分类是主题色强调色，品牌与状态是次要色，型号靠右对齐 */}
+          {
+            /* 1. 顶部标签行：分类是主题色强调色，品牌与状态是次要色，型号靠右对齐 */
+          }
           <div class="flex flex-wrap items-center gap-2.5">
             {category && <Badge>{category.data.title}</Badge>}
             {m.brand && <Badge variant="secondary">{m.brand}</Badge>}
@@ -241,7 +263,9 @@ const machineSpecs = [
           }
         </div>
 
-        {/* 5. 强化展示的核心工业规格参数区块 (带图标与微立体卡片，与 Product 结构完全对齐) */}
+        {
+          /* 5. 强化展示的核心工业规格参数区块 (带图标与微立体卡片，与 Product 结构完全对齐) */
+        }
         <div
           class="rounded-2xl border border-border/80 bg-muted/20 p-4 shadow-xs sm:p-5"
         >
@@ -249,7 +273,6 @@ const machineSpecs = [
             {
               m.specs?.speed && (
                 <div class="flex items-start gap-3 rounded-xl border border-border/70 bg-card p-3.5 transition-colors hover:border-primary/40">
-                  <Gauge className="size-5 text-primary shrink-0 mt-0.5" />
                   <div class="min-w-0 flex-1">
                     <span class="block text-sm font-medium text-muted-foreground">
                       {lang === "zh" ? "最高额定车速" : "Max Production Speed"}
@@ -264,7 +287,6 @@ const machineSpecs = [
             {
               m.specs?.max_size && (
                 <div class="flex items-start gap-3 rounded-xl border border-border/70 bg-card p-3.5 transition-colors hover:border-primary/40">
-                  <Maximize2 className="size-5 text-primary shrink-0 mt-0.5" />
                   <div class="min-w-0 flex-1">
                     <span class="block text-sm font-medium text-muted-foreground">
                       {lang === "zh" ? "最大承印幅面" : "Max Sheet / Web Size"}
@@ -279,7 +301,6 @@ const machineSpecs = [
             {
               m.specs?.colors && (
                 <div class="flex items-start gap-3 rounded-xl border border-border/70 bg-card p-3.5 transition-colors hover:border-primary/40">
-                  <Palette className="size-5 text-primary shrink-0 mt-0.5" />
                   <div class="min-w-0 flex-1">
                     <span class="block text-sm font-medium text-muted-foreground">
                       {lang === "zh" ? "印刷色组单元" : "Colors / Units"}
@@ -294,13 +315,14 @@ const machineSpecs = [
             {
               m.specs?.year && (
                 <div class="flex items-start gap-3 rounded-xl border border-border/70 bg-card p-3.5 transition-colors hover:border-primary/40">
-                  <Calendar className="size-5 text-primary shrink-0 mt-0.5" />
                   <div class="min-w-0 flex-1">
                     <span class="block text-sm font-medium text-muted-foreground">
                       {lang === "zh" ? "设备制造年份" : "Manufacture Year"}
                     </span>
                     <p class="mt-0.5 text-sm leading-snug font-bold text-foreground sm:text-base">
-                      {lang === "zh" ? `${m.specs.year} 年出厂` : `${m.specs.year}`}
+                      {lang === "zh"
+                        ? `${m.specs.year} 年出厂`
+                        : `${m.specs.year}`}
                     </p>
                   </div>
                 </div>
@@ -316,18 +338,18 @@ const machineSpecs = [
             lang={lang}
             productTitle={m.title}
             sku={m.specs?.model ?? undefined}
-            triggerText={
-              lang === "zh"
-                ? "预约实地看机 / 安排机台打样"
-                : "Book Factory Visit & Proofing"
-            }
+            triggerText={lang === "zh"
+              ? "预约实地看机 / 安排机台打样"
+              : "Book Factory Visit & Proofing"}
             triggerClassName="w-full h-12 text-base font-bold shadow-sm cursor-pointer"
           />
         </div>
       </div>
     </div>
 
-    {/* 2.5 可选视频工况展示区 (Video) - 使用原生 video 标签与 Product 保持完全一致 */}
+    {
+      /* 2.5 可选视频工况展示区 (Video) - 使用原生 video 标签与 Product 保持完全一致 */
+    }
     {
       resolvedVideoSrc && (
         <div class="mx-auto mb-16 flex w-full max-w-4xl flex-col gap-4">
@@ -403,7 +425,9 @@ const machineSpecs = [
               <TableHead
                 className="w-2/3 py-3.5 pr-4 text-sm font-bold text-foreground sm:w-3/5 sm:pr-6"
                 >{
-                  lang === "zh" ? "技术性能数据 / 承印能力" : "Technical Capability"
+                  lang === "zh"
+                    ? "技术性能数据 / 承印能力"
+                    : "Technical Capability"
                 }</TableHead
               >
             </TableRow>

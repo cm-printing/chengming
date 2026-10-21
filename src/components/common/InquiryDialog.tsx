@@ -61,34 +61,28 @@ export function InquiryDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
         render={
-          <Button
-            variant={triggerVariant}
-            className={triggerClassName}
-          />
+          <Button variant={triggerVariant} className={triggerClassName} />
         }
       >
         <Send className="mr-2 size-4" />
         {defaultTriggerText}
       </DialogTrigger>
 
-      <DialogContent className="sm:max-w-3xl w-[95vw] p-6 sm:p-8 rounded-2xl border-border/80 shadow-2xl">
-        <DialogHeader className="text-left flex flex-col gap-2">
+      <DialogContent className="w-[95vw] rounded-2xl border-border/80 p-6 shadow-2xl sm:max-w-3xl sm:p-8">
+        <DialogHeader className="flex flex-col gap-2 text-left">
           <div className="flex items-center gap-2.5">
-            <Badge className="bg-primary/10 text-primary border border-primary/20 text-xs px-2.5 py-1 font-medium">
-              {lang === "zh" ? "工务快速通道" : "Direct Factory Support"}
-            </Badge>
             {sku && (
-              <span className="font-mono text-xs sm:text-sm text-muted-foreground">
+              <span className="font-mono text-xs text-muted-foreground sm:text-sm">
                 SKU: {sku}
               </span>
             )}
           </div>
-          <DialogTitle className="text-xl sm:text-2xl font-bold font-heading text-foreground">
+          <DialogTitle className="font-heading text-xl font-bold text-foreground sm:text-2xl">
             {lang === "zh"
               ? "申请免费打样 / 商务采购询价"
               : "Request Custom Dummy & Price Quote"}
           </DialogTitle>
-          <DialogDescription className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+          <DialogDescription className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
             {productTitle
               ? `${lang === "zh" ? "针对产品：" : "Product: "}${productTitle}`
               : lang === "zh"
@@ -98,14 +92,16 @@ export function InquiryDialog({
         </DialogHeader>
 
         {submitted ? (
-          <div className="flex flex-col items-center justify-center py-12 text-center gap-4">
+          <div className="flex flex-col items-center justify-center gap-4 py-12 text-center">
             <div className="flex size-16 items-center justify-center rounded-full bg-primary/10 text-primary">
               <CheckCircle2 className="size-8" />
             </div>
             <h4 className="text-lg font-bold text-foreground">
-              {lang === "zh" ? "打样需求已成功提交！" : "Request Submitted Successfully!"}
+              {lang === "zh"
+                ? "打样需求已成功提交！"
+                : "Request Submitted Successfully!"}
             </h4>
-            <p className="text-sm text-muted-foreground max-w-md leading-relaxed">
+            <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
               {lang === "zh"
                 ? "我们已收到您的询价与样品申请，专业工程师将尽快致电并寄出色谱纸样。"
                 : "Our technical team will review your specs and contact you with sample proofs."}
@@ -113,9 +109,9 @@ export function InquiryDialog({
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-col gap-5 pt-3">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field className="gap-1.5">
-                <FieldLabel className="text-xs sm:text-sm font-semibold text-foreground">
+                <FieldLabel className="text-xs font-semibold text-foreground sm:text-sm">
                   {lang === "zh" ? "您的姓名 *" : "Contact Name *"}
                 </FieldLabel>
                 <Input
@@ -129,7 +125,7 @@ export function InquiryDialog({
                 />
               </Field>
               <Field className="gap-1.5">
-                <FieldLabel className="text-xs sm:text-sm font-semibold text-foreground">
+                <FieldLabel className="text-xs font-semibold text-foreground sm:text-sm">
                   {lang === "zh" ? "联系电话 / 微信 *" : "Phone / Mobile *"}
                 </FieldLabel>
                 <Input
@@ -146,9 +142,9 @@ export function InquiryDialog({
               </Field>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field className="gap-1.5">
-                <FieldLabel className="text-xs sm:text-sm font-semibold text-foreground">
+                <FieldLabel className="text-xs font-semibold text-foreground sm:text-sm">
                   {lang === "zh" ? "企业 / 机构名称" : "Company / Organization"}
                 </FieldLabel>
                 <Input
@@ -163,7 +159,7 @@ export function InquiryDialog({
                 />
               </Field>
               <Field className="gap-1.5">
-                <FieldLabel className="text-xs sm:text-sm font-semibold text-foreground">
+                <FieldLabel className="text-xs font-semibold text-foreground sm:text-sm">
                   {lang === "zh" ? "预估印量 (本/套)" : "Estimated Quantity"}
                 </FieldLabel>
                 <Input
@@ -178,13 +174,12 @@ export function InquiryDialog({
             </div>
 
             <Field className="gap-1.5">
-              <FieldLabel className="text-xs sm:text-sm font-semibold text-foreground">
+              <FieldLabel className="text-xs font-semibold text-foreground sm:text-sm">
                 {lang === "zh"
                   ? "定制需求与特殊工艺备注"
                   : "Specifications & Custom Requirements"}
               </FieldLabel>
               <Textarea
-                rows={4}
                 placeholder={
                   lang === "zh"
                     ? "如纸张克重、特殊烫金、UV工艺、期望交期或需要寄送实体色样..."
@@ -194,20 +189,15 @@ export function InquiryDialog({
                 onChange={(e) =>
                   setFormData({ ...formData, notes: e.target.value })
                 }
-                className="text-sm leading-relaxed resize-none p-3"
               />
             </Field>
 
-            <div className="flex items-center justify-between pt-4 border-t border-border/60">
-              <a
-                href="tel:+8675788886666"
-                className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+            <div className="flex items-center justify-center border-t border-border/60 pt-4">
+              <Button
+                type="submit"
+                size="lg"
+                className="h-11 cursor-pointer px-8 text-sm font-bold shadow-md sm:text-base"
               >
-                <Phone className="size-4 text-primary" />
-                <span>+86 (757) 8888-6666</span>
-              </a>
-
-              <Button type="submit" size="lg" className="h-11 px-8 text-sm sm:text-base font-bold shadow-md cursor-pointer">
                 {lang === "zh" ? "立即提交申请" : "Submit Request"}
               </Button>
             </div>
