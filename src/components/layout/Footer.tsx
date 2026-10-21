@@ -1,7 +1,7 @@
 import * as React from "react"
-import { Printer } from "lucide-react"
 import type { Lang } from "@/lib/meta"
 import { cn } from "@/lib/utils"
+import { Logo } from "@/components/common/Logo"
 
 export interface FooterColumnLink {
   label: string
@@ -36,6 +36,11 @@ export interface FooterData {
 export interface FooterProps {
   lang: Lang
   data: FooterData
+  siteName?: string
+  logo?: {
+    image?: string
+    alt?: string
+  } | null
 }
 
 // 10 大受支持的社交媒体矢量图标与专属品牌主题色库
@@ -271,13 +276,16 @@ function resolveSocialBrand(platform: string): SocialBrandDef {
   )
 }
 
-export function Footer({ lang, data }: FooterProps) {
+export function Footer({ lang, data, siteName, logo }: FooterProps) {
   const formatUrl = (url: string) => {
     if (
       url.startsWith("http://") ||
       url.startsWith("https://") ||
       url.startsWith("#")
     ) {
+      return url
+    }
+    if (url.startsWith(`/${lang}/`) || url === `/${lang}`) {
       return url
     }
     const clean = url.startsWith("/") ? url : `/${url}`
@@ -291,20 +299,14 @@ export function Footer({ lang, data }: FooterProps) {
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-10">
           {/* 左侧：企业品牌标识与用户配置的社交平台 (占 2/10 比例) */}
           <div className="flex flex-col gap-4 lg:col-span-2">
-            <div className="flex items-center gap-2.5">
-              <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
-                <Printer className="size-5" />
-              </div>
-              <div className="flex flex-col">
-                <h3 className="font-heading text-sm leading-tight font-bold text-foreground">
-                  {lang === "zh"
-                    ? "佛山市诚铭印刷有限公司"
-                    : "Foshan Chengming Printing Co., Ltd."}
-                </h3>
-              </div>
-            </div>
+            <Logo
+              lang={lang}
+              logo={logo}
+              siteName={siteName}
+              variant="footer"
+            />
             {data.slogan && (
-              <span className="mt-0.5 text-sm leading-snug font-bold text-muted-foreground">
+              <span className="mt-0.5 text-sm font-bold leading-snug text-muted-foreground">
                 {data.slogan}
               </span>
             )}
