@@ -488,8 +488,21 @@ export const pagesCollection = {
   extension: "md",
   i18n: true,
   icon: "Article",
-  slug: "{{slug}}",
-  summary: "{{fields.title}} ({{slug}})",
+  slug: "{{fields.slug}}",
+  summary: "{{fields.title}} (/{{fields.slug}})",
+  sortable_fields: {
+    fields: ["title", "updated_at", "commit_date"],
+    default: {
+      field: "updated_at",
+      direction: "descending",
+    },
+  },
+  table_columns: [
+    "title",
+    { field: "slug", label: "页面标识 (Slug)" },
+    { field: "updated_at", label: "最近更新 (Updated)" },
+    { field: "description", label: "页面描述 (Description)" },
+  ],
   fields: [
     {
       label: "页面标题 (Page Title)",
@@ -505,7 +518,15 @@ export const pagesCollection = {
       widget: "string",
       required: true,
       i18n: "duplicate",
-      hint: "例如：home, about-us, contact 等访问路径",
+      hint: "例如：home, about-us, contact 等访问路径，必须唯一",
+    },
+    {
+      label: "最近修改时间 (Updated At)",
+      name: "updated_at",
+      widget: "datetime",
+      required: false,
+      i18n: "duplicate",
+      hint: "页面最近修改时间，后台默认按此时间倒序排列",
     },
     {
       label: "页面描述 (Description)",

@@ -9,6 +9,7 @@ tags:
   - High Fidelity
   - German Machinery
 for_sale: false
+updated_at: 2023-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-hp-indigo-12000-digital-press/1200/800.webp
   alt: HP Indigo 12000 HD Digital Sheetfed Press - Pressroom Machine View

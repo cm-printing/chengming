@@ -1,5 +1,7 @@
 ---
 title: 关于诚铭 · 20 载印艺匠心与数智未来
+slug: about-us
+updated_at: 2026-10-21T10:00:00.000Z
 description: 诚铭印刷立足大湾区先进制造集群，以国际一流设备与严谨质量管理体系服务全球品牌客户。
 blocks:
   - type: hero_section

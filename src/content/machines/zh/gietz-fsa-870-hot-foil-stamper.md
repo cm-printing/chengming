@@ -9,6 +9,7 @@ tags:
   - 高保真
   - 高精度制造
 for_sale: false
+updated_at: 2023-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-gietz-fsa-870-hot-foil-stamper/1200/800.webp
   alt: 瑞士吉特 GIETZ FSA 870 高精度平压平烫金模切机 - 车间设备正面实拍

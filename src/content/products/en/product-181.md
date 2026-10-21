@@ -4,8 +4,9 @@ description: Manufactured on German Heidelberg presses with 250gsm Sun Premium C
 category: saddle-stitch
 project: gugong-cultural-heritage-series
 sku: CM-PRD-181
+updated_at: 2026-06-30T02:30:00.000Z
 brand: Chengming Printing
-inquiry_status: 大宗批量定制
+inquiry_status: Mass Customization
 tags:
   - Corporate Catalog
   - Offset Printing
@@ -30,10 +31,14 @@ specs:
   inner_paper: 157gsm Gloss Art Paper
   binding: Case Bound Smyth Sewn (Square Spine)
   custom_specs:
-    Color Certification: ISO 12647-2 Certified Standards
-    Minimum Order (MOQ): 500 copies
-    Production Turnaround: 5-7 business days post proofing
-    Eco Credentials: FSC Chain of Custody Standard
+    - label: Color Certification
+      value: ISO 12647-2 Certified Standards
+    - label: Minimum Order (MOQ)
+      value: 500 copies
+    - label: Production Turnaround
+      value: 5-7 business days post proofing
+    - label: Eco Credentials
+      value: FSC Chain of Custody Standard
   page_count: 48
 seo:
   title: Executive Corporate Brand Profile & Annual Portfolio [NO.181] Custom Printing & Manufacturing | Chengming

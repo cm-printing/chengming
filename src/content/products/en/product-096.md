@@ -4,8 +4,9 @@ description: Manufactured on German Heidelberg presses with 280gsm Eco Recycled 
 category: corporate-collateral
 project: beijing-universal-resort-brochures
 sku: CM-PRD-096
+updated_at: 2026-04-06T02:30:00.000Z
 brand: Chengming Printing
-inquiry_status: 支持免费打样 & 按需定制
+inquiry_status: Free Proofing & Customization
 tags:
   - Corporate Catalog
   - Offset Printing
@@ -30,10 +31,14 @@ specs:
   inner_paper: 120gsm Uncoated Woodfree
   binding: Twin-Loop Metallic Wire-O Spiral
   custom_specs:
-    Color Certification: ISO 12647-2 Certified Standards
-    Minimum Order (MOQ): 500 copies
-    Production Turnaround: 5-7 business days post proofing
-    Eco Credentials: FSC Chain of Custody Standard
+    - label: Color Certification
+      value: ISO 12647-2 Certified Standards
+    - label: Minimum Order (MOQ)
+      value: 500 copies
+    - label: Production Turnaround
+      value: 5-7 business days post proofing
+    - label: Eco Credentials
+      value: FSC Chain of Custody Standard
   page_count: 240
 seo:
   title: Smart Consumer Electronics User Operations Guide [NO.096] Custom Printing & Manufacturing | Chengming

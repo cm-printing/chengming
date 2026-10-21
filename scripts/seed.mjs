@@ -1338,7 +1338,8 @@ function generateProducts() {
       category,
       project,
       sku: `CM-PRD-${padIndex}`,
-      inquiry_status: ["支持免费打样 & 按需定制", "大宗批量定制", "特种工艺专项服务", "可快速交付现品"][i % 4],
+      inquiry_status_zh: ["支持免费打样 & 按需定制", "大宗批量定制", "特种工艺专项服务", "可快速交付现品"][i % 4],
+      inquiry_status_en: ["Free Proofing & Customization", "Mass Customization", "Special Finishing Services", "Quick Delivery Available"][i % 4],
       page_count: pageCount,
       cover_image: seedImg,
       gallery: [
@@ -1361,12 +1362,12 @@ function generateProducts() {
           cover_paper: paperOptionsZh[optIndex].cover,
           inner_paper: paperOptionsZh[optIndex].inner,
           binding: bindingZh[bindIndex],
-          custom_specs: {
-            "色彩认证": "ISO 12647-2 国际色彩认证",
-            "建议起订量": "500 本起订",
-            "交货周期": "打样确认后 5-7 个工作日",
-            "环保标准": "FSC 森林产销监管链认证",
-          },
+          custom_specs: [
+            { label: "色彩认证", value: "ISO 12647-2 国际色彩认证" },
+            { label: "建议起订量", value: "500 本起订" },
+            { label: "交货周期", value: "打样确认后 5-7 个工作日" },
+            { label: "环保标准", value: "FSC 森林产销监管链认证" },
+          ],
         },
         body: `## 产品工艺亮点与选型建议\n\n本款 **${titleZh}** 严格贯彻诚铭印刷“印前数字打样 - 机台闭环分光测色 - 印后恒温压痕装订”的高精工序。\n\n### 制造规范\n- **开本尺寸**：大16开，页数共 **${pageCount}P**。\n- **纸张选择**：封面选用 **${paperOptionsZh[optIndex].cover}**，内页选用 **${paperOptionsZh[optIndex].inner}**。\n- **表面装饰**：**${finishZh[finishIndex]}**，有效防止手指留痕、泛黄脱色及运输划伤。\n\n### 适用业务场景\n广泛适用于国内外上市企业、高端制造品牌、画廊策展及豪华地产业主的形象展陈，支持全球集装箱托盘物流交付。`,
         seo: {
@@ -1387,12 +1388,12 @@ function generateProducts() {
           cover_paper: paperOptionsEn[optIndex].cover,
           inner_paper: paperOptionsEn[optIndex].inner,
           binding: bindingEn[bindIndex],
-          custom_specs: {
-            "Color Certification": "ISO 12647-2 Certified Standards",
-            "Minimum Order (MOQ)": "500 copies",
-            "Production Turnaround": "5-7 business days post proofing",
-            "Eco Credentials": "FSC Chain of Custody Standard",
-          },
+          custom_specs: [
+            { label: "Color Certification", value: "ISO 12647-2 Certified Standards" },
+            { label: "Minimum Order (MOQ)", value: "500 copies" },
+            { label: "Production Turnaround", value: "5-7 business days post proofing" },
+            { label: "Eco Credentials", value: "FSC Chain of Custody Standard" },
+          ],
         },
         body: `## Craftsmanship Highlights & Material Specs\n\nEvery edition of **${titleEn}** undergoes automated spectrophotometric color calibration and humidity-controlled binding.\n\n### Specifications\n- **Format**: Dimensions tailored to international standard specs across **${pageCount} pages**.\n- **Paper Stock**: Cover crafted from **${paperOptionsEn[optIndex].cover}**; inner leaves from **${paperOptionsEn[optIndex].inner}**.\n- **Surface Treatment**: Finished with **${finishEn[finishIndex]}** to resist fingerprints, scuffing, and UV discoloration.\n\n### Ideal Applications\nEngineered for multinational corporations, luxury automotive brands, art galleries, and tech leaders demanding pristine visual distinction.`,
         seo: {
@@ -1932,6 +1933,216 @@ const pagesSeedData = [
   },
 ]
 
+const helpCategoriesData = [
+  {
+    slug: "prepress-standards",
+    weight: 10,
+    icon: "FileCheck",
+    zh: {
+      title: "文件规范与印前须知",
+      description: "设计稿件出血位、色彩模式 CMYK 转换、字体转曲与分辨率要求指引。",
+      body: "规范的印前文件是确保印刷高保真呈现的首要前提。本栏目提供详尽的标准说明与常见文件避坑指南。",
+    },
+    en: {
+      title: "Artwork Preparation & Prepress Standards",
+      description: "Guidelines on bleed margins, CMYK color space conversion, font outlining, and image resolution.",
+      body: "Proper prepress file preparation is vital for ensuring high-fidelity print reproduction without delays.",
+    },
+  },
+  {
+    slug: "paper-finishing",
+    weight: 20,
+    icon: "Layers",
+    zh: {
+      title: "纸张材质与工艺常识",
+      description: "铜版纸、特种纸、触感膜、烫金浮雕及装订方式选型参考。",
+      body: "深入解读各类纸张质感、克重厚度关系以及 UV、烫金、凹凸等印后工艺的最佳搭配建议。",
+    },
+    en: {
+      title: "Paper Stock & Finishing Guide",
+      description: "Artboard, specialty textures, soft-touch laminations, hot stamping, and binding methods.",
+      body: "Detailed technical comparison of paper stocks, GSM ratings, and post-press embellishments for luxury presentation.",
+    },
+  },
+  {
+    slug: "ordering-proofing",
+    weight: 30,
+    icon: "Clock",
+    zh: {
+      title: "打样周期与定制流程",
+      description: "起订量（MOQ）、数码打样、机台色彩实样确认及常规批量交付周期。",
+      body: "诚铭印刷透明化生产节点追踪，了解从打样确认到流水线量产的标准化协同周期。",
+    },
+    en: {
+      title: "Proofing, Turnaround & MOQ",
+      description: "Minimum order quantities, digital proofing, pressroom wet proofs, and production turnaround timelines.",
+      body: "Clear step-by-step breakdown of how sample proofing, color sign-offs, and mass production workflows operate.",
+    },
+  },
+  {
+    slug: "logistics-compliance",
+    weight: 40,
+    icon: "Truck",
+    zh: {
+      title: "包装防护与跨境物流",
+      description: "瓦楞纸箱抗压包装、防潮真空塑封、欧美出口 FSC 认证及报关交付说明。",
+      body: "大宗印品海运防潮、防撞抗摔打包标准，以及出口欧美主流市场的绿色环保合规文件准备。",
+    },
+    en: {
+      title: "Packaging, Logistics & Compliance",
+      description: "Reinforced palletized packaging, ocean anti-moisture sealing, FSC certifications, and global freight.",
+      body: "Industrial packing benchmarks for overseas sea freight containers and international environmental compliance standards.",
+    },
+  },
+]
+
+const helpArticlesData = [
+  {
+    slug: "how-to-set-bleed-margins",
+    category: "prepress-standards",
+    weight: 1,
+    is_faq: true,
+    zh: {
+      title: "画册与印刷品出血位（Bleed）通常需要预留多少毫米？",
+      tags: ["出血位", "印前排版", "切边裁切", "InDesign"],
+      summary: "常规画册单张或骑马订、胶装书刊四周需统一预留 3mm 出血位；超厚精装书盒封壳需预留 15mm-20mm 包边位。",
+      body: `## 为什么印刷品必须预留出血位？\n\n在大宗工业印刷与印后切书环节，高速切纸机裁切存在微米级的物理机械公差（通常为 ±0.5mm 内）。若设计稿四周未预留延伸超出裁切线的背景图或底色，裁切微移即会导致边缘露白，严重影响成品品质。\n\n### 常用尺寸出血标准\n1. **常规平张画册/折页/单张**：四边各留 **3mm** 出血（如 A4 成品 210×285mm，含出血文件尺寸为 216×291mm）。\n2. **精装书壳包边**：硬壳纸板需要包折到底，四周必须预留 **15mm ~ 20mm** 的翻折包边出血。\n3. **重要文字安全边距**：正文文字与有效图表务必距离裁切线至少 **5mm** 以上，避免装订被压字或裁切边缘受损。\n\n### 软件导出推荐设置\n- **Adobe InDesign / Illustrator**：导出 PDF 时勾选“使用文档出血设置”，并勾选“裁切标记”（内移 3mm 偏移量，防止裁切线落入出血区）。`,
+    },
+    en: {
+      title: "How many millimeters of bleed margin should be set for catalogs?",
+      tags: ["Bleed Margins", "Prepress Setup", "Die-cutting", "Adobe InDesign"],
+      summary: "Standard catalogs and perfect bound booklets require a 3mm (0.125 in) bleed on all edges; hardcover outer casings require 15-20mm for folding.",
+      body: `## Why are Bleed Margins Essential in Industrial Printing?\n\nHigh-speed guillotine paper trimmers operate within mechanical tolerances of approx ±0.5mm. Without artwork extending past the trim line, minor sheet shifts can reveal unsightly white paper edges on the finished product.\n\n### Standard Bleed Dimensions\n1. **Standard Booklets, Softcovers & Folders**: Add **3mm** (0.125 inches) bleed on all exterior trim borders.\n2. **Casebound Hardcover Wraps**: Greyboard wrapped outer covers require a **15mm to 20mm** turnaround bleed for edge wrapping.\n3. **Text Safety Margin**: Keep critical typography, barcodes, and logos at least **5mm inside** the trim boundary to guarantee legibility post-trim.\n\n### Recommended PDF Export Settings\n- Use **PDF/X-4:2010** format with Bleed Marks activated (3mm offset) and full font embedding.`,
+    },
+  },
+  {
+    slug: "rgb-to-cmyk-color-conversion",
+    category: "prepress-standards",
+    weight: 2,
+    is_faq: true,
+    zh: {
+      title: "为什么设计稿在屏幕上的鲜艳色彩印出来变暗？RGB 与 CMYK 差异解析",
+      tags: ["CMYK转换", "色彩管理", "荧光色", "ISO12647"],
+      summary: "电脑屏幕基于 RGB 色光发光原理，而印刷机使用 CMYK 减色吸光色料。高饱和荧光绿与亮青在 CMYK 色域之外，印前需转换并校准。",
+      body: `## 核心发光原理差异\n\n- **RGB 色光模式**：加色混合，通过屏幕红、绿、蓝像素发光叠加产生颜色，色域宽广，能够显示高饱和荧光色和极为耀眼的蓝绿色。\n- **CMYK 色料模式**：减色吸收，依赖青、品红、黄、黑四色油墨涂覆在白纸上反射环境光，印刷物理色域显著小于 RGB 显示器。\n\n### 解决印出偏色或变暗的实用方法\n1. **提前在 CMYK 工作空间设计**：排版前将软件色彩配置文件设置为 **FOGRA39 (ISO 12647-2)** 或 **GRACoL 2006**。\n2. **采用专色（Pantone）印刷**：对于超饱和品牌色（如高亮荧光黄、电光橙、蒂芙尼蓝），可选用专色油墨印制，实现超越普通 CMYK 表现力的惊艳色彩。\n3. **诚铭打样保障**：提供 Epson 高精数码色彩打样，打样纸张经色彩管理曲线对标海德堡印刷机，所见即所得。`,
+    },
+    en: {
+      title: "Why do bright screen colors print darker? Understanding RGB vs CMYK",
+      tags: ["CMYK Conversion", "Color Management", "Pantone Spot Colors", "ISO 12647"],
+      summary: "Monitors emit RGB light across a broad spectrum, whereas offset printing relies on CMYK light absorption. Out-of-gamut shades require spot color inking.",
+      body: `## Additive vs Subtractive Color Physics\n\n- **RGB Light Spectrum**: Additive color mixing generated by screen pixels, producing radiant neon shades and vivid greens that paper inks cannot physically reflect.\n- **CMYK Ink Absorption**: Subtractive inking where Cyan, Magenta, Yellow, and Key (Black) pigments absorb specific light wavelengths reflected off white substrate fibers.\n\n### Best Practices to Prevent Mismatches\n1. **Pre-convert to Standard Profiles**: Set target profile to **ISO Coated v2 (FOGRA39)** or **GRACoL 2013** prior to final layout.\n2. **Specify Pantone Spot Colors**: For ultra-vivid brand hues (e.g., Tiffany Blue, Reflex Blue, Fluorescents), utilize direct 5th or 6th spot color units.\n3. **Certified Proofing**: Review physical certified contract digital proofs calibrated to Delta E < 1.5 tolerances before approving mass production.`,
+    },
+  },
+  {
+    slug: "hardcover-vs-pur-softcover-binding",
+    category: "paper-finishing",
+    weight: 3,
+    is_faq: true,
+    zh: {
+      title: "精装画册与 PUR 无线胶装画册该如何选择？装订工艺优缺点对比",
+      tags: ["精装画册", "PUR胶装", "锁线装订", "装订选型"],
+      summary: "高端企业年刊、艺术藏书与地产楼书推荐锁线精装（硬壳+方脊，耐久保值）；商务产品目录与定期期刊推荐瑞士马天尼 PUR 胶装（平整耐翻、性价比高）。",
+      body: `## 两大主流装订工艺深度对比\n\n### 1. 工业级锁线精装（Casebound / Hardcover）\n- **结构工艺**：内页经全自动折页后穿线锁固成书芯，封面选用 2.5mm~3.0mm 进口灰板裱糊特种纸或皮革，并加贴衬纸、堵头布与丝带书签。\n- **核心优势**：外观尊贵厚重，书脊方正挺括，翻开可 **180° 完全平摊**，保存寿命长达数十年。\n- **推荐场景**：企业成立周年典藏、顶级艺术摄影作品集、豪华汽车及高端地产品牌画册。\n\n### 2. 瑞士马天尼 PUR 无线胶装（PUR Softcover）\n- **结构工艺**：采用高分子聚氨酯（PUR）热熔反应胶，胶水与纸张纤维中的湿气发生化学交联反应固化。\n- **核心优势**：胶层韧性强、极薄（仅 0.3mm），耐高低温（-40℃ 至 120℃ 不脆化不断胶），承印 250g 厚重铜版纸翻折无脱页风险，成本显著低于硬壳精装。\n- **推荐场景**：展会大批量派发产品样本、出海采购目录、时尚型录与学术报告。`,
+    },
+    en: {
+      title: "Casebound Hardcover vs PUR Perfect Binding: Which to Choose?",
+      tags: ["Hardcover Casing", "PUR Binding", "Thread Sewing", "Binding Comparison"],
+      summary: "Choose thread-sewn hardcovers for corporate anniversary books and art catalogs (lays flat 180°); choose PUR softcovers for cost-effective, high-durability trade catalogs.",
+      body: `## Technical Comparison of Core Binding Technologies\n\n### 1. Thread-Sewn Casebound Hardcover\n- **Construction**: Folded signatures sewn with nylon thread, encased in 2.5mm–3.0mm European greyboard wrapped with coated art stock, cloth, or vegan leather.\n- **Key Benefits**: Premium perceived value, rigid square spine, lays completely **flat at 180°** without springback, archival longevity.\n- **Ideal For**: Executive anniversary monographs, high-end real estate presentation tomes, and museum fine art monographs.\n\n### 2. Swiss Muller Martini PUR Softcover\n- **Construction**: Polyurethane Reactive (PUR) hot-melt adhesive that cures via ambient humidity to form structural polymer crosslinks.\n- **Key Benefits**: Super-thin adhesive spine (0.3mm), exceptional pull strength, withstands extreme climate temperature swings (-40°C to 120°C) without brittle spine cracks.\n- **Ideal For**: High-volume export product catalogs, industrial equipment parts handbooks, and distributor sales volumes.`,
+    },
+  },
+  {
+    slug: "paper-gsm-and-caliper-thickness",
+    category: "paper-finishing",
+    weight: 4,
+    is_faq: false,
+    zh: {
+      title: "铜版纸、哑粉纸与特种纸的克重（GSM）与厚度（Caliper）换算速查表",
+      tags: ["克重换算", "纸张厚度", "书脊计算", "纸张选型"],
+      summary: "克重（g/m²）代表每平方米纸张重量，厚度由纸张松厚度（Bulk）决定。同等克重下，松厚度高的特种纸或轻型纸比铜版纸更厚实挺拔。",
+      body: `## 为什么同样 157g 的纸张，手感厚度截然不同？\n\n克重（GSM = Grams per Square Meter）衡量的是单位面积重量，而手感厚度（Caliper）取决于纤维密度和压光工艺：\n\n- **超压光铜版纸/哑粉纸**：经过高温高压金属辊反复碾压，表面平整细腻，紧度高，松厚度仅为 **0.8 ~ 0.9 cm³/g**（157g 铜版纸厚度约 0.125mm）。\n- **北欧轻型纸/胶版纸**：未经过度重力压光，纸质疏松透气，松厚度可达 **1.3 ~ 2.0 cm³/g**（同等 100g 厚度相当于 150g 铜版纸）。\n\n### 常见画册用纸书脊厚度计算公式\n\`\`\`\n书脊厚度 (mm) = (内页总 P 数 ÷ 2) × 单张纸厚度 (mm) + 封面封壳用板厚度 (约 0.5mm ~ 6mm)\n\`\`\`\n在出片前，诚铭印刷工程团队会针对所选定批次原纸使用微米千分尺测厚，提供精准到 0.1mm 的书脊设计尺寸图。`,
+    },
+    en: {
+      title: "Paper GSM vs Caliper Thickness Conversion & Spine Calculations",
+      tags: ["Paper Weight", "Caliper Thickness", "Spine Calculation", "Bulk Volume"],
+      summary: "GSM measures mass per square meter, whereas physical thickness depends on paper bulk. High-bulk uncoated stocks feel noticeably thicker than calendered gloss paper.",
+      body: `## Why Two 157 GSM Papers Feel Radically Different in Hand\n\n- **Calendered Gloss/Silk Art Paper**: Calendered between heated steel rollers to achieve microscopic surface flatness. Bulk factor: **0.8 to 0.9 cm³/g** (157 GSM ≈ 0.125mm).\n- **High-Bulk Uncoated Woodfree Stocks**: Lightly pressed with open fibers. Bulk factor up to **1.5 to 2.0 cm³/g** (100 GSM yields tactile thickness comparable to 150 GSM art paper).\n\n### Standard Spine Thickness Formula\n\`\`\`\nSpine Width (mm) = (Total Page Count ÷ 2) × Single Leaf Caliper (mm) + Cover Material Allowance\n\`\`\`\nOur engineering team performs micrometer batch measurements on your chosen paper lot to provide millimetric spine layout specifications prior to artwork imposition.`,
+    },
+  },
+  {
+    slug: "free-proofing-policy-and-turnaround",
+    category: "ordering-proofing",
+    weight: 5,
+    is_faq: true,
+    zh: {
+      title: "诚铭印刷支持免费打样吗？打样流程与周期通常多久？",
+      tags: ["免费打样", "数码样", "机台实样", "交期时效"],
+      summary: "意向订货满 500 册即可申请数码打样费用在量产款中全额抵扣（实付即免）；数码样 24-48 小时顺丰发出，机台胶印打样 3-5 工作日。",
+      body: `## 诚铭印刷打样政策说明\n\n为了让客户在上机批量生产前切实把握纸张手感、烫金光泽与色彩还原度，诚铭印刷提供多层级打样服务：\n\n### 1. 数码打样（Epson 11 色微喷校色样）\n- **周期**：截稿审核通过后 **24 ~ 48 小时** 极速制作并顺丰发出。\n- **用途**：核对图文排版、错别字、色彩趋向及装订页码折手顺序。\n- **费用**：签订批量定制意向合同，打样费用在批量大货尾款中 **100% 全额冲抵返还**。\n\n### 2. 机台实装样（Heidelberg 对开胶印打样）\n- **周期**：**3 ~ 5 个工作日**。\n- **用途**：选用大货同批次真实特种纸与特调专色油墨实机印刷，并制作烫金版制作 1 本完整成品。\n- **适合对象**：对品牌色彩有苛刻要求的跨国企业与豪华画册出版方。`,
+    },
+    en: {
+      title: "Do you provide free proofing? What are the sample turnaround times?",
+      tags: ["Sample Proofing", "Digital Proofs", "Press Proofs", "Turnaround"],
+      summary: "Digital contract proofs are 100% credited against your final mass-production invoice; digital proofs ship in 24-48 hours, wet press proofs in 3-5 business days.",
+      body: `## Chengming Proofing Protocol\n\nWe provide multi-tier pre-production samples to ensure zero color surprises prior to running high-volume offset presses:\n\n### 1. Epson 11-Color Calibrated Contract Proof\n- **Turnaround**: Ships internationally in **24 to 48 hours** via DHL/FedEx Express.\n- **Application**: Layout sign-off, color profile verification, typo audits, and binding signature checks.\n- **Policy**: Sample invoice fees are **100% deducted** from your production run balance upon confirmation.\n\n### 2. Full Machine Wet Press Proof (Heidelberg Speedmaster)\n- **Turnaround**: **3 to 5 business days**.\n- **Application**: Running actual selected specialty stocks with mixed Pantone spot inks, complete with custom foil stamping dies on a single bound dummy.\n- **Target Audience**: Luxury luxury automotive, timepiece, and high-fashion catalog directors.`,
+    },
+  },
+  {
+    slug: "minimum-order-quantity-moq",
+    category: "ordering-proofing",
+    weight: 6,
+    is_faq: true,
+    zh: {
+      title: "诚铭印刷大宗定制的起订量（MOQ）是多少？少量能印吗？",
+      tags: ["起订量", "MOQ", "批量印刷", "成本核算"],
+      summary: "胶装画册起订量为 300 本，精装硬壳画册建议 500 本起订（最具规模成本效益）；支持数码短版几十本试单打样，量大单价更具断层优势。",
+      body: `## 印刷起订量的工业成本逻辑\n\n大型对开八色胶印机每次开机印刷，均需要经历印版输出（CTP）、机台挂版、墨斗微调预润以及试印过机损耗（通常需要消耗 50~100 张校机原纸）。这些固定前期开机费分摊到 500 本以上时，单本成本会显著骤降：\n\n| 定制类型 | 建议起订量 (MOQ) | 极具性价比经济批量 | 生产周期 |\n| :--- | :--- | :--- | :--- |\n| **无线/锁线胶装画册** | 300 册 | 1,000 ~ 5,000 册 | 打样确认后 5-7 工作日 |\n| **硬壳精装大典画册** | 500 册 | 1,000 ~ 10,000 册 | 打样确认后 7-10 工作日 |\n| **折页/精装宣传封套** | 1,000 份 | 3,000 ~ 20,000 份 | 打样确认后 3-5 工作日 |\n| **特种纸礼盒包装** | 500 套 | 2,000 ~ 10,000 套 | 打样确认后 8-12 工作日 |\n\n注：若前期市场测试仅需数十本，我司提供工业级数码多色机短版快印解决方案。`,
+    },
+    en: {
+      title: "What is your Minimum Order Quantity (MOQ) for custom catalogs?",
+      tags: ["MOQ", "Minimum Quantity", "Offset Efficiency", "Cost Economics"],
+      summary: "Softcover booklets start at 300 copies; hardcover editions are optimal at 500+ copies. Digital short-runs available for test marketing.",
+      body: `## The Economics of Large-Format Offset Production\n\nIndustrial Heidelberg presses require CTP plate imaging, feeder setup, inking calibration, and makeready waste (50-100 makeready sheets). Amortizing these setup overheads across 500+ units unlocks exceptional unit economics:\n\n| Product Category | Recommended MOQ | Sweet-Spot Volume | Lead Time |\n| :--- | :--- | :--- | :--- |\n| **PUR Softcover Catalogs** | 300 copies | 1,000 – 5,000 copies | 5-7 working days |\n| **Casebound Hardcovers** | 500 copies | 1,000 – 10,000 copies | 7-10 working days |\n| **Brochures & Presentation Folders** | 1,000 pcs | 3,000 – 20,000 pcs | 3-5 working days |\n| **Rigid Presentation Packaging** | 500 sets | 2,000 – 10,000 sets | 8-12 working days |\n\n*Short runs of 50–200 copies can be manufactured using high-end dry toner digital presses upon request.*`,
+    },
+  },
+  {
+    slug: "ocean-shipping-humidity-protection",
+    category: "logistics-compliance",
+    weight: 7,
+    is_faq: true,
+    zh: {
+      title: "跨国集装箱海运周期长，纸制品画册如何防止吸潮发霉与碰撞损坏？",
+      tags: ["海运防潮", "集装箱保护", "出口包装", "打托盘"],
+      summary: "采用五层高强瓦楞硬箱 + 高密度防潮收缩膜真空包裹 + 熏蒸免检出口托盘 + 集装箱专用氯化钙强效干燥剂包，保障跨洋零受潮。",
+      body: `## 跨洋海运防潮防护全套工程规范\n\n纸制品在跨洋运输中需要历经数千海里及赤道温差凝露（集装箱雨现象）。诚铭印刷外贸出口订单执行极为严苛的工业防潮防摔封装流程：\n\n1. **内层防潮塑封**：每包（10-25 册）均采用 POF 环保热收缩膜全封闭密封，隔绝外界水汽。\n2. **外箱高克重防护**：选用 250g+ 五层高强瓦楞牛皮纸箱，抗压强度达 12kN/m，内衬护角珍珠棉。\n3. **机械化熏蒸托盘打包**：采用标准出口免熏蒸复合托盘（1200×1000mm 或 1100×1100mm），缠绕 6 层拉伸缠绕膜，加装顶部防水顶盖与防压护角。\n4. **集装箱吸湿棒部署**：整柜海运配备德国 Clariant 氯化钙强效集装箱吸湿带（吸收率达 250%），全程监控露点温度。`,
+    },
+    en: {
+      title: "How do you protect paper catalogs against humidity in ocean container shipping?",
+      tags: ["Ocean Shipping", "Moisture Protection", "Palletization", "Export Packaging"],
+      summary: "5-ply corrugated export cartons, vacuum POF shrink-wrapping, heat-treated export pallets, and heavy-duty container desiccant poles ensure dry global delivery.",
+      body: `## Engineering Against 'Container Rain' and Oceanic Moisture\n\nCrossing maritime trade routes exposes paper cargo to radical humidity spikes and dew point condensation. We employ a 4-tier industrial protective regime:\n\n1. **Hermetic Inner Shrink-Wrap**: Book bundles (10–25 units) are hermetically sealed in heavy-duty POF barrier film.\n2. **5-Ply Heavy-Duty Master Cartons**: Fabricated from virgin kraft corrugated board with edge crush resistance rating > 12 kN/m.\n3. **Automated Palletization**: Heat-treated ISPM-15 compliant pallets wrapped in 6-layer high-tensile stretch film with reinforced corner boards and raincaps.\n4. **Container Desiccant Poles**: High-capacity calcium chloride container desiccant poles (absorbing 250% dry weight) deployed to actively prevent condensation.`,
+    },
+  },
+  {
+    slug: "fsc-and-eco-compliance-for-export",
+    category: "logistics-compliance",
+    weight: 8,
+    is_faq: false,
+    zh: {
+      title: "出口欧美主流市场的印刷品需要满足哪些环保认证？（FSC / 无醇大豆墨）",
+      tags: ["FSC认证", "绿色环保", "大豆油墨", "欧美出口合规"],
+      summary: "诚铭印刷持有完整的 FSC 产销监管链（CoC）认证证书，全线应用大豆基无植物毒性油墨与 ROHS/REACH 环保胶水，全量支持清关合规背书。",
+      body: `## 国际环保法律合规指引\n\n欧美市场对进口纸制品的木材来源合法性与重金属残留管控极其严格：\n\n### 1. FSC 森林产销监管链认证（FSC Chain of Custody）\n- 确保所用木浆全部源自经可持续管理、不破坏生态多样性的天然人工培育林。\n- 客户画册封底可合法印制由我司授权的专用 FSC 认证编码徽标（FSC 100% 或 FSC Mix）。\n\n### 2. 环保植物大豆基油墨（Bio-Soy Inks）\n- 挥发性有机化合物（VOCs）含量 < 1%，完全剔除传统石油溶剂及铅、汞等重金属，无刺激异味，符合玩具及儿童读物环保安全标准。\n\n### 3. 出口通关合规文件支持\n- 随货提供完整的原材料原产地证明（COO）、MSDS 化学品安全说明书及 SGS/TUV 重金属零检验证书。`,
+    },
+    en: {
+      title: "Which environmental certifications are required for US and EU print exports?",
+      tags: ["FSC Certified", "Eco Compliance", "Bio Soy Inks", "Customs Clearance"],
+      summary: "Chengming maintains full FSC Chain of Custody accreditation and exclusively utilizes VOC-compliant vegetable bio-soy inks with full REACH and RoHS laboratory reports.",
+      body: `## Navigating International Environmental Trade Compliance\n\nEuropean (EUDR / REACH) and American (Lacey Act / CPSIA) regulations enforce strict pulp origin transparency:\n\n### 1. FSC Chain of Custody (CoC) Certification\n- Guarantees pulp fibers derive exclusively from sustainably managed forestry reserves.\n- Enables authorized placement of our registered FSC label and CoC license code on your published back covers.\n\n### 2. Vegetable & Bio-Soy Inks\n- Volatile Organic Compound (VOC) emissions < 1%, zero heavy metals (Lead, Cadmium, Hexavalent Chromium), completely odorless and compliant with EN 71-3 toy safety benchmarks.\n\n### 3. Full Export Documentation Support\n- Every shipment includes Certificate of Origin (COO), RoHS/REACH compliance declarations, and SGS laboratory toxicology reports for frictionless customs clearance.`,
+    },
+  },
+]
+
 async function main() {
   console.log("🚀 开始生成全量演示数据 (Starting SEED generation)...")
 
@@ -2056,6 +2267,7 @@ async function main() {
       status: p.status,
       client: p.client,
       year: p.year,
+      updated_at: new Date(p.year, (p.slug.length % 12), 15).toISOString(),
       cover: { image: seedImg, alt: `${p.zh.title} - 项目实物图` },
       description: p.zh.description,
       seo: {
@@ -2065,12 +2277,25 @@ async function main() {
         no_index: false,
       },
     }
+    const projCategoryEnMap = {
+      "商业品牌": "Commercial Brands",
+      "文化艺术": "Culture & Art",
+      "地产建筑": "Real Estate & Architecture",
+      "学术出版": "Academic Publishing",
+      "科技创新": "Tech & Innovation",
+    }
+    const projStatusEnMap = {
+      "进行中": "In Progress",
+      "已结案": "Completed",
+      "持续服务": "Ongoing Service",
+    }
     const fmEn = {
       title: p.en.title,
-      category: p.category,
-      status: p.status,
+      category: projCategoryEnMap[p.category] || "Commercial Brands",
+      status: projStatusEnMap[p.status] || "Completed",
       client: p.en.client_en,
       year: p.year,
+      updated_at: new Date(p.year, (p.slug.length % 12), 15).toISOString(),
       cover: { image: seedImg, alt: `${p.en.title} - Finished Case Showcase` },
       description: p.en.description,
       seo: {
@@ -2117,6 +2342,7 @@ async function main() {
       brand: m.brand,
       tags: ["工业印刷机", "进口设备", "高保真", "高精度制造"],
       for_sale: m.for_sale,
+      updated_at: new Date(m.zh.specs.year, 5, 20).toISOString(),
       cover: { image: seedCover, alt: `${m.zh.title} - 车间设备正面实拍` },
       gallery: [
         { image: seedG1, alt: `${m.zh.title} - 关键机组特写 01` },
@@ -2139,6 +2365,7 @@ async function main() {
       brand: m.brand,
       tags: ["Industrial Press", "Precision Engineering", "High Fidelity", "German Machinery"],
       for_sale: m.for_sale,
+      updated_at: new Date(m.zh.specs.year, 5, 20).toISOString(),
       cover: { image: seedCover, alt: `${m.en.title} - Pressroom Machine View` },
       gallery: [
         { image: seedG1, alt: `${m.en.title} - Core Inking Units 01` },
@@ -2173,8 +2400,9 @@ async function main() {
       category: p.category,
       project: p.project,
       sku: p.sku,
+      updated_at: new Date(2026, 0, 1 + (productsList.indexOf(p) % 280), 10, 30).toISOString(),
       brand: "诚铭印刷",
-      inquiry_status: p.inquiry_status,
+      inquiry_status: p.inquiry_status_zh,
       tags: p.zh.tags,
       cover: { image: p.cover_image, alt: p.zh.cover_alt },
       gallery: p.gallery.map((g) => ({ image: g.image, alt: g.alt_zh })),
@@ -2192,8 +2420,9 @@ async function main() {
       category: p.category,
       project: p.project,
       sku: p.sku,
+      updated_at: new Date(2026, 0, 1 + (productsList.indexOf(p) % 280), 10, 30).toISOString(),
       brand: "Chengming Printing",
-      inquiry_status: p.inquiry_status,
+      inquiry_status: p.inquiry_status_en,
       tags: p.en.tags,
       cover: { image: p.cover_image, alt: p.en.cover_alt },
       gallery: p.gallery.map((g) => ({ image: g.image, alt: g.alt_en })),
@@ -2254,18 +2483,90 @@ async function main() {
   for (const page of pagesSeedData) {
     const fmZh = {
       title: page.zh.title,
+      slug: page.slug,
+      updated_at: new Date("2026-10-21T10:00:00Z").toISOString(),
       description: page.zh.description,
       blocks: page.zh.blocks,
       seo: page.zh.seo,
     }
     const fmEn = {
       title: page.en.title,
+      slug: page.slug,
+      updated_at: new Date("2026-10-21T10:00:00Z").toISOString(),
       description: page.en.description,
       blocks: page.en.blocks,
       seo: page.en.seo,
     }
     await writeMarkdown(path.join(CONTENT_DIR, "pages", "zh", `${page.slug}.md`), fmZh, page.zh.body || "")
     await writeMarkdown(path.join(CONTENT_DIR, "pages", "en", `${page.slug}.md`), fmEn, page.en.body || "")
+  }
+
+  // 9. 生成帮助中心分类 (Help Categories)
+  console.log("💡 正在写入帮助中心分类 (Help Categories)...")
+  await cleanMarkdownDir(path.join(CONTENT_DIR, "help_categories", "zh"))
+  await cleanMarkdownDir(path.join(CONTENT_DIR, "help_categories", "en"))
+  for (const cat of helpCategoriesData) {
+    const fmZh = {
+      title: cat.zh.title,
+      weight: cat.weight,
+      icon: cat.icon,
+      description: cat.zh.description,
+      seo: {
+        title: `${cat.zh.title} - 诚铭印刷客户支持与帮助中心`,
+        description: cat.zh.description,
+        no_index: false,
+      },
+    }
+    const fmEn = {
+      title: cat.en.title,
+      weight: cat.weight,
+      icon: cat.icon,
+      description: cat.en.description,
+      seo: {
+        title: `${cat.en.title} | Chengming Printing Help Center`,
+        description: cat.en.description,
+        no_index: false,
+      },
+    }
+    await writeMarkdown(path.join(CONTENT_DIR, "help_categories", "zh", `${cat.slug}.md`), fmZh, cat.zh.body)
+    await writeMarkdown(path.join(CONTENT_DIR, "help_categories", "en", `${cat.slug}.md`), fmEn, cat.en.body)
+  }
+
+  // 10. 生成帮助中心文档与问答 (Help Articles)
+  console.log("❓ 正在写入帮助中心文档与问答 (Help Articles)...")
+  await cleanMarkdownDir(path.join(CONTENT_DIR, "help_articles", "zh"))
+  await cleanMarkdownDir(path.join(CONTENT_DIR, "help_articles", "en"))
+  for (const doc of helpArticlesData) {
+    const fmZh = {
+      title: doc.zh.title,
+      category: doc.category,
+      weight: doc.weight,
+      updated_at: new Date("2026-10-20T12:00:00Z").toISOString(),
+      is_faq: doc.is_faq,
+      tags: doc.zh.tags,
+      summary: doc.zh.summary,
+      seo: {
+        title: `${doc.zh.title} - 诚铭印刷常见问题与知识库`,
+        description: doc.zh.summary,
+        no_index: false,
+      },
+    }
+    const fmEn = {
+      title: doc.en.title,
+      category: doc.category,
+      weight: doc.weight,
+      updated_at: new Date("2026-10-20T12:00:00Z").toISOString(),
+      is_faq: doc.is_faq,
+      tags: doc.en.tags,
+      summary: doc.en.summary,
+      seo: {
+        title: `${doc.en.title} | Chengming Knowledge Base`,
+        description: doc.en.summary,
+        no_index: false,
+      },
+    }
+    await writeMarkdown(path.join(CONTENT_DIR, "help_articles", "zh", `${doc.slug}.md`), fmZh, doc.zh.body)
+    await writeMarkdown(path.join(CONTENT_DIR, "help_articles", "en", `${doc.slug}.md`), fmEn, doc.en.body)
   }
 
   console.log("🎉 全量 SEED 演示数据生成完成！")

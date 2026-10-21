@@ -1,9 +1,10 @@
 ---
 title: DJI Global Multilingual Drone Operations Manuals
-category: 科技创新
-status: 持续服务
+category: Tech & Innovation
+status: Ongoing Service
 client: DJI Innovation
 year: 2026
+updated_at: 2026-03-14T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/project-dji-global-product-manuals/1200/800.webp
   alt: DJI Global Multilingual Drone Operations Manuals - Finished Case Showcase

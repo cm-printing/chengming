@@ -4,8 +4,9 @@ description: Manufactured on German Heidelberg presses with 300gsm Japanese Silk
 category: packaging-box
 project: poly-real-estate-luxury-catalog
 sku: CM-PRD-134
+updated_at: 2026-05-14T02:30:00.000Z
 brand: Chengming Printing
-inquiry_status: 特种工艺专项服务
+inquiry_status: Special Finishing Services
 tags:
   - Corporate Catalog
   - Offset Printing
@@ -30,10 +31,14 @@ specs:
   inner_paper: 128gsm Eye-Care Silk Matte
   binding: Industrial Perfect Bound (Hot-Melt Adhesive)
   custom_specs:
-    Color Certification: ISO 12647-2 Certified Standards
-    Minimum Order (MOQ): 500 copies
-    Production Turnaround: 5-7 business days post proofing
-    Eco Credentials: FSC Chain of Custody Standard
+    - label: Color Certification
+      value: ISO 12647-2 Certified Standards
+    - label: Minimum Order (MOQ)
+      value: 500 copies
+    - label: Production Turnaround
+      value: 5-7 business days post proofing
+    - label: Eco Credentials
+      value: FSC Chain of Custody Standard
   page_count: 32
 seo:
   title: Boutique Hospitality & Global Luxury Resort Directory [NO.134] Custom Printing & Manufacturing | Chengming

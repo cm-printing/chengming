@@ -9,6 +9,7 @@ tags:
   - 高保真
   - 高精度制造
 for_sale: false
+updated_at: 2023-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-komori-system-38s-commercial-web/1200/800.webp
   alt: 日本小森 System 38S 商业热固轮转印刷机 - 车间设备正面实拍

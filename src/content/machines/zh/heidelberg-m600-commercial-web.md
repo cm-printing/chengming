@@ -9,6 +9,7 @@ tags:
   - 高保真
   - 高精度制造
 for_sale: false
+updated_at: 2022-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-heidelberg-m600-commercial-web/1200/800.webp
   alt: 德国海德堡 M600 商业热固型轮转印刷机 - 车间设备正面实拍

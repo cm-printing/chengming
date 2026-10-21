@@ -4,6 +4,7 @@ description: 采用德国海德堡工业级对开印刷设备印制，精选280g
 category: corporate-collateral
 project: harbin-ice-snow-tourism-album
 sku: CM-PRD-120
+updated_at: 2026-04-30T02:30:00.000Z
 brand: 诚铭印刷
 inquiry_status: 支持免费打样 & 按需定制
 tags:
@@ -30,10 +31,14 @@ specs:
   inner_paper: 120g 纯质双胶纸
   binding: 金属双线圈活页装订
   custom_specs:
-    色彩认证: ISO 12647-2 国际色彩认证
-    建议起订量: 500 本起订
-    交货周期: 打样确认后 5-7 个工作日
-    环保标准: FSC 森林产销监管链认证
+    - label: 色彩认证
+      value: ISO 12647-2 国际色彩认证
+    - label: 建议起订量
+      value: 500 本起订
+    - label: 交货周期
+      value: 打样确认后 5-7 个工作日
+    - label: 环保标准
+      value: FSC 森林产销监管链认证
   page_count: 16
 seo:
   title: 现代科技智慧城市综合解决方案集 [NO.120] 定制印刷报价与工艺选型 - 诚铭印刷

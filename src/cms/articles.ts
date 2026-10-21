@@ -22,7 +22,21 @@ export const articlesCollection = {
     { label: "发布状态 (Status)", field: "draft" },
     { label: "热门状态 (Hot)", field: "is_hot" },
   ],
-  table_columns: ["title", "date", "date_modified", "draft"],
+  table_columns: [
+    "title",
+    { field: "category", label: "文章专栏 (Category)" },
+    { field: "date_modified", label: "最后修改 (Updated)" },
+    "date",
+    { field: "draft", label: "草稿 (Draft)" },
+    { field: "is_hot", label: "置顶热门 (Hot)" },
+  ],
+  sortable_fields: {
+    fields: ["title", "date_modified", "date", "commit_date"],
+    default: {
+      field: "date_modified",
+      direction: "descending",
+    },
+  },
   fields: [
     {
       label: "文章标题 (Title)",

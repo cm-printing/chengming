@@ -9,6 +9,7 @@ tags:
   - High Fidelity
   - German Machinery
 for_sale: false
+updated_at: 2023-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-heidelberg-speedmaster-xl-106-8-l/1200/800.webp
   alt: Heidelberg Speedmaster XL 106-8+L Offset Press - Pressroom Machine View

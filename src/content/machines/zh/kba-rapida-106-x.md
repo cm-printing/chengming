@@ -9,6 +9,7 @@ tags:
   - 高保真
   - 高精度制造
 for_sale: false
+updated_at: 2024-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-kba-rapida-106-x/1200/800.webp
   alt: 德国高宝利必达 Rapida 106 X 超高速六色加UV上光机 - 车间设备正面实拍

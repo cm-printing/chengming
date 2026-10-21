@@ -4,8 +4,9 @@ description: Manufactured on German Heidelberg presses with 350gsm Metallic Card
 category: saddle-stitch
 project: china-national-geography-monographs
 sku: CM-PRD-197
+updated_at: 2026-07-16T02:30:00.000Z
 brand: Chengming Printing
-inquiry_status: 大宗批量定制
+inquiry_status: Mass Customization
 tags:
   - Corporate Catalog
   - Offset Printing
@@ -30,10 +31,14 @@ specs:
   inner_paper: 157gsm Matte Coated
   binding: Handmade Rigid Telescopic Box Casing
   custom_specs:
-    Color Certification: ISO 12647-2 Certified Standards
-    Minimum Order (MOQ): 500 copies
-    Production Turnaround: 5-7 business days post proofing
-    Eco Credentials: FSC Chain of Custody Standard
+    - label: Color Certification
+      value: ISO 12647-2 Certified Standards
+    - label: Minimum Order (MOQ)
+      value: 500 copies
+    - label: Production Turnaround
+      value: 5-7 business days post proofing
+    - label: Eco Credentials
+      value: FSC Chain of Custody Standard
   page_count: 24
 seo:
   title: Autumn/Winter Fashion Runway Editorial Lookbook [NO.197] Custom Printing & Manufacturing | Chengming

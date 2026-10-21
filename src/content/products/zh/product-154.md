@@ -4,6 +4,7 @@ description: 采用德国海德堡工业级对开印刷设备印制，精选150g
 category: perfect-binding
 project: poly-real-estate-luxury-catalog
 sku: CM-PRD-154
+updated_at: 2026-06-03T02:30:00.000Z
 brand: 诚铭印刷
 inquiry_status: 特种工艺专项服务
 tags:
@@ -30,10 +31,14 @@ specs:
   inner_paper: 150g 伯爵特种纸
   binding: 骑马钉 (德国防锈不锈钢扁丝)
   custom_specs:
-    色彩认证: ISO 12647-2 国际色彩认证
-    建议起订量: 500 本起订
-    交货周期: 打样确认后 5-7 个工作日
-    环保标准: FSC 森林产销监管链认证
+    - label: 色彩认证
+      value: ISO 12647-2 国际色彩认证
+    - label: 建议起订量
+      value: 500 本起订
+    - label: 交货周期
+      value: 打样确认后 5-7 个工作日
+    - label: 环保标准
+      value: FSC 森林产销监管链认证
   page_count: 32
 seo:
   title: 全球精品酒店与度假村探索名录 [NO.154] 定制印刷报价与工艺选型 - 诚铭印刷

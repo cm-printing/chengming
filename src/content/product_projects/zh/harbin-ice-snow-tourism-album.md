@@ -4,6 +4,7 @@ category: 商业品牌
 status: 已结案
 client: 黑龙江文化旅游投资集团
 year: 2025
+updated_at: 2025-06-14T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/project-harbin-ice-snow-tourism-album/1200/800.webp
   alt: 哈尔滨冰雪大世界冬季视觉官方宣传画册 - 项目实物图

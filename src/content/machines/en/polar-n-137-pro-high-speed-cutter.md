@@ -9,6 +9,7 @@ tags:
   - High Fidelity
   - German Machinery
 for_sale: false
+updated_at: 2024-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-polar-n-137-pro-high-speed-cutter/1200/800.webp
   alt: Polar N 137 PRO Computer-Controlled Guillotine System - Pressroom Machine View

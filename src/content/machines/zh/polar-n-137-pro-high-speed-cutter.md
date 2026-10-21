@@ -9,6 +9,7 @@ tags:
   - 高保真
   - 高精度制造
 for_sale: false
+updated_at: 2024-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-polar-n-137-pro-high-speed-cutter/1200/800.webp
   alt: 德国波拉 POLAR N 137 PRO 电脑程控全自动切纸机组 - 车间设备正面实拍

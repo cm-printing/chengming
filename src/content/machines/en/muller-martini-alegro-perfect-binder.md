@@ -9,6 +9,7 @@ tags:
   - High Fidelity
   - German Machinery
 for_sale: false
+updated_at: 2023-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-muller-martini-alegro-perfect-binder/1200/800.webp
   alt: Muller Martini Alegro Industrial Perfect Binding Line - Pressroom Machine View

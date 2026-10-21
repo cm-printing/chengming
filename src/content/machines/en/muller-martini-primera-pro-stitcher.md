@@ -9,6 +9,7 @@ tags:
   - High Fidelity
   - German Machinery
 for_sale: false
+updated_at: 2024-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-muller-martini-primera-pro-stitcher/1200/800.webp
   alt: Muller Martini Primera PRO Automated Saddle Stitcher - Pressroom Machine View

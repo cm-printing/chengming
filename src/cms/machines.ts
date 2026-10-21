@@ -13,6 +13,20 @@ export const machinesCollection = {
   thumbnail: "cover.image",
 
   view_groups: [{ label: "设备分类 (Category)", field: "category" }],
+  table_columns: [
+    "title",
+    { field: "category", label: "设备分类 (Category)" },
+    { field: "brand", label: "生产厂商 (Brand)" },
+    { field: "updated_at", label: "最近更新 (Updated)" },
+    { field: "for_sale", label: "对外销售 (For Sale)" },
+  ],
+  sortable_fields: {
+    fields: ["title", "updated_at", "commit_date"],
+    default: {
+      field: "updated_at",
+      direction: "descending",
+    },
+  },
   fields: [
     {
       label: "机器名称 (Title)",
@@ -61,6 +75,14 @@ export const machinesCollection = {
       widget: "boolean",
       default: false,
       i18n: "duplicate",
+    },
+    {
+      label: "最近修改时间 (Updated At)",
+      name: "updated_at",
+      widget: "datetime",
+      required: false,
+      i18n: "duplicate",
+      hint: "设备最近修改时间，后台默认按此时间倒序排列",
     },
     {
       label: "封面图 (Cover)",

@@ -4,6 +4,7 @@ category: 商业品牌
 status: 持续服务
 client: 梅赛德斯-奔驰 (中国)
 year: 2025
+updated_at: 2025-04-14T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/project-mercedes-benz-centenary-vip/1200/800.webp
   alt: 梅赛德斯-奔驰迈巴赫贵宾典藏图册 - 项目实物图

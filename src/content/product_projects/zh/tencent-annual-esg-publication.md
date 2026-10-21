@@ -4,6 +4,7 @@ category: 学术出版
 status: 已结案
 client: 腾讯控股有限公司
 year: 2025
+updated_at: 2025-07-14T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/project-tencent-annual-esg-publication/1200/800.webp
   alt: 腾讯可持续社会价值与环境发展报告 - 项目实物图

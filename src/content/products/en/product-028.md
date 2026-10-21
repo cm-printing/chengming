@@ -4,8 +4,9 @@ description: Manufactured on German Heidelberg presses with Greyboard Mounted wi
 category: pur-binding
 project: shanghai-museum-bronze-masterpieces
 sku: CM-PRD-028
+updated_at: 2026-01-28T02:30:00.000Z
 brand: Chengming Printing
-inquiry_status: 支持免费打样 & 按需定制
+inquiry_status: Free Proofing & Customization
 tags:
   - Corporate Catalog
   - Offset Printing
@@ -30,10 +31,14 @@ specs:
   inner_paper: 150gsm Royal Fine Uncoated
   binding: Saddle Stitched with Stainless Steel Wire
   custom_specs:
-    Color Certification: ISO 12647-2 Certified Standards
-    Minimum Order (MOQ): 500 copies
-    Production Turnaround: 5-7 business days post proofing
-    Eco Credentials: FSC Chain of Custody Standard
+    - label: Color Certification
+      value: ISO 12647-2 Certified Standards
+    - label: Minimum Order (MOQ)
+      value: 500 copies
+    - label: Production Turnaround
+      value: 5-7 business days post proofing
+    - label: Eco Credentials
+      value: FSC Chain of Custody Standard
   page_count: 64
 seo:
   title: Bespoke Rigid Gift Packaging & Clamshell Box Set [NO.028] Custom Printing & Manufacturing | Chengming

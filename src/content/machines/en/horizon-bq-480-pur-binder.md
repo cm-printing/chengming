@@ -9,6 +9,7 @@ tags:
   - High Fidelity
   - German Machinery
 for_sale: false
+updated_at: 2023-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-horizon-bq-480-pur-binder/1200/800.webp
   alt: Horizon BQ-480 Automated 4-Clamp PUR Binder - Pressroom Machine View

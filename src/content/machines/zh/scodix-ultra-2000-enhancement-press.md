@@ -9,6 +9,7 @@ tags:
   - 高保真
   - 高精度制造
 for_sale: false
+updated_at: 2024-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-scodix-ultra-2000-enhancement-press/1200/800.webp
   alt: 以色列视高迪 Scodix Ultra 2000 工业级数字上光增效机 - 车间设备正面实拍

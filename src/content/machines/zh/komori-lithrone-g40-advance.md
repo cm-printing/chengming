@@ -9,6 +9,7 @@ tags:
   - 高保真
   - 高精度制造
 for_sale: false
+updated_at: 2024-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-komori-lithrone-g40-advance/1200/800.webp
   alt: 日本小森超级丽色龙 GL-640+H-UV 智慧平张胶印机 - 车间设备正面实拍

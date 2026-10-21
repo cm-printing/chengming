@@ -9,6 +9,7 @@ tags:
   - High Fidelity
   - German Machinery
 for_sale: false
+updated_at: 2024-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-kodak-magnus-q800-ctp/1200/800.webp
   alt: Kodak MAGNUS Q800 Direct-to-Plate (CTP) System - Pressroom Machine View

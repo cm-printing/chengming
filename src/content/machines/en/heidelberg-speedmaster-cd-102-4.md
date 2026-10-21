@@ -9,6 +9,7 @@ tags:
   - High Fidelity
   - German Machinery
 for_sale: true
+updated_at: 2021-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-heidelberg-speedmaster-cd-102-4/1200/800.webp
   alt: Heidelberg Speedmaster CD 102 4-Color Press (For Sale) - Pressroom Machine View

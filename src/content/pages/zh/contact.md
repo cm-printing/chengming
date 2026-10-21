@@ -1,5 +1,7 @@
 ---
 title: 联系我们 · 诚铭印刷全球业务联络与打样咨询
+slug: contact
+updated_at: 2026-10-21T10:00:00.000Z
 description: 联系诚铭印刷资深印艺顾问，获取即时工程报价与免费样册大礼包。
 blocks:
   - type: hero_section

@@ -9,6 +9,7 @@ tags:
   - 高保真
   - 高精度制造
 for_sale: false
+updated_at: 2023-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-heidelberg-speedmaster-xl-106-8-l/1200/800.webp
   alt: 德国海德堡速霸 XL 106 八色加联线上光平张胶印机 - 车间设备正面实拍

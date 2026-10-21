@@ -1,9 +1,10 @@
 ---
 title: Tencent Annual ESG & Sustainability Publication
-category: 学术出版
-status: 已结案
+category: Academic Publishing
+status: Completed
 client: Tencent Holdings
 year: 2025
+updated_at: 2025-07-14T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/project-tencent-annual-esg-publication/1200/800.webp
   alt: Tencent Annual ESG & Sustainability Publication - Finished Case Showcase

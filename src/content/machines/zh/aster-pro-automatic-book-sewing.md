@@ -9,6 +9,7 @@ tags:
   - 高保真
   - 高精度制造
 for_sale: false
+updated_at: 2023-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-aster-pro-automatic-book-sewing/1200/800.webp
   alt: 意大利阿斯达 Aster PRO 高速全自动锁线机 - 车间设备正面实拍

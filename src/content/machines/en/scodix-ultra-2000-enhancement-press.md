@@ -9,6 +9,7 @@ tags:
   - High Fidelity
   - German Machinery
 for_sale: false
+updated_at: 2024-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-scodix-ultra-2000-enhancement-press/1200/800.webp
   alt: Scodix Ultra 2000 Industrial Digital Enhancement Press - Pressroom Machine View

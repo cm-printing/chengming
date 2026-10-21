@@ -9,6 +9,7 @@ tags:
   - 高保真
   - 高精度制造
 for_sale: true
+updated_at: 2021-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-heidelberg-speedmaster-cd-102-4/1200/800.webp
   alt: 德国海德堡速霸 CD 102 四色平张胶印机 (对外转让/销售) - 车间设备正面实拍

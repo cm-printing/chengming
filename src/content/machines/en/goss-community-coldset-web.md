@@ -9,6 +9,7 @@ tags:
   - High Fidelity
   - German Machinery
 for_sale: true
+updated_at: 2021-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-goss-community-coldset-web/1200/800.webp
   alt: Goss Community Coldset Web Press (Available For Sale) - Pressroom Machine View

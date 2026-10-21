@@ -1,9 +1,10 @@
 ---
 title: Huawei Executive Foldable Device Packaging Suite
-category: 科技创新
-status: 持续服务
+category: Tech & Innovation
+status: Ongoing Service
 client: Huawei Device Corp
 year: 2026
+updated_at: 2026-11-14T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/project-huawei-flagship-packaging-solution/1200/800.webp
   alt: Huawei Executive Foldable Device Packaging Suite - Finished Case Showcase

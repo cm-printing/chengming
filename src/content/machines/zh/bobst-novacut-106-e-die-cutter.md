@@ -9,6 +9,7 @@ tags:
   - 高保真
   - 高精度制造
 for_sale: false
+updated_at: 2023-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-bobst-novacut-106-e-die-cutter/1200/800.webp
   alt: 瑞士博斯特 BOBST NOVACUT 106 E 全自动高速模切机 - 车间设备正面实拍

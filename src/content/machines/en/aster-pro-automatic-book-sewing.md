@@ -9,6 +9,7 @@ tags:
   - High Fidelity
   - German Machinery
 for_sale: false
+updated_at: 2023-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-aster-pro-automatic-book-sewing/1200/800.webp
   alt: Meccanotecnica Aster PRO Automatic Book Sewing Machine - Pressroom Machine View

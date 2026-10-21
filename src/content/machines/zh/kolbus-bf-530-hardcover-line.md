@@ -9,6 +9,7 @@ tags:
   - 高保真
   - 高精度制造
 for_sale: false
+updated_at: 2023-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-kolbus-bf-530-hardcover-line/1200/800.webp
   alt: 德国柯尔布斯 KOLBUS BF 530 全自动精装书刊生产线 - 车间设备正面实拍

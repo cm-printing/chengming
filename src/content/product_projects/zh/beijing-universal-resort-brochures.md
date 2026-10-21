@@ -4,6 +4,7 @@ category: 商业品牌
 status: 持续服务
 client: 北京环球度假区
 year: 2025
+updated_at: 2025-11-14T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/project-beijing-universal-resort-brochures/1200/800.webp
   alt: 北京环球度假区沉浸式探索指南与门票封套 - 项目实物图

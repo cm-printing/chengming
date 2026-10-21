@@ -4,6 +4,7 @@ category: 科技创新
 status: 持续服务
 client: 大疆创新科技 (DJI)
 year: 2026
+updated_at: 2026-03-14T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/project-dji-global-product-manuals/1200/800.webp
   alt: 大疆全球旗舰无人机多语种操作指南 - 项目实物图

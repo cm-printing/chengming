@@ -9,6 +9,7 @@ tags:
   - High Fidelity
   - German Machinery
 for_sale: false
+updated_at: 2022-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-manroland-700-evolution/1200/800.webp
   alt: Manroland ROLAND 700 Evolution 5-Color Press - Pressroom Machine View

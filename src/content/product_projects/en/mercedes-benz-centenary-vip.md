@@ -1,9 +1,10 @@
 ---
 title: Mercedes-Maybach Exclusive Owner Monograph
-category: 商业品牌
-status: 持续服务
+category: Commercial Brands
+status: Ongoing Service
 client: Mercedes-Benz China
 year: 2025
+updated_at: 2025-04-14T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/project-mercedes-benz-centenary-vip/1200/800.webp
   alt: Mercedes-Maybach Exclusive Owner Monograph - Finished Case Showcase

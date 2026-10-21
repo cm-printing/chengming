@@ -4,8 +4,9 @@ description: Manufactured on German Heidelberg presses with 280gsm Eco Recycled 
 category: perfect-binding
 project: mercedes-benz-centenary-vip
 sku: CM-PRD-042
+updated_at: 2026-02-11T02:30:00.000Z
 brand: Chengming Printing
-inquiry_status: 特种工艺专项服务
+inquiry_status: Special Finishing Services
 tags:
   - Corporate Catalog
   - Offset Printing
@@ -30,10 +31,14 @@ specs:
   inner_paper: 120gsm Uncoated Woodfree
   binding: Twin-Loop Metallic Wire-O Spiral
   custom_specs:
-    Color Certification: ISO 12647-2 Certified Standards
-    Minimum Order (MOQ): 500 copies
-    Production Turnaround: 5-7 business days post proofing
-    Eco Credentials: FSC Chain of Custody Standard
+    - label: Color Certification
+      value: ISO 12647-2 Certified Standards
+    - label: Minimum Order (MOQ)
+      value: 500 copies
+    - label: Production Turnaround
+      value: 5-7 business days post proofing
+    - label: Eco Credentials
+      value: FSC Chain of Custody Standard
   page_count: 128
 seo:
   title: Fine Art Photography & Curated Masterpieces Monograph [NO.042] Custom Printing & Manufacturing | Chengming

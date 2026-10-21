@@ -1,9 +1,10 @@
 ---
 title: China National Geography Photographic Masterwork
-category: 文化艺术
-status: 已结案
+category: Culture & Art
+status: Completed
 client: China National Geography Press
 year: 2024
+updated_at: 2024-12-14T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/project-china-national-geography-monographs/1200/800.webp
   alt: China National Geography Photographic Masterwork - Finished Case Showcase

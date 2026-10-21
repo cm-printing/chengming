@@ -4,6 +4,7 @@ category: 文化艺术
 status: 已结案
 client: 上海博物馆
 year: 2025
+updated_at: 2025-12-14T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/project-shanghai-museum-bronze-masterpieces/1200/800.webp
   alt: 上海博物馆特展文物图录珍藏本 - 项目实物图

@@ -1,5 +1,7 @@
 ---
 title: About Chengming · 20 Years of Craftsmanship & Smart Printing
+slug: about-us
+updated_at: 2026-10-21T10:00:00.000Z
 description: Based in the Greater Bay Area manufacturing hub, serving global brands with world-class machinery and rigorous quality protocols.
 blocks:
   - type: hero_section

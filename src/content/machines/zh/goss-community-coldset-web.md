@@ -9,6 +9,7 @@ tags:
   - 高保真
   - 高精度制造
 for_sale: true
+updated_at: 2021-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-goss-community-coldset-web/1200/800.webp
   alt: 高斯冷固型报业与商业期刊轮转印刷机组 - 车间设备正面实拍

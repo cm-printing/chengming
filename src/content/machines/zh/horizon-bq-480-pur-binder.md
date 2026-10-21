@@ -9,6 +9,7 @@ tags:
   - 高保真
   - 高精度制造
 for_sale: false
+updated_at: 2023-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-horizon-bq-480-pur-binder/1200/800.webp
   alt: 日本好利用 Horizon BQ-480 PUR 智慧四夹胶装机 - 车间设备正面实拍

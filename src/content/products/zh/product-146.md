@@ -4,6 +4,7 @@ description: 采用德国海德堡工业级对开印刷设备印制，精选300g
 category: perfect-binding
 project: beijing-universal-resort-brochures
 sku: CM-PRD-146
+updated_at: 2026-05-26T02:30:00.000Z
 brand: 诚铭印刷
 inquiry_status: 特种工艺专项服务
 tags:
@@ -30,10 +31,14 @@ specs:
   inner_paper: 128g 哑粉纸 (柔和护眼)
   binding: 无线胶装 (进口环保热熔胶)
   custom_specs:
-    色彩认证: ISO 12647-2 国际色彩认证
-    建议起订量: 500 本起订
-    交货周期: 打样确认后 5-7 个工作日
-    环保标准: FSC 森林产销监管链认证
+    - label: 色彩认证
+      value: ISO 12647-2 国际色彩认证
+    - label: 建议起订量
+      value: 500 本起订
+    - label: 交货周期
+      value: 打样确认后 5-7 个工作日
+    - label: 环保标准
+      value: FSC 森林产销监管链认证
   page_count: 240
 seo:
   title: 工业智能装备与自动化产品目录 [NO.146] 定制印刷报价与工艺选型 - 诚铭印刷

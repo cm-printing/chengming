@@ -9,6 +9,7 @@ tags:
   - 高保真
   - 高精度制造
 for_sale: false
+updated_at: 2024-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-muller-martini-primera-pro-stitcher/1200/800.webp
   alt: 瑞士马天尼 Primera PRO 高速全自动骑马订联动线 - 车间设备正面实拍

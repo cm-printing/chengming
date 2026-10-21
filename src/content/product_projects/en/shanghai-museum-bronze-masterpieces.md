@@ -1,9 +1,10 @@
 ---
 title: Shanghai Museum Special Antiquities Exhibition Catalog
-category: 文化艺术
-status: 已结案
+category: Culture & Art
+status: Completed
 client: Shanghai Museum
 year: 2025
+updated_at: 2025-12-14T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/project-shanghai-museum-bronze-masterpieces/1200/800.webp
   alt: Shanghai Museum Special Antiquities Exhibition Catalog - Finished Case Showcase

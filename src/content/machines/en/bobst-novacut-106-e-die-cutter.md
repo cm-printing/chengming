@@ -9,6 +9,7 @@ tags:
   - High Fidelity
   - German Machinery
 for_sale: false
+updated_at: 2023-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-bobst-novacut-106-e-die-cutter/1200/800.webp
   alt: Bobst NOVACUT 106 E Automated Die-Cutter - Pressroom Machine View

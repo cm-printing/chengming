@@ -1,5 +1,7 @@
 ---
 title: 诚铭印刷 · 工业级精装画册与高端包装定制工厂
+slug: home
+updated_at: 2026-10-21T10:00:00.000Z
 description: 20 余年精工智印，德国海德堡八色胶印与瑞士马天尼全自动装订，提供一站式高端印刷定制。
 blocks:
   - type: hero_section

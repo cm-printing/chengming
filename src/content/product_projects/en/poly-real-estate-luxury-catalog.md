@@ -1,9 +1,10 @@
 ---
 title: Poly Real Estate Waterfront Estate Brochure
-category: 地产建筑
-status: 已结案
+category: Real Estate & Architecture
+status: Completed
 client: Poly Property Group
 year: 2025
+updated_at: 2025-08-14T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/project-poly-real-estate-luxury-catalog/1200/800.webp
   alt: Poly Real Estate Waterfront Estate Brochure - Finished Case Showcase

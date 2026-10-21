@@ -9,6 +9,7 @@ tags:
   - High Fidelity
   - German Machinery
 for_sale: false
+updated_at: 2024-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-komori-lithrone-g40-advance/1200/800.webp
   alt: Komori Lithrone G40 Advance 6-Color H-UV Press - Pressroom Machine View

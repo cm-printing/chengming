@@ -4,8 +4,9 @@ description: Manufactured on German Heidelberg presses with Greyboard Mounted wi
 category: packaging-box
 project: beijing-universal-resort-brochures
 sku: CM-PRD-046
+updated_at: 2026-02-15T02:30:00.000Z
 brand: Chengming Printing
-inquiry_status: 特种工艺专项服务
+inquiry_status: Special Finishing Services
 tags:
   - Corporate Catalog
   - Offset Printing
@@ -30,10 +31,14 @@ specs:
   inner_paper: 150gsm Royal Fine Uncoated
   binding: Saddle Stitched with Stainless Steel Wire
   custom_specs:
-    Color Certification: ISO 12647-2 Certified Standards
-    Minimum Order (MOQ): 500 copies
-    Production Turnaround: 5-7 business days post proofing
-    Eco Credentials: FSC Chain of Custody Standard
+    - label: Color Certification
+      value: ISO 12647-2 Certified Standards
+    - label: Minimum Order (MOQ)
+      value: 500 copies
+    - label: Production Turnaround
+      value: 5-7 business days post proofing
+    - label: Eco Credentials
+      value: FSC Chain of Custody Standard
   page_count: 240
 seo:
   title: Precision Industrial Equipment & Machinery Catalog [NO.046] Custom Printing & Manufacturing | Chengming

@@ -9,6 +9,7 @@ tags:
   - 高保真
   - 高精度制造
 for_sale: false
+updated_at: 2023-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-hp-indigo-12000-digital-press/1200/800.webp
   alt: 惠普 HP Indigo 12000 高清对开数码印刷机 - 车间设备正面实拍

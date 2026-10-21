@@ -9,6 +9,7 @@ tags:
   - High Fidelity
   - German Machinery
 for_sale: false
+updated_at: 2022-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-heidelberg-m600-commercial-web/1200/800.webp
   alt: Heidelberg M600 Commercial Heatset Web Press - Pressroom Machine View

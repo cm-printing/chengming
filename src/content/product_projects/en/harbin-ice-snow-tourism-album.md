@@ -1,9 +1,10 @@
 ---
 title: Harbin Ice & Snow World Tourism Commemorative Album
-category: 商业品牌
-status: 已结案
+category: Commercial Brands
+status: Completed
 client: Harbin Tourism Group
 year: 2025
+updated_at: 2025-06-14T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/project-harbin-ice-snow-tourism-album/1200/800.webp
   alt: Harbin Ice & Snow World Tourism Commemorative Album - Finished Case Showcase

@@ -4,6 +4,7 @@ category: 地产建筑
 status: 已结案
 client: 保利置业集团
 year: 2025
+updated_at: 2025-08-14T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/project-poly-real-estate-luxury-catalog/1200/800.webp
   alt: 保利天悦湾顶级滨海豪宅推介画册 - 项目实物图

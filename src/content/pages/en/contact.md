@@ -1,5 +1,7 @@
 ---
 title: Contact Us · Chengming Printing Global Inquiries & Sample Requests
+slug: contact
+updated_at: 2026-10-21T10:00:00.000Z
 description: Connect with Chengming Printing specialists for instant engineering quotes and free publication sample packs.
 blocks:
   - type: hero_section

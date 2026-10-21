@@ -8,6 +8,8 @@ import { articlesCollection } from "@/cms/articles"
 import { articleCategoriesCollection } from "@/cms/article_categories"
 import { productCategoriesCollection } from "@/cms/product_categories"
 import { machineCategoriesCollection } from "@/cms/machine_categories"
+import { helpArticlesCollection } from "@/cms/help_articles"
+import { helpCategoriesCollection } from "@/cms/help_categories"
 
 export async function GET() {
   const config = {
@@ -62,6 +64,9 @@ export async function GET() {
       { divider: true },
       articlesCollection,
       articleCategoriesCollection,
+      { divider: true },
+      helpArticlesCollection,
+      helpCategoriesCollection,
     ],
   }
 

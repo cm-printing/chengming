@@ -4,6 +4,7 @@ description: 采用德国海德堡工业级对开印刷设备印制，精选250g
 category: smyth-sewn
 project: tencent-annual-esg-publication
 sku: CM-PRD-115
+updated_at: 2026-04-25T02:30:00.000Z
 brand: 诚铭印刷
 inquiry_status: 可快速交付现品
 tags:
@@ -30,10 +31,14 @@ specs:
   inner_paper: 157g 高光铜版纸
   binding: 精装锁线 (荷兰灰板方脊装订)
   custom_specs:
-    色彩认证: ISO 12647-2 国际色彩认证
-    建议起订量: 500 本起订
-    交货周期: 打样确认后 5-7 个工作日
-    环保标准: FSC 森林产销监管链认证
+    - label: 色彩认证
+      value: ISO 12647-2 国际色彩认证
+    - label: 建议起订量
+      value: 500 本起订
+    - label: 交货周期
+      value: 打样确认后 5-7 个工作日
+    - label: 环保标准
+      value: FSC 森林产销监管链认证
   page_count: 96
 seo:
   title: 特种纸深压纹与烫金防伪典藏册 [NO.115] 定制印刷报价与工艺选型 - 诚铭印刷

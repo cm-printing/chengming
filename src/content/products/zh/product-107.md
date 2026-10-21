@@ -4,6 +4,7 @@ description: 采用德国海德堡工业级对开印刷设备印制，精选350g
 category: smyth-sewn
 project: china-national-geography-monographs
 sku: CM-PRD-107
+updated_at: 2026-04-17T02:30:00.000Z
 brand: 诚铭印刷
 inquiry_status: 可快速交付现品
 tags:
@@ -30,10 +31,14 @@ specs:
   inner_paper: 157g 哑粉纸
   binding: 天地盖硬质手工精装盒成型
   custom_specs:
-    色彩认证: ISO 12647-2 国际色彩认证
-    建议起订量: 500 本起订
-    交货周期: 打样确认后 5-7 个工作日
-    环保标准: FSC 森林产销监管链认证
+    - label: 色彩认证
+      value: ISO 12647-2 国际色彩认证
+    - label: 建议起订量
+      value: 500 本起订
+    - label: 交货周期
+      value: 打样确认后 5-7 个工作日
+    - label: 环保标准
+      value: FSC 森林产销监管链认证
   page_count: 24
 seo:
   title: 高端珠宝腕表艺术定制臻藏单行本 [NO.107] 定制印刷报价与工艺选型 - 诚铭印刷

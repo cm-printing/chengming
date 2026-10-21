@@ -9,6 +9,7 @@ tags:
   - 高保真
   - 高精度制造
 for_sale: false
+updated_at: 2022-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-manroland-700-evolution/1200/800.webp
   alt: 德国曼罗兰 ROLAND 700 Evolution 卓越版五色机 - 车间设备正面实拍

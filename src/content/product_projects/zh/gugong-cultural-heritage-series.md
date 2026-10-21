@@ -4,6 +4,7 @@ category: 文化艺术
 status: 已结案
 client: 故宫文化创意传播中心
 year: 2025
+updated_at: 2025-08-14T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/project-gugong-cultural-heritage-series/1200/800.webp
   alt: 故宫青铜礼乐典藏珍本书册印制项目 - 项目实物图

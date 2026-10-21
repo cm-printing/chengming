@@ -20,6 +20,7 @@ const products = defineCollection({
     category: z.string(),
     project: z.string().optional(),
     sku: z.string().optional(),
+    updated_at: z.coerce.date().optional().nullable(),
     brand: z.string().optional().default("诚铭印刷"),
     inquiry_status: z.string().optional(),
     tags: z.array(z.string()).optional(),
@@ -50,7 +51,18 @@ const products = defineCollection({
         inner_paper: z.string().optional(),
         binding: z.string().optional(),
         page_count: z.number().optional(),
-        custom_specs: z.record(z.string(), z.string()).optional(),
+        custom_specs: z
+          .union([
+            z.array(
+              z.object({
+                label: z.string(),
+                value: z.string(),
+              })
+            ),
+            z.record(z.string(), z.string()),
+          ])
+          .optional()
+          .nullable(),
       })
       .optional(),
     seo: seoSchema,
@@ -84,6 +96,7 @@ const product_projects = defineCollection({
     status: z.string().optional(),
     client: z.string().optional(),
     year: z.number().optional(),
+    updated_at: z.coerce.date().optional().nullable(),
     cover: z
       .object({
         image: z.string(),
@@ -104,6 +117,7 @@ const machines = defineCollection({
     brand: z.string().optional(),
     tags: z.array(z.string()).optional(),
     for_sale: z.boolean().optional().default(false),
+    updated_at: z.coerce.date().optional().nullable(),
     cover: z.object({
       image: z.string(),
       alt: z.string(),
@@ -202,12 +216,48 @@ const settings = defineCollection({
 })
 
 const pages = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/pages" }),
+  loader: glob({
+    pattern: "**/*.md",
+    base: "./src/content/pages",
+    generateId: ({ entry }) => entry.replace(/\.md$/, ""),
+  }),
   schema: z.object({
     title: z.string(),
     slug: z.string().optional(),
+    updated_at: z.coerce.date().optional().nullable(),
     description: z.string().optional(),
     blocks: z.array(z.record(z.string(), z.any())).optional().default([]),
+    seo: seoSchema,
+  }),
+})
+
+const help_categories = defineCollection({
+  loader: glob({
+    pattern: "**/*.md",
+    base: "./src/content/help_categories",
+  }),
+  schema: z.object({
+    title: z.string(),
+    weight: z.number().optional().default(100),
+    icon: z.string().optional().default("HelpCircle"),
+    description: z.string().optional(),
+    seo: seoSchema,
+  }),
+})
+
+const help_articles = defineCollection({
+  loader: glob({
+    pattern: "**/*.md",
+    base: "./src/content/help_articles",
+  }),
+  schema: z.object({
+    title: z.string(),
+    category: z.string(),
+    weight: z.number().optional().default(100),
+    updated_at: z.coerce.date().optional().nullable(),
+    is_faq: z.boolean().optional().default(false),
+    tags: z.array(z.string()).optional(),
+    summary: z.string().optional(),
     seo: seoSchema,
   }),
 })
@@ -222,4 +272,6 @@ export const collections = {
   article_categories,
   settings,
   pages,
+  help_categories,
+  help_articles,
 }

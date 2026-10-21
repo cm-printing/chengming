@@ -1,9 +1,10 @@
 ---
 title: Universal Studios Resort Explorer Guide & Ticket Folders
-category: 商业品牌
-status: 持续服务
+category: Commercial Brands
+status: Ongoing Service
 client: Universal Beijing Resort
 year: 2025
+updated_at: 2025-11-14T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/project-beijing-universal-resort-brochures/1200/800.webp
   alt: Universal Studios Resort Explorer Guide & Ticket Folders - Finished Case Showcase

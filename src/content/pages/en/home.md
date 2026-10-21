@@ -1,5 +1,7 @@
 ---
 title: Chengming Printing · High-End Hardcover Books & Packaging Manufacturing
+slug: home
+updated_at: 2026-10-21T10:00:00.000Z
 description: 20+ years of precision printing expertise, equipped with Heidelberg 8-color presses and Muller Martini automated binding lines.
 blocks:
   - type: hero_section

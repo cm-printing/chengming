@@ -1,9 +1,10 @@
 ---
 title: Forbidden City Bronze Artifacts Monograph
-category: 文化艺术
-status: 已结案
+category: Culture & Art
+status: Completed
 client: Palace Museum Cultural Center
 year: 2025
+updated_at: 2025-08-14T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/project-gugong-cultural-heritage-series/1200/800.webp
   alt: Forbidden City Bronze Artifacts Monograph - Finished Case Showcase

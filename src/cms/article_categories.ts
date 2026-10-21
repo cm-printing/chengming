@@ -10,6 +10,18 @@ export const articleCategoriesCollection = {
   slug: "{{slug}}",
   i18n: true,
   icon: "tab_search",
+  table_columns: [
+    "title",
+    { field: "weight", label: "排序权重 (Weight)" },
+    { field: "description", label: "分类描述 (Description)" },
+  ],
+  sortable_fields: {
+    fields: ["title", "weight", "commit_date"],
+    default: {
+      field: "weight",
+      direction: "ascending",
+    },
+  },
   fields: [
     {
       label: "分类名称 (Title)",

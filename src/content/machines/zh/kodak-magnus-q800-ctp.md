@@ -9,6 +9,7 @@ tags:
   - 高保真
   - 高精度制造
 for_sale: false
+updated_at: 2024-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-kodak-magnus-q800-ctp/1200/800.webp
   alt: 柯达超胜 KODAK MAGNUS Q800 超高速全自动制版机 (CTP) - 车间设备正面实拍

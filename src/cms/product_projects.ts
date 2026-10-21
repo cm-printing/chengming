@@ -15,6 +15,21 @@ export const productprojectsCollection = {
     { label: "项目分类 (Category)", field: "category" },
     { label: "项目状态 (Status)", field: "status" },
   ],
+  table_columns: [
+    "title",
+    { field: "category", label: "项目分类 (Category)" },
+    { field: "status", label: "项目状态 (Status)" },
+    { field: "updated_at", label: "最近更新 (Updated)" },
+    { field: "client", label: "合作客户 (Client)" },
+    { field: "year", label: "项目年份 (Year)" },
+  ],
+  sortable_fields: {
+    fields: ["title", "updated_at", "year", "commit_date"],
+    default: {
+      field: "updated_at",
+      direction: "descending",
+    },
+  },
 
   fields: [
     {
@@ -29,8 +44,19 @@ export const productprojectsCollection = {
       name: "category",
       widget: "select",
       required: true,
-      options: ["商业品牌", "文化艺术", "地产建筑", "学术出版", "科技创新"],
-      i18n: "duplicate",
+      options: [
+        "商业品牌",
+        "文化艺术",
+        "地产建筑",
+        "学术出版",
+        "科技创新",
+        "Commercial Brands",
+        "Culture & Art",
+        "Real Estate & Architecture",
+        "Academic Publishing",
+        "Tech & Innovation",
+      ],
+      i18n: true,
     },
     {
       label: "项目状态 (Status)",
@@ -38,8 +64,15 @@ export const productprojectsCollection = {
       widget: "select",
       required: false,
       default: "进行中",
-      options: ["进行中", "已结案", "持续服务"],
-      i18n: "duplicate",
+      options: [
+        "进行中",
+        "已结案",
+        "持续服务",
+        "In Progress",
+        "Completed",
+        "Ongoing Service",
+      ],
+      i18n: true,
     },
     {
       label: "合作客户 (Client)",
@@ -55,6 +88,14 @@ export const productprojectsCollection = {
       value_type: "int",
       required: false,
       i18n: "duplicate",
+    },
+    {
+      label: "最近修改时间 (Updated At)",
+      name: "updated_at",
+      widget: "datetime",
+      required: false,
+      i18n: "duplicate",
+      hint: "项目最近修改时间，后台默认按此时间倒序排列",
     },
     {
       label: "项目封面 (Cover)",

@@ -4,8 +4,9 @@ description: Manufactured on German Heidelberg presses with 240gsm German Tactil
 category: hardcover
 project: huawei-flagship-packaging-solution
 sku: CM-PRD-129
+updated_at: 2026-05-09T02:30:00.000Z
 brand: Chengming Printing
-inquiry_status: 大宗批量定制
+inquiry_status: Mass Customization
 tags:
   - Corporate Catalog
   - Offset Printing
@@ -30,10 +31,14 @@ specs:
   inner_paper: 140gsm Volume Tactile Paper
   binding: PUR High-Durability Polyurethane Bound
   custom_specs:
-    Color Certification: ISO 12647-2 Certified Standards
-    Minimum Order (MOQ): 500 copies
-    Production Turnaround: 5-7 business days post proofing
-    Eco Credentials: FSC Chain of Custody Standard
+    - label: Color Certification
+      value: ISO 12647-2 Certified Standards
+    - label: Minimum Order (MOQ)
+      value: 500 copies
+    - label: Production Turnaround
+      value: 5-7 business days post proofing
+    - label: Eco Credentials
+      value: FSC Chain of Custody Standard
   page_count: 160
 seo:
   title: Lay-Flat Smyth Sewn Corporate Quarterly Magazine [NO.129] Custom Printing & Manufacturing | Chengming

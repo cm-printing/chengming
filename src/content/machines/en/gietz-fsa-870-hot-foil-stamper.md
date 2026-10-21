@@ -9,6 +9,7 @@ tags:
   - High Fidelity
   - German Machinery
 for_sale: false
+updated_at: 2023-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-gietz-fsa-870-hot-foil-stamper/1200/800.webp
   alt: Gietz FSA 870 High-Precision Hot Foil Stamper - Pressroom Machine View

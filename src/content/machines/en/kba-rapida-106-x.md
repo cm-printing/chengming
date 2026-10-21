@@ -9,6 +9,7 @@ tags:
   - High Fidelity
   - German Machinery
 for_sale: false
+updated_at: 2024-06-19T16:00:00.000Z
 cover:
   image: https://picsum.photos/seed/mac-cover-kba-rapida-106-x/1200/800.webp
   alt: Koenig & Bauer Rapida 106 X Ultra High-Speed Press - Pressroom Machine View
