@@ -38,7 +38,8 @@ const products = await getProducts(lang, { category: slug })
 const { Content } = await render(category)
 
 const pageTitle = `${category.data.title} - ${lang === "zh" ? "定制印刷与工艺落地" : "Custom Manufacturing"} | 诚铭印刷`
-const pageDesc = category.data.description || category.data.seo?.description || ""
+const pageDesc =
+  category.data.description || category.data.seo?.description || ""
 ---
 
 <Layout
@@ -76,54 +77,81 @@ const pageDesc = category.data.description || category.data.seo?.description || 
     </nav>
 
     <!-- 2. 分类专属横幅 -->
-    <div class="relative overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-muted/60 via-background to-muted/20 p-8 sm:p-10 mb-10 shadow-xs">
-      <div class="max-w-3xl flex flex-col gap-3">
-        <Badge variant="outline" className="bg-background text-primary border-primary/30 w-fit">
+    <div
+      class="relative mb-10 overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-muted/60 via-background to-muted/20 p-8 shadow-xs sm:p-10"
+    >
+      <div class="flex max-w-3xl flex-col gap-3">
+        <Badge
+          variant="outline"
+          className="w-fit border-primary/30 bg-background text-primary"
+        >
           <BookOpen className="mr-1.5 size-3.5" />
           {lang === "zh" ? "专业装订分类" : "Binding Category"}
         </Badge>
-        <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+        <h1
+          class="font-heading text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl"
+        >
           {category.data.title}
         </h1>
-        {category.data.description && (
-          <p class="text-sm sm:text-base text-muted-foreground leading-relaxed">
-            {category.data.description}
-          </p>
-        )}
-        {category.body && (
-          <div class="prose prose-sm dark:prose-invert max-w-none pt-2 text-muted-foreground border-t border-border/40">
-            <Content />
-          </div>
-        )}
+        {
+          category.data.description && (
+            <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+              {category.data.description}
+            </p>
+          )
+        }
+        {
+          category.body && (
+            <div class="prose prose-sm max-w-none border-t border-border/40 pt-2 text-muted-foreground dark:prose-invert">
+              <Content />
+            </div>
+          )
+        }
       </div>
     </div>
 
     <!-- 3. 该分类下的所有定制产品网格 -->
     <div class="flex flex-col gap-4">
-      <div class="flex items-center justify-between pb-2 border-b border-border/60">
+      <div
+        class="flex items-center justify-between border-b border-border/60 pb-2"
+      >
         <h2 class="text-lg font-bold text-foreground">
-          {lang === "zh" ? "系列成品样例与规格选型" : "Available Samples & Specifications"}
+          {
+            lang === "zh"
+              ? "系列成品样例与规格选型"
+              : "Available Samples & Specifications"
+          }
         </h2>
         <span class="text-xs text-muted-foreground">
-          {lang === "zh" ? `共 ${products.length} 款工艺实样` : `${products.length} items`}
+          {
+            lang === "zh"
+              ? `共 ${products.length} 款工艺实样`
+              : `${products.length} items`
+          }
         </span>
       </div>
 
-      {products.length === 0 ? (
-        <div class="py-16 text-center text-muted-foreground">
-          <p>{lang === "zh" ? "该分类暂未录入产品，欢迎联系客服咨询定制方案。" : "No products found in this category."}</p>
-        </div>
-      ) : (
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 pt-4">
-          {products.map((product) => (
-            <ProductCard
-              lang={lang}
-              product={product}
-              categoryName={category.data.title}
-            />
-          ))}
-        </div>
-      )}
+      {
+        products.length === 0 ? (
+          <div class="py-16 text-center text-muted-foreground">
+            <p>
+              {lang === "zh"
+                ? "该分类暂未录入产品，欢迎联系客服咨询定制方案。"
+                : "No products found in this category."}
+            </p>
+          </div>
+        ) : (
+          <div class="grid grid-cols-2 gap-6 pt-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+            {products.map((product) => (
+              <ProductCard
+                lang={lang}
+                product={product}
+                categoryName={category.data.title}
+              />
+            ))}
+          </div>
+        )
+      }
     </div>
   </div>
 </Layout>

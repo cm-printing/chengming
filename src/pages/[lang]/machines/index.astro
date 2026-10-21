@@ -1,7 +1,12 @@
 ---
 import Layout from "@/layouts/main.astro"
 import { MachineCatalog } from "@/components/machines/MachineCatalog"
-import { getMachines, getMachineCategories, parseEntryId, type Lang } from "@/lib/content"
+import {
+  getMachines,
+  getMachineCategories,
+  parseEntryId,
+  type Lang,
+} from "@/lib/content"
 import { Badge } from "@/components/ui/badge"
 import { Factory } from "lucide-react"
 
@@ -28,10 +33,14 @@ const categoryOptions = categories.map((cat) => {
   }
 })
 
-const pageTitle = lang === "zh" ? "机器设备 · 德日顶级印刷与装订机组矩阵" : "Machinery Fleet · Industrial Offset & Binding Production Lines"
-const pageDesc = lang === "zh"
-  ? "配备德国海德堡速霸对开八色胶印机、日本小森商业轮转机、瑞士马天尼全自动胶装线与数智化色彩管理系统，保障高精产能与稳定交付。"
-  : "Equipped with Heidelberg 8-color presses, Komori web presses, and Muller Martini automated binding lines for high-volume industrial printing."
+const pageTitle =
+  lang === "zh"
+    ? "机器设备 · 德日顶级印刷与装订机组矩阵"
+    : "Machinery Fleet · Industrial Offset & Binding Production Lines"
+const pageDesc =
+  lang === "zh"
+    ? "配备德国海德堡速霸对开八色胶印机、日本小森商业轮转机、瑞士马天尼全自动胶装线与数智化色彩管理系统，保障高精产能与稳定交付。"
+    : "Equipped with Heidelberg 8-color presses, Komori web presses, and Muller Martini automated binding lines for high-volume industrial printing."
 ---
 
 <Layout
@@ -46,36 +55,72 @@ const pageDesc = lang === "zh"
 >
   <div class="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
     <!-- 1. 顶部 Hero 车间装备与产能背书 (字号适度放大) -->
-    <div class="relative overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-muted/50 via-background to-muted/30 p-8 sm:p-12 mb-10 shadow-xs">
-      <div class="max-w-3xl flex flex-col gap-4">
-        <Badge className="bg-primary text-primary-foreground text-xs sm:text-sm font-semibold px-3 py-1 shadow-2xs w-fit">
+    <div
+      class="relative mb-10 overflow-hidden rounded-2xl border border-border/70 bg-linear-to-br from-muted/50 via-background to-muted/30 p-8 shadow-xs sm:p-12"
+    >
+      <div class="flex max-w-3xl flex-col gap-4">
+        <Badge
+          className="w-fit bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground shadow-2xs sm:text-sm"
+        >
           <Factory className="mr-1.5 size-4" />
           {lang === "zh" ? "工业 4.0 数智化车间" : "Industry 4.0 Pressroom"}
         </Badge>
-        <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground leading-tight">
-          {lang === "zh" ? "工业级现代印刷与装订装备矩阵" : "High-Precision Offset & Post-Press Fleet"}
+        <h1
+          class="font-heading text-3xl leading-tight font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl"
+        >
+          {
+            lang === "zh"
+              ? "工业级现代印刷与装订装备矩阵"
+              : "High-Precision Offset & Post-Press Fleet"
+          }
         </h1>
-        <p class="text-base sm:text-lg text-muted-foreground leading-relaxed">
+        <p class="text-base leading-relaxed text-muted-foreground sm:text-lg">
           {pageDesc}
         </p>
 
         <!-- 装备核心背书 -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-border/60">
+        <div
+          class="grid grid-cols-2 gap-4 border-t border-border/60 pt-4 sm:grid-cols-4"
+        >
           <div>
-            <span class="block text-2xl sm:text-3xl font-extrabold text-foreground">100%</span>
-            <span class="text-xs sm:text-sm text-muted-foreground font-medium">{lang === "zh" ? "德日一线进口机型" : "Imported Press Fleet"}</span>
+            <span
+              class="block text-2xl font-extrabold text-foreground sm:text-3xl"
+              >100%</span
+            >
+            <span class="text-xs font-medium text-muted-foreground sm:text-sm"
+              >{
+                lang === "zh" ? "德日一线进口机型" : "Imported Press Fleet"
+              }</span
+            >
           </div>
           <div>
-            <span class="block text-2xl sm:text-3xl font-extrabold text-foreground">18,000</span>
-            <span class="text-xs sm:text-sm text-muted-foreground font-medium">{lang === "zh" ? "全开极速 (印张/时)" : "Max Print Speed"}</span>
+            <span
+              class="block text-2xl font-extrabold text-foreground sm:text-3xl"
+              >18,000</span
+            >
+            <span class="text-xs font-medium text-muted-foreground sm:text-sm"
+              >{lang === "zh" ? "全开极速 (印张/时)" : "Max Print Speed"}</span
+            >
           </div>
           <div>
-            <span class="block text-2xl sm:text-3xl font-extrabold text-foreground">{lang === "zh" ? "8 色+上光" : "8C + Coater"}</span>
-            <span class="text-xs sm:text-sm text-muted-foreground font-medium">{lang === "zh" ? "双面一次性联线" : "Inline Coating"}</span>
+            <span
+              class="block text-2xl font-extrabold text-foreground sm:text-3xl"
+              >{lang === "zh" ? "8 色+上光" : "8C + Coater"}</span
+            >
+            <span class="text-xs font-medium text-muted-foreground sm:text-sm"
+              >{lang === "zh" ? "双面一次性联线" : "Inline Coating"}</span
+            >
           </div>
           <div>
-            <span class="block text-2xl sm:text-3xl font-extrabold text-foreground">{machines.length}+</span>
-            <span class="text-xs sm:text-sm text-muted-foreground font-medium">{lang === "zh" ? "主力和关键机组" : "Heavy Machinery Units"}</span>
+            <span
+              class="block text-2xl font-extrabold text-foreground sm:text-3xl"
+              >{machines.length}+</span
+            >
+            <span class="text-xs font-medium text-muted-foreground sm:text-sm"
+              >{
+                lang === "zh" ? "主力和关键机组" : "Heavy Machinery Units"
+              }</span
+            >
           </div>
         </div>
       </div>

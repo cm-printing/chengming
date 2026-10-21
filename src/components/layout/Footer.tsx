@@ -304,7 +304,7 @@ export function Footer({ lang, data }: FooterProps) {
               </div>
             </div>
             {data.slogan && (
-              <span className="mt-0.5 text-[11px] leading-snug font-bold text-muted-foreground">
+              <span className="mt-0.5 text-sm leading-snug font-bold text-muted-foreground">
                 {data.slogan}
               </span>
             )}
@@ -346,10 +346,10 @@ export function Footer({ lang, data }: FooterProps) {
           <div className="grid grid-cols-2 gap-6 px-0 sm:grid-cols-4 lg:col-span-8 lg:px-4">
             {data.columns?.map((col, colIdx) => (
               <div key={colIdx} className="flex flex-col gap-3">
-                <h4 className="text-xs font-semibold tracking-wider text-foreground uppercase">
+                <h4 className="text-sm font-semibold tracking-wider text-foreground uppercase">
                   {col.title}
                 </h4>
-                <ul className="flex flex-col gap-2 text-xs">
+                <ul className="flex flex-col gap-2 text-sm">
                   {col.links.map((link, lIdx) => (
                     <li key={lIdx}>
                       <a

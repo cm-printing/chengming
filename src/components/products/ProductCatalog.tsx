@@ -12,7 +12,12 @@ import {
   RotateCcw,
   ChevronDown,
 } from "lucide-react"
-import { Input } from "@/components/ui/input"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@/components/ui/input-group"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import {
@@ -42,6 +47,7 @@ import { ProductCard } from "./ProductCard"
 import { parseEntryId, type Lang } from "@/lib/meta"
 import type { ProductEntry } from "@/lib/content"
 import { cn } from "@/lib/utils"
+import { NativeSelect, NativeSelectOption } from "../ui/native-select"
 
 export interface CategoryOption {
   slug: string
@@ -259,9 +265,11 @@ export function ProductCatalog({
           <Search className="size-3.5 text-primary" />
           <span>{lang === "zh" ? "产品关键词搜索" : "Search Products"}</span>
         </label>
-        <div className="relative">
-          <Search className="absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
-          <Input
+        <InputGroup className="bg-background">
+          <InputGroupAddon align="inline-start">
+            <Search />
+          </InputGroupAddon>
+          <InputGroupInput
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={
@@ -269,19 +277,22 @@ export function ProductCatalog({
                 ? "搜索产品、SKU或工艺..."
                 : "Search products or SKU..."
             }
-            className="h-8 bg-background pr-7 pl-8 text-sm"
+            aria-label={
+              lang === "zh" ? "搜索产品、SKU或工艺" : "Search products or SKU"
+            }
           />
           {searchQuery && (
-            <button
-              type="button"
-              onClick={() => setSearchQuery("")}
-              className="absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer text-muted-foreground hover:text-foreground"
-              aria-label="Clear search"
-            >
-              <X className="size-3" />
-            </button>
+            <InputGroupAddon align="inline-end">
+              <InputGroupButton
+                size="icon-xs"
+                onClick={() => setSearchQuery("")}
+                aria-label={lang === "zh" ? "清空搜索" : "Clear search"}
+              >
+                <X />
+              </InputGroupButton>
+            </InputGroupAddon>
           )}
-        </div>
+        </InputGroup>
       </div>
 
       {/* 排序方式 (在筛选栏内部展示) */}
@@ -539,7 +550,6 @@ export function ProductCatalog({
             render={
               <Button
                 variant={activeDrawerFiltersCount > 0 ? "default" : "outline"}
-                className="h-9 shrink-0 gap-1.5 px-3 text-sm font-medium"
               />
             }
           >
@@ -553,14 +563,14 @@ export function ProductCatalog({
           </SheetTrigger>
           <SheetContent
             side="right"
-            className="flex w-[320px] flex-col p-0 sm:w-[380px]"
+            className="flex w-[320px] flex-col p-0 sm:w-95"
           >
             <SheetHeader className="border-b border-border p-4 text-left">
               <SheetTitle className="text-base font-bold text-foreground">
                 {lang === "zh" ? "产品分类与参数筛选" : "Filter Products"}
               </SheetTitle>
             </SheetHeader>
-            <div className="flex-1 [scrollbar-width:none] overflow-y-auto p-4 [&::-webkit-scrollbar]:hidden">
+            <div className="flex-1 scrollbar-none overflow-y-auto p-4 [&::-webkit-scrollbar]:hidden">
               {FilterContent}
             </div>
             <SheetFooter className="flex flex-row items-center justify-between gap-3 border-t border-border bg-muted/30 p-4">
@@ -592,9 +602,11 @@ export function ProductCatalog({
         <div className="h-5 w-px shrink-0 bg-border/70" aria-hidden="true" />
 
         {/* 2. 搜索框 (占用剩余空间) */}
-        <div className="relative min-w-0 flex-1">
-          <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
+        <InputGroup className="flex-1 bg-background">
+          <InputGroupAddon align="inline-start">
+            <Search />
+          </InputGroupAddon>
+          <InputGroupInput
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={
@@ -602,43 +614,45 @@ export function ProductCatalog({
                 ? "搜索产品、SKU或工艺..."
                 : "Search products or SKU..."
             }
-            className="h-9 w-full bg-background pr-8 pl-9 text-sm"
+            aria-label={
+              lang === "zh" ? "搜索产品、SKU或工艺" : "Search products or SKU"
+            }
           />
           {searchQuery && (
-            <button
-              type="button"
-              onClick={() => setSearchQuery("")}
-              className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer text-muted-foreground hover:text-foreground"
-              aria-label="Clear search"
-            >
-              <X className="size-3.5" />
-            </button>
+            <InputGroupAddon align="inline-end">
+              <InputGroupButton
+                size="icon-xs"
+                onClick={() => setSearchQuery("")}
+                aria-label={lang === "zh" ? "清空搜索" : "Clear search"}
+              >
+                <X />
+              </InputGroupButton>
+            </InputGroupAddon>
           )}
-        </div>
+        </InputGroup>
 
         {/* 垂直分割线 */}
         <div className="h-5 w-px shrink-0 bg-border/70" aria-hidden="true" />
 
         {/* 3. 排序下拉框 (位于搜索框右侧) */}
-        <select
+        <NativeSelect
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value)}
           aria-label={lang === "zh" ? "排序方式" : "Sort By"}
-          className="h-9 max-w-[105px] shrink-0 cursor-pointer rounded-md border border-border bg-background px-2 text-sm font-medium text-foreground shadow-2xs outline-none focus:border-primary sm:max-w-[130px]"
         >
-          <option value="default">
+          <NativeSelectOption value="default">
             {lang === "zh" ? "默认排序" : "Default"}
-          </option>
-          <option value="title-asc">
+          </NativeSelectOption>
+          <NativeSelectOption value="title-asc">
             {lang === "zh" ? "名称 (A-Z)" : "Title (A-Z)"}
-          </option>
-          <option value="title-desc">
+          </NativeSelectOption>
+          <NativeSelectOption value="title-desc">
             {lang === "zh" ? "名称 (Z-A)" : "Title (Z-A)"}
-          </option>
-          <option value="pages-desc">
+          </NativeSelectOption>
+          <NativeSelectOption value="pages-desc">
             {lang === "zh" ? "页数多到少" : "Pages ↓"}
-          </option>
-        </select>
+          </NativeSelectOption>
+        </NativeSelect>
       </div>
 
       {/* 桌面端 (>= lg): 5 列栅格布局 (筛选栏占 1 列，产品卡片占 4 列) */}
@@ -737,13 +751,7 @@ export function ProductCatalog({
                   </Badge>
                 ))}
 
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="xs"
-                  onClick={handleReset}
-                  className="h-6 cursor-pointer gap-1 rounded-md border border-border bg-secondary text-[11px] text-secondary-foreground shadow-2xs hover:bg-secondary/80"
-                >
+                <Button variant="secondary" size="xs" onClick={handleReset}>
                   <RotateCcw className="size-3" />
                   <span>{lang === "zh" ? "清空全部" : "Clear all"}</span>
                 </Button>

@@ -191,27 +191,15 @@ const resolvedVideoSrc = resolveVideoSrc(p.video?.src)
         <div class="flex flex-col gap-3.5">
           {/* 1. 顶部标签行：分类是主题色强调色，状态是次要色 */}
           <div class="flex flex-wrap items-center gap-2.5">
-            {
-              category && (
-                <Badge className="bg-primary text-primary-foreground font-semibold px-3 py-1 text-xs sm:text-sm rounded-full shadow-xs hover:bg-primary/90 transition-colors">
-                  {category.data.title}
-                </Badge>
-              )
-            }
+            {category && <Badge>{category.data.title}</Badge>}
             {
               p.inquiry_status && (
-                <Badge
-                  variant="secondary"
-                  className="bg-secondary text-secondary-foreground border border-border/70 px-3 py-1 text-xs sm:text-sm font-medium rounded-full shadow-2xs hover:bg-secondary"
-                >
-                  <Sparkles className="mr-1.5 size-3.5 text-muted-foreground" />
-                  {p.inquiry_status}
-                </Badge>
+                <Badge variant="secondary">{p.inquiry_status}</Badge>
               )
             }
             {
               p.sku && (
-                <span class="ml-auto font-mono text-xs font-medium text-muted-foreground sm:text-sm">
+                <span class="ml-auto font-mono text-sm font-medium text-muted-foreground">
                   SKU: {p.sku}
                 </span>
               )
@@ -230,7 +218,7 @@ const resolvedVideoSrc = resolveVideoSrc(p.video?.src)
             p.tags && p.tags.length > 0 && (
               <div class="flex flex-wrap items-center gap-2 pt-0.5">
                 {p.tags.map((tag) => (
-                  <span class="inline-flex items-center rounded-lg border border-border/80 bg-muted/40 px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:text-sm">
+                  <span class="inline-flex items-center rounded-lg border border-border/80 bg-muted/40 px-2.5 py-1 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
                     #{tag}
                   </span>
                 ))}
@@ -253,7 +241,7 @@ const resolvedVideoSrc = resolveVideoSrc(p.video?.src)
                 </div>
                 <a
                   href={`/${lang}/products/project/${p.project}`}
-                  class="ml-3 inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-primary hover:underline sm:text-sm"
+                  class="ml-3 inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-primary hover:underline"
                 >
                   {lang === "zh" ? "查看案例 →" : "View Case →"}
                 </a>
@@ -280,7 +268,7 @@ const resolvedVideoSrc = resolveVideoSrc(p.video?.src)
               p.specs?.binding && (
                 <div class="flex items-start gap-3 rounded-xl border border-border/70 bg-card p-3.5 transition-colors hover:border-primary/40">
                   <div class="min-w-0 flex-1">
-                    <span class="block text-xs font-medium text-muted-foreground">
+                    <span class="block text-sm font-medium text-muted-foreground">
                       {lang === "zh" ? "装订方式" : "Binding Method"}
                     </span>
                     <p class="mt-0.5 text-sm leading-snug font-bold text-foreground sm:text-base">
@@ -294,7 +282,7 @@ const resolvedVideoSrc = resolveVideoSrc(p.video?.src)
               p.specs?.dimensions && (
                 <div class="flex items-start gap-3 rounded-xl border border-border/70 bg-card p-3.5 transition-colors hover:border-primary/40">
                   <div class="min-w-0 flex-1">
-                    <span class="block text-xs font-medium text-muted-foreground">
+                    <span class="block text-sm font-medium text-muted-foreground">
                       {lang === "zh" ? "成品尺寸" : "Finished Dimensions"}
                     </span>
                     <p class="mt-0.5 text-sm leading-snug font-bold text-foreground sm:text-base">
@@ -308,7 +296,7 @@ const resolvedVideoSrc = resolveVideoSrc(p.video?.src)
               p.specs?.cover_finish && (
                 <div class="flex items-start gap-3 rounded-xl border border-border/70 bg-card p-3.5 transition-colors hover:border-primary/40">
                   <div class="min-w-0 flex-1">
-                    <span class="block text-xs font-medium text-muted-foreground">
+                    <span class="block text-sm font-medium text-muted-foreground">
                       {lang === "zh" ? "封面工艺" : "Cover Treatment"}
                     </span>
                     <p class="mt-0.5 text-sm leading-snug font-bold text-foreground sm:text-base">
@@ -322,7 +310,7 @@ const resolvedVideoSrc = resolveVideoSrc(p.video?.src)
               p.specs?.page_count && (
                 <div class="flex items-start gap-3 rounded-xl border border-border/70 bg-card p-3.5 transition-colors hover:border-primary/40">
                   <div class="min-w-0 flex-1">
-                    <span class="block text-xs font-medium text-muted-foreground">
+                    <span class="block text-sm font-medium text-muted-foreground">
                       {lang === "zh" ? "印制总页数" : "Total Page Count"}
                     </span>
                     <p class="mt-0.5 text-sm leading-snug font-bold text-foreground sm:text-base">
@@ -348,7 +336,9 @@ const resolvedVideoSrc = resolveVideoSrc(p.video?.src)
       </div>
     </div>
 
-    {/* 2.5 可选视频工艺展示区 (Video) - 有 video 就展示，无则隐藏，宽度与表格一致 */}
+    {
+      /* 2.5 可选视频工艺展示区 (Video) - 有 video 就展示，无则隐藏，宽度与表格一致 */
+    }
     {
       resolvedVideoSrc && (
         <div class="mx-auto mb-16 flex w-full max-w-4xl flex-col gap-4">
@@ -366,18 +356,18 @@ const resolvedVideoSrc = resolveVideoSrc(p.video?.src)
             </p>
           </div>
 
-          <div class="relative w-full aspect-video rounded-2xl border border-border/80 bg-muted/80 dark:bg-muted/30 overflow-hidden shadow-xs">
+          <div class="relative aspect-video w-full overflow-hidden rounded-2xl border border-border/80 bg-muted/80 shadow-xs dark:bg-muted/30">
             <video
               controls
               playsinline
               preload="metadata"
               poster={p.cover.image}
-              class="size-full object-cover rounded-2xl bg-muted"
+              class="size-full rounded-2xl bg-muted object-cover"
               width="896"
               height="504"
             >
               <source src={resolvedVideoSrc} type="video/mp4" />
-              <p class="p-4 text-center text-xs text-muted-foreground">
+              <p class="p-4 text-center text-sm text-muted-foreground">
                 {lang === "zh"
                   ? "您的浏览器暂不支持 HTML5 视频播放。"
                   : "Your browser does not support HTML5 video."}

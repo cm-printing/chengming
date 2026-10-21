@@ -1,7 +1,14 @@
 "use client"
 
 import * as React from "react"
-import { Menu, Phone, Printer, Sparkles, ChevronDown, Check } from "lucide-react"
+import {
+  Menu,
+  Phone,
+  Printer,
+  Sparkles,
+  ChevronDown,
+  Check,
+} from "lucide-react"
 import { resolveNavUrl, type MenuItem, type SubMenuItem } from "@/lib/nav"
 import type { Lang } from "@/lib/meta"
 import { cn } from "@/lib/utils"
@@ -35,7 +42,10 @@ export function ChinaFlag({ className = "size-4" }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 16"
-      className={cn("rounded-[2px] shadow-xs shrink-0 overflow-hidden", className)}
+      className={cn(
+        "shrink-0 overflow-hidden rounded-[2px] shadow-xs",
+        className
+      )}
       aria-hidden="true"
     >
       <rect width="24" height="16" fill="#DE2910" />
@@ -55,7 +65,10 @@ export function UKFlag({ className = "size-4" }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 16"
-      className={cn("rounded-[2px] shadow-xs shrink-0 overflow-hidden", className)}
+      className={cn(
+        "shrink-0 overflow-hidden rounded-[2px] shadow-xs",
+        className
+      )}
       aria-hidden="true"
     >
       <rect width="24" height="16" fill="#012169" />
@@ -143,7 +156,7 @@ export function Header({
               <Printer className="size-5" />
             </div>
             <div className="flex flex-col">
-              <span className="font-heading text-base font-bold leading-tight tracking-tight text-foreground">
+              <span className="font-heading text-base leading-tight font-bold tracking-tight text-foreground">
                 {lang === "zh" ? "诚铭印刷" : "Chengming Print"}
               </span>
               <span className="text-[10px] tracking-wider text-muted-foreground uppercase">
@@ -153,7 +166,7 @@ export function Header({
           </a>
 
           {/* 2. 桌面端导航菜单 (lg & xl) */}
-          <nav className="hidden lg:flex items-center">
+          <nav className="hidden items-center lg:flex">
             <NavigationMenu>
               <NavigationMenuList className="gap-1">
                 {navigation.menu.map((item, idx) => {
@@ -189,7 +202,7 @@ export function Header({
                                   {item.overview_label}
                                 </span>
                               </div>
-                              <span className="text-xs text-muted-foreground group-hover:text-foreground">
+                              <span className="text-sm text-muted-foreground group-hover:text-foreground">
                                 {lang === "zh" ? "进入列表 →" : "View All →"}
                               </span>
                             </a>
@@ -206,7 +219,7 @@ export function Header({
                                 >
                                   <div className="flex items-center gap-1.5">
                                     <span className="size-1.5 rounded-full bg-primary/60" />
-                                    <span className="text-sm font-medium text-foreground leading-snug">
+                                    <span className="text-sm leading-snug font-medium text-foreground">
                                       {sub.label}
                                     </span>
                                   </div>
@@ -225,14 +238,13 @@ export function Header({
         </div>
 
         {/* 3. 桌面端右侧操作区 (高度严格统一为 h-9，极致对称体验) */}
-        <div className="hidden lg:flex items-center gap-2.5">
+        <div className="hidden items-center gap-2.5 lg:flex">
           {/* 语言切换下拉菜单 (点击触发，带国旗与状态勾选) */}
           <DropdownMenu>
             <DropdownMenuTrigger
               render={
                 <Button
                   variant="outline"
-                  className="h-9 gap-1.5 px-2.5 text-xs font-medium text-foreground/80 hover:text-foreground"
                   aria-label="选择语言 (Select Language)"
                 />
               }
@@ -245,38 +257,36 @@ export function Header({
               <DropdownMenuGroup>
                 <DropdownMenuItem
                   onClick={() => handleLangNavigate("zh")}
-                  className="flex items-center justify-between cursor-pointer text-xs"
+                  className="flex cursor-pointer items-center justify-between text-sm"
                 >
                   <div className="flex items-center gap-2">
                     <ChinaFlag />
                     <span>简体中文</span>
                   </div>
-                  {lang === "zh" && <Check className="size-3.5 text-primary shrink-0" />}
+                  {lang === "zh" && (
+                    <Check className="size-3.5 shrink-0 text-primary" />
+                  )}
                 </DropdownMenuItem>
 
                 <DropdownMenuItem
                   onClick={() => handleLangNavigate("en")}
-                  className="flex items-center justify-between cursor-pointer text-xs"
+                  className="flex cursor-pointer items-center justify-between text-sm"
                 >
                   <div className="flex items-center gap-2">
                     <UKFlag />
                     <span>English</span>
                   </div>
-                  {lang === "en" && <Check className="size-3.5 text-primary shrink-0" />}
+                  {lang === "en" && (
+                    <Check className="size-3.5 shrink-0 text-primary" />
+                  )}
                 </DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
 
-          {/* 暗黑/明亮/系统模式切换下拉菜单 (高度严格为 h-9) */}
           <ThemeToggle />
 
-          {/* 行动号召：立即打样 / 询价 (高度严格为 h-9) */}
-          <Button
-            size="default"
-            className="h-9 px-3.5 text-xs font-medium shadow-sm"
-            render={<a href={`/${lang}/contact`} />}
-          >
+          <Button size="default" render={<a href={`/${lang}/contact`} />}>
             {lang === "zh" ? "申请打样 / 询价" : "Get a Quote"}
           </Button>
         </div>
@@ -290,12 +300,16 @@ export function Header({
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-8 gap-1 px-2 text-xs font-medium"
+                  className="h-8 gap-1 px-2 text-sm font-medium"
                   aria-label="语言切换"
                 />
               }
             >
-              {lang === "zh" ? <ChinaFlag className="size-3.5" /> : <UKFlag className="size-3.5" />}
+              {lang === "zh" ? (
+                <ChinaFlag className="size-3.5" />
+              ) : (
+                <UKFlag className="size-3.5" />
+              )}
               <span>{lang === "zh" ? "中" : "EN"}</span>
               <ChevronDown className="size-3 opacity-60" />
             </DropdownMenuTrigger>
@@ -303,7 +317,7 @@ export function Header({
               <DropdownMenuGroup>
                 <DropdownMenuItem
                   onClick={() => handleLangNavigate("zh")}
-                  className="flex items-center justify-between text-xs cursor-pointer"
+                  className="flex cursor-pointer items-center justify-between text-sm"
                 >
                   <div className="flex items-center gap-1.5">
                     <ChinaFlag className="size-3.5" />
@@ -313,7 +327,7 @@ export function Header({
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => handleLangNavigate("en")}
-                  className="flex items-center justify-between text-xs cursor-pointer"
+                  className="flex cursor-pointer items-center justify-between text-sm"
                 >
                   <div className="flex items-center gap-1.5">
                     <UKFlag className="size-3.5" />
@@ -340,8 +354,11 @@ export function Header({
             >
               <Menu className="size-5" />
             </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] sm:w-[360px] p-0 flex flex-col">
-              <SheetHeader className="p-4 border-b border-border text-left">
+            <SheetContent
+              side="right"
+              className="flex w-[300px] flex-col p-0 sm:w-[360px]"
+            >
+              <SheetHeader className="border-b border-border p-4 text-left">
                 <SheetTitle className="flex items-center gap-2">
                   <div className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
                     <Printer className="size-4" />
@@ -351,7 +368,7 @@ export function Header({
               </SheetHeader>
 
               {/* 移动端菜单列表滚动区 */}
-              <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-4">
+              <div className="flex flex-1 flex-col gap-4 overflow-y-auto p-4">
                 {navigation.menu.map((item, idx) => {
                   if (item.type === "single_link") {
                     return (
@@ -359,7 +376,7 @@ export function Header({
                         <a
                           href={formatSingleUrl(item.url)}
                           onClick={() => setMobileOpen(false)}
-                          className="block py-2 text-base font-medium text-foreground hover:text-primary transition-colors"
+                          className="block py-2 text-base font-medium text-foreground transition-colors hover:text-primary"
                         >
                           {item.label}
                         </a>
@@ -369,7 +386,10 @@ export function Header({
 
                   // Dropdown Group in Mobile
                   return (
-                    <div key={idx} className="flex flex-col gap-2 border-b border-border/50 pb-3">
+                    <div
+                      key={idx}
+                      className="flex flex-col gap-2 border-b border-border/50 pb-3"
+                    >
                       <div className="flex items-center justify-between">
                         <span className="text-sm font-semibold text-foreground/70">
                           {item.label}
@@ -378,7 +398,7 @@ export function Header({
                           <a
                             href={`/${lang}${item.base_path}`}
                             onClick={() => setMobileOpen(false)}
-                            className="text-xs text-primary font-medium"
+                            className="text-sm font-medium text-primary"
                           >
                             {item.overview_label} →
                           </a>
@@ -392,7 +412,7 @@ export function Header({
                               key={sIdx}
                               href={href}
                               onClick={() => setMobileOpen(false)}
-                              className="py-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                              className="py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
                             >
                               {sub.label}
                             </a>
@@ -405,7 +425,7 @@ export function Header({
               </div>
 
               {/* 移动端底部快捷联系区 */}
-              <div className="border-t border-border p-4 bg-muted/30 flex flex-col gap-3">
+              <div className="flex flex-col gap-3 border-t border-border bg-muted/30 p-4">
                 <Button
                   className="w-full"
                   render={
@@ -415,11 +435,13 @@ export function Header({
                     />
                   }
                 >
-                  {lang === "zh" ? "申请打样 & 商务询价" : "Get a Quote & Proof"}
+                  {lang === "zh"
+                    ? "申请打样 & 商务询价"
+                    : "Get a Quote & Proof"}
                 </Button>
                 <a
                   href="tel:+8675788886666"
-                  className="flex items-center justify-center gap-2 text-xs text-muted-foreground hover:text-foreground"
+                  className="flex items-center justify-center gap-2 text-sm text-muted-foreground hover:text-foreground"
                 >
                   <Phone className="size-3.5" />
                   <span>+86 (757) 8888-6666</span>

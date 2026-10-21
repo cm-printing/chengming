@@ -1,10 +1,5 @@
 import { ArrowRight, Gauge, Maximize2, Palette, Calendar } from "lucide-react"
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-} from "@/components/ui/card"
+import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { Badge } from "@/components/ui/badge"
 import { parseEntryId, type Lang } from "@/lib/meta"
@@ -23,7 +18,7 @@ export function MachineCard({ lang, machine, categoryName }: MachineCardProps) {
   const machineHref = `/${lang}/machines/${slug}`
 
   return (
-    <Card className="group flex flex-col overflow-hidden rounded-xl border border-border/70 bg-card py-0 shadow-xs transition-all duration-300 hover:border-primary/40 hover:shadow-md">
+    <Card className="group gap-0 overflow-hidden py-0 transition-all duration-300 hover:border-primary hover:shadow-md">
       {/* 设备封面实拍 (占位底色防 CLS，纯净展示，移除浮动徽标) */}
       <a href={machineHref} className="relative block overflow-hidden bg-muted">
         <AspectRatio ratio={16 / 10}>
@@ -37,57 +32,29 @@ export function MachineCard({ lang, machine, categoryName }: MachineCardProps) {
       </a>
 
       {/* 头部元数据、分类 Badge 与标题 (字体放大) */}
-      <CardHeader className="flex flex-col gap-2 p-3.5 pb-2 sm:p-5 sm:pb-2.5">
+      <CardHeader className="flex flex-col p-3.5 pb-0 sm:p-5 sm:pb-3">
         {/* 分类 Badge 居前 (主分类高光实心)，品牌与在售次级样式 */}
         <div className="flex flex-wrap items-center gap-1.5">
-          {categoryName && (
-            <Badge
-              variant="default"
-              className="rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground shadow-2xs hover:bg-primary/90"
-            >
-              {categoryName}
-            </Badge>
-          )}
-          {m.brand && (
-            <Badge
-              variant="secondary"
-              className="rounded-full border border-border/70 bg-secondary px-2.5 py-0.5 text-xs font-medium text-secondary-foreground"
-            >
-              {m.brand}
-            </Badge>
-          )}
+          {categoryName && <Badge variant="default">{categoryName}</Badge>}
+          {m.brand && <Badge variant="secondary">{m.brand}</Badge>}
           {m.for_sale && (
             <Badge
               variant="outline"
-              className="rounded-full border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-xs font-medium text-amber-600 dark:text-amber-400"
+              className="border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400"
             >
               {lang === "zh" ? "对外销售" : "For Sale"}
             </Badge>
           )}
         </div>
 
-        {/* 机型标准型号代码 */}
-        {m.specs?.model && (
-          <span className="font-mono text-xs font-medium uppercase tracking-wider text-muted-foreground">
-            {m.specs.model}
-          </span>
-        )}
-
         {/* 机台主标题 */}
-        <h3 className="line-clamp-2 font-heading text-base font-bold leading-snug text-foreground transition-colors group-hover:text-primary sm:text-lg">
+        <h3 className="line-clamp-2 font-heading text-base leading-snug font-bold text-foreground transition-colors group-hover:text-primary sm:text-lg">
           <a href={machineHref}>{m.title}</a>
         </h3>
-
-        {/* 描述摘要 */}
-        {m.description && (
-          <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-            {m.description}
-          </p>
-        )}
       </CardHeader>
 
       {/* 核心指标参数摘要 (响应式单列/双列，避免小屏 2 列严重截断) */}
-      <CardContent className="flex-1 p-3.5 pt-1 sm:p-5 sm:pt-1.5">
+      <CardContent className="flex-1 p-3.5 pt-1 sm:p-5 sm:pt-0">
         <div className="grid grid-cols-1 gap-2 border-t border-border/50 pt-2.5 text-xs text-muted-foreground sm:grid-cols-2">
           {m.specs?.speed && (
             <div className="flex items-center gap-1.5">
@@ -125,7 +92,7 @@ export function MachineCard({ lang, machine, categoryName }: MachineCardProps) {
         </span>
         <a
           href={machineHref}
-          className="group/link shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline sm:text-sm"
+          className="group/link inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-primary hover:underline sm:text-sm"
         >
           <span>{lang === "zh" ? "技术指标" : "Specs"}</span>
           <ArrowRight className="size-3.5 transition-transform group-hover/link:translate-x-0.5" />

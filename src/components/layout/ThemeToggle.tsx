@@ -20,7 +20,10 @@ interface ThemeToggleProps {
   showLabel?: boolean
 }
 
-export function ThemeToggle({ className, showLabel = false }: ThemeToggleProps) {
+export function ThemeToggle({
+  className,
+  showLabel = false,
+}: ThemeToggleProps) {
   const [themeMode, setThemeMode] = React.useState<ThemeMode>("system")
   const [mounted, setMounted] = React.useState(false)
 
@@ -81,16 +84,7 @@ export function ThemeToggle({ className, showLabel = false }: ThemeToggleProps) 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        render={
-          <Button
-            variant="outline"
-            className={cn(
-              "h-9 gap-1.5 px-2.5 text-xs font-medium text-foreground/80 hover:text-foreground",
-              className
-            )}
-            aria-label="切换网站主题外观"
-          />
-        }
+        render={<Button variant="outline" aria-label="切换网站主题外观" />}
       >
         <CurrentIcon className="size-4 shrink-0 text-foreground" />
         {showLabel && <span>{getLabel()}</span>}
@@ -100,40 +94,40 @@ export function ThemeToggle({ className, showLabel = false }: ThemeToggleProps) 
         <DropdownMenuGroup>
           <DropdownMenuItem
             onClick={() => handleSelectTheme("light")}
-            className="flex items-center justify-between cursor-pointer text-xs"
+            className="flex cursor-pointer items-center justify-between text-sm"
           >
             <div className="flex items-center gap-2">
               <Sun className="size-3.5 text-foreground" />
               <span>浅色模式</span>
             </div>
             {themeMode === "light" && (
-              <Check className="size-3.5 text-primary shrink-0" />
+              <Check className="size-3.5 shrink-0 text-primary" />
             )}
           </DropdownMenuItem>
 
           <DropdownMenuItem
             onClick={() => handleSelectTheme("dark")}
-            className="flex items-center justify-between cursor-pointer text-xs"
+            className="flex cursor-pointer items-center justify-between text-sm"
           >
             <div className="flex items-center gap-2">
               <Moon className="size-3.5 text-foreground" />
               <span>深色模式</span>
             </div>
             {themeMode === "dark" && (
-              <Check className="size-3.5 text-primary shrink-0" />
+              <Check className="size-3.5 shrink-0 text-primary" />
             )}
           </DropdownMenuItem>
 
           <DropdownMenuItem
             onClick={() => handleSelectTheme("system")}
-            className="flex items-center justify-between cursor-pointer text-xs"
+            className="flex cursor-pointer items-center justify-between text-sm"
           >
             <div className="flex items-center gap-2">
               <Monitor className="size-3.5 text-foreground" />
               <span>系统模式</span>
             </div>
             {themeMode === "system" && (
-              <Check className="size-3.5 text-primary shrink-0" />
+              <Check className="size-3.5 shrink-0 text-primary" />
             )}
           </DropdownMenuItem>
         </DropdownMenuGroup>

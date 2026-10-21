@@ -42,7 +42,15 @@ export function ArticleCard({ lang, article, categoryName }: ArticleCardProps) {
 
       {/* 标题与日期 (放大字号层次) */}
       <CardHeader className="flex flex-col gap-2 p-4 pb-2 sm:p-5 sm:pb-2">
-        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+        <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+          {categoryName && (
+            <Badge
+              variant="default"
+              className="bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground shadow-2xs hover:bg-primary/90"
+            >
+              {categoryName}
+            </Badge>
+          )}
           <span className="flex items-center gap-1.5 font-medium">
             <Calendar className="size-3.5 text-primary" />
             <time dateTime={new Date(a.date).toISOString()}>
@@ -51,7 +59,7 @@ export function ArticleCard({ lang, article, categoryName }: ArticleCardProps) {
           </span>
         </div>
 
-        <h3 className="line-clamp-2 font-heading text-base sm:text-lg font-bold leading-snug text-foreground transition-colors group-hover:text-primary">
+        <h3 className="line-clamp-2 font-heading text-base leading-snug font-bold text-foreground transition-colors group-hover:text-primary sm:text-lg">
           <a href={articleHref}>{a.title}</a>
         </h3>
 
@@ -65,25 +73,16 @@ export function ArticleCard({ lang, article, categoryName }: ArticleCardProps) {
       {/* 分类 Badge 与标签列表 (分类 Badge 置于 tag 前方) */}
       <CardContent className="flex-1 p-4 pt-1 sm:p-5 sm:pt-1">
         <div className="flex flex-wrap items-center gap-1.5 pt-1">
-          {categoryName && (
-            <Badge
-              variant="default"
-              className="bg-primary text-primary-foreground text-xs font-semibold px-2.5 py-0.5 shadow-2xs hover:bg-primary/90"
-            >
-              {categoryName}
-            </Badge>
-          )}
-
-          {a.tags && a.tags.length > 0 && (
+          {a.tags &&
+            a.tags.length > 0 &&
             a.tags.slice(0, 3).map((tag, idx) => (
               <span
                 key={idx}
-                className="rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground border border-border/50"
+                className="rounded-md border border-border/50 bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground"
               >
                 #{tag}
               </span>
-            ))
-          )}
+            ))}
         </div>
       </CardContent>
     </Card>

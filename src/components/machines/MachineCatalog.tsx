@@ -14,6 +14,7 @@ import {
 import { MachineCard } from "./MachineCard"
 import { parseEntryId, type Lang } from "@/lib/meta"
 import type { MachineEntry } from "@/lib/content"
+import { Button } from "../ui/button"
 
 export interface MachineCategoryOption {
   slug: string
@@ -99,44 +100,39 @@ export function MachineCatalog({
           <div className="flex items-center gap-2">
             <Cpu className="size-4 text-primary" />
             <h2 className="text-lg font-bold tracking-tight text-foreground sm:text-xl">
-              {lang === "zh" ? "按设备工艺分类筛选" : "Browse by Machinery Category"}
+              {lang === "zh"
+                ? "按设备工艺分类筛选"
+                : "Browse by Machinery Category"}
             </h2>
           </div>
-          <span className="text-sm font-medium text-muted-foreground">
-            {lang === "zh"
-              ? `共 ${filteredMachines.length} 台设备`
-              : `${filteredMachines.length} units`}
-          </span>
         </div>
 
         {/* 分类药丸按钮列表 */}
         <div className="flex flex-wrap gap-2.5 pt-1">
-          <button
-            type="button"
+          <Button
             onClick={() => setSelectedCategory("all")}
-            className={`cursor-pointer rounded-full px-4 py-1.5 text-sm font-semibold transition-all shadow-2xs ${
+            className={`cursor-pointer px-4 py-1.5 text-sm font-semibold shadow-2xs transition-all ${
               selectedCategory === "all"
                 ? "bg-primary text-primary-foreground shadow-xs"
                 : "border border-border/80 bg-background text-muted-foreground hover:border-primary/50 hover:bg-muted hover:text-foreground"
             }`}
           >
             {lang === "zh" ? "全部机台" : "All Machines"} ({machines.length})
-          </button>
+          </Button>
           {categories.map((cat) => {
             const isSelected = selectedCategory === cat.slug
             return (
-              <button
+              <Button
                 key={cat.slug}
-                type="button"
                 onClick={() => setSelectedCategory(cat.slug)}
-                className={`cursor-pointer rounded-full px-4 py-1.5 text-sm transition-all shadow-2xs ${
+                className={`cursor-pointer px-4 py-1.5 text-sm shadow-2xs transition-all ${
                   isSelected
                     ? "bg-primary font-semibold text-primary-foreground shadow-xs"
                     : "border border-border/80 bg-background font-medium text-muted-foreground hover:border-primary/50 hover:bg-muted hover:text-foreground"
                 }`}
               >
                 {cat.title} ({cat.count})
-              </button>
+              </Button>
             )
           })}
         </div>
