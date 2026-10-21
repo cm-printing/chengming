@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-aster-pro-automatic-book-sewing/1200/800.webp
     alt: 意大利阿斯达 Aster PRO 高速全自动锁线机 - 电脑操作台与控制系统 02
 video:
-  src: https://picsum.photos/seed/mac-vid-aster-pro-automatic-book-sewing/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: 意大利阿斯达 Aster PRO 高速全自动锁线机 高速运转实况演示
 specs:
-  model: Aster PRO 52
-  max_size: 最大配页尺寸 320 × 420 mm
-  colors: 气动真空伺服穿针
-  speed: 12,000 帖/小时
-  year: 2023
+  - label: 机型代码 / 型号
+    value: Aster PRO 52
+  - label: 最大进纸 / 承印幅面
+    value: 最大配页尺寸 320 × 420 mm
+  - label: 印刷色数 / 联线单元
+    value: 气动真空伺服穿针
+  - label: 最高额定生产速度
+    value: 12,000 帖/小时
+  - label: 设备出厂年份
+    value: 2023 年出厂
 seo:
   title: 意大利阿斯达 Aster PRO 高速全自动锁线机 设备性能参数与生产能力 - 诚铭印刷
   description: 精装画册与辞书书芯锁线的精密核心，最高转速 12,000 针/小时，针脚紧密平整永不松线。

@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-polar-n-137-pro-high-speed-cutter/1200/800.webp
     alt: 德国波拉 POLAR N 137 PRO 电脑程控全自动切纸机组 - 电脑操作台与控制系统 02
 video:
-  src: https://picsum.photos/seed/mac-vid-polar-n-137-pro-high-speed-cutter/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: 德国波拉 POLAR N 137 PRO 电脑程控全自动切纸机组 高速运转实况演示
 specs:
-  model: POLAR N 137 PRO Pace
-  max_size: 裁切宽度 1,370 mm
-  colors: 微电脑伺服背规自动推纸
-  speed: 45 刀/分钟
-  year: 2024
+  - label: 机型代码 / 型号
+    value: POLAR N 137 PRO Pace
+  - label: 最大进纸 / 承印幅面
+    value: 裁切宽度 1,370 mm
+  - label: 印刷色数 / 联线单元
+    value: 微电脑伺服背规自动推纸
+  - label: 最高额定生产速度
+    value: 45 刀/分钟
+  - label: 设备出厂年份
+    value: 2024 年出厂
 seo:
   title: 德国波拉 POLAR N 137 PRO 电脑程控全自动切纸机组 设备性能参数与生产能力 - 诚铭印刷
   description: 配备自动送纸、升降台与齐纸机的专业切纸裁切系统，裁切尺寸误差小于 0.1 毫米。

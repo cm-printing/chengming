@@ -20,6 +20,9 @@ gallery:
     alt: Boutique Hospitality & Global Luxury Resort Directory [NO.114] - Inner spread color detail 01
   - image: https://picsum.photos/seed/cm-prd-g2-114/1200/800.webp
     alt: Boutique Hospitality & Global Luxury Resort Directory [NO.114] - Cover texture and binding angle 02
+video:
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+  title: Boutique Hospitality & Global Luxury Resort Directory [NO.114] Automated Prototyping Showcase Video
 specs:
   dimensions: A4 Format (210×285 mm)
   cover_finish: Eco Water-Based Protective Varnish (Odor-Free)

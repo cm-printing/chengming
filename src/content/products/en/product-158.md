@@ -2,6 +2,7 @@
 title: Academic Institution Centennial Anniversary Yearbook [NO.158]
 description: Manufactured on German Heidelberg presses with 300gsm Japanese Silk Matte Board and 128gsm Eye-Care Silk Matte. Hand-crafted via Industrial Perfect Bound (Hot-Melt Adhesive) with vivid color fidelity and crisp typography.
 category: packaging-box
+project: shanghai-museum-bronze-masterpieces
 sku: CM-PRD-158
 brand: Chengming Printing
 inquiry_status: 特种工艺专项服务
@@ -19,6 +20,9 @@ gallery:
     alt: Academic Institution Centennial Anniversary Yearbook [NO.158] - Inner spread color detail 01
   - image: https://picsum.photos/seed/cm-prd-g2-158/1200/800.webp
     alt: Academic Institution Centennial Anniversary Yearbook [NO.158] - Cover texture and binding angle 02
+video:
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+  title: Academic Institution Centennial Anniversary Yearbook [NO.158] Automated Prototyping Showcase Video
 specs:
   dimensions: A4 Format (210×285 mm)
   cover_finish: Soft-Touch Velvet Film + 3D Spot Gloss Varnish

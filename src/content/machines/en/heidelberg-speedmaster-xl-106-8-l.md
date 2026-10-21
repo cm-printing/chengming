@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-heidelberg-speedmaster-xl-106-8-l/1200/800.webp
     alt: Heidelberg Speedmaster XL 106-8+L Offset Press - Press Console & Control Interface 02
 video:
-  src: https://picsum.photos/seed/mac-vid-heidelberg-speedmaster-xl-106-8-l/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: Heidelberg Speedmaster XL 106-8+L Offset Press High-Speed Run Video Demo
 specs:
-  model: Speedmaster XL 106-8+L
-  max_size: 750 × 1060 mm
-  colors: 8 Colors + Inline Aqueous/UV Coater
-  speed: 18,000 sheets/hour
-  year: 2023
+  - label: Machine Model
+    value: Speedmaster XL 106-8+L
+  - label: Max Sheet / Web Size
+    value: 750 × 1060 mm
+  - label: Colors / Inline Units
+    value: 8 Colors + Inline Aqueous/UV Coater
+  - label: Max Production Speed
+    value: 18,000 sheets/hour
+  - label: Manufacture Year
+    value: "2023"
 seo:
   title: Heidelberg Speedmaster XL 106-8+L Offset Press Specifications & Production Capacity | Chengming
   description: Flagship 8-color format 106 press with inline coater, running up to 18,000 sph with simultaneous inking.

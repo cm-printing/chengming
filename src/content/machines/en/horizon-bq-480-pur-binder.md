@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-horizon-bq-480-pur-binder/1200/800.webp
     alt: Horizon BQ-480 Automated 4-Clamp PUR Binder - Press Console & Control Interface 02
 video:
-  src: https://picsum.photos/seed/mac-vid-horizon-bq-480-pur-binder/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: Horizon BQ-480 Automated 4-Clamp PUR Binder High-Speed Run Video Demo
 specs:
-  model: Horizon BQ-480 PUR
-  max_size: Thickness 1 - 65 mm
-  colors: Closed-loop PUR Extrusion Nozzle
-  speed: 1,350 books/hour
-  year: 2023
+  - label: Machine Model
+    value: Horizon BQ-480 PUR
+  - label: Max Sheet / Web Size
+    value: Thickness 1 - 65 mm
+  - label: Colors / Inline Units
+    value: Closed-loop PUR Extrusion Nozzle
+  - label: Max Production Speed
+    value: 1,350 books/hour
+  - label: Manufacture Year
+    value: "2023"
 seo:
   title: Horizon BQ-480 Automated 4-Clamp PUR Binder Specifications & Production Capacity | Chengming
   description: Full touchscreen servo-automated binder with quick automated size changeovers within 40 seconds.

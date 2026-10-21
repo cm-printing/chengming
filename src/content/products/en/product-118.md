@@ -2,6 +2,7 @@
 title: Academic Institution Centennial Anniversary Yearbook [NO.118]
 description: Manufactured on German Heidelberg presses with Greyboard Mounted with Cotton Velvet Stock and 150gsm Royal Fine Uncoated. Hand-crafted via Saddle Stitched with Stainless Steel Wire with vivid color fidelity and crisp typography.
 category: packaging-box
+project: shanghai-museum-bronze-masterpieces
 sku: CM-PRD-118
 brand: Chengming Printing
 inquiry_status: 特种工艺专项服务
@@ -19,6 +20,9 @@ gallery:
     alt: Academic Institution Centennial Anniversary Yearbook [NO.118] - Inner spread color detail 01
   - image: https://picsum.photos/seed/cm-prd-g2-118/1200/800.webp
     alt: Academic Institution Centennial Anniversary Yearbook [NO.118] - Cover texture and binding angle 02
+video:
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+  title: Academic Institution Centennial Anniversary Yearbook [NO.118] Automated Prototyping Showcase Video
 specs:
   dimensions: A4 Format (210×285 mm)
   cover_finish: Inline Aqueous Matte Varnish + Blind Embossing

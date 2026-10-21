@@ -20,6 +20,9 @@ gallery:
     alt: Autumn/Winter Fashion Runway Editorial Lookbook [NO.117] - Inner spread color detail 01
   - image: https://picsum.photos/seed/cm-prd-g2-117/1200/800.webp
     alt: Autumn/Winter Fashion Runway Editorial Lookbook [NO.117] - Cover texture and binding angle 02
+video:
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+  title: Autumn/Winter Fashion Runway Editorial Lookbook [NO.117] Automated Prototyping Showcase Video
 specs:
   dimensions: Standard 16mo (185×260 mm)
   cover_finish: High-Gloss Film + German Kurz Matte Gold Foil

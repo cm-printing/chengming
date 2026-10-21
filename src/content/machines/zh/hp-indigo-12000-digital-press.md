@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-hp-indigo-12000-digital-press/1200/800.webp
     alt: 惠普 HP Indigo 12000 高清对开数码印刷机 - 电脑操作台与控制系统 02
 video:
-  src: https://picsum.photos/seed/mac-vid-hp-indigo-12000-digital-press/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: 惠普 HP Indigo 12000 高清对开数码印刷机 高速运转实况演示
 specs:
-  model: HP Indigo 12000 HD
-  max_size: 750 × 530 mm
-  colors: 7 色拓展色域 (含白墨与荧光色)
-  speed: 4,600 印张/小时
-  year: 2023
+  - label: 机型代码 / 型号
+    value: HP Indigo 12000 HD
+  - label: 最大进纸 / 承印幅面
+    value: 750 × 530 mm
+  - label: 印刷色数 / 联线单元
+    value: 7 色拓展色域 (含白墨与荧光色)
+  - label: 最高额定生产速度
+    value: 4,600 印张/小时
+  - label: 设备出厂年份
+    value: 2023 年出厂
 seo:
   title: 惠普 HP Indigo 12000 高清对开数码印刷机 设备性能参数与生产能力 - 诚铭印刷
   description: 电子油墨技术（ElectroInk），媲美传统胶印的细腻网点，支持特种艺术纸快速打样与可变防伪印刷。

@@ -1,5 +1,5 @@
 ---
-title: 平张胶印机
+title: 平张胶印机 (Sheetfed Offset Presses)
 weight: 10
 cover:
   image: https://picsum.photos/seed/cat-mac-sheetfed-press/1200/800.webp

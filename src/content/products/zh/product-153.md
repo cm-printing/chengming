@@ -20,6 +20,9 @@ gallery:
     alt: 奢侈品皮革手袋工艺鉴赏集 [NO.153] - 内页工艺与色彩微距实拍 01
   - image: https://picsum.photos/seed/cm-prd-g2-153/1200/800.webp
     alt: 奢侈品皮革手袋工艺鉴赏集 [NO.153] - 封面装订与材质特写 02
+video:
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+  title: 奢侈品皮革手袋工艺鉴赏集 [NO.153] 车间高清工况与打样翻阅演示视频
 specs:
   dimensions: 正度16开 (185×260mm)
   cover_finish: 高亮光膜 + 封面德国库尔兹烫哑金 (Kurz Gold)

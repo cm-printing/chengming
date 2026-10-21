@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-aster-pro-automatic-book-sewing/1200/800.webp
     alt: Meccanotecnica Aster PRO Automatic Book Sewing Machine - Press Console & Control Interface 02
 video:
-  src: https://picsum.photos/seed/mac-vid-aster-pro-automatic-book-sewing/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: Meccanotecnica Aster PRO Automatic Book Sewing Machine High-Speed Run Video Demo
 specs:
-  model: Aster PRO 52
-  max_size: Max signature 320 × 420 mm
-  colors: Pneumatic Servo Sewing
-  speed: 12,000 signatures/hour
-  year: 2023
+  - label: Machine Model
+    value: Aster PRO 52
+  - label: Max Sheet / Web Size
+    value: Max signature 320 × 420 mm
+  - label: Colors / Inline Units
+    value: Pneumatic Servo Sewing
+  - label: Max Production Speed
+    value: 12,000 signatures/hour
+  - label: Manufacture Year
+    value: "2023"
 seo:
   title: Meccanotecnica Aster PRO Automatic Book Sewing Machine Specifications & Production Capacity | Chengming
   description: Italian master thread-sewing machine delivering tight, lay-flat stitching blocks with zero loose threads.

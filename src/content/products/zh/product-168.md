@@ -20,6 +20,9 @@ gallery:
     alt: 高端文创品牌礼品彩盒与天地盖套装 [NO.168] - 内页工艺与色彩微距实拍 01
   - image: https://picsum.photos/seed/cm-prd-g2-168/1200/800.webp
     alt: 高端文创品牌礼品彩盒与天地盖套装 [NO.168] - 封面装订与材质特写 02
+video:
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+  title: 高端文创品牌礼品彩盒与天地盖套装 [NO.168] 车间高清工况与打样翻阅演示视频
 specs:
   dimensions: 大16开 (210×285mm)
   cover_finish: 环保水性光油 (低碳气味清新)

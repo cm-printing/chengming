@@ -21,8 +21,8 @@ gallery:
   - image: https://picsum.photos/seed/cm-prd-g2-30/1200/800.webp
     alt: 全景跨页平摊骑马钉会展宣传折页 [NO.030] - 封面装订与材质特写 02
 video:
-  src: https://picsum.photos/seed/video-thumb-30/1920/1080.webp
-  title: 全景跨页平摊骑马钉会展宣传折页 [NO.030] 车间智能打样与翻阅展示视频
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+  title: 全景跨页平摊骑马钉会展宣传折页 [NO.030] 车间高清工况与打样翻阅演示视频
 specs:
   dimensions: 大16开 (210×285mm)
   cover_finish: 环保水性光油 (低碳气味清新)

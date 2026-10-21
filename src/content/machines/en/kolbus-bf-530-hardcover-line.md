@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-kolbus-bf-530-hardcover-line/1200/800.webp
     alt: Kolbus BF 530 Automated Hardcover Book Production Line - Press Console & Control Interface 02
 video:
-  src: https://picsum.photos/seed/mac-vid-kolbus-bf-530-hardcover-line/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: Kolbus BF 530 Automated Hardcover Book Production Line High-Speed Run Video Demo
 specs:
-  model: KOLBUS BF 530 Casemaker Line
-  max_size: Max book block 280 × 375 mm
-  colors: Round and Square Spine Modules
-  speed: 70 books/minute
-  year: 2023
+  - label: Machine Model
+    value: KOLBUS BF 530 Casemaker Line
+  - label: Max Sheet / Web Size
+    value: Max book block 280 × 375 mm
+  - label: Colors / Inline Units
+    value: Round and Square Spine Modules
+  - label: Max Production Speed
+    value: 70 books/minute
+  - label: Manufacture Year
+    value: "2023"
 seo:
   title: Kolbus BF 530 Automated Hardcover Book Production Line Specifications & Production Capacity | Chengming
   description: The gold standard in luxury case binding, automating smashing, rounding, backing, headbanding, and casing-in.

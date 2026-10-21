@@ -2,6 +2,7 @@
 title: 高保真双面哑膜锁线胶装期刊 [NO.029]
 description: 采用德国海德堡工业级对开印刷设备印制，精选350g 金银卡纸 (局部逆向UV)及157g 哑粉纸，通过天地盖硬质手工精装盒成型精制而成。全书色彩丰盈通透，文字锐利清晰。
 category: saddle-stitch
+project: huawei-flagship-packaging-solution
 sku: CM-PRD-029
 brand: 诚铭印刷
 inquiry_status: 大宗批量定制
@@ -19,6 +20,9 @@ gallery:
     alt: 高保真双面哑膜锁线胶装期刊 [NO.029] - 内页工艺与色彩微距实拍 01
   - image: https://picsum.photos/seed/cm-prd-g2-29/1200/800.webp
     alt: 高保真双面哑膜锁线胶装期刊 [NO.029] - 封面装订与材质特写 02
+video:
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+  title: 高保真双面哑膜锁线胶装期刊 [NO.029] 车间高清工况与打样翻阅演示视频
 specs:
   dimensions: 正度16开 (185×260mm)
   cover_finish: 逆向磨砂磨油 + 烫电化铝玫瑰金

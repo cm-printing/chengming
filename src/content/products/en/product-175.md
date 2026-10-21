@@ -2,6 +2,7 @@
 title: Specialty Paper Blind Embossed & Gold Foil Monograph [NO.175]
 description: Manufactured on German Heidelberg presses with 250gsm Sun Premium Coated Artboard and 157gsm Gloss Art Paper. Hand-crafted via Case Bound Smyth Sewn (Square Spine) with vivid color fidelity and crisp typography.
 category: wire-o
+project: tencent-annual-esg-publication
 sku: CM-PRD-175
 brand: Chengming Printing
 inquiry_status: 可快速交付现品
@@ -19,6 +20,9 @@ gallery:
     alt: Specialty Paper Blind Embossed & Gold Foil Monograph [NO.175] - Inner spread color detail 01
   - image: https://picsum.photos/seed/cm-prd-g2-175/1200/800.webp
     alt: Specialty Paper Blind Embossed & Gold Foil Monograph [NO.175] - Cover texture and binding angle 02
+video:
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+  title: Specialty Paper Blind Embossed & Gold Foil Monograph [NO.175] Automated Prototyping Showcase Video
 specs:
   dimensions: Standard 16mo (185×260 mm)
   cover_finish: Dual-Sided Matte Film (Scratch & Moisture Resistant)

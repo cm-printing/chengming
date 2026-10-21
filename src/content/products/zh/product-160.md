@@ -2,6 +2,7 @@
 title: 现代科技智慧城市综合解决方案集 [NO.160]
 description: 采用德国海德堡工业级对开印刷设备印制，精选150g 荷兰灰板裱纯棉触感特种纸及150g 伯爵特种纸，通过骑马钉 (德国防锈不锈钢扁丝)精制而成。全书色彩丰盈通透，文字锐利清晰。
 category: corporate-collateral
+project: harbin-ice-snow-tourism-album
 sku: CM-PRD-160
 brand: 诚铭印刷
 inquiry_status: 支持免费打样 & 按需定制
@@ -20,8 +21,8 @@ gallery:
   - image: https://picsum.photos/seed/cm-prd-g2-160/1200/800.webp
     alt: 现代科技智慧城市综合解决方案集 [NO.160] - 封面装订与材质特写 02
 video:
-  src: https://picsum.photos/seed/video-thumb-160/1920/1080.webp
-  title: 现代科技智慧城市综合解决方案集 [NO.160] 车间智能打样与翻阅展示视频
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+  title: 现代科技智慧城市综合解决方案集 [NO.160] 车间高清工况与打样翻阅演示视频
 specs:
   dimensions: 大16开 (210×285mm)
   cover_finish: 水性哑光联线上光 + 封面击凸压纹

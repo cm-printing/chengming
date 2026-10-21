@@ -2,6 +2,7 @@
 title: Smart Metropolis Future Infrastructure Solutions Atlas [NO.080]
 description: Manufactured on German Heidelberg presses with 300gsm Japanese Silk Matte Board and 128gsm Eye-Care Silk Matte. Hand-crafted via Industrial Perfect Bound (Hot-Melt Adhesive) with vivid color fidelity and crisp typography.
 category: corporate-collateral
+project: harbin-ice-snow-tourism-album
 sku: CM-PRD-080
 brand: Chengming Printing
 inquiry_status: 支持免费打样 & 按需定制
@@ -20,7 +21,7 @@ gallery:
   - image: https://picsum.photos/seed/cm-prd-g2-80/1200/800.webp
     alt: Smart Metropolis Future Infrastructure Solutions Atlas [NO.080] - Cover texture and binding angle 02
 video:
-  src: https://picsum.photos/seed/video-thumb-80/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: Smart Metropolis Future Infrastructure Solutions Atlas [NO.080] Automated Prototyping Showcase Video
 specs:
   dimensions: A4 Format (210×285 mm)

@@ -21,8 +21,8 @@ gallery:
   - image: https://picsum.photos/seed/cm-prd-g2-60/1200/800.webp
     alt: 现代科技智慧城市综合解决方案集 [NO.060] - 封面装订与材质特写 02
 video:
-  src: https://picsum.photos/seed/video-thumb-60/1920/1080.webp
-  title: 现代科技智慧城市综合解决方案集 [NO.060] 车间智能打样与翻阅展示视频
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+  title: 现代科技智慧城市综合解决方案集 [NO.060] 车间高清工况与打样翻阅演示视频
 specs:
   dimensions: 大16开 (210×285mm)
   cover_finish: 环保水性光油 (低碳气味清新)

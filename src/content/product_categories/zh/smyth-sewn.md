@@ -1,5 +1,5 @@
 ---
-title: 锁线胶装书刊画册
+title: 锁线胶装书刊画册 (Smyth Sewn)
 weight: 25
 cover:
   image: https://picsum.photos/seed/cat-prd-smyth-sewn/1200/800.webp

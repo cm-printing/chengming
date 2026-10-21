@@ -29,7 +29,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import { Gauge, Maximize2, Palette, Calendar } from "lucide-react"
 
 export async function getStaticPaths() {
   const machines = await getCollection("machines")
@@ -101,36 +100,22 @@ const pageTitle = m.seo?.title || `${m.title} - ${m.brand || ""} | 诚铭印刷`
 const pageDesc = m.seo?.description || m.description || ""
 const ogImage = m.seo?.og_image || m.cover.image
 
-// 规格明细清单
+// 规格明细清单：保留品牌与在售状态，机台指标完全来自 m.specs 自定义参数列表
 const machineSpecs = [
-  {
-    label: lang === "zh" ? "制造厂商 / 品牌" : "Manufacturer / Brand",
-    value: m.brand,
-  },
-  {
-    label: lang === "zh" ? "机型代码 / 型号" : "Machine Model",
-    value: m.specs?.model,
-  },
-  {
-    label: lang === "zh" ? "最大进纸 / 承印幅面" : "Max Sheet / Web Size",
-    value: m.specs?.max_size,
-  },
-  {
-    label: lang === "zh" ? "印刷色数 / 联线单元" : "Colors / Inline Units",
-    value: m.specs?.colors,
-  },
-  {
-    label: lang === "zh" ? "最高额定生产速度" : "Max Production Speed",
-    value: m.specs?.speed,
-  },
-  {
-    label: lang === "zh" ? "设备出厂年份" : "Manufacture Year",
-    value: m.specs?.year
-      ? lang === "zh"
-        ? `${m.specs.year} 年出厂`
-        : `${m.specs.year}`
-      : undefined,
-  },
+  ...(m.brand
+    ? [
+        {
+          label: lang === "zh" ? "制造厂商 / 品牌" : "Manufacturer / Brand",
+          value: m.brand,
+        },
+      ]
+    : []),
+  ...(Array.isArray(m.specs)
+    ? m.specs.map((item) => ({
+        label: item.label,
+        value: item.value,
+      }))
+    : []),
   {
     label: lang === "zh" ? "机台服务状态" : "Availability / Status",
     value: m.for_sale
@@ -225,11 +210,20 @@ const machineSpecs = [
               )
             }
             {
-              m.specs?.model && (
-                <span class="ml-auto font-mono text-sm font-medium text-muted-foreground">
-                  MODEL: {m.specs.model}
-                </span>
-              )
+              (() => {
+                const modelSpec = Array.isArray(m.specs)
+                  ? m.specs.find(
+                      (s) =>
+                        s.label.toLowerCase().includes("model") ||
+                        s.label.includes("型号")
+                    )
+                  : undefined
+                return modelSpec ? (
+                  <span class="ml-auto font-mono text-sm font-medium text-muted-foreground">
+                    MODEL: {modelSpec.value}
+                  </span>
+                ) : null
+              })()
             }
           </div>
 
@@ -263,73 +257,27 @@ const machineSpecs = [
           }
         </div>
 
+        {/* 5. 强化展示的核心工业规格参数区块 (带微立体卡片，按自定义参数顺序展示前 4 项) */}
         {
-          /* 5. 强化展示的核心工业规格参数区块 (带图标与微立体卡片，与 Product 结构完全对齐) */
+          Array.isArray(m.specs) && m.specs.length > 0 && (
+            <div class="rounded-2xl border border-border/80 bg-muted/20 p-4 shadow-xs sm:p-5">
+              <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                {m.specs.slice(0, 4).map((spec) => (
+                  <div class="flex items-start gap-3 rounded-xl border border-border/70 bg-card p-3.5 transition-colors hover:border-primary/40">
+                    <div class="min-w-0 flex-1">
+                      <span class="block text-sm font-medium text-muted-foreground">
+                        {spec.label}
+                      </span>
+                      <p class="mt-0.5 text-sm leading-snug font-bold text-foreground sm:text-base">
+                        {spec.value}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )
         }
-        <div
-          class="rounded-2xl border border-border/80 bg-muted/20 p-4 shadow-xs sm:p-5"
-        >
-          <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-            {
-              m.specs?.speed && (
-                <div class="flex items-start gap-3 rounded-xl border border-border/70 bg-card p-3.5 transition-colors hover:border-primary/40">
-                  <div class="min-w-0 flex-1">
-                    <span class="block text-sm font-medium text-muted-foreground">
-                      {lang === "zh" ? "最高额定车速" : "Max Production Speed"}
-                    </span>
-                    <p class="mt-0.5 text-sm leading-snug font-bold text-foreground sm:text-base">
-                      {m.specs.speed}
-                    </p>
-                  </div>
-                </div>
-              )
-            }
-            {
-              m.specs?.max_size && (
-                <div class="flex items-start gap-3 rounded-xl border border-border/70 bg-card p-3.5 transition-colors hover:border-primary/40">
-                  <div class="min-w-0 flex-1">
-                    <span class="block text-sm font-medium text-muted-foreground">
-                      {lang === "zh" ? "最大承印幅面" : "Max Sheet / Web Size"}
-                    </span>
-                    <p class="mt-0.5 text-sm leading-snug font-bold text-foreground sm:text-base">
-                      {m.specs.max_size}
-                    </p>
-                  </div>
-                </div>
-              )
-            }
-            {
-              m.specs?.colors && (
-                <div class="flex items-start gap-3 rounded-xl border border-border/70 bg-card p-3.5 transition-colors hover:border-primary/40">
-                  <div class="min-w-0 flex-1">
-                    <span class="block text-sm font-medium text-muted-foreground">
-                      {lang === "zh" ? "印刷色组单元" : "Colors / Units"}
-                    </span>
-                    <p class="mt-0.5 text-sm leading-snug font-bold text-foreground sm:text-base">
-                      {m.specs.colors}
-                    </p>
-                  </div>
-                </div>
-              )
-            }
-            {
-              m.specs?.year && (
-                <div class="flex items-start gap-3 rounded-xl border border-border/70 bg-card p-3.5 transition-colors hover:border-primary/40">
-                  <div class="min-w-0 flex-1">
-                    <span class="block text-sm font-medium text-muted-foreground">
-                      {lang === "zh" ? "设备制造年份" : "Manufacture Year"}
-                    </span>
-                    <p class="mt-0.5 text-sm leading-snug font-bold text-foreground sm:text-base">
-                      {lang === "zh"
-                        ? `${m.specs.year} 年出厂`
-                        : `${m.specs.year}`}
-                    </p>
-                  </div>
-                </div>
-              )
-            }
-          </div>
-        </div>
 
         {/* 6. 行动号召 CTA (与 Product 对齐) */}
         <div class="flex flex-col gap-3.5 pt-1">
@@ -337,7 +285,7 @@ const machineSpecs = [
             client:load
             lang={lang}
             productTitle={m.title}
-            sku={m.specs?.model ?? undefined}
+            sku={Array.isArray(m.specs) ? m.specs.find((s) => s.label.includes("型号") || s.label.toLowerCase().includes("model"))?.value : undefined}
             triggerText={lang === "zh"
               ? "预约实地看机 / 安排机台打样"
               : "Book Factory Visit & Proofing"}
@@ -373,7 +321,7 @@ const machineSpecs = [
               playsinline
               preload="metadata"
               poster={m.cover.image}
-              class="size-full rounded-2xl bg-muted object-cover"
+              class="size-full rounded-2xl bg-muted object-contain"
               width="896"
               height="504"
             >

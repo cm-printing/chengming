@@ -2,6 +2,7 @@
 title: Bespoke Rigid Gift Packaging & Clamshell Box Set [NO.128]
 description: Manufactured on German Heidelberg presses with 300gsm Japanese Silk Matte Board and 128gsm Eye-Care Silk Matte. Hand-crafted via Industrial Perfect Bound (Hot-Melt Adhesive) with vivid color fidelity and crisp typography.
 category: corporate-collateral
+project: shanghai-museum-bronze-masterpieces
 sku: CM-PRD-128
 brand: Chengming Printing
 inquiry_status: 支持免费打样 & 按需定制
@@ -19,6 +20,9 @@ gallery:
     alt: Bespoke Rigid Gift Packaging & Clamshell Box Set [NO.128] - Inner spread color detail 01
   - image: https://picsum.photos/seed/cm-prd-g2-128/1200/800.webp
     alt: Bespoke Rigid Gift Packaging & Clamshell Box Set [NO.128] - Cover texture and binding angle 02
+video:
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+  title: Bespoke Rigid Gift Packaging & Clamshell Box Set [NO.128] Automated Prototyping Showcase Video
 specs:
   dimensions: A4 Format (210×285 mm)
   cover_finish: Soft-Touch Velvet Film + 3D Spot Gloss Varnish

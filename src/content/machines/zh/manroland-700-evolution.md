@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-manroland-700-evolution/1200/800.webp
     alt: 德国曼罗兰 ROLAND 700 Evolution 卓越版五色机 - 电脑操作台与控制系统 02
 video:
-  src: https://picsum.photos/seed/mac-vid-manroland-700-evolution/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: 德国曼罗兰 ROLAND 700 Evolution 卓越版五色机 高速运转实况演示
 specs:
-  model: ROLAND 700 Evolution Elite
-  max_size: 740 × 1040 mm
-  colors: 5 色 + 双上光机组
-  speed: 18,200 印张/小时
-  year: 2022
+  - label: 机型代码 / 型号
+    value: ROLAND 700 Evolution Elite
+  - label: 最大进纸 / 承印幅面
+    value: 740 × 1040 mm
+  - label: 印刷色数 / 联线单元
+    value: 5 色 + 双上光机组
+  - label: 最高额定生产速度
+    value: 18,200 印张/小时
+  - label: 设备出厂年份
+    value: 2022 年出厂
 seo:
   title: 德国曼罗兰 ROLAND 700 Evolution 卓越版五色机 设备性能参数与生产能力 - 诚铭印刷
   description: 享誉全球的墨色均匀度控制系统，具备出色的大面积重色网点平服性与坚固耐磨结构。

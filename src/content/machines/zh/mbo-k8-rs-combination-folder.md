@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-mbo-k8-rs-combination-folder/1200/800.webp
     alt: 德国 MBO K8 RS 全自动高速复合折页机 - 电脑操作台与控制系统 02
 video:
-  src: https://picsum.photos/seed/mac-vid-mbo-k8-rs-combination-folder/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: 德国 MBO K8 RS 全自动高速复合折页机 高速运转实况演示
 specs:
-  model: MBO K8 RS High-Speed
-  max_size: 最大进纸 780 × 1200 mm
-  colors: 栅栏式加刀式高速组合折
-  speed: 275 米/分钟 (约 20,000 张/小时)
-  year: 2024
+  - label: 机型代码 / 型号
+    value: MBO K8 RS High-Speed
+  - label: 最大进纸 / 承印幅面
+    value: 最大进纸 780 × 1200 mm
+  - label: 印刷色数 / 联线单元
+    value: 栅栏式加刀式高速组合折
+  - label: 最高额定生产速度
+    value: 275 米/分钟 (约 20,000 张/小时)
+  - label: 设备出厂年份
+    value: 2024 年出厂
 seo:
   title: 德国 MBO K8 RS 全自动高速复合折页机 设备性能参数与生产能力 - 诚铭印刷
   description: 最高折页时速达 275 米/分钟，配备全自动伺服调刀，杜绝纸张起褶、折痕开裂现象。

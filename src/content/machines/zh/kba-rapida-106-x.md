@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-kba-rapida-106-x/1200/800.webp
     alt: 德国高宝利必达 Rapida 106 X 超高速六色加UV上光机 - 电脑操作台与控制系统 02
 video:
-  src: https://picsum.photos/seed/mac-vid-kba-rapida-106-x/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: 德国高宝利必达 Rapida 106 X 超高速六色加UV上光机 高速运转实况演示
 specs:
-  model: Rapida 106 X
-  max_size: 740 × 1060 mm
-  colors: 6 色 + 联线多重 UV 上光
-  speed: 20,000 印张/小时
-  year: 2024
+  - label: 机型代码 / 型号
+    value: Rapida 106 X
+  - label: 最大进纸 / 承印幅面
+    value: 740 × 1060 mm
+  - label: 印刷色数 / 联线单元
+    value: 6 色 + 联线多重 UV 上光
+  - label: 最高额定生产速度
+    value: 20,000 印张/小时
+  - label: 设备出厂年份
+    value: 2024 年出厂
 seo:
   title: 德国高宝利必达 Rapida 106 X 超高速六色加UV上光机 设备性能参数与生产能力 - 诚铭印刷
   description: 最高速度达 20,000 印张/小时的世界级生产力胶印机，配备 QualiTronic 联机闭环色彩检测仪。

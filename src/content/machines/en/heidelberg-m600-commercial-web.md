@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-heidelberg-m600-commercial-web/1200/800.webp
     alt: Heidelberg M600 Commercial Heatset Web Press - Press Console & Control Interface 02
 video:
-  src: https://picsum.photos/seed/mac-vid-heidelberg-m600-commercial-web/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: Heidelberg M600 Commercial Heatset Web Press High-Speed Run Video Demo
 specs:
-  model: Heidelberg M600 Cutoff 546mm
-  max_size: Web width 965 mm
-  colors: 4+4 Full Color Both Sides
-  speed: 50,000 copies/hour
-  year: 2022
+  - label: Machine Model
+    value: Heidelberg M600 Cutoff 546mm
+  - label: Max Sheet / Web Size
+    value: Web width 965 mm
+  - label: Colors / Inline Units
+    value: 4+4 Full Color Both Sides
+  - label: Max Production Speed
+    value: 50,000 copies/hour
+  - label: Manufacture Year
+    value: "2022"
 seo:
   title: Heidelberg M600 Commercial Heatset Web Press Specifications & Production Capacity | Chengming
   description: 50,000 iph commercial heatset web press featuring automated web tension control for million-copy publications.

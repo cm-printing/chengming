@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-komori-system-38s-commercial-web/1200/800.webp
     alt: Komori System 38S Commercial Web Press - Press Console & Control Interface 02
 video:
-  src: https://picsum.photos/seed/mac-vid-komori-system-38s-commercial-web/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: Komori System 38S Commercial Web Press High-Speed Run Video Demo
 specs:
-  model: System 38S High-Speed Web
-  max_size: Web width 965 mm
-  colors: 4+4 Dual-Sided Color
-  speed: 60,000 impressions/hour
-  year: 2023
+  - label: Machine Model
+    value: System 38S High-Speed Web
+  - label: Max Sheet / Web Size
+    value: Web width 965 mm
+  - label: Colors / Inline Units
+    value: 4+4 Dual-Sided Color
+  - label: Max Production Speed
+    value: 60,000 impressions/hour
+  - label: Manufacture Year
+    value: "2023"
 seo:
   title: Komori System 38S Commercial Web Press Specifications & Production Capacity | Chengming
   description: Fully automated 16-page commercial web press designed for rapid roll splicing and high-speed inline folding.

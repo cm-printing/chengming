@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-goss-community-coldset-web/1200/800.webp
     alt: 高斯冷固型报业与商业期刊轮转印刷机组 - 电脑操作台与控制系统 02
 video:
-  src: https://picsum.photos/seed/mac-vid-goss-community-coldset-web/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: 高斯冷固型报业与商业期刊轮转印刷机组 高速运转实况演示
 specs:
-  model: Goss Community 4-High
-  max_size: 纸幅 890 mm
-  colors: 4+4 彩色塔组
-  speed: 35,000 份/小时
-  year: 2021
+  - label: 机型代码 / 型号
+    value: Goss Community 4-High
+  - label: 最大进纸 / 承印幅面
+    value: 纸幅 890 mm
+  - label: 印刷色数 / 联线单元
+    value: 4+4 彩色塔组
+  - label: 最高额定生产速度
+    value: 35,000 份/小时
+  - label: 设备出厂年份
+    value: 2021 年出厂
 seo:
   title: 高斯冷固型报业与商业期刊轮转印刷机组 设备性能参数与生产能力 - 诚铭印刷
   description: 经典高速冷固轮转机，运行稳定，适合各类大中型期刊与报纸印刷，欢迎考察转让。

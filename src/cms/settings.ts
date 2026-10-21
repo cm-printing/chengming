@@ -26,6 +26,31 @@ export const settingsCollection = {
           hint: "用于 Schema.org Organization 组织画像结构化数据",
         },
         {
+          label: "企业品牌 LOGO (Brand Logo)",
+          name: "logo",
+          widget: "object",
+          required: false,
+          i18n: true,
+          hint: "展示在顶部导航栏与页脚的企业官方 LOGO，代码内置保底降级",
+          fields: [
+            {
+              label: "LOGO 图片文件",
+              name: "image",
+              widget: "image",
+              required: true,
+              i18n: "duplicate",
+            },
+            {
+              label: "Alt 替代文本 (SEO)",
+              name: "alt",
+              widget: "string",
+              required: false,
+              i18n: true,
+              default: "诚铭印刷 LOGO",
+            },
+          ],
+        },
+        {
           label: "网站主域名 (Site URL)",
           name: "site_url",
           widget: "string",
@@ -170,51 +195,115 @@ export const settingsCollection = {
                   min: 1,
                   i18n: true,
                   types: [
-                    // 子项类型 A：分类直连 (/category/{slug})
+                    // 子项类型 1：产品分类直连 (/category/{slug})
                     {
-                      label: "分类直连 (Category Link)",
+                      label: "产品分类 (Product Category)",
                       name: "category_link",
                       fields: [
                         {
-                          label: "分类显示名 (Label)",
+                          label: "菜单显示名 (Label)",
                           name: "label",
                           widget: "string",
+                          required: true,
                           i18n: true,
-                          hint: "例如：精装画册 (Hardcover)",
+                          hint: "例如：精装画册与书籍",
                         },
                         {
-                          label: "分类别名 (Category Slug)",
+                          label: "关联产品分类 (Category)",
                           name: "slug",
-                          widget: "string",
+                          widget: "relation",
+                          collection: "product_categories",
+                          value_field: "{{slug}}",
+                          display_fields: ["{{title}} ({{slug}})"],
+                          search_fields: ["title", "{{slug}}"],
                           required: true,
                           i18n: "duplicate",
-                          hint: "填写分类别名（如 hardcover），将自动拼成 {base_path}/category/{slug}",
+                          hint: "搜索并选择目标分类，自动拼接为 {base_path}/category/{slug}",
                         },
                       ],
                     },
-                    // 子项类型 B：项目直连 (/project/{slug})
+                    // 子项类型 2：项目案例直连 (/project/{slug})
                     {
-                      label: "项目直连 (Project Link)",
+                      label: "项目案例 (Project Link)",
                       name: "project_link",
                       fields: [
                         {
-                          label: "项目显示名 (Label)",
+                          label: "菜单显示名 (Label)",
                           name: "label",
                           widget: "string",
+                          required: true,
                           i18n: true,
                           hint: "例如：故宫文创典藏项目",
                         },
                         {
-                          label: "项目别名 (Project Slug)",
+                          label: "关联项目案例 (Project)",
                           name: "slug",
-                          widget: "string",
+                          widget: "relation",
+                          collection: "product_projects",
+                          value_field: "{{slug}}",
+                          display_fields: ["{{title}} ({{slug}})"],
+                          search_fields: ["title", "{{slug}}"],
                           required: true,
                           i18n: "duplicate",
-                          hint: "填写项目别名（如 gugong-cultural-heritage-series），将自动拼成 {base_path}/project/{slug}",
+                          hint: "搜索并选择项目案例，自动拼接为 {base_path}/project/{slug}",
                         },
                       ],
                     },
-                    // 子项类型 C：自定义子链接
+                    // 子项类型 3：机器设备分类直连 (/category/{slug})
+                    {
+                      label: "设备分类 (Machine Category)",
+                      name: "machine_category_link",
+                      fields: [
+                        {
+                          label: "菜单显示名 (Label)",
+                          name: "label",
+                          widget: "string",
+                          required: true,
+                          i18n: true,
+                          hint: "例如：平张胶印机",
+                        },
+                        {
+                          label: "关联设备分类 (Category)",
+                          name: "slug",
+                          widget: "relation",
+                          collection: "machine_categories",
+                          value_field: "{{slug}}",
+                          display_fields: ["{{title}} ({{slug}})"],
+                          search_fields: ["title", "{{slug}}"],
+                          required: true,
+                          i18n: "duplicate",
+                          hint: "搜索并选择设备分类，自动拼接为 {base_path}/category/{slug}",
+                        },
+                      ],
+                    },
+                    // 子项类型 4：技术动态分类直连 (/category/{slug})
+                    {
+                      label: "文章专栏分类 (Article Category)",
+                      name: "article_category_link",
+                      fields: [
+                        {
+                          label: "菜单显示名 (Label)",
+                          name: "label",
+                          widget: "string",
+                          required: true,
+                          i18n: true,
+                          hint: "例如：印刷行业动态与行情",
+                        },
+                        {
+                          label: "关联文章分类 (Category)",
+                          name: "slug",
+                          widget: "relation",
+                          collection: "article_categories",
+                          value_field: "{{slug}}",
+                          display_fields: ["{{title}} ({{slug}})"],
+                          search_fields: ["title", "{{slug}}"],
+                          required: true,
+                          i18n: "duplicate",
+                          hint: "搜索并选择文章分类，自动拼接为 {base_path}/category/{slug}",
+                        },
+                      ],
+                    },
+                    // 子项类型 5：自定义链接 / 锚点
                     {
                       label: "自定义链接 (Custom Sublink)",
                       name: "custom_link",
@@ -223,6 +312,7 @@ export const settingsCollection = {
                           label: "链接显示名 (Label)",
                           name: "label",
                           widget: "string",
+                          required: true,
                           i18n: true,
                         },
                         {
@@ -231,7 +321,7 @@ export const settingsCollection = {
                           widget: "string",
                           required: true,
                           i18n: "duplicate",
-                          hint: "以 / 或 http 开头则独立生效；否则自动拼接为 {base_path}/{url}",
+                          hint: "以 / 或 http 或 # 开头则独立生效；否则自动拼接为 {base_path}/{url}",
                         },
                       ],
                     },

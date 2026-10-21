@@ -3,7 +3,6 @@
 import * as React from "react"
 import {
   Menu,
-  Phone,
   Printer,
   Sparkles,
   ChevronDown,
@@ -87,6 +86,10 @@ export interface HeaderProps {
     menu: MenuItem[]
   }
   siteName?: string
+  logo?: {
+    image?: string
+    alt?: string
+  } | null
 }
 
 export function Header({
@@ -94,6 +97,7 @@ export function Header({
   currentPath,
   navigation,
   siteName = "诚铭印刷",
+  logo,
 }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = React.useState(false)
 
@@ -146,15 +150,23 @@ export function Header({
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur-md">
       <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* 1. 品牌 Logo 与企业名称 */}
+        {/* 1. 品牌 Logo 与企业名称 (支持 CMS 自定义上传，代码兜底) */}
         <div className="flex items-center gap-6">
           <a
             href={`/${lang}`}
             className="flex items-center gap-2.5 transition-opacity hover:opacity-90"
           >
-            <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
-              <Printer className="size-5" />
-            </div>
+            {logo?.image ? (
+              <img
+                src={logo.image}
+                alt={logo.alt || siteName}
+                className="h-9 w-auto max-w-[130px] object-contain"
+              />
+            ) : (
+              <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
+                <Printer className="size-5" />
+              </div>
+            )}
             <div className="flex flex-col">
               <span className="font-heading text-base leading-tight font-bold tracking-tight text-foreground">
                 {lang === "zh" ? "诚铭印刷" : "Chengming Print"}
@@ -183,18 +195,31 @@ export function Header({
                     )
                   }
 
-                  // Dropdown Menu
+                  // Dropdown Menu 区分单列或左右分栏 Box 布局 (分类 vs 项目)
+                  const projectItems = item.sub_menu.filter(
+                    (s) => s.type === "project_link"
+                  )
+                  const categoryItems = item.sub_menu.filter(
+                    (s) => s.type !== "project_link"
+                  )
+                  const hasSplitBoxes = projectItems.length > 0
+
                   return (
                     <NavigationMenuItem key={idx}>
                       <NavigationMenuTrigger className="text-sm font-medium text-foreground/80 hover:text-foreground">
                         {item.label}
                       </NavigationMenuTrigger>
                       <NavigationMenuContent className="p-3">
-                        <div className="grid w-[460px] gap-2">
+                        <div
+                          className={cn(
+                            "grid gap-2.5",
+                            hasSplitBoxes ? "w-[660px]" : "w-[460px]"
+                          )}
+                        >
                           {item.overview_label && (
                             <a
                               href={`/${lang}${item.base_path}`}
-                              className="group flex items-center justify-between rounded-md border border-border/60 bg-muted/40 p-2.5 transition-colors hover:bg-muted"
+                              className="group flex items-center justify-between rounded-lg border border-border/60 bg-muted/40 p-2.5 transition-colors hover:bg-muted"
                             >
                               <div className="flex items-center gap-2">
                                 <Sparkles className="size-4 text-primary" />
@@ -208,25 +233,87 @@ export function Header({
                             </a>
                           )}
 
-                          <div className="grid grid-cols-2 gap-1.5 pt-1">
-                            {item.sub_menu.map((sub, sIdx) => {
-                              const href = formatUrl(sub, item.base_path)
-                              return (
-                                <a
-                                  key={sIdx}
-                                  href={href}
-                                  className="flex flex-col rounded-md p-2 transition-colors hover:bg-muted"
-                                >
-                                  <div className="flex items-center gap-1.5">
-                                    <span className="size-1.5 rounded-full bg-primary/60" />
-                                    <span className="text-sm leading-snug font-medium text-foreground">
-                                      {sub.label}
-                                    </span>
-                                  </div>
-                                </a>
-                              )
-                            })}
-                          </div>
+                          {hasSplitBoxes ? (
+                            <div className="grid grid-cols-12 gap-3 pt-0.5">
+                              {/* 左侧：分类 Box */}
+                              <div className="col-span-7 flex flex-col rounded-xl border border-border/70 bg-muted/20 p-3">
+                                <div className="mb-2 flex items-center justify-between border-b border-border/40 px-1 pb-1.5">
+                                  <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                                    {lang === "zh" ? "产品工艺分类" : "Product Categories"}
+                                  </span>
+                                  <span className="text-[11px] text-muted-foreground/80">
+                                    {categoryItems.length} {lang === "zh" ? "个品类" : "Types"}
+                                  </span>
+                                </div>
+                                <div className="grid grid-cols-2 gap-1">
+                                  {categoryItems.map((sub, sIdx) => {
+                                    const href = formatUrl(sub, item.base_path)
+                                    return (
+                                      <a
+                                        key={sIdx}
+                                        href={href}
+                                        className="flex items-center gap-1.5 rounded-md p-2 transition-colors hover:bg-muted"
+                                      >
+                                        <span className="size-1.5 shrink-0 rounded-full bg-primary/60" />
+                                        <span className="truncate text-xs font-medium leading-snug text-foreground">
+                                          {sub.label}
+                                        </span>
+                                      </a>
+                                    )
+                                  })}
+                                </div>
+                              </div>
+
+                              {/* 右侧：项目案例 Box */}
+                              <div className="col-span-5 flex flex-col rounded-xl border border-border/70 bg-muted/20 p-3">
+                                <div className="mb-2 flex items-center justify-between border-b border-border/40 px-1 pb-1.5">
+                                  <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                                    {lang === "zh" ? "客户案例 / 项目" : "Client Projects"}
+                                  </span>
+                                  <span className="text-[11px] text-muted-foreground/80">
+                                    {projectItems.length} {lang === "zh" ? "个项目" : "Projects"}
+                                  </span>
+                                </div>
+                                <div className="flex flex-col gap-1">
+                                  {projectItems.map((sub, sIdx) => {
+                                    const href = formatUrl(sub, item.base_path)
+                                    return (
+                                      <a
+                                        key={sIdx}
+                                        href={href}
+                                        className="flex items-center gap-1.5 rounded-md p-2 transition-colors hover:bg-muted"
+                                      >
+                                        <span className="size-1.5 shrink-0 rounded-full bg-amber-500/80" />
+                                        <span className="truncate text-xs font-medium leading-snug text-foreground">
+                                          {sub.label}
+                                        </span>
+                                      </a>
+                                    )
+                                  })}
+                                </div>
+                              </div>
+                            </div>
+                          ) : (
+                            <div className="grid grid-cols-2 gap-1.5 pt-1">
+                              {item.sub_menu.map((sub, sIdx) => {
+                                const href = formatUrl(sub, item.base_path)
+                                return (
+                                  <a
+                                    key={sIdx}
+                                    href={href}
+                                    className="flex flex-col rounded-md p-2 transition-colors hover:bg-muted"
+                                  >
+                                    <div className="flex items-center gap-1.5">
+                                      <span className="size-1.5 rounded-full bg-primary/60" />
+                                      <span className="text-sm leading-snug font-medium text-foreground">
+                                        {sub.label}
+                                      </span>
+                                    </div>
+                                  </a>
+                                )
+                              })}
+                            </div>
+                          )}
                         </div>
                       </NavigationMenuContent>
                     </NavigationMenuItem>
@@ -360,9 +447,17 @@ export function Header({
             >
               <SheetHeader className="border-b border-border p-4 text-left">
                 <SheetTitle className="flex items-center gap-2">
-                  <div className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
-                    <Printer className="size-4" />
-                  </div>
+                  {logo?.image ? (
+                    <img
+                      src={logo.image}
+                      alt={logo.alt || siteName}
+                      className="h-7 w-auto max-w-[100px] object-contain"
+                    />
+                  ) : (
+                    <div className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
+                      <Printer className="size-4" />
+                    </div>
+                  )}
                   <span>{siteName}</span>
                 </SheetTitle>
               </SheetHeader>
@@ -385,6 +480,14 @@ export function Header({
                   }
 
                   // Dropdown Group in Mobile
+                  const projectItems = item.sub_menu.filter(
+                    (s) => s.type === "project_link"
+                  )
+                  const categoryItems = item.sub_menu.filter(
+                    (s) => s.type !== "project_link"
+                  )
+                  const hasSplitBoxes = projectItems.length > 0
+
                   return (
                     <div
                       key={idx}
@@ -404,21 +507,70 @@ export function Header({
                           </a>
                         )}
                       </div>
-                      <div className="grid grid-cols-1 gap-1 pl-2">
-                        {item.sub_menu.map((sub, sIdx) => {
-                          const href = formatUrl(sub, item.base_path)
-                          return (
-                            <a
-                              key={sIdx}
-                              href={href}
-                              onClick={() => setMobileOpen(false)}
-                              className="py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-                            >
-                              {sub.label}
-                            </a>
-                          )
-                        })}
-                      </div>
+
+                      {hasSplitBoxes ? (
+                        <div className="flex flex-col gap-2.5 pt-1">
+                          {/* 分类 Box */}
+                          <div className="rounded-lg border border-border/60 bg-muted/20 p-2.5">
+                            <span className="mb-1 block text-xs font-semibold text-muted-foreground">
+                              {lang === "zh" ? "产品分类" : "Categories"}
+                            </span>
+                            <div className="grid grid-cols-1 gap-1">
+                              {categoryItems.map((sub, sIdx) => {
+                                const href = formatUrl(sub, item.base_path)
+                                return (
+                                  <a
+                                    key={sIdx}
+                                    href={href}
+                                    onClick={() => setMobileOpen(false)}
+                                    className="py-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                                  >
+                                    {sub.label}
+                                  </a>
+                                )
+                              })}
+                            </div>
+                          </div>
+
+                          {/* 项目 Box */}
+                          <div className="rounded-lg border border-border/60 bg-muted/20 p-2.5">
+                            <span className="mb-1 block text-xs font-semibold text-muted-foreground">
+                              {lang === "zh" ? "客户案例" : "Projects"}
+                            </span>
+                            <div className="grid grid-cols-1 gap-1">
+                              {projectItems.map((sub, sIdx) => {
+                                const href = formatUrl(sub, item.base_path)
+                                return (
+                                  <a
+                                    key={sIdx}
+                                    href={href}
+                                    onClick={() => setMobileOpen(false)}
+                                    className="py-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                                  >
+                                    {sub.label}
+                                  </a>
+                                )
+                              })}
+                            </div>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="grid grid-cols-1 gap-1 pl-2">
+                          {item.sub_menu.map((sub, sIdx) => {
+                            const href = formatUrl(sub, item.base_path)
+                            return (
+                              <a
+                                key={sIdx}
+                                href={href}
+                                onClick={() => setMobileOpen(false)}
+                                className="py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                              >
+                                {sub.label}
+                              </a>
+                            )
+                          })}
+                        </div>
+                      )}
                     </div>
                   )
                 })}
@@ -428,24 +580,20 @@ export function Header({
               <div className="flex flex-col gap-3 border-t border-border bg-muted/30 p-4">
                 <Button
                   className="w-full"
-                  render={
-                    <a
-                      href={`/${lang}/contact`}
-                      onClick={() => setMobileOpen(false)}
-                    />
-                  }
+                  render={<a href={`/${lang}/contact`} />}
+                  onClick={() => setMobileOpen(false)}
                 >
-                  {lang === "zh"
-                    ? "申请打样 & 商务询价"
-                    : "Get a Quote & Proof"}
+                  {lang === "zh" ? "申请免费打样" : "Request a Sample"}
                 </Button>
-                <a
-                  href="tel:+8675788886666"
-                  className="flex items-center justify-center gap-2 text-sm text-muted-foreground hover:text-foreground"
-                >
-                  <Phone className="size-3.5" />
-                  <span>+86 (757) 8888-6666</span>
-                </a>
+                <div className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
+                  <span>{lang === "zh" ? "客服热线：" : "Support: "}</span>
+                  <a
+                    href="tel:+8675788886666"
+                    className="font-medium text-foreground hover:underline"
+                  >
+                    +86 (757) 8888-6666
+                  </a>
+                </div>
               </div>
             </SheetContent>
           </Sheet>

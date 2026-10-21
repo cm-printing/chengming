@@ -1,7 +1,7 @@
 import { seoObjectField } from "./common"
 
 export const productprojectsCollection = {
-  name: "projects",
+  name: "product_projects",
   label: "项目管理 (Projects)",
   folder: "src/content/product_projects",
   create: true,

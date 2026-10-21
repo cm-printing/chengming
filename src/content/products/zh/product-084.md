@@ -20,6 +20,9 @@ gallery:
     alt: 豪华新能源汽车尊贵车主手册 [NO.084] - 内页工艺与色彩微距实拍 01
   - image: https://picsum.photos/seed/cm-prd-g2-84/1200/800.webp
     alt: 豪华新能源汽车尊贵车主手册 [NO.084] - 封面装订与材质特写 02
+video:
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+  title: 豪华新能源汽车尊贵车主手册 [NO.084] 车间高清工况与打样翻阅演示视频
 specs:
   dimensions: 大16开 (210×285mm)
   cover_finish: 环保水性光油 (低碳气味清新)

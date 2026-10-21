@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-komori-system-38s-commercial-web/1200/800.webp
     alt: 日本小森 System 38S 商业热固轮转印刷机 - 电脑操作台与控制系统 02
 video:
-  src: https://picsum.photos/seed/mac-vid-komori-system-38s-commercial-web/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: 日本小森 System 38S 商业热固轮转印刷机 高速运转实况演示
 specs:
-  model: System 38S High-Speed Web
-  max_size: 卷筒纸幅宽 965 mm
-  colors: 双面 4+4 色
-  speed: 60,000 份/小时
-  year: 2023
+  - label: 机型代码 / 型号
+    value: System 38S High-Speed Web
+  - label: 最大进纸 / 承印幅面
+    value: 卷筒纸幅宽 965 mm
+  - label: 印刷色数 / 联线单元
+    value: 双面 4+4 色
+  - label: 最高额定生产速度
+    value: 60,000 份/小时
+  - label: 设备出厂年份
+    value: 2023 年出厂
 seo:
   title: 日本小森 System 38S 商业热固轮转印刷机 设备性能参数与生产能力 - 诚铭印刷
   description: 自动化水平极高的 16P 商业轮转机组，支持快速换卷与联机高速针孔折页成型。

@@ -1,5 +1,5 @@
 ---
-title: 无线胶装杂志画册
+title: 无线胶装杂志画册 (Perfect Binding)
 weight: 20
 cover:
   image: https://picsum.photos/seed/cat-prd-perfect-binding/1200/800.webp

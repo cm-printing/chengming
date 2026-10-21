@@ -20,6 +20,9 @@ gallery:
     alt: 全球精品酒店与度假村探索名录 [NO.174] - 内页工艺与色彩微距实拍 01
   - image: https://picsum.photos/seed/cm-prd-g2-174/1200/800.webp
     alt: 全球精品酒店与度假村探索名录 [NO.174] - 封面装订与材质特写 02
+video:
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+  title: 全球精品酒店与度假村探索名录 [NO.174] 车间高清工况与打样翻阅演示视频
 specs:
   dimensions: 大16开 (210×285mm)
   cover_finish: 环保水性光油 (低碳气味清新)

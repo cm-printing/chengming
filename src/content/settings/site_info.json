@@ -6,6 +6,10 @@
     "title_template": "| 诚铭印刷 (Chengming Printing)",
     "seo_title": "诚铭印刷 - 高端精装画册与包装定制源头工厂",
     "seo_description": "佛山市诚铭印刷有限公司专注高品质精装画册、无线胶装画册、高端包装礼盒与商务印刷定制，配备德国海德堡八色胶印机与瑞士马天尼全自动装订线，ISO 12647 色彩标准认证。",
+    "logo": {
+      "image": "https://picsum.photos/seed/cm-logo/300/80.webp",
+      "alt": "佛山市诚铭印刷有限公司 LOGO"
+    },
     "seo_image": {
       "image": "https://picsum.photos/seed/cm-og-cover/1200/630.webp",
       "alt": "佛山市诚铭印刷有限公司 - 现代化数智印刷车间"
@@ -23,6 +27,10 @@
     "title_template": "| Chengming Printing",
     "seo_title": "Chengming Printing | High-End Hardcover Books & Packaging Manufacturing",
     "seo_description": "Foshan Chengming Printing specializes in high-fidelity hardcover books, perfect-bound catalogs, luxury rigid packaging boxes and global commercial printing. Equipped with Heidelberg 8-color presses and Muller Martini automated binding lines.",
+    "logo": {
+      "image": "https://picsum.photos/seed/cm-logo/300/80.webp",
+      "alt": "Chengming Printing Co., Ltd. Logo"
+    },
     "seo_image": {
       "image": "https://picsum.photos/seed/cm-og-cover/1200/630.webp",
       "alt": "Foshan Chengming Printing Co., Ltd. - Smart Pressroom Facility"

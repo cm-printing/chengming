@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-bobst-novacut-106-e-die-cutter/1200/800.webp
     alt: 瑞士博斯特 BOBST NOVACUT 106 E 全自动高速模切机 - 电脑操作台与控制系统 02
 video:
-  src: https://picsum.photos/seed/mac-vid-bobst-novacut-106-e-die-cutter/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: 瑞士博斯特 BOBST NOVACUT 106 E 全自动高速模切机 高速运转实况演示
 specs:
-  model: BOBST NOVACUT 106 E
-  max_size: 760 × 1060 mm
-  colors: 自动除屑与清废单元
-  speed: 8,000 印张/小时
-  year: 2023
+  - label: 机型代码 / 型号
+    value: BOBST NOVACUT 106 E
+  - label: 最大进纸 / 承印幅面
+    value: 760 × 1060 mm
+  - label: 印刷色数 / 联线单元
+    value: 自动除屑与清废单元
+  - label: 最高额定生产速度
+    value: 8,000 印张/小时
+  - label: 设备出厂年份
+    value: 2023 年出厂
 seo:
   title: 瑞士博斯特 BOBST NOVACUT 106 E 全自动高速模切机 设备性能参数与生产能力 - 诚铭印刷
   description: 包装彩盒与异形图册裁切的精密机组，套准公差 ±0.05 mm，支持卡纸与厚瓦楞纸联线清废。

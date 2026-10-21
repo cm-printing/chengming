@@ -2,6 +2,7 @@
 title: 工业智能装备与自动化产品目录 [NO.146]
 description: 采用德国海德堡工业级对开印刷设备印制，精选300g 进口日本金东哑粉纸及128g 哑粉纸 (柔和护眼)，通过无线胶装 (进口环保热熔胶)精制而成。全书色彩丰盈通透，文字锐利清晰。
 category: perfect-binding
+project: beijing-universal-resort-brochures
 sku: CM-PRD-146
 brand: 诚铭印刷
 inquiry_status: 特种工艺专项服务
@@ -19,6 +20,9 @@ gallery:
     alt: 工业智能装备与自动化产品目录 [NO.146] - 内页工艺与色彩微距实拍 01
   - image: https://picsum.photos/seed/cm-prd-g2-146/1200/800.webp
     alt: 工业智能装备与自动化产品目录 [NO.146] - 封面装订与材质特写 02
+video:
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+  title: 工业智能装备与自动化产品目录 [NO.146] 车间高清工况与打样翻阅演示视频
 specs:
   dimensions: 大16开 (210×285mm)
   cover_finish: 深黑触感膜 + 局部 3D 浮雕亮光 UV

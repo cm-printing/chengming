@@ -2,6 +2,7 @@
 title: Bespoke Rigid Gift Packaging & Clamshell Box Set [NO.008]
 description: Manufactured on German Heidelberg presses with 300gsm Japanese Silk Matte Board and 128gsm Eye-Care Silk Matte. Hand-crafted via Industrial Perfect Bound (Hot-Melt Adhesive) with vivid color fidelity and crisp typography.
 category: corporate-collateral
+project: shanghai-museum-bronze-masterpieces
 sku: CM-PRD-008
 brand: Chengming Printing
 inquiry_status: 支持免费打样 & 按需定制
@@ -12,7 +13,7 @@ tags:
   - Luxury Packaging
   - Custom Binding
 cover:
-  image: https://picsum.photos/id/164/1920/1280.webp
+  image: https://picsum.photos/seed/cm-prd-8/1200/800.webp
   alt: Bespoke Rigid Gift Packaging & Clamshell Box Set [NO.008] - High Resolution Finished Product Angle
 gallery:
   - image: https://picsum.photos/seed/cm-prd-g1-8/1200/800.webp
@@ -20,20 +21,20 @@ gallery:
   - image: https://picsum.photos/seed/cm-prd-g2-8/1200/800.webp
     alt: Bespoke Rigid Gift Packaging & Clamshell Box Set [NO.008] - Cover texture and binding angle 02
 video:
-  src: '@/assets/media/a704098d623ae8c266e06d552df2ad.mp4'
-  title: '123'
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+  title: Bespoke Rigid Gift Packaging & Clamshell Box Set [NO.008] Automated Prototyping Showcase Video
 specs:
   dimensions: A4 Format (210×285 mm)
   cover_finish: Soft-Touch Velvet Film + 3D Spot Gloss Varnish
   cover_paper: 300gsm Japanese Silk Matte Board
   inner_paper: 128gsm Eye-Care Silk Matte
   binding: Industrial Perfect Bound (Hot-Melt Adhesive)
-  page_count: 64
   custom_specs:
     Color Certification: ISO 12647-2 Certified Standards
     Minimum Order (MOQ): 500 copies
     Production Turnaround: 5-7 business days post proofing
     Eco Credentials: FSC Chain of Custody Standard
+  page_count: 64
 seo:
   title: Bespoke Rigid Gift Packaging & Clamshell Box Set [NO.008] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Bespoke Rigid Gift Packaging & Clamshell Box Set [NO.008]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.

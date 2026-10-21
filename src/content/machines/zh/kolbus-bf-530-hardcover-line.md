@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-kolbus-bf-530-hardcover-line/1200/800.webp
     alt: 德国柯尔布斯 KOLBUS BF 530 全自动精装书刊生产线 - 电脑操作台与控制系统 02
 video:
-  src: https://picsum.photos/seed/mac-vid-kolbus-bf-530-hardcover-line/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: 德国柯尔布斯 KOLBUS BF 530 全自动精装书刊生产线 高速运转实况演示
 specs:
-  model: KOLBUS BF 530 Casemaker Line
-  max_size: 最大书芯幅面 280 × 375 mm
-  colors: 全自动圆脊/方脊成型模块
-  speed: 70 本/分钟
-  year: 2023
+  - label: 机型代码 / 型号
+    value: KOLBUS BF 530 Casemaker Line
+  - label: 最大进纸 / 承印幅面
+    value: 最大书芯幅面 280 × 375 mm
+  - label: 印刷色数 / 联线单元
+    value: 全自动圆脊/方脊成型模块
+  - label: 最高额定生产速度
+    value: 70 本/分钟
+  - label: 设备出厂年份
+    value: 2023 年出厂
 seo:
   title: 德国柯尔布斯 KOLBUS BF 530 全自动精装书刊生产线 设备性能参数与生产能力 - 诚铭印刷
   description: 全球精装行业标杆设备，从书芯压平、三面修切、起脊圆脊到上壳扫衬全流程自动化一贯作业。

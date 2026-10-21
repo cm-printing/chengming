@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-scodix-ultra-2000-enhancement-press/1200/800.webp
     alt: Scodix Ultra 2000 Industrial Digital Enhancement Press - Press Console & Control Interface 02
 video:
-  src: https://picsum.photos/seed/mac-vid-scodix-ultra-2000-enhancement-press/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: Scodix Ultra 2000 Industrial Digital Enhancement Press High-Speed Run Video Demo
 specs:
-  model: Scodix Ultra 2000 Pro
-  max_size: 545 × 788 mm (B2+ Format)
-  colors: 9 Digital Effects (Gold/Silver/Hologram/3D Gloss)
-  speed: 1,250 sheets/hour
-  year: 2024
+  - label: Machine Model
+    value: Scodix Ultra 2000 Pro
+  - label: Max Sheet / Web Size
+    value: 545 × 788 mm (B2+ Format)
+  - label: Colors / Inline Units
+    value: 9 Digital Effects (Gold/Silver/Hologram/3D Gloss)
+  - label: Max Production Speed
+    value: 1,250 sheets/hour
+  - label: Manufacture Year
+    value: "2024"
 seo:
   title: Scodix Ultra 2000 Industrial Digital Enhancement Press Specifications & Production Capacity | Chengming
   description: Toolless digital 3D spot UV polymer enhancement, digital hot foil, and variable textures in a single pass.

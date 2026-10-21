@@ -2,6 +2,7 @@
 title: Luxury Electric Vehicle Owner Handbook & Guide [NO.124]
 description: Manufactured on German Heidelberg presses with Greyboard Mounted with Cotton Velvet Stock and 150gsm Royal Fine Uncoated. Hand-crafted via Saddle Stitched with Stainless Steel Wire with vivid color fidelity and crisp typography.
 category: pur-binding
+project: poly-real-estate-luxury-catalog
 sku: CM-PRD-124
 brand: Chengming Printing
 inquiry_status: 支持免费打样 & 按需定制
@@ -19,6 +20,9 @@ gallery:
     alt: Luxury Electric Vehicle Owner Handbook & Guide [NO.124] - Inner spread color detail 01
   - image: https://picsum.photos/seed/cm-prd-g2-124/1200/800.webp
     alt: Luxury Electric Vehicle Owner Handbook & Guide [NO.124] - Cover texture and binding angle 02
+video:
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+  title: Luxury Electric Vehicle Owner Handbook & Guide [NO.124] Automated Prototyping Showcase Video
 specs:
   dimensions: A4 Format (210×285 mm)
   cover_finish: Inline Aqueous Matte Varnish + Blind Embossing

@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-bobst-novacut-106-e-die-cutter/1200/800.webp
     alt: Bobst NOVACUT 106 E Automated Die-Cutter - Press Console & Control Interface 02
 video:
-  src: https://picsum.photos/seed/mac-vid-bobst-novacut-106-e-die-cutter/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: Bobst NOVACUT 106 E Automated Die-Cutter High-Speed Run Video Demo
 specs:
-  model: BOBST NOVACUT 106 E
-  max_size: 760 × 1060 mm
-  colors: Automatic Inline Stripping Unit
-  speed: 8,000 sheets/hour
-  year: 2023
+  - label: Machine Model
+    value: BOBST NOVACUT 106 E
+  - label: Max Sheet / Web Size
+    value: 760 × 1060 mm
+  - label: Colors / Inline Units
+    value: Automatic Inline Stripping Unit
+  - label: Max Production Speed
+    value: 8,000 sheets/hour
+  - label: Manufacture Year
+    value: "2023"
 seo:
   title: Bobst NOVACUT 106 E Automated Die-Cutter Specifications & Production Capacity | Chengming
   description: Swiss precision die-cutting system for luxury folding cartons with ±0.05mm register accuracy and inline stripping.

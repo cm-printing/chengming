@@ -20,6 +20,9 @@ gallery:
     alt: Fine Art Photography & Curated Masterpieces Monograph [NO.102] - Inner spread color detail 01
   - image: https://picsum.photos/seed/cm-prd-g2-102/1200/800.webp
     alt: Fine Art Photography & Curated Masterpieces Monograph [NO.102] - Cover texture and binding angle 02
+video:
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+  title: Fine Art Photography & Curated Masterpieces Monograph [NO.102] Automated Prototyping Showcase Video
 specs:
   dimensions: A4 Format (210×285 mm)
   cover_finish: Eco Water-Based Protective Varnish (Odor-Free)

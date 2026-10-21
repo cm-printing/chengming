@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-heidelberg-speedmaster-cd-102-4/1200/800.webp
     alt: Heidelberg Speedmaster CD 102 4-Color Press (For Sale) - Press Console & Control Interface 02
 video:
-  src: https://picsum.photos/seed/mac-vid-heidelberg-speedmaster-cd-102-4/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: Heidelberg Speedmaster CD 102 4-Color Press (For Sale) High-Speed Run Video Demo
 specs:
-  model: Speedmaster CD 102-4
-  max_size: 720 × 1020 mm
-  colors: Standard 4 Colors
-  speed: 15,000 sheets/hour
-  year: 2021
+  - label: Machine Model
+    value: Speedmaster CD 102-4
+  - label: Max Sheet / Web Size
+    value: 720 × 1020 mm
+  - label: Colors / Inline Units
+    value: Standard 4 Colors
+  - label: Max Production Speed
+    value: 15,000 sheets/hour
+  - label: Manufacture Year
+    value: "2021"
 seo:
   title: Heidelberg Speedmaster CD 102 4-Color Press (For Sale) Specifications & Production Capacity | Chengming
   description: Classic durable 4-color offset press in pristine operational condition, handles lightweight papers and rigid boards.

@@ -2,6 +2,7 @@
 title: Academic Institution Centennial Anniversary Yearbook [NO.098]
 description: Manufactured on German Heidelberg presses with 300gsm Japanese Silk Matte Board and 128gsm Eye-Care Silk Matte. Hand-crafted via Industrial Perfect Bound (Hot-Melt Adhesive) with vivid color fidelity and crisp typography.
 category: perfect-binding
+project: shanghai-museum-bronze-masterpieces
 sku: CM-PRD-098
 brand: Chengming Printing
 inquiry_status: 特种工艺专项服务
@@ -20,20 +21,20 @@ gallery:
   - image: https://picsum.photos/seed/cm-prd-g2-98/1200/800.webp
     alt: Academic Institution Centennial Anniversary Yearbook [NO.098] - Cover texture and binding angle 02
 video:
-  src: https://picsum.photos/id/12/1920/1280.webp
-  title: qwe
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+  title: Academic Institution Centennial Anniversary Yearbook [NO.098] Automated Prototyping Showcase Video
 specs:
   dimensions: A4 Format (210×285 mm)
   cover_finish: Soft-Touch Velvet Film + 3D Spot Gloss Varnish
   cover_paper: 300gsm Japanese Silk Matte Board
   inner_paper: 128gsm Eye-Care Silk Matte
   binding: Industrial Perfect Bound (Hot-Melt Adhesive)
-  page_count: 64
   custom_specs:
     Color Certification: ISO 12647-2 Certified Standards
     Minimum Order (MOQ): 500 copies
     Production Turnaround: 5-7 business days post proofing
     Eco Credentials: FSC Chain of Custody Standard
+  page_count: 64
 seo:
   title: Academic Institution Centennial Anniversary Yearbook [NO.098] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Academic Institution Centennial Anniversary Yearbook [NO.098]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.

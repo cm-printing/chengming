@@ -58,7 +58,10 @@ const products = defineCollection({
 })
 
 const product_categories = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/product_categories" }),
+  loader: glob({
+    pattern: "**/*.md",
+    base: "./src/content/product_categories",
+  }),
   schema: z.object({
     title: z.string(),
     weight: z.number().optional().default(100),
@@ -121,13 +124,13 @@ const machines = defineCollection({
       .optional()
       .nullable(),
     specs: z
-      .object({
-        model: z.string().optional().nullable(),
-        max_size: z.string().optional().nullable(),
-        colors: z.string().optional().nullable(),
-        speed: z.string().optional().nullable(),
-        year: z.number().optional().nullable(),
-      })
+      .array(
+        z.object({
+          label: z.string(),
+          value: z.string(),
+        })
+      )
+      .min(4)
       .optional()
       .nullable(),
     seo: seoSchema,
@@ -135,7 +138,10 @@ const machines = defineCollection({
 })
 
 const machine_categories = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/machine_categories" }),
+  loader: glob({
+    pattern: "**/*.md",
+    base: "./src/content/machine_categories",
+  }),
   schema: z.object({
     title: z.string(),
     weight: z.number().optional().default(100),
@@ -172,7 +178,10 @@ const articles = defineCollection({
 })
 
 const article_categories = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/article_categories" }),
+  loader: glob({
+    pattern: "**/*.md",
+    base: "./src/content/article_categories",
+  }),
   schema: z.object({
     title: z.string(),
     weight: z.number().optional().default(100),
@@ -190,6 +199,16 @@ const article_categories = defineCollection({
 const settings = defineCollection({
   loader: glob({ pattern: "*.json", base: "./src/content/settings" }),
   schema: z.record(z.string(), z.any()),
+})
+
+const pages = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/pages" }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string().optional().nullable(),
+    blocks: z.array(z.record(z.string(), z.any())).optional().nullable(),
+    seo: seoSchema,
+  }),
 })
 
 export const collections = {

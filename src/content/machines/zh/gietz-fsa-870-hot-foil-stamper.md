@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-gietz-fsa-870-hot-foil-stamper/1200/800.webp
     alt: 瑞士吉特 GIETZ FSA 870 高精度平压平烫金模切机 - 电脑操作台与控制系统 02
 video:
-  src: https://picsum.photos/seed/mac-vid-gietz-fsa-870-hot-foil-stamper/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: 瑞士吉特 GIETZ FSA 870 高精度平压平烫金模切机 高速运转实况演示
 specs:
-  model: GIETZ FSA 870 Compact
-  max_size: 最大进纸 870 × 560 mm
-  colors: 6 轴全息伺服金箔输送步进
-  speed: 6,000 印张/小时
-  year: 2023
+  - label: 机型代码 / 型号
+    value: GIETZ FSA 870 Compact
+  - label: 最大进纸 / 承印幅面
+    value: 最大进纸 870 × 560 mm
+  - label: 印刷色数 / 联线单元
+    value: 6 轴全息伺服金箔输送步进
+  - label: 最高额定生产速度
+    value: 6,000 印张/小时
+  - label: 设备出厂年份
+    value: 2023 年出厂
 seo:
   title: 瑞士吉特 GIETZ FSA 870 高精度平压平烫金模切机 设备性能参数与生产能力 - 诚铭印刷
   description: 高端奢华包装与画册封面的烫金王者，支持微米级全息定位烫、多色箔同步烫印及深压纹。

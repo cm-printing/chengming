@@ -20,6 +20,9 @@ gallery:
     alt: 精装线圈活页企业台历与手账本 [NO.111] - 内页工艺与色彩微距实拍 01
   - image: https://picsum.photos/seed/cm-prd-g2-111/1200/800.webp
     alt: 精装线圈活页企业台历与手账本 [NO.111] - 封面装订与材质特写 02
+video:
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+  title: 精装线圈活页企业台历与手账本 [NO.111] 车间高清工况与打样翻阅演示视频
 specs:
   dimensions: 正度16开 (185×260mm)
   cover_finish: 高亮光膜 + 封面德国库尔兹烫哑金 (Kurz Gold)

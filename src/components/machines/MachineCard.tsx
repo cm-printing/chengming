@@ -1,4 +1,4 @@
-import { ArrowRight, Gauge, Maximize2, Palette, Calendar } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { Badge } from "@/components/ui/badge"
@@ -53,35 +53,17 @@ export function MachineCard({ lang, machine, categoryName }: MachineCardProps) {
         </h3>
       </CardHeader>
 
-      {/* 核心指标参数摘要 (响应式单列/双列，避免小屏 2 列严重截断) */}
+      {/* 核心指标参数摘要 (响应式单列/双列，按自定义顺序展示前 4 条) */}
       <CardContent className="flex-1 p-3.5 pt-1 sm:p-5 sm:pt-0">
         <div className="grid grid-cols-1 gap-2 border-t border-border/50 pt-2.5 text-xs text-muted-foreground sm:grid-cols-2">
-          {m.specs?.speed && (
-            <div className="flex items-center gap-1.5">
-              <Gauge className="size-4 shrink-0 text-primary" />
-              <span className="truncate font-medium">{m.specs.speed}</span>
-            </div>
-          )}
-          {m.specs?.max_size && (
-            <div className="flex items-center gap-1.5">
-              <Maximize2 className="size-4 shrink-0 text-primary" />
-              <span className="truncate font-medium">{m.specs.max_size}</span>
-            </div>
-          )}
-          {m.specs?.colors && (
-            <div className="flex items-center gap-1.5">
-              <Palette className="size-4 shrink-0 text-primary" />
-              <span className="truncate font-medium">{m.specs.colors}</span>
-            </div>
-          )}
-          {m.specs?.year && (
-            <div className="flex items-center gap-1.5">
-              <Calendar className="size-4 shrink-0 text-primary" />
-              <span className="truncate font-medium">
-                {lang === "zh" ? `${m.specs.year} 年出厂` : `${m.specs.year}`}
-              </span>
-            </div>
-          )}
+          {Array.isArray(m.specs) &&
+            m.specs.slice(0, 4).map((spec, idx) => (
+              <div key={idx} className="flex items-center gap-1.5 overflow-hidden">
+                <span className="size-1.5 shrink-0 rounded-full bg-primary/60" />
+                <span className="shrink-0 text-muted-foreground/85">{spec.label}:</span>
+                <span className="truncate font-medium text-foreground">{spec.value}</span>
+              </div>
+            ))}
         </div>
       </CardContent>
 

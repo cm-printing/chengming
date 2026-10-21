@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-heidelberg-speedmaster-cd-102-4/1200/800.webp
     alt: 德国海德堡速霸 CD 102 四色平张胶印机 (对外转让/销售) - 电脑操作台与控制系统 02
 video:
-  src: https://picsum.photos/seed/mac-vid-heidelberg-speedmaster-cd-102-4/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: 德国海德堡速霸 CD 102 四色平张胶印机 (对外转让/销售) 高速运转实况演示
 specs:
-  model: Speedmaster CD 102-4
-  max_size: 720 × 1020 mm
-  colors: 标准 4 色
-  speed: 15,000 印张/小时
-  year: 2021
+  - label: 机型代码 / 型号
+    value: Speedmaster CD 102-4
+  - label: 最大进纸 / 承印幅面
+    value: 720 × 1020 mm
+  - label: 印刷色数 / 联线单元
+    value: 标准 4 色
+  - label: 最高额定生产速度
+    value: 15,000 印张/小时
+  - label: 设备出厂年份
+    value: 2021 年出厂
 seo:
   title: 德国海德堡速霸 CD 102 四色平张胶印机 (对外转让/销售) 设备性能参数与生产能力 - 诚铭印刷
   description: 经典耐用对开四色胶印机，车况极佳，支持厚薄纸通用印刷，现诚意对外销售。

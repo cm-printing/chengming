@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-kodak-magnus-q800-ctp/1200/800.webp
     alt: 柯达超胜 KODAK MAGNUS Q800 超高速全自动制版机 (CTP) - 电脑操作台与控制系统 02
 video:
-  src: https://picsum.photos/seed/mac-vid-kodak-magnus-q800-ctp/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: 柯达超胜 KODAK MAGNUS Q800 超高速全自动制版机 (CTP) 高速运转实况演示
 specs:
-  model: MAGNUS Q800 Z-Speed
-  max_size: 最大印版 1163 × 950 mm
-  colors: 10,000 dpi 几何高保真 SQUARESPOT 光斑
-  speed: 70 张版/小时
-  year: 2024
+  - label: 机型代码 / 型号
+    value: MAGNUS Q800 Z-Speed
+  - label: 最大进纸 / 承印幅面
+    value: 最大印版 1163 × 950 mm
+  - label: 印刷色数 / 联线单元
+    value: 10,000 dpi 几何高保真 SQUARESPOT 光斑
+  - label: 最高额定生产速度
+    value: 70 张版/小时
+  - label: 设备出厂年份
+    value: 2024 年出厂
 seo:
   title: 柯达超胜 KODAK MAGNUS Q800 超高速全自动制版机 (CTP) 设备性能参数与生产能力 - 诚铭印刷
   description: 配备方形光点热敏激光成像系统，输出 2400 dpi 高保真网点，每小时制版达 70 张。

@@ -1,5 +1,5 @@
 ---
-title: 行业资讯与行情
+title: 行业资讯与行情 (Industry Trends)
 weight: 10
 cover:
   image: https://picsum.photos/seed/cat-art-industry-trends/1200/800.webp

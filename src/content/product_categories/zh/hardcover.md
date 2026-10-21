@@ -1,5 +1,5 @@
 ---
-title: 精装画册与书籍
+title: 精装画册与书籍 (Hardcover)
 weight: 10
 cover:
   image: https://picsum.photos/seed/cat-prd-hardcover/1200/800.webp

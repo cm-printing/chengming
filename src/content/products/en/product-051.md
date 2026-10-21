@@ -20,6 +20,9 @@ gallery:
     alt: Executive Wire-O Planner & Desktop Art Calendar [NO.051] - Inner spread color detail 01
   - image: https://picsum.photos/seed/cm-prd-g2-51/1200/800.webp
     alt: Executive Wire-O Planner & Desktop Art Calendar [NO.051] - Cover texture and binding angle 02
+video:
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+  title: Executive Wire-O Planner & Desktop Art Calendar [NO.051] Automated Prototyping Showcase Video
 specs:
   dimensions: Standard 16mo (185×260 mm)
   cover_finish: High-Gloss Film + German Kurz Matte Gold Foil

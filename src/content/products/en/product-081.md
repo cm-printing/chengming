@@ -20,6 +20,9 @@ gallery:
     alt: Executive Corporate Brand Profile & Annual Portfolio [NO.081] - Inner spread color detail 01
   - image: https://picsum.photos/seed/cm-prd-g2-81/1200/800.webp
     alt: Executive Corporate Brand Profile & Annual Portfolio [NO.081] - Cover texture and binding angle 02
+video:
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+  title: Executive Corporate Brand Profile & Annual Portfolio [NO.081] Automated Prototyping Showcase Video
 specs:
   dimensions: Standard 16mo (185×260 mm)
   cover_finish: High-Gloss Film + German Kurz Matte Gold Foil

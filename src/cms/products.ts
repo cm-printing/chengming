@@ -46,7 +46,7 @@ export const productsCollection = {
       label: "所属项目 (Project)",
       name: "project",
       widget: "relation",
-      collection: "projects",
+      collection: "product_projects",
       search_fields: ["{{title}} ({{slug}})"],
       value_field: "{{slug}}",
       display_fields: ["{{title}} ({{slug}})"],

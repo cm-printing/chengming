@@ -1,5 +1,5 @@
 ---
-title: 印刷工艺与色彩管理
+title: 印刷工艺与色彩管理 (Print Tech & Color)
 weight: 20
 cover:
   image: https://picsum.photos/seed/cat-art-tech-insights/1200/800.webp

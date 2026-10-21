@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-mbo-k8-rs-combination-folder/1200/800.webp
     alt: MBO K8 RS Automated High-Speed Combination Folder - Press Console & Control Interface 02
 video:
-  src: https://picsum.photos/seed/mac-vid-mbo-k8-rs-combination-folder/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: MBO K8 RS Automated High-Speed Combination Folder High-Speed Run Video Demo
 specs:
-  model: MBO K8 RS High-Speed
-  max_size: Max sheet 780 × 1200 mm
-  colors: Buckle & Knife Hybrid Folding
-  speed: 275 m/min
-  year: 2024
+  - label: Machine Model
+    value: MBO K8 RS High-Speed
+  - label: Max Sheet / Web Size
+    value: Max sheet 780 × 1200 mm
+  - label: Colors / Inline Units
+    value: Buckle & Knife Hybrid Folding
+  - label: Max Production Speed
+    value: 275 m/min
+  - label: Manufacture Year
+    value: "2024"
 seo:
   title: MBO K8 RS Automated High-Speed Combination Folder Specifications & Production Capacity | Chengming
   description: Reaching web speeds of 275 m/min with automated servo slitter shafts, preventing paper wrinkling and spine cracking.

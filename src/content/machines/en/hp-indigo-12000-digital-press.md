@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-hp-indigo-12000-digital-press/1200/800.webp
     alt: HP Indigo 12000 HD Digital Sheetfed Press - Press Console & Control Interface 02
 video:
-  src: https://picsum.photos/seed/mac-vid-hp-indigo-12000-digital-press/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: HP Indigo 12000 HD Digital Sheetfed Press High-Speed Run Video Demo
 specs:
-  model: HP Indigo 12000 HD
-  max_size: 750 × 530 mm
-  colors: 7 Colors (White, Fluorescent, CMYK+OV)
-  speed: 4,600 sheets/hour
-  year: 2023
+  - label: Machine Model
+    value: HP Indigo 12000 HD
+  - label: Max Sheet / Web Size
+    value: 750 × 530 mm
+  - label: Colors / Inline Units
+    value: 7 Colors (White, Fluorescent, CMYK+OV)
+  - label: Max Production Speed
+    value: 4,600 sheets/hour
+  - label: Manufacture Year
+    value: "2023"
 seo:
   title: HP Indigo 12000 HD Digital Sheetfed Press Specifications & Production Capacity | Chengming
   description: Liquid ElectroInk technology delivering offset-matching dot fidelity with 7-color wide gamut and opaque white.

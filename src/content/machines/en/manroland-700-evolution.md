@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-manroland-700-evolution/1200/800.webp
     alt: Manroland ROLAND 700 Evolution 5-Color Press - Press Console & Control Interface 02
 video:
-  src: https://picsum.photos/seed/mac-vid-manroland-700-evolution/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: Manroland ROLAND 700 Evolution 5-Color Press High-Speed Run Video Demo
 specs:
-  model: ROLAND 700 Evolution Elite
-  max_size: 740 × 1040 mm
-  colors: 5 Colors + Double Coater
-  speed: 18,200 sheets/hour
-  year: 2022
+  - label: Machine Model
+    value: ROLAND 700 Evolution Elite
+  - label: Max Sheet / Web Size
+    value: 740 × 1040 mm
+  - label: Colors / Inline Units
+    value: 5 Colors + Double Coater
+  - label: Max Production Speed
+    value: 18,200 sheets/hour
+  - label: Manufacture Year
+    value: "2022"
 seo:
   title: Manroland ROLAND 700 Evolution 5-Color Press Specifications & Production Capacity | Chengming
   description: World-class inking stability delivering flat solid reproduction and exceptional mechanical longevity.

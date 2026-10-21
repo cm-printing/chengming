@@ -20,6 +20,9 @@ gallery:
     alt: Academic Institution Centennial Anniversary Yearbook [NO.138] - Inner spread color detail 01
   - image: https://picsum.photos/seed/cm-prd-g2-138/1200/800.webp
     alt: Academic Institution Centennial Anniversary Yearbook [NO.138] - Cover texture and binding angle 02
+video:
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+  title: Academic Institution Centennial Anniversary Yearbook [NO.138] Automated Prototyping Showcase Video
 specs:
   dimensions: A4 Format (210×285 mm)
   cover_finish: Eco Water-Based Protective Varnish (Odor-Free)

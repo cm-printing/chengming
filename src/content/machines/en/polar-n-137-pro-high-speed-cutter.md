@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-polar-n-137-pro-high-speed-cutter/1200/800.webp
     alt: Polar N 137 PRO Computer-Controlled Guillotine System - Press Console & Control Interface 02
 video:
-  src: https://picsum.photos/seed/mac-vid-polar-n-137-pro-high-speed-cutter/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: Polar N 137 PRO Computer-Controlled Guillotine System High-Speed Run Video Demo
 specs:
-  model: POLAR N 137 PRO Pace
-  max_size: Cutting width 1,370 mm
-  colors: Color Touchscreen Computerized Backgauge
-  speed: 45 cuts/minute
-  year: 2024
+  - label: Machine Model
+    value: POLAR N 137 PRO Pace
+  - label: Max Sheet / Web Size
+    value: Cutting width 1,370 mm
+  - label: Colors / Inline Units
+    value: Color Touchscreen Computerized Backgauge
+  - label: Max Production Speed
+    value: 45 cuts/minute
+  - label: Manufacture Year
+    value: "2024"
 seo:
   title: Polar N 137 PRO Computer-Controlled Guillotine System Specifications & Production Capacity | Chengming
   description: Complete cutting system with automated jogger, stack lifter, and optical scale accuracy down to 0.1mm.

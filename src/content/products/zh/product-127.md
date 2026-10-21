@@ -2,6 +2,7 @@
 title: 高端珠宝腕表艺术定制臻藏单行本 [NO.127]
 description: 采用德国海德堡工业级对开印刷设备印制，精选250g 太阳高白铜版纸及157g 高光铜版纸，通过精装锁线 (荷兰灰板方脊装订)精制而成。全书色彩丰盈通透，文字锐利清晰。
 category: wire-o
+project: china-national-geography-monographs
 sku: CM-PRD-127
 brand: 诚铭印刷
 inquiry_status: 可快速交付现品
@@ -19,6 +20,9 @@ gallery:
     alt: 高端珠宝腕表艺术定制臻藏单行本 [NO.127] - 内页工艺与色彩微距实拍 01
   - image: https://picsum.photos/seed/cm-prd-g2-127/1200/800.webp
     alt: 高端珠宝腕表艺术定制臻藏单行本 [NO.127] - 封面装订与材质特写 02
+video:
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+  title: 高端珠宝腕表艺术定制臻藏单行本 [NO.127] 车间高清工况与打样翻阅演示视频
 specs:
   dimensions: 正度16开 (185×260mm)
   cover_finish: 双面哑膜 (防刮耐磨防潮)

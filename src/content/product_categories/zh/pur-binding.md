@@ -1,5 +1,5 @@
 ---
-title: PUR 高耐候胶装画册
+title: PUR 高耐候胶装画册 (PUR Binding)
 weight: 30
 cover:
   image: https://picsum.photos/seed/cat-prd-pur-binding/1200/800.webp

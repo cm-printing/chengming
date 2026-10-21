@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-gietz-fsa-870-hot-foil-stamper/1200/800.webp
     alt: Gietz FSA 870 High-Precision Hot Foil Stamper - Press Console & Control Interface 02
 video:
-  src: https://picsum.photos/seed/mac-vid-gietz-fsa-870-hot-foil-stamper/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: Gietz FSA 870 High-Precision Hot Foil Stamper High-Speed Run Video Demo
 specs:
-  model: GIETZ FSA 870 Compact
-  max_size: Max sheet 870 × 560 mm
-  colors: 6-Shaft Servo Foil Feeders
-  speed: 6,000 sheets/hour
-  year: 2023
+  - label: Machine Model
+    value: GIETZ FSA 870 Compact
+  - label: Max Sheet / Web Size
+    value: Max sheet 870 × 560 mm
+  - label: Colors / Inline Units
+    value: 6-Shaft Servo Foil Feeders
+  - label: Max Production Speed
+    value: 6,000 sheets/hour
+  - label: Manufacture Year
+    value: "2023"
 seo:
   title: Gietz FSA 870 High-Precision Hot Foil Stamper Specifications & Production Capacity | Chengming
   description: Swiss flagship flatbed hot foil stamping and embossing platen press for luxury brand packaging and covers.

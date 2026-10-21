@@ -20,6 +20,9 @@ gallery:
     alt: Enterprise Sustainable Development & Financial Report [NO.003] - Inner spread color detail 01
   - image: https://picsum.photos/seed/cm-prd-g2-3/1200/800.webp
     alt: Enterprise Sustainable Development & Financial Report [NO.003] - Cover texture and binding angle 02
+video:
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+  title: Enterprise Sustainable Development & Financial Report [NO.003] Automated Prototyping Showcase Video
 specs:
   dimensions: Standard 16mo (185×260 mm)
   cover_finish: High-Gloss Film + German Kurz Matte Gold Foil

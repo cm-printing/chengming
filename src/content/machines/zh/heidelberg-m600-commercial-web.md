@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-heidelberg-m600-commercial-web/1200/800.webp
     alt: 德国海德堡 M600 商业热固型轮转印刷机 - 电脑操作台与控制系统 02
 video:
-  src: https://picsum.photos/seed/mac-vid-heidelberg-m600-commercial-web/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: 德国海德堡 M600 商业热固型轮转印刷机 高速运转实况演示
 specs:
-  model: Heidelberg M600 Cutoff 546mm
-  max_size: 卷筒纸幅宽 965 mm
-  colors: 双面 4+4 色
-  speed: 50,000 份/小时
-  year: 2022
+  - label: 机型代码 / 型号
+    value: Heidelberg M600 Cutoff 546mm
+  - label: 最大进纸 / 承印幅面
+    value: 卷筒纸幅宽 965 mm
+  - label: 印刷色数 / 联线单元
+    value: 双面 4+4 色
+  - label: 最高额定生产速度
+    value: 50,000 份/小时
+  - label: 设备出厂年份
+    value: 2022 年出厂
 seo:
   title: 德国海德堡 M600 商业热固型轮转印刷机 设备性能参数与生产能力 - 诚铭印刷
   description: 每小时 50,000 份高速双面全彩轮转机，配备高效烘箱与自动张力控制，专攻超大批量书刊。

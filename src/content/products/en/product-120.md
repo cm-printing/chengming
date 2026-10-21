@@ -21,7 +21,7 @@ gallery:
   - image: https://picsum.photos/seed/cm-prd-g2-120/1200/800.webp
     alt: Smart Metropolis Future Infrastructure Solutions Atlas [NO.120] - Cover texture and binding angle 02
 video:
-  src: https://picsum.photos/seed/video-thumb-120/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: Smart Metropolis Future Infrastructure Solutions Atlas [NO.120] Automated Prototyping Showcase Video
 specs:
   dimensions: A4 Format (210×285 mm)

@@ -13,6 +13,17 @@ async function ensureDir(dirPath) {
   await fs.mkdir(dirPath, { recursive: true })
 }
 
+// 辅助函数：清理旧的 Markdown 文件，防止遗留旧 schema 数据
+async function cleanMarkdownDir(dirPath) {
+  await ensureDir(dirPath)
+  const entries = await fs.readdir(dirPath)
+  for (const file of entries) {
+    if (file.endsWith(".md")) {
+      await fs.unlink(path.join(dirPath, file))
+    }
+  }
+}
+
 // 辅助函数：写入带 frontmatter 的 Markdown 文件
 async function writeMarkdown(filePath, frontmatter, body) {
   const yamlContent = stringify(frontmatter, { lineWidth: 0 })
@@ -34,6 +45,10 @@ const siteInfoData = {
     title_template: "| 诚铭印刷 (Chengming Printing)",
     seo_title: "诚铭印刷 - 高端精装画册与包装定制源头工厂",
     seo_description: "佛山市诚铭印刷有限公司专注高品质精装画册、无线胶装画册、高端包装礼盒与商务印刷定制，配备德国海德堡八色胶印机与瑞士马天尼全自动装订线，ISO 12647 色彩标准认证。",
+    logo: {
+      image: "https://picsum.photos/seed/cm-logo/300/80.webp",
+      alt: "佛山市诚铭印刷有限公司 LOGO",
+    },
     seo_image: {
       image: "https://picsum.photos/seed/cm-og-cover/1200/630.webp",
       alt: "佛山市诚铭印刷有限公司 - 现代化数智印刷车间",
@@ -51,6 +66,10 @@ const siteInfoData = {
     title_template: "| Chengming Printing",
     seo_title: "Chengming Printing | High-End Hardcover Books & Packaging Manufacturing",
     seo_description: "Foshan Chengming Printing specializes in high-fidelity hardcover books, perfect-bound catalogs, luxury rigid packaging boxes and global commercial printing. Equipped with Heidelberg 8-color presses and Muller Martini automated binding lines.",
+    logo: {
+      image: "https://picsum.photos/seed/cm-logo/300/80.webp",
+      alt: "Chengming Printing Co., Ltd. Logo",
+    },
     seo_image: {
       image: "https://picsum.photos/seed/cm-og-cover/1200/630.webp",
       alt: "Foshan Chengming Printing Co., Ltd. - Smart Pressroom Facility",
@@ -1514,7 +1533,7 @@ function generateProducts() {
     const slug = `product-${padIndex}`
     const catIndex = (i - 1) % catSlugs.length
     const category = catSlugs[catIndex]
-    const project = i % 3 === 0 ? projectSlugs[(i - 1) % projectSlugs.length] : undefined
+    const project = projectSlugs[(i - 1) % projectSlugs.length]
     const optIndex = (i - 1) % paperOptionsZh.length
     const finishIndex = (i - 1) % finishZh.length
     const bindIndex = (i - 1) % bindingZh.length
@@ -1540,11 +1559,11 @@ function generateProducts() {
         { image: seedGallery1, alt_zh: `${titleZh} - 内页工艺与色彩微距实拍 01`, alt_en: `${titleEn} - Inner spread color detail 01` },
         { image: seedGallery2, alt_zh: `${titleZh} - 封面装订与材质特写 02`, alt_en: `${titleEn} - Cover texture and binding angle 02` },
       ],
-      video: i % 10 === 0 ? {
-        src: `https://picsum.photos/seed/video-thumb-${i}/1920/1080.webp`,
-        title_zh: `${titleZh} 车间智能打样与翻阅展示视频`,
+      video: {
+        src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+        title_zh: `${titleZh} 车间高清工况与打样翻阅演示视频`,
         title_en: `${titleEn} Automated Prototyping Showcase Video`,
-      } : undefined,
+      },
       zh: {
         title: titleZh,
         description: `采用德国海德堡工业级对开印刷设备印制，精选${paperOptionsZh[optIndex].cover}及${paperOptionsZh[optIndex].inner}，通过${bindingZh[bindIndex]}精制而成。全书色彩丰盈通透，文字锐利清晰。`,
@@ -1729,6 +1748,404 @@ function generateArticles() {
 }
 
 // 主执行入口
+
+// 8. 独立普通页面与动态组件演示数据 (Pages with Dynamic Blocks)
+const pagesSeedData = [
+  {
+    slug: "home",
+    zh: {
+      title: "诚铭印刷 · 工业级精装画册与高端包装定制工厂",
+      description: "20 余年精工智印，德国海德堡八色胶印与瑞士马天尼全自动装订，提供一站式高端印刷定制。",
+      blocks: [
+        {
+          type: "hero_section",
+          title: "精工智印 · 毫厘质感 · 全球交付",
+          subtitle: "专注高品质精装画册、无线胶装画册、高端包装礼盒与商务定制，配备德国海德堡速霸对开八色胶印机与瑞士马天尼全自动联动线。",
+          badge: "ISO 12647-2 国际色彩认证工厂",
+          cta_text: "申请免费打样 / 报价",
+          cta_link: "/contact",
+          secondary_cta_text: "探索车间先进设备",
+          secondary_cta_link: "/machines",
+          image: "https://picsum.photos/seed/page-home-hero/1920/1080.webp",
+          video_url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+        },
+        {
+          type: "features_grid",
+          section_title: "为什么全球知名品牌信赖诚铭印刷",
+          section_subtitle: "从印前数字化分色管理到印后自动化精装成型，全链路闭环保障工业级品质",
+          items: [
+            {
+              title: "德国海德堡八色旗舰机组",
+              description: "支持双面 8 色一次完成并联线上光干燥，最高时速达 18,000 张，实现深色满版无墨杠。",
+              icon: "Printer",
+            },
+            {
+              title: "微米级闭环分光测色",
+              description: "在线光学密度扫描校准，将整个生产过程的色彩偏差严格控制在 Delta E < 1.5 极窄阈值。",
+              icon: "ShieldCheck",
+            },
+            {
+              title: "瑞士马天尼全自动胶装线",
+              description: "全自动配页、锁线、PUR 强力上胶与三面切书一气呵成，书脊方正挺括，翻阅 180 度平摊无压力。",
+              icon: "Factory",
+            },
+            {
+              title: "绿色低碳与 FSC 森林认证",
+              description: "严格执行无醇大豆环保油墨与 FSC 产销监管链认证，支持欧美各主流市场的环保合规出口。",
+              icon: "Sparkles",
+            },
+          ],
+        },
+        {
+          type: "stats_counter",
+          section_title: "数智化先进制造核心硬核实力",
+          section_subtitle: "坚实的技术与产能底座，从容应对大宗订单与极速交付",
+          items: [
+            { number: "20", suffix: "+", label: "年专注高端印刷制造", description: "深厚工艺与技术底蕴" },
+            { number: "35000", suffix: "㎡", label: "现代化恒温恒湿车间", description: "国家标准工业示范基地" },
+            { number: "18000", suffix: "张/时", label: "对开胶印最高车速", description: "海德堡速霸工业级产能" },
+            { number: "100", suffix: "%", label: "出厂前全流程抽检合格率", description: "全检质控与溯源体系" },
+          ],
+        },
+        {
+          type: "process_steps",
+          section_title: "专业严谨的定制印刷服务流程",
+          section_subtitle: "从需求沟通到全球托盘配送，全程数字化透明可追踪",
+          items: [
+            { step_number: "01", title: "印务对接与工艺选型", description: "资深印务工程师 1 对 1 针对开本、特种纸张、装订方式与表面增效提供最优方案。" },
+            { step_number: "02", title: "文件预检与数码打样", description: "免费提供高保真数码色彩样册与白样结构模型，确认纸张厚度与开本手感。" },
+            { step_number: "03", title: "机台校色与大货生产", description: "全数字化数据传输与在线分光测色，每 500 印张严格抽检比对标准签样。" },
+            { step_number: "04", title: "印后精装与全球配送", description: "全自动联动线成型裁切，真空热缩防潮打包，支持全国直达专车与集装箱海运出口。" },
+          ],
+        },
+        {
+          type: "cta_banner",
+          title: "开启您的高品质精装画册与包装定制之旅",
+          description: "即刻联系诚铭印刷工程师，免费领取特种纸与工艺样册大礼包，最快 2 小时出具详尽工程报价。",
+          button_text: "立即申请免费打样",
+          button_url: "/contact",
+          background_image: "https://picsum.photos/seed/page-home-cta/1920/600.webp",
+        },
+      ],
+      seo: {
+        title: "诚铭印刷官网 · 工业级精装画册与高端包装定制源头工厂",
+        description: "佛山市诚铭印刷有限公司专注高端精装画册、杂志、包装礼盒与商务印刷定制，配备德国海德堡八色胶印机与瑞士马天尼胶装线。",
+        og_image: "https://picsum.photos/seed/page-home-hero/1200/630.webp",
+        no_index: false,
+      },
+      body: "诚铭印刷扎根大湾区先进制造业基地，以国际一流设备与卓越品质服务全球品牌客户。",
+    },
+    en: {
+      title: "Chengming Printing · High-End Hardcover Books & Packaging Manufacturing",
+      description: "20+ years of precision printing expertise, equipped with Heidelberg 8-color presses and Muller Martini automated binding lines.",
+      blocks: [
+        {
+          type: "hero_section",
+          title: "Precision Engineering · Tactile Luxury · Global Delivery",
+          subtitle: "Dedicated to premium hardcover books, perfect-bound catalogs, luxury packaging boxes, and bespoke commercial print collateral.",
+          badge: "ISO 12647-2 Certified Printing Facility",
+          cta_text: "Request a Free Proof / Quote",
+          cta_link: "/contact",
+          secondary_cta_text: "Explore Pressroom Machinery",
+          secondary_cta_link: "/machines",
+          image: "https://picsum.photos/seed/page-home-hero/1920/1080.webp",
+          video_url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+        },
+        {
+          type: "features_grid",
+          section_title: "Why Global Brands Partner with Chengming",
+          section_subtitle: "End-to-end closed-loop quality management from digital prepress calibration to automated case binding.",
+          items: [
+            {
+              title: "Heidelberg 8-Color Flagship Presses",
+              description: "Simultaneous 8-color double-sided printing with inline aqueous/UV coating running at 18,000 sph.",
+              icon: "Printer",
+            },
+            {
+              title: "Closed-Loop Spectrophotometry",
+              description: "Inline dynamic impression and density compensation maintaining Delta E < 1.5 across large runs.",
+              icon: "ShieldCheck",
+            },
+            {
+              title: "Muller Martini Automated Binding",
+              description: "Integrated gathering, PUR adhesive binding, and three-knife trimming for crisp, durable spines.",
+              icon: "Factory",
+            },
+            {
+              title: "Sustainable & FSC Certified",
+              description: "Soy-based eco inks and certified paper chain-of-custody matching strict international environmental regulations.",
+              icon: "Sparkles",
+            },
+          ],
+        },
+        {
+          type: "stats_counter",
+          section_title: "Smart Pressroom Operational Capacity",
+          section_subtitle: "A solid technological and capacity foundation designed for volume and high-speed delivery.",
+          items: [
+            { number: "20", suffix: "+", label: "Years in High-End Manufacturing", description: "Deep Craftsmanship Heritage" },
+            { number: "35000", suffix: "sqm", label: "Climate-Controlled Facility", description: "State-of-the-Art Industrial Park" },
+            { number: "18000", suffix: "sph", label: "Maximum Sheetfed Offset Speed", description: "High-Volume Heidelberg Output" },
+            { number: "100", suffix: "%", label: "Pre-Shipment Inspection Compliance", description: "Full Protocol Quality Assurance" },
+          ],
+        },
+        {
+          type: "process_steps",
+          section_title: "Streamlined Custom Printing Protocol",
+          section_subtitle: "From engineering consultation to global container logistics, fully transparent and trackable.",
+          items: [
+            { step_number: "01", title: "Consultation & Material Selection", description: "Dedicated technical consultants help optimize page formats, paper stock, and specialty finishes." },
+            { step_number: "02", title: "Prepress Audit & Digital Proofing", description: "Free high-fidelity contract color proofs and blank dummy models to confirm tactile feel." },
+            { step_number: "03", title: "Automated Printing & Color Audit", description: "Computerized ink zone control with regular spectrophotometric audits every 500 sheets." },
+            { step_number: "04", title: "Finishing, Packaging & Logistics", description: "Automated line trimming, moisture-proof shrink-wrap, and global ocean freight dispatch." },
+          ],
+        },
+        {
+          type: "cta_banner",
+          title: "Ready to Elevate Your Next Publication Project?",
+          description: "Connect with our print specialists today for free sample packs and comprehensive engineering estimates within 2 hours.",
+          button_text: "Request a Free Sample",
+          button_url: "/contact",
+          background_image: "https://picsum.photos/seed/page-home-cta/1920/600.webp",
+        },
+      ],
+      seo: {
+        title: "Chengming Printing | High-End Hardcover Books & Packaging Manufacturing",
+        description: "Foshan Chengming Printing specializes in high-fidelity hardcover books, perfect-bound catalogs, luxury rigid packaging boxes and global commercial printing.",
+        og_image: "https://picsum.photos/seed/page-home-hero/1200/630.webp",
+        no_index: false,
+      },
+      body: "Serving international publishers, automotive leaders, and luxury institutions with world-class printing engineering.",
+    },
+  },
+  {
+    slug: "about-us",
+    zh: {
+      title: "关于诚铭 · 20 载印艺匠心与数智未来",
+      description: "诚铭印刷立足大湾区先进制造集群，以国际一流设备与严谨质量管理体系服务全球品牌客户。",
+      blocks: [
+        {
+          type: "hero_section",
+          title: "专注印艺匠心 · 打造数智印刷新标杆",
+          subtitle: "自 2004 年创立以来，诚铭印刷始终深耕高精工艺画册与高端精品包装领域，成为珠三角领先的综合印艺解决方案提供商。",
+          badge: "国家高新技术企业 · ISO 9001 认证",
+          cta_text: "预约实地参观车间",
+          cta_link: "/contact",
+          image: "https://picsum.photos/seed/page-about-hero/1920/1080.webp",
+        },
+        {
+          type: "rich_text",
+          section_title: "源于匠心，精于科技",
+          content: `佛山市诚铭印刷有限公司坐落于佛山市南海区现代工业园区，拥有超过 35,000 平方米的恒温恒湿现代化厂房。\n\n我们深知每一份印品都是品牌形象的重要载体。为此，诚铭持续投入巨资引进德国海德堡（Heidelberg）、德国曼罗兰（Manroland）、瑞士马天尼（Muller Martini）等世界顶级印刷与后道加工设备，建立起从印前色彩数码打样、微米级胶印、特种增效（烫金/击凸/局部UV）到全自动精装胶订的完整智能生产线。\n\n目前，公司产品远销欧美、东南亚、中东及港澳台等 30 多个国家和地区，赢得了包括故宫文创、大疆创新、梅赛德斯-奔驰等众多顶级机构与企业的长期信赖。`,
+          image: "https://picsum.photos/seed/page-about-factory/1200/800.webp",
+          image_position: "right",
+        },
+        {
+          type: "gallery_showcase",
+          section_title: "数智化无尘恒温车间全景实拍",
+          section_subtitle: "严格执行 5S 现场管理与环境控制，确保纸张含水率与油墨附着力处于最佳状态",
+          images: [
+            { image: "https://picsum.photos/seed/page-about-g1/1200/800.webp", alt: "海德堡速霸对开八色胶印机作业现场", caption: "高速对开平张印刷区" },
+            { image: "https://picsum.photos/seed/page-about-g2/1200/800.webp", alt: "瑞士马天尼全自动胶装联动线", caption: "自动化高速装订车间" },
+            { image: "https://picsum.photos/seed/page-about-g3/1200/800.webp", alt: "印前色彩控制中心与标准光源看样室", caption: "D50/D65 标准色控中心" },
+          ],
+        },
+        {
+          type: "faq_accordion",
+          section_title: "关于诚铭工厂与生产合作的常见解答",
+          section_subtitle: "解答关于定制起订量、生产周期及验厂相关的疑问",
+          items: [
+            {
+              question: "定制画册与包装的起订量 (MOQ) 是多少？",
+              answer: "我们的常规批量起订量为 500 本/套起。对于前期概念研发与市场打样，我们提供数码打样快速打样服务，支持单本交付实物样品。",
+            },
+            {
+              question: "大宗订单的标准交付周期一般是几天？",
+              answer: "在签样确认后，常规平装书刊 3-5 个工作日可发货；工艺复杂的硬壳精装画册与精品天地盖礼盒通常在 5-7 个工作日内完成交付。",
+            },
+            {
+              question: "是否支持客户指派工程师到车间现场看色跟单？",
+              answer: "非常欢迎！我们设有独立的客户看色接待室与色彩质检台，支持机长现场按照您的要求针对特定专色微调墨量，直至完全满意再开启大货生产。",
+            },
+          ],
+        },
+        {
+          type: "cta_banner",
+          title: "诚挚邀请您莅临诚铭车间实地考察与看样",
+          description: "我们随时恭候您的到来，带您近距离观摩工业级高速胶印与全自动装订生产全流程。",
+          button_text: "预约车间实地看机",
+          button_url: "/contact",
+          background_image: "https://picsum.photos/seed/page-about-cta/1920/600.webp",
+        },
+      ],
+      seo: {
+        title: "关于诚铭 · 20 载印艺匠心与数智印刷示范基地",
+        description: "了解佛山市诚铭印刷有限公司发展历程、车间实力、海德堡设备配置与全球品牌服务经验。",
+        og_image: "https://picsum.photos/seed/page-about-hero/1200/630.webp",
+        no_index: false,
+      },
+      body: "佛山市诚铭印刷有限公司以工匠精神铸就每一本精品画册。",
+    },
+    en: {
+      title: "About Chengming · 20 Years of Craftsmanship & Smart Printing",
+      description: "Based in the Greater Bay Area manufacturing hub, serving global brands with world-class machinery and rigorous quality protocols.",
+      blocks: [
+        {
+          type: "hero_section",
+          title: "Dedicated to Craftsmanship · Setting the Benchmark for Smart Printing",
+          subtitle: "Since 2004, Chengming Printing has specialized in fine-art publications and luxury packaging, recognized as a leading provider across South China.",
+          badge: "High-Tech Enterprise · ISO 9001 Certified",
+          cta_text: "Schedule a Plant Tour",
+          cta_link: "/contact",
+          image: "https://picsum.photos/seed/page-about-hero/1920/1080.webp",
+        },
+        {
+          type: "rich_text",
+          section_title: "Rooted in Craft, Driven by Technology",
+          content: `Foshan Chengming Printing Co., Ltd. operates across a 35,000-square-meter modern, climate-controlled facility in Nanhai, Foshan.\n\nUnderstanding that every print asset defines brand identity, Chengming continually invests in world-class equipment from Heidelberg, Manroland, and Muller Martini. We offer an integrated, intelligent production workflow from digital prepress color calibration to multi-color offset, automated case binding, and luxury finishing.\n\nOur publications are exported to over 30 countries and regions worldwide, earning the sustained trust of organizations like the Palace Museum, DJI Innovations, and Mercedes-Benz.`,
+          image: "https://picsum.photos/seed/page-about-factory/1200/800.webp",
+          image_position: "right",
+        },
+        {
+          type: "gallery_showcase",
+          section_title: "Smart Pressroom Facility Panorama",
+          section_subtitle: "Strict 5S operational discipline and environmental control ensuring optimal paper moisture and ink transfer.",
+          images: [
+            { image: "https://picsum.photos/seed/page-about-g1/1200/800.webp", alt: "Heidelberg Speedmaster 8-Color Offset Line", caption: "High-Speed Sheetfed Offset Zone" },
+            { image: "https://picsum.photos/seed/page-about-g2/1200/800.webp", alt: "Muller Martini Automated Binding Line", caption: "Automated Binding & Finishing Hub" },
+            { image: "https://picsum.photos/seed/page-about-g3/1200/800.webp", alt: "Color QA Center with D50/D65 Viewing Booths", caption: "D50/D65 Standard Viewing Lab" },
+          ],
+        },
+        {
+          type: "faq_accordion",
+          section_title: "Frequently Asked Questions About Production & Collaboration",
+          section_subtitle: "Key information regarding minimum order quantities, turnarounds, and plant audits.",
+          items: [
+            {
+              question: "What is the Minimum Order Quantity (MOQ)?",
+              answer: "Our standard production run starts at 500 copies. For initial prototyping, digital proofing services allow single-copy physical dummies.",
+            },
+            {
+              question: "What is the standard production turnaround time?",
+              answer: "Following contract proof sign-off, softcover catalogs typically dispatch within 3-5 business days; complex case-bound books take 5-7 business days.",
+            },
+            {
+              question: "Can clients send technical representatives for on-site press checks?",
+              answer: "Absolutely! We maintain dedicated client observation suites and standardized viewing booths, enabling live press adjustments until exact satisfaction.",
+            },
+          ],
+        },
+        {
+          type: "cta_banner",
+          title: "We Warmly Welcome You for an On-Site Factory Tour",
+          description: "Experience our high-speed offset lines, precision binding facilities, and craftsmanship up close.",
+          button_text: "Book a Factory Visit",
+          button_url: "/contact",
+          background_image: "https://picsum.photos/seed/page-about-cta/1920/600.webp",
+        },
+      ],
+      seo: {
+        title: "About Chengming · 20 Years of Craftsmanship & Printing Facility",
+        description: "Discover Chengming Printing's company history, pressroom capabilities, Heidelberg equipment, and global export expertise.",
+        og_image: "https://picsum.photos/seed/page-about-hero/1200/630.webp",
+        no_index: false,
+      },
+      body: "Chengming Printing delivers uncompromised excellence in every volume produced.",
+    },
+  },
+  {
+    slug: "contact",
+    zh: {
+      title: "联系我们 · 诚铭印刷全球业务联络与打样咨询",
+      description: "联系诚铭印刷资深印艺顾问，获取即时工程报价与免费样册大礼包。",
+      blocks: [
+        {
+          type: "hero_section",
+          title: "联系诚铭 · 开启卓越印制合作",
+          subtitle: "无论您需要大宗书籍画册印制还是精品包装打样，我们的工程师团队随时为您提供专业解答与全流程支持。",
+          badge: "24 小时极速响应",
+          cta_text: "拨打客服热线",
+          cta_link: "tel:+8675788886666",
+          image: "https://picsum.photos/seed/page-contact-hero/1920/1080.webp",
+        },
+        {
+          type: "rich_text",
+          section_title: "全球联络网点与现代化厂区",
+          content: `- **工厂地址**：广东省佛山市南海区诚铭现代印刷工业园 1-3 号厂区\n- **业务咨询电话**：+86 (757) 8888-6666\n- **商务洽谈邮箱**：contact@chengmingprint.com\n- **工作时间**：周一至周六 08:30 - 18:00 (GMT+8)\n\n园区紧邻广佛高速与广州绕城高速，依托广州南沙港与深圳盐田港，实现全球集装箱托盘海运与国内极速物流直达。`,
+          image: "https://picsum.photos/seed/page-contact-map/1200/800.webp",
+          image_position: "left",
+        },
+        {
+          type: "faq_accordion",
+          section_title: "客户打样与合作咨询须知",
+          section_subtitle: "关于样册寄送与文件规范的快速参考",
+          items: [
+            {
+              question: "如何申请免费样品画册大礼包？",
+              answer: "只需通过本页面表格或致电我们客服，留下收件地址与意向印刷品类，我们将免费为您寄送包含铜版纸、超感特种纸与多种烫金工艺的实物样品盒。",
+            },
+            {
+              question: "印刷设计源文件应满足什么要求？",
+              answer: "建议提供 PDF/X-1a 或 PDF/X-4 标准格式，分辨率 300 DPI 以上，四周预留 3mm 出血位，并将所有文字转曲或嵌入字体。",
+            },
+          ],
+        },
+      ],
+      seo: {
+        title: "联系诚铭印刷 · 申请免费打样与工程报价",
+        description: "联系佛山市诚铭印刷有限公司，获取定制画册、礼盒包装报价与免费样品寄送服务。",
+        og_image: "https://picsum.photos/seed/page-contact-hero/1200/630.webp",
+        no_index: false,
+      },
+      body: "我们期待与您携手打造令人惊艳的印刷传世之作。",
+    },
+    en: {
+      title: "Contact Us · Chengming Printing Global Inquiries & Sample Requests",
+      description: "Connect with Chengming Printing specialists for instant engineering quotes and free publication sample packs.",
+      blocks: [
+        {
+          type: "hero_section",
+          title: "Get in Touch · Start Your Next Print Project",
+          subtitle: "Whether you need high-volume publication printing or prototype packaging, our engineering consultants are ready to assist.",
+          badge: "24-Hour Rapid Response",
+          cta_text: "Call Support Line",
+          cta_link: "tel:+8675788886666",
+          image: "https://picsum.photos/seed/page-contact-hero/1920/1080.webp",
+        },
+        {
+          type: "rich_text",
+          section_title: "Headquarters & Global Dispatch Hub",
+          content: `- **Plant Address**: Plant 1-3, Chengming Modern Industrial Printing Park, Nanhai, Foshan, Guangdong, China\n- **Business Inquiries**: +86 (757) 8888-6666\n- **Email Contact**: contact@chengmingprint.com\n- **Office Hours**: Monday to Saturday, 08:30 - 18:00 (GMT+8)\n\nPositioned with immediate access to Shenzhen Yantian and Guangzhou Nansha ports for expedited worldwide ocean freight container dispatches.`,
+          image: "https://picsum.photos/seed/page-contact-map/1200/800.webp",
+          image_position: "left",
+        },
+        {
+          type: "faq_accordion",
+          section_title: "Sample Request & Artwork Submission Guidelines",
+          section_subtitle: "Essential details regarding physical proofing and digital prepress requirements.",
+          items: [
+            {
+              question: "How do I request a complimentary sample kit?",
+              answer: "Simply submit your mailing address and print requirements via phone or email, and we will dispatch a sample kit featuring tactile artboards and specialty foil finishes.",
+            },
+            {
+              question: "What specifications must digital artwork files follow?",
+              answer: "We recommend PDF/X-1a or PDF/X-4 format at 300 DPI resolution, with 3mm outer bleeds on all edges and all typography converted to outlines.",
+            },
+          ],
+        },
+      ],
+      seo: {
+        title: "Contact Chengming Printing | Sample Request & Custom Estimates",
+        description: "Get in touch with Foshan Chengming Printing Co., Ltd. for book and packaging manufacturing inquiries and worldwide shipping.",
+        og_image: "https://picsum.photos/seed/page-contact-hero/1200/630.webp",
+        no_index: false,
+      },
+      body: "We look forward to creating exceptional print publications with you.",
+    },
+  },
+]
+
 async function main() {
   console.log("🚀 开始生成全量演示数据 (Starting SEED generation)...")
 
@@ -1741,8 +2158,8 @@ async function main() {
 
   // 1. 生成产品分类 (Product Categories)
   console.log("📦 正在写入产品分类 (Product Categories)...")
-  await ensureDir(path.join(CONTENT_DIR, "product_categories", "zh"))
-  await ensureDir(path.join(CONTENT_DIR, "product_categories", "en"))
+  await cleanMarkdownDir(path.join(CONTENT_DIR, "product_categories", "zh"))
+  await cleanMarkdownDir(path.join(CONTENT_DIR, "product_categories", "en"))
   for (const cat of productCategoriesData) {
     const seedImg = `https://picsum.photos/seed/cat-prd-${cat.slug}/1200/800.webp`
     const fmZh = {
@@ -1775,8 +2192,8 @@ async function main() {
 
   // 2. 生成设备分类 (Machine Categories)
   console.log("🖨️ 正在写入设备分类 (Machine Categories)...")
-  await ensureDir(path.join(CONTENT_DIR, "machine_categories", "zh"))
-  await ensureDir(path.join(CONTENT_DIR, "machine_categories", "en"))
+  await cleanMarkdownDir(path.join(CONTENT_DIR, "machine_categories", "zh"))
+  await cleanMarkdownDir(path.join(CONTENT_DIR, "machine_categories", "en"))
   for (const cat of machineCategoriesData) {
     const seedImg = `https://picsum.photos/seed/cat-mac-${cat.slug}/1200/800.webp`
     const fmZh = {
@@ -1809,8 +2226,8 @@ async function main() {
 
   // 3. 生成文章分类 (Article Categories)
   console.log("📰 正在写入文章分类 (Article Categories)...")
-  await ensureDir(path.join(CONTENT_DIR, "article_categories", "zh"))
-  await ensureDir(path.join(CONTENT_DIR, "article_categories", "en"))
+  await cleanMarkdownDir(path.join(CONTENT_DIR, "article_categories", "zh"))
+  await cleanMarkdownDir(path.join(CONTENT_DIR, "article_categories", "en"))
   for (const cat of articleCategoriesData) {
     const seedImg = `https://picsum.photos/seed/cat-art-${cat.slug}/1200/800.webp`
     const fmZh = {
@@ -1843,8 +2260,8 @@ async function main() {
 
   // 4. 生成客户案例项目 (Projects)
   console.log("🏆 正在写入项目管理案例 (Projects)...")
-  await ensureDir(path.join(CONTENT_DIR, "product_projects", "zh"))
-  await ensureDir(path.join(CONTENT_DIR, "product_projects", "en"))
+  await cleanMarkdownDir(path.join(CONTENT_DIR, "product_projects", "zh"))
+  await cleanMarkdownDir(path.join(CONTENT_DIR, "product_projects", "en"))
   for (const p of projectsData) {
     const seedImg = `https://picsum.photos/seed/project-${p.slug}/1200/800.webp`
     const fmZh = {
@@ -1883,13 +2300,29 @@ async function main() {
 
   // 5. 生成机器设备 (20 Machines)
   console.log("⚙️ 正在写入 20 台机器设备 (20 Machines)...")
-  await ensureDir(path.join(CONTENT_DIR, "machines", "zh"))
-  await ensureDir(path.join(CONTENT_DIR, "machines", "en"))
+  await cleanMarkdownDir(path.join(CONTENT_DIR, "machines", "zh"))
+  await cleanMarkdownDir(path.join(CONTENT_DIR, "machines", "en"))
   for (const m of machinesSeedData) {
     const seedCover = `https://picsum.photos/seed/mac-cover-${m.slug}/1200/800.webp`
     const seedG1 = `https://picsum.photos/seed/mac-g1-${m.slug}/1200/800.webp`
     const seedG2 = `https://picsum.photos/seed/mac-g2-${m.slug}/1200/800.webp`
-    const seedVid = `https://picsum.photos/seed/mac-vid-${m.slug}/1920/1080.webp`
+    const seedVid = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+
+    const specsZh = [
+      { label: "机型代码 / 型号", value: m.zh.specs.model },
+      { label: "最大进纸 / 承印幅面", value: m.zh.specs.max_size },
+      { label: "印刷色数 / 联线单元", value: m.zh.specs.colors },
+      { label: "最高额定生产速度", value: m.zh.specs.speed },
+      { label: "设备出厂年份", value: `${m.zh.specs.year} 年出厂` },
+    ]
+
+    const specsEn = [
+      { label: "Machine Model", value: m.en.specs.model },
+      { label: "Max Sheet / Web Size", value: m.en.specs.max_size },
+      { label: "Colors / Inline Units", value: m.en.specs.colors },
+      { label: "Max Production Speed", value: m.en.specs.speed },
+      { label: "Manufacture Year", value: `${m.en.specs.year}` },
+    ]
 
     const fmZh = {
       title: m.zh.title,
@@ -1904,7 +2337,7 @@ async function main() {
         { image: seedG2, alt: `${m.zh.title} - 电脑操作台与控制系统 02` },
       ],
       video: { src: seedVid, title: `${m.zh.title} 高速运转实况演示` },
-      specs: m.zh.specs,
+      specs: specsZh,
       seo: {
         title: `${m.zh.title} 设备性能参数与生产能力 - 诚铭印刷`,
         description: m.zh.description,
@@ -1926,7 +2359,7 @@ async function main() {
         { image: seedG2, alt: `${m.en.title} - Press Console & Control Interface 02` },
       ],
       video: { src: seedVid, title: `${m.en.title} High-Speed Run Video Demo` },
-      specs: m.en.specs,
+      specs: specsEn,
       seo: {
         title: `${m.en.title} Specifications & Production Capacity | Chengming`,
         description: m.en.description,
@@ -1944,8 +2377,8 @@ async function main() {
 
   // 6. 生成产品 (200 Products)
   console.log("📚 正在批量生成 200 个印刷产品 (200 Products)...")
-  await ensureDir(path.join(CONTENT_DIR, "products", "zh"))
-  await ensureDir(path.join(CONTENT_DIR, "products", "en"))
+  await cleanMarkdownDir(path.join(CONTENT_DIR, "products", "zh"))
+  await cleanMarkdownDir(path.join(CONTENT_DIR, "products", "en"))
   const productsList = generateProducts()
   for (const p of productsList) {
     const fmZh = {
@@ -1992,8 +2425,8 @@ async function main() {
 
   // 7. 生成文章 (50 Articles)
   console.log("✍️ 正在批量生成 50 篇深度专业文章 (50 Articles)...")
-  await ensureDir(path.join(CONTENT_DIR, "articles", "zh"))
-  await ensureDir(path.join(CONTENT_DIR, "articles", "en"))
+  await cleanMarkdownDir(path.join(CONTENT_DIR, "articles", "zh"))
+  await cleanMarkdownDir(path.join(CONTENT_DIR, "articles", "en"))
   const articlesList = generateArticles()
   for (const a of articlesList) {
     const fmZh = {
@@ -2028,13 +2461,35 @@ async function main() {
     await writeMarkdown(path.join(CONTENT_DIR, "articles", "en", a.fileName), fmEn, a.en.body)
   }
 
+  // 8. 生成普通页面 (Pages with Dynamic Blocks)
+  console.log("📄 正在生成独立普通页面 (Pages with Dynamic Blocks)...")
+  await cleanMarkdownDir(path.join(CONTENT_DIR, "pages", "zh"))
+  await cleanMarkdownDir(path.join(CONTENT_DIR, "pages", "en"))
+  for (const page of pagesSeedData) {
+    const fmZh = {
+      title: page.zh.title,
+      description: page.zh.description,
+      blocks: page.zh.blocks,
+      seo: page.zh.seo,
+    }
+    const fmEn = {
+      title: page.en.title,
+      description: page.en.description,
+      blocks: page.en.blocks,
+      seo: page.en.seo,
+    }
+    await writeMarkdown(path.join(CONTENT_DIR, "pages", "zh", `${page.slug}.md`), fmZh, page.zh.body || "")
+    await writeMarkdown(path.join(CONTENT_DIR, "pages", "en", `${page.slug}.md`), fmEn, page.en.body || "")
+  }
+
   console.log("🎉 全量 SEED 演示数据生成完成！")
   console.log(`- 全局设置: site_info.json, navigation.json, footer.json (全双语中英覆盖)`)
   console.log(`- 产品总数: ${productsList.length * 2} (中英双语各 ${productsList.length} 个)`)
   console.log(`- 机器总数: ${machinesSeedData.length * 2} (中英双语各 ${machinesSeedData.length} 台)`)
   console.log(`- 文章总数: ${articlesList.length * 2} (中英双语各 ${articlesList.length} 篇)`)
   console.log(`- 项目总数: ${projectsData.length * 2} (中英双语各 ${projectsData.length} 个)`)
-  console.log(`- 分类总数: ${productCategoriesData.length}个产品分类 + ${machineCategoriesData.length}个设备分类 + ${articleCategoriesData.length}个文章分类 (全双语绑定)`)
+  console.log(`- 独立页面: ${pagesSeedData.length * 2} (中英双语各 ${pagesSeedData.length} 个核心页面，支持动态组件)
+- 分类总数: ${productCategoriesData.length}个产品分类 + ${machineCategoriesData.length}个设备分类 + ${articleCategoriesData.length}个文章分类 (全双语绑定)`)
 }
 
 main().catch((err) => {

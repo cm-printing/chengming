@@ -2,6 +2,7 @@
 title: Luxury Leathercraft & Haute Couture Atelier Catalog [NO.053]
 description: Manufactured on German Heidelberg presses with 350gsm Metallic Card with Drip-Off UV and 157gsm Matte Coated. Hand-crafted via Handmade Rigid Telescopic Box Casing with vivid color fidelity and crisp typography.
 category: saddle-stitch
+project: dji-global-product-manuals
 sku: CM-PRD-053
 brand: Chengming Printing
 inquiry_status: 大宗批量定制
@@ -19,6 +20,9 @@ gallery:
     alt: Luxury Leathercraft & Haute Couture Atelier Catalog [NO.053] - Inner spread color detail 01
   - image: https://picsum.photos/seed/cm-prd-g2-53/1200/800.webp
     alt: Luxury Leathercraft & Haute Couture Atelier Catalog [NO.053] - Cover texture and binding angle 02
+video:
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+  title: Luxury Leathercraft & Haute Couture Atelier Catalog [NO.053] Automated Prototyping Showcase Video
 specs:
   dimensions: Standard 16mo (185×260 mm)
   cover_finish: Drip-Off Hybrid Granular UV + Rose Gold Foil

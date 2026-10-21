@@ -20,6 +20,9 @@ gallery:
     alt: Biomedical Research Whitepaper & Healthcare Guide [NO.132] - Inner spread color detail 01
   - image: https://picsum.photos/seed/cm-prd-g2-132/1200/800.webp
     alt: Biomedical Research Whitepaper & Healthcare Guide [NO.132] - Cover texture and binding angle 02
+video:
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+  title: Biomedical Research Whitepaper & Healthcare Guide [NO.132] Automated Prototyping Showcase Video
 specs:
   dimensions: A4 Format (210×285 mm)
   cover_finish: Eco Water-Based Protective Varnish (Odor-Free)

@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-komori-lithrone-g40-advance/1200/800.webp
     alt: 日本小森超级丽色龙 GL-640+H-UV 智慧平张胶印机 - 电脑操作台与控制系统 02
 video:
-  src: https://picsum.photos/seed/mac-vid-komori-lithrone-g40-advance/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: 日本小森超级丽色龙 GL-640+H-UV 智慧平张胶印机 高速运转实况演示
 specs:
-  model: Lithrone GL-640 Advance
-  max_size: 720 × 1030 mm
-  colors: 6 色 + H-UV 即时固化系统
-  speed: 16,500 印张/小时
-  year: 2024
+  - label: 机型代码 / 型号
+    value: Lithrone GL-640 Advance
+  - label: 最大进纸 / 承印幅面
+    value: 720 × 1030 mm
+  - label: 印刷色数 / 联线单元
+    value: 6 色 + H-UV 即时固化系统
+  - label: 最高额定生产速度
+    value: 16,500 印张/小时
+  - label: 设备出厂年份
+    value: 2024 年出厂
 seo:
   title: 日本小森超级丽色龙 GL-640+H-UV 智慧平张胶印机 设备性能参数与生产能力 - 诚铭印刷
   description: 配备 H-UV 快速固化系统的高精度 6 色平张机，即印即干，专为特种纸与高精画册打造。

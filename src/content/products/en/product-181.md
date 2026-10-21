@@ -2,6 +2,7 @@
 title: Executive Corporate Brand Profile & Annual Portfolio [NO.181]
 description: Manufactured on German Heidelberg presses with 250gsm Sun Premium Coated Artboard and 157gsm Gloss Art Paper. Hand-crafted via Case Bound Smyth Sewn (Square Spine) with vivid color fidelity and crisp typography.
 category: saddle-stitch
+project: gugong-cultural-heritage-series
 sku: CM-PRD-181
 brand: Chengming Printing
 inquiry_status: 大宗批量定制
@@ -19,6 +20,9 @@ gallery:
     alt: Executive Corporate Brand Profile & Annual Portfolio [NO.181] - Inner spread color detail 01
   - image: https://picsum.photos/seed/cm-prd-g2-181/1200/800.webp
     alt: Executive Corporate Brand Profile & Annual Portfolio [NO.181] - Cover texture and binding angle 02
+video:
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+  title: Executive Corporate Brand Profile & Annual Portfolio [NO.181] Automated Prototyping Showcase Video
 specs:
   dimensions: Standard 16mo (185×260 mm)
   cover_finish: Dual-Sided Matte Film (Scratch & Moisture Resistant)

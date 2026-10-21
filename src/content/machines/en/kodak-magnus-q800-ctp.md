@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-kodak-magnus-q800-ctp/1200/800.webp
     alt: Kodak MAGNUS Q800 Direct-to-Plate (CTP) System - Press Console & Control Interface 02
 video:
-  src: https://picsum.photos/seed/mac-vid-kodak-magnus-q800-ctp/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: Kodak MAGNUS Q800 Direct-to-Plate (CTP) System High-Speed Run Video Demo
 specs:
-  model: MAGNUS Q800 Z-Speed
-  max_size: Plate size 1163 × 950 mm
-  colors: SQUAREspot Thermal Imaging
-  speed: 70 plates/hour
-  year: 2024
+  - label: Machine Model
+    value: MAGNUS Q800 Z-Speed
+  - label: Max Sheet / Web Size
+    value: Plate size 1163 × 950 mm
+  - label: Colors / Inline Units
+    value: SQUAREspot Thermal Imaging
+  - label: Max Production Speed
+    value: 70 plates/hour
+  - label: Manufacture Year
+    value: "2024"
 seo:
   title: Kodak MAGNUS Q800 Direct-to-Plate (CTP) System Specifications & Production Capacity | Chengming
   description: Equipped with SQUAREspot thermal imaging technology delivering 2400 dpi photorealistic offset printing plates.

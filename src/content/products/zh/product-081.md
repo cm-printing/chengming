@@ -20,6 +20,9 @@ gallery:
     alt: 高端商务尊享企业形象画册 [NO.081] - 内页工艺与色彩微距实拍 01
   - image: https://picsum.photos/seed/cm-prd-g2-81/1200/800.webp
     alt: 高端商务尊享企业形象画册 [NO.081] - 封面装订与材质特写 02
+video:
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+  title: 高端商务尊享企业形象画册 [NO.081] 车间高清工况与打样翻阅演示视频
 specs:
   dimensions: 正度16开 (185×260mm)
   cover_finish: 高亮光膜 + 封面德国库尔兹烫哑金 (Kurz Gold)

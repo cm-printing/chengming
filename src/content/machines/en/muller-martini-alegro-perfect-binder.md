@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-muller-martini-alegro-perfect-binder/1200/800.webp
     alt: Muller Martini Alegro Industrial Perfect Binding Line - Press Console & Control Interface 02
 video:
-  src: https://picsum.photos/seed/mac-vid-muller-martini-alegro-perfect-binder/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: Muller Martini Alegro Industrial Perfect Binding Line High-Speed Run Video Demo
 specs:
-  model: Muller Martini Alegro 7000
-  max_size: Book thickness 1.5 - 65 mm
-  colors: Integrated Orbit 3-Knife Trimmer
-  speed: 7,000 books/hour
-  year: 2023
+  - label: Machine Model
+    value: Muller Martini Alegro 7000
+  - label: Max Sheet / Web Size
+    value: Book thickness 1.5 - 65 mm
+  - label: Colors / Inline Units
+    value: Integrated Orbit 3-Knife Trimmer
+  - label: Max Production Speed
+    value: 7,000 books/hour
+  - label: Manufacture Year
+    value: "2023"
 seo:
   title: Muller Martini Alegro Industrial Perfect Binding Line Specifications & Production Capacity | Chengming
   description: Equipped with 16 gathering stations, dynamic optical barcode readers, and dual EVA/PUR adhesive tanks.

@@ -18,14 +18,19 @@ gallery:
   - image: https://picsum.photos/seed/mac-g2-komori-lithrone-g40-advance/1200/800.webp
     alt: Komori Lithrone G40 Advance 6-Color H-UV Press - Press Console & Control Interface 02
 video:
-  src: https://picsum.photos/seed/mac-vid-komori-lithrone-g40-advance/1920/1080.webp
+  src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: Komori Lithrone G40 Advance 6-Color H-UV Press High-Speed Run Video Demo
 specs:
-  model: Lithrone GL-640 Advance
-  max_size: 720 × 1030 mm
-  colors: 6 Colors + H-UV Instant Curing
-  speed: 16,500 sheets/hour
-  year: 2024
+  - label: Machine Model
+    value: Lithrone GL-640 Advance
+  - label: Max Sheet / Web Size
+    value: 720 × 1030 mm
+  - label: Colors / Inline Units
+    value: 6 Colors + H-UV Instant Curing
+  - label: Max Production Speed
+    value: 16,500 sheets/hour
+  - label: Manufacture Year
+    value: "2024"
 seo:
   title: Komori Lithrone G40 Advance 6-Color H-UV Press Specifications & Production Capacity | Chengming
   description: High-productivity 6-color offset press equipped with instant H-UV curing for coated and specialty stocks.

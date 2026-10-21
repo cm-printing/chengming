@@ -1,5 +1,5 @@
 ---
-title: 企业商务物料与封套
+title: 企业商务物料与封套 (Corporate Collateral)
 weight: 70
 cover:
   image: https://picsum.photos/seed/cat-prd-corporate-collateral/1200/800.webp

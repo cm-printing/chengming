@@ -1,5 +1,5 @@
 ---
-title: 精品包装礼盒
+title: 精品包装礼盒 (Rigid Packaging Boxes)
 weight: 50
 cover:
   image: https://picsum.photos/seed/cat-prd-packaging-box/1200/800.webp

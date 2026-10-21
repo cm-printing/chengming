@@ -11,6 +11,7 @@ export type MachineCategoryEntry = CollectionEntry<"machine_categories">
 export type ArticleEntry = CollectionEntry<"articles">
 export type ArticleCategoryEntry = CollectionEntry<"article_categories">
 export type SettingsEntry = CollectionEntry<"settings">
+export type PageEntry = CollectionEntry<"pages">
 
 // ==========================================
 // 1. 产品体系 (Products & Categories & Projects)
@@ -135,7 +136,21 @@ export async function getMachines(
   })
 
   // 按出厂年份降序或标题升序
-  entries.sort((a, b) => (b.data.specs?.year ?? 0) - (a.data.specs?.year ?? 0))
+  entries.sort((a, b) => {
+    const getYear = (specs?: { label: string; value: string }[] | null) => {
+      if (!Array.isArray(specs)) return 0
+      const item = specs.find(
+        (s) =>
+          s.label?.includes("年") ||
+          s.label?.toLowerCase().includes("year") ||
+          s.label?.toLowerCase().includes("出厂")
+      )
+      if (!item) return 0
+      const match = item.value?.match(/\d{4}/)
+      return match ? parseInt(match[0], 10) : 0
+    }
+    return getYear(b.data.specs) - getYear(a.data.specs)
+  })
 
   if (filter?.limit && filter.limit > 0) {
     return entries.slice(0, filter.limit)
@@ -290,4 +305,21 @@ export async function getNavigation(lang: Lang) {
 export async function getFooter(lang: Lang) {
   const settings = await getSettings(lang)
   return settings.footer
+}
+
+// ==========================================
+// 5. 独立普通页面 (Pages & Dynamic Blocks)
+// ==========================================
+
+export async function getPages(lang: Lang): Promise<PageEntry[]> {
+  return await getCollection("pages", (item) => parseEntryId(item.id).lang === lang)
+}
+
+export async function getPageBySlug(
+  lang: Lang,
+  slug: string
+): Promise<PageEntry | undefined> {
+  const targetId = `${lang}/${slug}`
+  const entries = await getCollection("pages", (item) => item.id === targetId)
+  return entries[0]
 }
