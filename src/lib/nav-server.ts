@@ -4,6 +4,8 @@ import {
   getMachineCategories,
   getArticleCategories,
   getPages,
+  getHelpCategories,
+  getHelpArticles,
   getFooter,
   parseEntryId,
   type Lang,
@@ -31,8 +33,8 @@ function getPageNavLabel(rawTitle: string, slug: string, lang: Lang): string {
 }
 
 /**
- * 从 Astro 5 内容集合体系中动态读取并构建 Header 导航树
- * 彻底摆脱静态 JSON 导航配置，保证前台与 CMS 内容完全实时同步
+ * 从 Astro 5 内容集合体系中动态读取并构建 Header 导航树 (5 大体系)
+ * 产品体系、机器设备、技术专栏、走进诚铭、帮助支持
  */
 export async function getDynamicNavigation(
   lang: Lang
@@ -43,12 +45,16 @@ export async function getDynamicNavigation(
     machCategories,
     artCategories,
     pages,
+    helpCategories,
+    helpArticles,
   ] = await Promise.all([
     getProductCategories(lang),
     getProductProjects(lang),
     getMachineCategories(lang),
     getArticleCategories(lang),
     getPages(lang),
+    getHelpCategories(lang),
+    getHelpArticles(lang),
   ])
 
   // 1. 产品体系 (产品分类 + 案例项目)
@@ -103,6 +109,18 @@ export async function getDynamicNavigation(
     }
   })
 
+  // 5. 帮助体系 (帮助分类及核心文档入口)
+  const helpSubMenu: SubMenuItem[] = helpCategories.map((cat) => {
+    const catSlug = parseEntryId(cat.id).slug
+    const firstArticle = helpArticles.find((a) => a.data.category === catSlug)
+    const targetSlug = firstArticle ? parseEntryId(firstArticle.id).slug : ""
+    return {
+      type: "custom_link" as const,
+      label: cat.data.title,
+      url: targetSlug ? `/help/${targetSlug}` : `/help`,
+    }
+  })
+
   const menu: MenuItem[] = [
     {
       type: "dropdown",
@@ -132,13 +150,20 @@ export async function getDynamicNavigation(
       overview_label: lang === "zh" ? "了解诚铭工厂" : "About Chengming",
       sub_menu: companySubMenu,
     },
+    {
+      type: "dropdown",
+      label: lang === "zh" ? "帮助支持" : "Help",
+      base_path: "/help",
+      overview_label: lang === "zh" ? "查阅知识库总览" : "Browse Help Center",
+      sub_menu: helpSubMenu,
+    },
   ]
 
   return { menu }
 }
 
 /**
- * 动态组装 Footer 数据（合并基础配置与动态生成的 4 大体系多栏导航）
+ * 动态组装 5 列 Footer 数据（包含产品、机器、专栏、公司、帮助支持）
  */
 export async function getDynamicFooterData(lang: Lang): Promise<FooterData> {
   const footerSettings = await getFooter(lang)
@@ -148,12 +173,16 @@ export async function getDynamicFooterData(lang: Lang): Promise<FooterData> {
     machCategories,
     artCategories,
     pages,
+    helpCategories,
+    helpArticles,
   ] = await Promise.all([
     getProductCategories(lang),
     getProductProjects(lang),
     getMachineCategories(lang),
     getArticleCategories(lang),
     getPages(lang),
+    getHelpCategories(lang),
+    getHelpArticles(lang),
   ])
 
   // 1. 产品体系列
@@ -225,6 +254,23 @@ export async function getDynamicFooterData(lang: Lang): Promise<FooterData> {
     },
   ]
 
+  // 5. 帮助支持列
+  const helpLinks: FooterColumnLink[] = [
+    ...helpCategories.map((c) => {
+      const catSlug = parseEntryId(c.id).slug
+      const firstArticle = helpArticles.find((a) => a.data.category === catSlug)
+      const targetSlug = firstArticle ? parseEntryId(firstArticle.id).slug : ""
+      return {
+        label: c.data.title,
+        url: targetSlug ? `/help/${targetSlug}` : `/help`,
+      }
+    }),
+    {
+      label: lang === "zh" ? "帮助文档总览 →" : "All Help Guides →",
+      url: "/help",
+    },
+  ]
+
   const columns: FooterColumn[] = [
     {
       title: lang === "zh" ? "产品体系" : "Products",
@@ -241,6 +287,10 @@ export async function getDynamicFooterData(lang: Lang): Promise<FooterData> {
     {
       title: lang === "zh" ? "走进诚铭" : "Company",
       links: companyLinks,
+    },
+    {
+      title: lang === "zh" ? "帮助支持" : "Help & Support",
+      links: helpLinks,
     },
   ]
 

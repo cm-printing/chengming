@@ -12,6 +12,8 @@ export type ArticleEntry = CollectionEntry<"articles">
 export type ArticleCategoryEntry = CollectionEntry<"article_categories">
 export type SettingsEntry = CollectionEntry<"settings">
 export type PageEntry = CollectionEntry<"pages">
+export type HelpCategoryEntry = CollectionEntry<"help_categories">
+export type HelpArticleEntry = CollectionEntry<"help_articles">
 
 // ==========================================
 // 1. 产品体系 (Products & Categories & Projects)
@@ -323,3 +325,88 @@ export async function getPageBySlug(
   const entries = await getCollection("pages", (item) => item.id === targetId)
   return entries[0]
 }
+
+// ==========================================
+// 6. 帮助中心与文档体系 (Help Categories & Articles)
+// ==========================================
+
+export interface HelpArticleFilter {
+  category?: string
+  is_faq?: boolean
+  search?: string
+  limit?: number
+}
+
+export async function getHelpCategories(lang: Lang): Promise<HelpCategoryEntry[]> {
+  const entries = await getCollection("help_categories", (item) => {
+    return parseEntryId(item.id).lang === lang
+  })
+  return entries.sort((a, b) => (a.data.weight ?? 100) - (b.data.weight ?? 100))
+}
+
+export async function getHelpCategoryBySlug(
+  lang: Lang,
+  slug: string
+): Promise<HelpCategoryEntry | undefined> {
+  const targetId = `${lang}/${slug}`
+  const entries = await getCollection("help_categories", (item) => item.id === targetId)
+  return entries[0]
+}
+
+export async function getHelpArticles(
+  lang: Lang,
+  filter?: HelpArticleFilter
+): Promise<HelpArticleEntry[]> {
+  const entries = await getCollection("help_articles", (item) => {
+    const meta = parseEntryId(item.id)
+    if (meta.lang !== lang) return false
+    if (filter?.category && item.data.category !== filter.category) return false
+    if (typeof filter?.is_faq === "boolean" && item.data.is_faq !== filter.is_faq) {
+      return false
+    }
+    if (filter?.search) {
+      const q = filter.search.toLowerCase()
+      const titleMatch = item.data.title.toLowerCase().includes(q)
+      const summaryMatch = item.data.summary?.toLowerCase().includes(q)
+      const tagMatch = item.data.tags?.some((t) => t.toLowerCase().includes(q))
+      if (!titleMatch && !summaryMatch && !tagMatch) return false
+    }
+    return true
+  })
+
+  // 按权重升序，权重相同按标题排序
+  entries.sort(
+    (a, b) =>
+      (a.data.weight ?? 100) - (b.data.weight ?? 100) ||
+      a.data.title.localeCompare(b.data.title)
+  )
+
+  if (filter?.limit && filter.limit > 0) {
+    return entries.slice(0, filter.limit)
+  }
+  return entries
+}
+
+export async function getHelpArticleBySlug(
+  lang: Lang,
+  slug: string
+): Promise<HelpArticleEntry | undefined> {
+  const targetId = `${lang}/${slug}`
+  const entries = await getCollection("help_articles", (item) => item.id === targetId)
+  return entries[0]
+}
+
+export async function getAdjacentHelpArticles(
+  lang: Lang,
+  currentSlug: string,
+  category?: string
+): Promise<{ prev?: HelpArticleEntry; next?: HelpArticleEntry }> {
+  const all = await getHelpArticles(lang, { category })
+  const idx = all.findIndex((item) => parseEntryId(item.id).slug === currentSlug)
+  if (idx === -1) return {}
+  return {
+    prev: idx > 0 ? all[idx - 1] : undefined,
+    next: idx < all.length - 1 ? all[idx + 1] : undefined,
+  }
+}
+

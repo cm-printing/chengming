@@ -61,7 +61,7 @@ const SUPPORTED_SOCIAL_BRANDS: SocialBrandDef[] = [
       <svg
         viewBox="0 0 24 24"
         fill="currentColor"
-        className="size-3.5"
+        className="size-5"
         aria-hidden="true"
       >
         <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
@@ -77,7 +77,7 @@ const SUPPORTED_SOCIAL_BRANDS: SocialBrandDef[] = [
       <svg
         viewBox="0 0 24 24"
         fill="currentColor"
-        className="size-3.5"
+        className="size-5"
         aria-hidden="true"
       >
         <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.03-1.25-.75-.67-1.26-1.5-1.41-1.75-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.23.9 2.41 1.02 2.58.13.17 1.76 2.69 4.27 3.77.6.26 1.06.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.07-.11-.23-.17-.48-.29z" />
@@ -93,7 +93,7 @@ const SUPPORTED_SOCIAL_BRANDS: SocialBrandDef[] = [
       <svg
         viewBox="0 0 24 24"
         fill="currentColor"
-        className="size-3.5"
+        className="size-5"
         aria-hidden="true"
       >
         <path d="M8.5 2C4.36 2 1 4.91 1 8.5c0 1.99.96 3.77 2.48 4.97L2.5 17l4.02-1.34c.63.18 1.3.28 1.98.28.21 0 .42-.01.63-.03-.27-.76-.43-1.57-.43-2.41 0-3.87 3.58-7 8-7 .25 0 .5.01.75.04C16.32 3.92 12.72 2 8.5 2M6 5.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5m5 0a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5M16 8c-3.87 0-7 2.69-7 6s3.13 6 7 6c.64 0 1.25-.08 1.83-.24L21 21l-.87-2.61C21.91 17.26 23 15.73 23 14c0-3.31-3.13-6-7-6m-2.5 3a1 1 0 1 1 0 2 1 1 0 0 1 0-2m5 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2" />
@@ -109,7 +109,7 @@ const SUPPORTED_SOCIAL_BRANDS: SocialBrandDef[] = [
       <svg
         viewBox="0 0 24 24"
         fill="currentColor"
-        className="size-3.5"
+        className="size-5"
         aria-hidden="true"
       >
         <path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.07L2 22l5.07-1.34C8.53 21.52 10.21 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 16.5c-1.8 0-3.4-.64-4.66-1.72l-.33-.28-2.65.7.72-2.58-.29-.36A7.94 7.94 0 0 1 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8z" />
@@ -125,7 +125,7 @@ const SUPPORTED_SOCIAL_BRANDS: SocialBrandDef[] = [
       <svg
         viewBox="0 0 24 24"
         fill="currentColor"
-        className="size-3.5"
+        className="size-5"
         aria-hidden="true"
       >
         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.1 14.5c-1.2.5-3.3.6-4.6.3-1.6-.4-2.5-1.5-2.5-3 0-1.7 1.3-3.1 3.2-3.1 2 0 3.3 1.3 3.3 3.1 0 .6-.1 1.2-.4 1.7l1.7.5-.7.5zM12 8.5c-.7 0-1.3.5-1.3 1.2 0 .7.6 1.2 1.3 1.2s1.3-.5 1.3-1.2c0-.7-.6-1.2-1.3-1.2z" />
@@ -141,7 +141,7 @@ const SUPPORTED_SOCIAL_BRANDS: SocialBrandDef[] = [
       <svg
         viewBox="0 0 24 24"
         fill="currentColor"
-        className="size-3.5"
+        className="size-5"
         aria-hidden="true"
       >
         <path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.58 2.5 2.54 2.54 0 0 1-2.54-2.5 2.54 2.54 0 0 1 2.54-2.5c.36 0 .71.07 1.02.2V9.92a5.717 5.717 0 0 0-1.02-.09 5.64 5.64 0 0 0-5.63 5.64 5.64 5.64 0 0 0 5.63 5.64 5.64 5.64 0 0 0 5.63-5.64V8.75c1.46 1.04 3.25 1.66 5.18 1.66v-3.1a5.614 5.614 0 0 1-3.68-1.49z" />
@@ -157,7 +157,7 @@ const SUPPORTED_SOCIAL_BRANDS: SocialBrandDef[] = [
       <svg
         viewBox="0 0 24 24"
         fill="currentColor"
-        className="size-3.5"
+        className="size-5"
         aria-hidden="true"
       >
         <path d="M21.58 7.19a2.506 2.506 0 0 0-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42c-.87.23-1.54.91-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81c.23.86.9 1.54 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42a2.506 2.506 0 0 0 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM10 15V9l5.2 3-5.2 3z" />
@@ -173,7 +173,7 @@ const SUPPORTED_SOCIAL_BRANDS: SocialBrandDef[] = [
       <svg
         viewBox="0 0 24 24"
         fill="currentColor"
-        className="size-3.5"
+        className="size-5"
         aria-hidden="true"
       >
         <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95C18.05 21.45 22 17.19 22 12z" />
@@ -189,7 +189,7 @@ const SUPPORTED_SOCIAL_BRANDS: SocialBrandDef[] = [
       <svg
         viewBox="0 0 24 24"
         fill="currentColor"
-        className="size-3.5"
+        className="size-5"
         aria-hidden="true"
       >
         <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
@@ -205,7 +205,7 @@ const SUPPORTED_SOCIAL_BRANDS: SocialBrandDef[] = [
       <svg
         viewBox="0 0 24 24"
         fill="currentColor"
-        className="size-3"
+        className="size-4.5"
         aria-hidden="true"
       >
         <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -295,81 +295,80 @@ export function Footer({ lang, data, siteName, logo }: FooterProps) {
   return (
     <footer className="w-full border-t border-border bg-muted/20 text-foreground">
       <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
-        {/* 严格按照 2 : 6 : 2 比例划分的 10 列栅格系统 */}
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-10">
-          {/* 左侧：企业品牌标识与用户配置的社交平台 (占 2/10 比例) */}
-          <div className="flex flex-col gap-4 lg:col-span-2">
-            <Logo
-              lang={lang}
-              logo={logo}
-              siteName={siteName}
-              variant="footer"
-            />
-            {data.slogan && (
-              <span className="mt-0.5 text-sm font-bold leading-snug text-muted-foreground">
-                {data.slogan}
-              </span>
-            )}
-            {/* 仅展示用户在 CMS 中配置的社交平台 */}
-            {data.socials && data.socials.length > 0 && (
-              <div className="flex flex-col gap-2 pt-1">
-                <div className="flex flex-wrap gap-2">
-                  {data.socials.map((social, idx) => {
-                    const brand = resolveSocialBrand(social.platform)
-                    return (
-                      <a
-                        key={idx}
-                        href={formatUrl(social.url)}
-                        target={
-                          social.url.startsWith("http") ? "_blank" : undefined
-                        }
-                        rel={
-                          social.url.startsWith("http")
-                            ? "noopener noreferrer"
-                            : undefined
-                        }
-                        title={social.platform}
-                        aria-label={social.platform}
-                        className={cn(
-                          "flex size-8 cursor-pointer items-center justify-center rounded-md border border-border/70 bg-background text-muted-foreground transition-all duration-200",
-                          brand.hoverClass
-                        )}
-                      >
-                        {brand.icon}
-                      </a>
-                    )
-                  })}
-                </div>
-              </div>
-            )}
-          </div>
+        {/* 1. 顶部：企业方形 LOGO 居中展示、企业标语与放大版社交媒体矩阵 */}
+        <div className="mx-auto flex max-w-2xl flex-col items-center justify-center gap-4 border-b border-border/70 pb-10 text-center">
+          <Logo
+            lang={lang}
+            logo={logo}
+            siteName={siteName}
+            variant="footer"
+            layout="vertical"
+            className="justify-center"
+          />
 
-          {/* 中间：多栏结构化导航 (占据大部分空间：占 6/10 比例) */}
-          <div className="grid grid-cols-2 gap-6 px-0 sm:grid-cols-4 lg:col-span-8 lg:px-4">
-            {data.columns?.map((col, colIdx) => (
-              <div key={colIdx} className="flex flex-col gap-3">
-                <h4 className="text-sm font-semibold tracking-wider text-foreground uppercase">
-                  {col.title}
-                </h4>
-                <ul className="flex flex-col gap-2 text-sm">
-                  {col.links.map((link, lIdx) => (
-                    <li key={lIdx}>
-                      <a
-                        href={formatUrl(link.url)}
-                        className="link-underline-slide text-muted-foreground transition-colors hover:text-primary"
-                      >
-                        <span>{link.label}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          {data.slogan && (
+            <p className="text-sm font-semibold tracking-wide text-muted-foreground">
+              {data.slogan}
+            </p>
+          )}
+
+          {/* 放大版社交平台矩阵 (居中排布，size-10 按钮，size-5 矢量图标) */}
+          {data.socials && data.socials.length > 0 && (
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              {data.socials.map((social, idx) => {
+                const brand = resolveSocialBrand(social.platform)
+                return (
+                  <a
+                    key={idx}
+                    href={formatUrl(social.url)}
+                    target={
+                      social.url.startsWith("http") ? "_blank" : undefined
+                    }
+                    rel={
+                      social.url.startsWith("http")
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
+                    title={social.platform}
+                    aria-label={social.platform}
+                    className={cn(
+                      "flex size-10 cursor-pointer items-center justify-center rounded-xl border border-border/80 bg-background text-muted-foreground shadow-2xs transition-all duration-200 hover:scale-105",
+                      brand.hoverClass
+                    )}
+                  >
+                    {brand.icon}
+                  </a>
+                )
+              })}
+            </div>
+          )}
         </div>
 
-        {/* 底部版权与海外隐私/条款链接 (彻底移除国内备案号) */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border/60 pt-6 text-xs text-muted-foreground sm:flex-row">
+        {/* 2. 中部：多栏结构化导航 (升级为 5 列栅格：产品、机器、专栏、公司、帮助支持) */}
+        <div className="grid grid-cols-2 gap-8 py-10 sm:grid-cols-3 lg:grid-cols-5">
+          {data.columns?.map((col, colIdx) => (
+            <div key={colIdx} className="flex flex-col gap-3">
+              <h4 className="border-b border-border/40 pb-2 text-sm font-bold tracking-wider text-foreground uppercase">
+                {col.title}
+              </h4>
+              <ul className="flex flex-col gap-2.5 text-sm">
+                {col.links.map((link, lIdx) => (
+                  <li key={lIdx}>
+                    <a
+                      href={formatUrl(link.url)}
+                      className="link-underline-slide text-muted-foreground transition-colors hover:text-primary"
+                    >
+                      <span>{link.label}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        {/* 3. 底部版权与海外隐私/条款链接 (彻底移除国内备案号) */}
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-border/60 pt-6 text-xs text-muted-foreground sm:flex-row">
           <div>
             <span>
               {data.copyright ||
