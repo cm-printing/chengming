@@ -3,6 +3,7 @@ import "@/styles/global.css"
 import { Header } from "@/components/layout/Header"
 import { Footer } from "@/components/layout/Footer"
 import { getSettings, type Lang } from "@/lib/content"
+import { getDynamicNavigation, getDynamicFooterData } from "@/lib/nav-server"
 
 export interface Props {
   lang?: Lang
@@ -21,8 +22,11 @@ const { lang = "zh", title, description, seo } = Astro.props
 
 const settings = await getSettings(lang)
 const siteInfo = settings.site_info ?? {}
-const navigation = settings.navigation ?? { menu: [] }
-const footerData = settings.footer ?? {}
+const logo = siteInfo.logo ?? null
+
+// 核心优化：彻底废弃文件静态读取，完全由代码动态读取各体系内容集合生成强类型导航
+const navigation = await getDynamicNavigation(lang)
+const footerData = await getDynamicFooterData(lang)
 
 const siteName = siteInfo.site_name || (lang === "zh" ? "佛山市诚铭印刷有限公司" : "Chengming Printing")
 const rawTitle = seo?.title || title || siteInfo.seo_title || siteName
@@ -122,6 +126,7 @@ const ogImage = seo?.og_image || siteInfo.seo_image?.image || "https://picsum.ph
       currentPath={currentPath}
       navigation={navigation}
       siteName={siteName}
+      logo={logo}
     />
 
     <!-- 页面核心内容 -->
@@ -130,6 +135,11 @@ const ogImage = seo?.og_image || siteInfo.seo_image?.image || "https://picsum.ph
     </main>
 
     <!-- 全局统一 Footer -->
-    <Footer lang={lang} data={footerData} />
+    <Footer
+      lang={lang}
+      data={footerData}
+      siteName={siteName}
+      logo={logo}
+    />
   </body>
 </html>

@@ -1,0 +1,327 @@
+---
+import Layout from "@/layouts/main.astro"
+import { getCollection, render } from "astro:content"
+import { parseEntryId, type Lang } from "@/lib/content"
+import { InquiryDialog } from "@/components/common/InquiryDialog"
+import { Badge } from "@/components/ui/badge"
+import { buttonVariants } from "@/components/ui/button"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+import {
+  ChevronRight,
+  HelpCircle,
+} from "lucide-react"
+
+export async function getStaticPaths() {
+  const pages = await getCollection("pages")
+  return pages
+    .filter((item) => {
+      const { slug } = parseEntryId(item.id)
+      return slug !== "home"
+    })
+    .map((item) => {
+      const { lang, slug } = parseEntryId(item.id)
+      return {
+        params: { lang, slug },
+        props: { entry: item },
+      }
+    })
+}
+
+const { lang, slug } = Astro.params as { lang: Lang; slug: string }
+const { entry } = Astro.props
+
+const pageData = entry.data
+const { Content } = await render(entry)
+
+const pageTitle = pageData.seo?.title || pageData.title
+const pageDesc = pageData.seo?.description || pageData.description
+
+// Markdown 行内简单格式化辅助函数
+function formatBlockContent(text: string) {
+  return text
+    .split("\n\n")
+    .map((block) => {
+      if (block.trim().startsWith("- ")) {
+        const items = block
+          .split("\n")
+          .filter((line) => line.trim().startsWith("- "))
+          .map((line) => {
+            const raw = line.replace(/^\s*-\s*/, "")
+            const formatted = raw.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+            return `<li class="leading-relaxed">${formatted}</li>`
+          })
+          .join("")
+        return `<ul class="list-disc pl-5 space-y-2 my-3 text-muted-foreground">${items}</ul>`
+      }
+      const formatted = block.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+      return `<p class="leading-relaxed my-3 text-muted-foreground">${formatted}</p>`
+    })
+    .join("")
+}
+---
+
+<Layout
+  lang={lang}
+  title={pageTitle}
+  description={pageDesc}
+  seo={pageData.seo}
+>
+  <div class="w-full bg-background py-8 sm:py-12">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      {/* 1. 面包屑导航 */}
+      <div class="max-w-4xl mx-auto w-full mb-8">
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href={`/${lang}`}>
+                {lang === "zh" ? "首页" : "Home"}
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>{pageData.title.split(/[\·\-|]/)[0].trim()}</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </div>
+
+      {/* 2. 核心 Blocks 体系化渲染 */}
+      <div class="max-w-4xl mx-auto w-full flex flex-col gap-12">
+        {pageData.blocks?.map((block: any) => {
+          // A. 顶部主视觉区块 (Hero Section)
+          if (block.type === "hero_section") {
+            return (
+              <section class="flex flex-col gap-6 rounded-2xl border border-border/70 bg-muted/20 p-6 sm:p-10">
+                {block.badge && (
+                  <div>
+                    <Badge variant="default" className="bg-primary text-primary-foreground font-medium">
+                      {block.badge}
+                    </Badge>
+                  </div>
+                )}
+                <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-tight">
+                  {block.title}
+                </h1>
+                {block.subtitle && (
+                  <p class="text-base sm:text-lg text-muted-foreground leading-relaxed">
+                    {block.subtitle}
+                  </p>
+                )}
+                {block.image && (
+                  <div class="relative w-full aspect-16/9 rounded-xl overflow-hidden border border-border/60 bg-muted/80 mt-2">
+                    <img
+                      src={block.image}
+                      alt={block.title}
+                      loading="eager"
+                      class="size-full object-cover"
+                    />
+                  </div>
+                )}
+                {block.cta_text && block.cta_link && (
+                  <div class="pt-2">
+                    <a
+                      href={block.cta_link.startsWith("http") || block.cta_link.startsWith("tel:") ? block.cta_link : `/${lang}${block.cta_link}`}
+                      class={buttonVariants({ variant: "default", size: "lg" })}
+                    >
+                      {block.cta_text}
+                      <ChevronRight className="size-4 ml-1" />
+                    </a>
+                  </div>
+                )}
+              </section>
+            )
+          }
+
+          // B. 图文富文本区块 (Rich Text)
+          if (block.type === "rich_text") {
+            const hasImage = Boolean(block.image)
+            const isImageLeft = block.image_position === "left"
+
+            return (
+              <section class="flex flex-col gap-4 rounded-2xl border border-border/70 bg-card p-6 sm:p-8">
+                {block.section_title && (
+                  <h2 class="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+                    {block.section_title}
+                  </h2>
+                )}
+                <div class={hasImage ? "grid grid-cols-1 md:grid-cols-2 gap-6 items-center pt-2" : "pt-2"}>
+                  {hasImage && isImageLeft && (
+                    <div class="w-full aspect-4/3 rounded-xl overflow-hidden border border-border/60 bg-muted/80">
+                      <img
+                        src={block.image}
+                        alt={block.section_title || ""}
+                        loading="lazy"
+                        class="size-full object-cover"
+                      />
+                    </div>
+                  )}
+                  <div class="prose prose-neutral dark:prose-invert max-w-none text-foreground text-sm sm:text-base" set:html={formatBlockContent(block.content || "")} />
+                  {hasImage && !isImageLeft && (
+                    <div class="w-full aspect-4/3 rounded-xl overflow-hidden border border-border/60 bg-muted/80">
+                      <img
+                        src={block.image}
+                        alt={block.section_title || ""}
+                        loading="lazy"
+                        class="size-full object-cover"
+                      />
+                    </div>
+                  )}
+                </div>
+              </section>
+            )
+          }
+
+          // C. 实拍车间画廊展示 (Gallery Showcase)
+          if (block.type === "gallery_showcase") {
+            return (
+              <section class="flex flex-col gap-6">
+                <div class="flex flex-col gap-2">
+                  <h2 class="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+                    {block.section_title}
+                  </h2>
+                  {block.section_subtitle && (
+                    <p class="text-sm sm:text-base text-muted-foreground">
+                      {block.section_subtitle}
+                    </p>
+                  )}
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                  {block.images?.map((imgItem: any) => (
+                    <div
+                      class="group flex flex-col rounded-xl border border-border/70 bg-card overflow-hidden shadow-xs transition-all hover:border-primary/50"
+                    >
+                      <div class="relative w-full aspect-4/3 overflow-hidden bg-muted/80">
+                        <img
+                          src={imgItem.image}
+                          alt={imgItem.alt || ""}
+                          loading="lazy"
+                          class="size-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </div>
+                      {imgItem.caption && (
+                        <div class="p-3 bg-muted/20 border-t border-border/50">
+                          <p class="text-xs sm:text-sm font-medium text-foreground text-center truncate">
+                            {imgItem.caption}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )
+          }
+
+          // D. 常见问答手风琴 (FAQ Accordion)
+          if (block.type === "faq_accordion") {
+            return (
+              <section class="flex flex-col gap-6">
+                <div class="flex flex-col gap-2">
+                  <h2 class="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+                    {block.section_title}
+                  </h2>
+                  {block.section_subtitle && (
+                    <p class="text-sm sm:text-base text-muted-foreground">
+                      {block.section_subtitle}
+                    </p>
+                  )}
+                </div>
+
+                <div class="flex flex-col gap-3">
+                  {block.items?.map((item: any) => (
+                    <details
+                      class="group rounded-xl border border-border/70 bg-card p-4 transition-colors hover:border-primary/40 open:border-primary/60 open:bg-muted/10"
+                    >
+                      <summary class="flex cursor-pointer items-center justify-between font-medium text-foreground select-none">
+                        <div class="flex items-center gap-2.5">
+                          <HelpCircle className="size-4 shrink-0 text-primary" />
+                          <span class="text-sm sm:text-base font-semibold">{item.question}</span>
+                        </div>
+                        <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-90" />
+                      </summary>
+                      <div class="pt-3 pl-6 text-xs sm:text-sm text-muted-foreground leading-relaxed border-t border-border/40 mt-3">
+                        {item.answer}
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            )
+          }
+
+          // E. 底部行动召唤横幅 (CTA Banner)
+          if (block.type === "cta_banner") {
+            return (
+              <section
+                class="relative overflow-hidden rounded-2xl border border-border/80 bg-primary/5 p-8 sm:p-12 text-center"
+              >
+                <div class="relative z-10 flex flex-col items-center gap-4 max-w-2xl mx-auto">
+                  <h3 class="font-heading text-2xl sm:text-3xl font-bold text-foreground">
+                    {block.title}
+                  </h3>
+                  {block.description && (
+                    <p class="text-sm sm:text-base text-muted-foreground">
+                      {block.description}
+                    </p>
+                  )}
+                  {block.button_text && (
+                    <div class="pt-2">
+                      <a
+                        href={block.button_url ? (block.button_url.startsWith("http") ? block.button_url : `/${lang}${block.button_url}`) : `/${lang}/contact`}
+                        class={buttonVariants({ variant: "default", size: "lg" })}
+                      >
+                        {block.button_text}
+                      </a>
+                    </div>
+                  )}
+                </div>
+              </section>
+            )
+          }
+
+          return null
+        })}
+
+        {/* 3. 如果是 Contact 页面，额外提供即时打样与在线留言交互入口 */}
+        {slug === "contact" && (
+          <section class="flex flex-col gap-6 rounded-2xl border border-primary/30 bg-primary/5 p-6 sm:p-8">
+            <div class="flex flex-col gap-2">
+              <Badge variant="default" className="w-fit bg-primary text-primary-foreground">
+                {lang === "zh" ? "极速响应通道" : "Direct Inquiry Channel"}
+              </Badge>
+              <h3 class="font-heading text-2xl font-bold text-foreground">
+                {lang === "zh" ? "提交定制需求 · 获取精准工程报价" : "Submit Custom Inquiries & Get Instant Proofing"}
+              </h3>
+              <p class="text-sm text-muted-foreground">
+                {lang === "zh"
+                  ? "我们的资深印艺工程师将在 2 小时内与您联络，并可免费顺丰快递寄送实物纸样与工艺样品盒。"
+                  : "Our engineering consultants will get in touch within 2 hours, offering complimentary paper sample kits and dummy book proofs."}
+              </p>
+            </div>
+            <div>
+              <InquiryDialog
+                client:load
+                lang={lang}
+                triggerText={lang === "zh" ? "填写工程打样与询价单" : "Submit RFQ & Proofing Form"}
+                triggerVariant="default"
+              />
+            </div>
+          </section>
+        )}
+
+        {/* 4. Markdown 正文与落款 (若存在正文内容) */}
+        <section class="prose prose-neutral dark:prose-invert max-w-none text-foreground pt-4 border-t border-border/50">
+          <Content />
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>

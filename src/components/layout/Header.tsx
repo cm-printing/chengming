@@ -3,7 +3,6 @@
 import * as React from "react"
 import {
   Menu,
-  Printer,
   Sparkles,
   ChevronDown,
   Check,
@@ -11,6 +10,7 @@ import {
 import { resolveNavUrl, type MenuItem, type SubMenuItem } from "@/lib/nav"
 import type { Lang } from "@/lib/meta"
 import { cn } from "@/lib/utils"
+import { Logo } from "@/components/common/Logo"
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -152,30 +152,12 @@ export function Header({
       <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* 1. 品牌 Logo 与企业名称 (支持 CMS 自定义上传，代码兜底) */}
         <div className="flex items-center gap-6">
-          <a
-            href={`/${lang}`}
-            className="flex items-center gap-2.5 transition-opacity hover:opacity-90"
-          >
-            {logo?.image ? (
-              <img
-                src={logo.image}
-                alt={logo.alt || siteName}
-                className="h-9 w-auto max-w-[130px] object-contain"
-              />
-            ) : (
-              <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
-                <Printer className="size-5" />
-              </div>
-            )}
-            <div className="flex flex-col">
-              <span className="font-heading text-base leading-tight font-bold tracking-tight text-foreground">
-                {lang === "zh" ? "诚铭印刷" : "Chengming Print"}
-              </span>
-              <span className="text-[10px] tracking-wider text-muted-foreground uppercase">
-                {lang === "zh" ? "工业级智能印刷工厂" : "Precision Pressroom"}
-              </span>
-            </div>
-          </a>
+          <Logo
+            lang={lang}
+            logo={logo}
+            siteName={siteName}
+            variant="header"
+          />
 
           {/* 2. 桌面端导航菜单 (lg & xl) */}
           <nav className="hidden items-center lg:flex">
@@ -446,19 +428,14 @@ export function Header({
               className="flex w-[300px] flex-col p-0 sm:w-[360px]"
             >
               <SheetHeader className="border-b border-border p-4 text-left">
-                <SheetTitle className="flex items-center gap-2">
-                  {logo?.image ? (
-                    <img
-                      src={logo.image}
-                      alt={logo.alt || siteName}
-                      className="h-7 w-auto max-w-[100px] object-contain"
-                    />
-                  ) : (
-                    <div className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
-                      <Printer className="size-4" />
-                    </div>
-                  )}
-                  <span>{siteName}</span>
+                <SheetTitle className="flex items-center">
+                  <Logo
+                    lang={lang}
+                    logo={logo}
+                    siteName={siteName}
+                    variant="header"
+                    onClick={() => setMobileOpen(false)}
+                  />
                 </SheetTitle>
               </SheetHeader>
 

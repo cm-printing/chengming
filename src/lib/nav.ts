@@ -20,8 +20,38 @@ export type MenuItem =
       sub_menu: SubMenuItem[]
     }
 
+export interface FooterColumnLink {
+  label: string
+  url: string
+}
+
+export interface FooterColumn {
+  title: string
+  links: FooterColumnLink[]
+}
+
+export interface FooterSocial {
+  platform: string
+  url: string
+}
+
+export interface FooterData {
+  slogan?: string
+  company_intro?: string
+  columns?: FooterColumn[]
+  email?: string
+  phone?: string
+  business_hours?: string
+  address?: string
+  certifications?: string[]
+  socials?: FooterSocial[]
+  copyright?: string
+  privacy_url?: string
+  terms_url?: string
+}
+
 /**
- * 智能解析并拼接导航子项的完整 URL
+ * 智能解析并拼接导航子项的完整相对 URL (客户端/服务端通用纯函数)
  * - category_link / machine_category_link / article_category_link: {base_path}/category/{slug}
  * - project_link: {base_path}/project/{slug}
  * - custom_link: 绝对/外部路径原样返回，相对路径基于 base_path 拼接
