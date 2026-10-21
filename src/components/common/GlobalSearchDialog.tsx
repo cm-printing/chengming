@@ -100,7 +100,8 @@ export function GlobalSearchDialog({
         if (!pf) {
           try {
             // @ts-ignore
-            pf = await import(/* @vite-ignore */ "/pagefind/pagefind.js")
+            const dynamicImport = new Function("url", "return import(url)")
+            pf = await dynamicImport("/pagefind/pagefind.js")
             if (pf?.init) {
               await pf.init()
             }
