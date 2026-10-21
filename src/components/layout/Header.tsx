@@ -35,6 +35,7 @@ import {
 } from "@/components/ui/sheet"
 import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "./ThemeToggle"
+import { GlobalSearchDialog } from "@/components/common/GlobalSearchDialog"
 
 // 高清矢量国旗组件 (确保跨平台与 Windows 系统绝对一致展示)
 export function ChinaFlag({ className = "size-4" }: { className?: string }) {
@@ -308,6 +309,7 @@ export function Header({
 
         {/* 3. 桌面端右侧操作区 (高度严格统一为 h-9，极致对称体验) */}
         <div className="hidden items-center gap-2.5 lg:flex">
+          <GlobalSearchDialog lang={lang} triggerVariant="header-input" />
           {/* 语言切换下拉菜单 (点击触发，带国旗与状态勾选) */}
           <DropdownMenu>
             <DropdownMenuTrigger
@@ -362,6 +364,7 @@ export function Header({
 
         {/* 4. 移动端 (sm & md) 汉堡菜单入口与快捷操作 */}
         <div className="flex items-center gap-2 lg:hidden">
+          <GlobalSearchDialog lang={lang} triggerVariant="icon" />
           {/* 移动端语言切换下拉 */}
           <DropdownMenu>
             <DropdownMenuTrigger
