@@ -4,6 +4,7 @@ export type SubMenuItem =
         | "category_link"
         | "machine_category_link"
         | "article_category_link"
+        | "help_category_link"
       label: string
       slug: string
     }
@@ -68,6 +69,10 @@ export function resolveNavUrl(
   ) {
     const cleanSlug = subItem.slug.replace(/^\/+/, "")
     return `${cleanBase}/category/${cleanSlug}`
+  }
+  if (subItem.type === "help_category_link") {
+    const cleanSlug = subItem.slug.replace(/^\/+/, "")
+    return `${cleanBase}?category=${cleanSlug}`
   }
   if (subItem.type === "project_link") {
     const cleanSlug = subItem.slug.replace(/^\/+/, "")

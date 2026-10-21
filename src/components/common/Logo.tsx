@@ -13,6 +13,7 @@ export interface LogoProps {
   } | null
   siteName?: string
   variant?: "header" | "footer"
+  layout?: "horizontal" | "vertical"
   className?: string
   showText?: boolean
   href?: string
@@ -24,6 +25,7 @@ export function Logo({
   logo,
   siteName = "诚铭印刷",
   variant = "header",
+  layout = "horizontal",
   className,
   showText = true,
   href,
@@ -33,43 +35,42 @@ export function Logo({
   const targetHref = href ?? `/${lang}`
 
   const hasValidImage = Boolean(logo?.image) && !imageError
+  const isVertical = layout === "vertical"
 
   return (
     <a
       href={targetHref}
       onClick={onClick}
       className={cn(
-        "group flex items-center gap-2.5 transition-opacity hover:opacity-90 select-none",
+        "group flex transition-opacity hover:opacity-90 select-none",
+        isVertical ? "flex-col items-center gap-3 text-center" : "items-center gap-2.5",
         className
       )}
     >
-      {hasValidImage ? (
-        <img
-          src={logo!.image}
-          alt={logo?.alt || siteName}
-          onError={() => setImageError(true)}
-          className={cn(
-            "object-contain",
-            variant === "header"
-              ? "h-9 w-auto max-w-[140px]"
-              : "h-10 w-auto max-w-[160px]"
-          )}
-        />
-      ) : (
-        /* 兜底品牌矢量图标 */
-        <div
-          className={cn(
-            "flex shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-2xs transition-transform group-hover:scale-105",
-            variant === "header" ? "size-9" : "size-10"
-          )}
-        >
-          <Printer className={cn(variant === "header" ? "size-5" : "size-5.5")} />
-        </div>
-      )}
+      {/* 固定方形 Logo 容器 (严格 1:1 正方形比例，支持自适应图片与工业矢量图标) */}
+      <div
+        className={cn(
+          "flex shrink-0 aspect-square items-center justify-center overflow-hidden rounded-xl border border-border/80 bg-background/80 shadow-2xs transition-transform group-hover:scale-105",
+          variant === "header" ? "size-9.5" : "size-12"
+        )}
+      >
+        {hasValidImage ? (
+          <img
+            src={logo!.image}
+            alt={logo?.alt || siteName}
+            onError={() => setImageError(true)}
+            className="size-full object-contain p-1"
+          />
+        ) : (
+          <div className="flex size-full items-center justify-center bg-primary text-primary-foreground">
+            <Printer className={cn(variant === "header" ? "size-5" : "size-6.5")} />
+          </div>
+        )}
+      </div>
 
-      {/* 品牌中英双语文字与排版（支持在纯图片模式下按需隐藏，或在兜底时自适应呈现） */}
+      {/* 品牌中英双语文字与排版 */}
       {showText && (
-        <div className="flex flex-col">
+        <div className={cn("flex flex-col", isVertical ? "items-center" : "items-start")}>
           {variant === "header" ? (
             <>
               <span className="font-heading text-base font-bold leading-tight tracking-tight text-foreground">
@@ -81,12 +82,12 @@ export function Logo({
             </>
           ) : (
             <>
-              <span className="font-heading text-sm font-bold leading-tight tracking-tight text-foreground">
+              <span className="font-heading text-base font-bold leading-tight tracking-tight text-foreground">
                 {lang === "zh"
                   ? "佛山市诚铭印刷有限公司"
                   : "Foshan Chengming Printing Co., Ltd."}
               </span>
-              <span className="text-xs font-medium text-muted-foreground">
+              <span className="text-xs font-medium text-muted-foreground mt-0.5">
                 {lang === "zh"
                   ? "精工智印 · 毫厘质感 · 全球交付"
                   : "Precision Print Engineering"}

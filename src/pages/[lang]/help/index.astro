@@ -1,0 +1,26 @@
+---
+import { getHelpArticles, parseEntryId, type Lang } from "@/lib/content"
+
+export async function getStaticPaths() {
+  return [{ params: { lang: "zh" } }, { params: { lang: "en" } }]
+}
+
+const { lang } = Astro.params as { lang: Lang }
+
+const articles = await getHelpArticles(lang)
+const targetSlug = articles[0] ? parseEntryId(articles[0].id).slug : ""
+const targetUrl = targetSlug ? `/${lang}/help/${targetSlug}` : `/${lang}`
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0;url=${targetUrl}`} />
+    <link rel="canonical" href={targetUrl} />
+    <title>Redirecting...</title>
+  </head>
+  <body>
+    <p>Redirecting to <a href={targetUrl}>Help Center</a>...</p>
+  </body>
+</html>

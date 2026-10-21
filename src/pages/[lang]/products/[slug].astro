@@ -93,9 +93,13 @@ const standardSpecs = [
   },
 ].filter((item) => Boolean(item.value))
 
-const customSpecs = p.specs?.custom_specs
-  ? Object.entries(p.specs.custom_specs)
-  : []
+const rawCustomSpecs = p.specs?.custom_specs
+let customSpecs: [string, string][] = []
+if (Array.isArray(rawCustomSpecs)) {
+  customSpecs = rawCustomSpecs.map((item) => [item.label, item.value])
+} else if (rawCustomSpecs && typeof rawCustomSpecs === "object") {
+  customSpecs = Object.entries(rawCustomSpecs)
+}
 
 // 视频资源动态解析（兼容 @/assets 本地资源、public 资源以及外部 https 视频流）
 const videoModules = import.meta.glob<string>(
