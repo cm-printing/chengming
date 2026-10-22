@@ -8,7 +8,6 @@ import {
   Truck,
   HelpCircle,
   BookOpen,
-  ChevronDown,
   BookMarked,
   FolderOpen,
 } from "lucide-react"
@@ -31,7 +30,6 @@ import {
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { Badge } from "@/components/ui/badge"
 import { PagefindAutocompleteInput } from "@/components/common/PagefindAutocompleteInput"
-import { Button } from "@/components/ui/button"
 
 export interface HelpCategoryItem {
   slug: string
@@ -80,28 +78,7 @@ export function HelpSidebarNav({
 }: HelpSidebarNavProps) {
   const [searchQuery, setSearchQuery] = React.useState("")
 
-  // 记录每个分类的折叠与展开状态 (默认当前文章所属分类或全展开)
-  const [openCategories, setOpenCategories] = React.useState<
-    Record<string, boolean>
-  >(() => {
-    const initial: Record<string, boolean> = {}
-    categories.forEach((cat) => {
-      // 如果当前文章或分类处于此分组内，或者总数较少，默认全部展开方便查阅
-      const hasCurrentArticle = cat.articles.some((a) => a.slug === currentSlug)
-      const isCurrentCat = cat.slug === currentCategorySlug
-      initial[cat.slug] = hasCurrentArticle || isCurrentCat || true
-    })
-    return initial
-  })
-
-  const toggleCategory = (slug: string) => {
-    setOpenCategories((prev) => ({
-      ...prev,
-      [slug]: !prev[slug],
-    }))
-  }
-
-  // 若用户在侧边栏搜索框输入检索词，亦联动本地分类树展开与过滤
+  // 若用户在侧边栏搜索框输入检索词，联动本地分类树展开与过滤
   const displayedCategories = React.useMemo(() => {
     if (!searchQuery.trim()) return categories
     const q = searchQuery.toLowerCase().trim()
@@ -161,7 +138,7 @@ export function HelpSidebarNav({
           </div>
         </SidebarHeader>
 
-        {/* 侧边栏主体：分类树与文章列表 */}
+        {/* 侧边栏主体：分类树与文章列表 (全展开模式) */}
         <SidebarContent className="gap-1.5 overflow-y-auto p-2.5">
           {/* 首页总览快速链接 */}
           <SidebarMenu>
@@ -172,9 +149,15 @@ export function HelpSidebarNav({
                 tooltip={
                   lang === "zh" ? "帮助中心总览" : "Help Portal Overview"
                 }
+                className={cn(
+                  "group flex items-center gap-2.5 rounded-r-lg rounded-l-none border-l-2 text-sm font-semibold h-9 px-2.5 transition-colors duration-150",
+                  !currentSlug && !currentCategorySlug
+                    ? "border-l-primary bg-primary/10 text-primary font-semibold"
+                    : "border-l-transparent text-foreground hover:bg-muted/70"
+                )}
               >
                 <FolderOpen className="size-4 shrink-0 text-primary" />
-                <span className="truncate">
+                <span className="truncate link-underline-slide">
                   {lang === "zh" ? "帮助中心首页" : "Help Portal"}
                 </span>
               </SidebarMenuButton>
@@ -183,10 +166,9 @@ export function HelpSidebarNav({
 
           <SidebarSeparator className="my-1.5" />
 
-          {/* 各分类分组 */}
+          {/* 各分类分组 (全展开模式，无需折叠箭头) */}
           {displayedCategories.map((category) => {
             const isCatActive = currentCategorySlug === category.slug
-            const isOpen = !!openCategories[category.slug]
 
             return (
               <SidebarGroup key={category.slug} className="p-0">
@@ -196,73 +178,66 @@ export function HelpSidebarNav({
 
                 <SidebarMenu>
                   <SidebarMenuItem>
-                    {/* 分类标题行：点击可跳转分类落地页，右侧箭头控制折叠 */}
-                    <div className="group/header flex items-center gap-1">
+                    {/* 分类标题行：点击跳转分类落地页，支持下划线动画 */}
+                    <div className="group/header flex items-center">
                       <SidebarMenuButton
                         isActive={isCatActive}
                         render={
                           <a href={`/${lang}/help/category/${category.slug}`} />
                         }
                         tooltip={category.title}
-                        className="link-underline-slide"
+                        className={cn(
+                          "group flex items-center gap-2.5 rounded-r-lg rounded-l-none border-l-2 text-sm font-semibold tracking-tight h-9 px-2.5 transition-colors duration-150 w-full justify-start",
+                          isCatActive
+                            ? "border-l-primary bg-primary/10 text-primary font-semibold"
+                            : "border-l-transparent text-foreground hover:bg-muted/70"
+                        )}
                       >
                         {resolveCategoryIcon(category.icon)}
-                        <span className="truncate">{category.title}</span>
+                        <span className="truncate link-underline-slide">{category.title}</span>
                       </SidebarMenuButton>
-
-                      {/* 折叠切换手风琴小按钮 */}
-                      <Button
-                        variant="secondary"
-                        onClick={() => toggleCategory(category.slug)}
-                        aria-label="Toggle category articles"
-                      >
-                        <ChevronDown
-                          className={cn(
-                            "size-3.5 transition-transform duration-200",
-                            isOpen
-                              ? "rotate-0"
-                              : "-rotate-90 text-muted-foreground/60"
-                          )}
-                        />
-                      </Button>
                     </div>
 
-                    {/* 所属文章列表 */}
-                    {isOpen && (
-                      <SidebarMenuSub className="mt-1 ml-3 space-y-0.5 border-l border-border/70 pl-2">
-                        {category.articles.map((article) => {
-                          const isArticleActive = currentSlug === article.slug
+                    {/* 所属文章列表：全展开，支持下划线动画 */}
+                    <SidebarMenuSub className="mt-1 ml-3 space-y-0.5 border-l border-border/70 pl-2">
+                      {category.articles.map((article) => {
+                        const isArticleActive = currentSlug === article.slug
 
-                          return (
-                            <SidebarMenuSubItem key={article.slug}>
-                              <SidebarMenuSubButton
-                                isActive={isArticleActive}
-                                render={
-                                  <a href={`/${lang}/help/${article.slug}`} />
-                                }
-                              >
-                                <span className="line-clamp-1 flex-1 truncate text-left">
-                                  {article.title}
-                                </span>
-                                {article.is_faq && (
-                                  <Badge
-                                    variant="outline"
-                                    className={cn(
-                                      "shrink-0 px-1.5 py-0 font-mono",
-                                      isArticleActive
-                                        ? "border-primary/40 bg-primary/20 text-primary"
-                                        : "border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400"
-                                    )}
-                                  >
-                                    FAQ
-                                  </Badge>
-                                )}
-                              </SidebarMenuSubButton>
-                            </SidebarMenuSubItem>
-                          )
-                        })}
-                      </SidebarMenuSub>
-                    )}
+                        return (
+                          <SidebarMenuSubItem key={article.slug}>
+                            <SidebarMenuSubButton
+                              isActive={isArticleActive}
+                              render={
+                                <a href={`/${lang}/help/${article.slug}`} />
+                              }
+                              className={cn(
+                                "group/sub flex items-center justify-between gap-1.5 rounded-r-md rounded-l-none border-l-2 px-2.5 py-1.5 text-sm min-h-[34px] transition-colors duration-150",
+                                isArticleActive
+                                  ? "border-l-primary bg-primary/10 text-primary font-medium shadow-2xs"
+                                  : "border-l-transparent text-muted-foreground hover:border-l-border/60 hover:bg-muted/70 hover:text-foreground"
+                              )}
+                            >
+                              <span className="line-clamp-1 flex-1 truncate text-left link-underline-slide">
+                                {article.title}
+                              </span>
+                              {article.is_faq && (
+                                <Badge
+                                  variant="outline"
+                                  className={cn(
+                                    "shrink-0 px-1.5 py-0 font-mono text-[10px]",
+                                    isArticleActive
+                                      ? "border-primary/40 bg-primary/20 text-primary"
+                                      : "border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400"
+                                  )}
+                                >
+                                  FAQ
+                                </Badge>
+                              )}
+                            </SidebarMenuSubButton>
+                          </SidebarMenuSubItem>
+                        )
+                      })}
+                    </SidebarMenuSub>
                   </SidebarMenuItem>
                 </SidebarMenu>
               </SidebarGroup>

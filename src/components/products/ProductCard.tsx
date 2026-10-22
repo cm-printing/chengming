@@ -1,4 +1,4 @@
-import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
+import { Card, CardContent } from "@/components/ui/card"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { Badge } from "@/components/ui/badge"
 import { parseEntryId, type Lang } from "@/lib/meta"
@@ -16,7 +16,7 @@ export function ProductCard({ lang, product, categoryName }: ProductCardProps) {
   const productHref = `/${lang}/products/${slug}`
 
   return (
-    <Card className="gap-0 p-0 transition-all duration-300 hover:border-primary hover:bg-secondary hover:shadow-md">
+    <Card className="group gap-0 p-0 transition-all duration-300 hover:border-primary hover:bg-secondary hover:shadow-md">
       {/* 封面图片区 */}
       <a
         href={productHref}
@@ -42,9 +42,11 @@ export function ProductCard({ lang, product, categoryName }: ProductCardProps) {
           )}
         </div>
 
-        {/* 产品标题*/}
+        {/* 产品标题 (支持下划线动画) */}
         <h3 className="line-clamp-2 pt-2 font-heading text-sm leading-snug font-bold text-foreground transition-colors group-hover:text-primary">
-          <a href={productHref}>{p.title}</a>
+          <a href={productHref} className="link-underline-slide">
+            <span>{p.title}</span>
+          </a>
         </h3>
       </CardContent>
     </Card>

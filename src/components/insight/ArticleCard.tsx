@@ -59,8 +59,11 @@ export function ArticleCard({ lang, article, categoryName }: ArticleCardProps) {
           </span>
         </div>
 
+        {/* 标题 (支持下划线动画) */}
         <h3 className="line-clamp-2 font-heading text-base leading-snug font-bold text-foreground transition-colors group-hover:text-primary sm:text-lg">
-          <a href={articleHref}>{a.title}</a>
+          <a href={articleHref} className="link-underline-slide">
+            <span>{a.title}</span>
+          </a>
         </h3>
 
         {a.description && (

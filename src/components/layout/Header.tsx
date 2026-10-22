@@ -162,7 +162,7 @@ export function Header({
                           href={formatSingleUrl(item.url)}
                           className="text-sm font-medium text-foreground/80 hover:text-foreground"
                         >
-                          {item.label}
+                          <span className="link-underline-slide">{item.label}</span>
                         </NavigationMenuLink>
                       </NavigationMenuItem>
                     )
@@ -196,7 +196,7 @@ export function Header({
                             >
                               <div className="flex items-center gap-2">
                                 <Sparkles className="size-4 text-primary" />
-                                <span className="text-sm font-semibold text-foreground">
+                                <span className="text-sm font-semibold text-foreground link-underline-slide">
                                   {item.overview_label}
                                 </span>
                               </div>
@@ -231,7 +231,7 @@ export function Header({
                                         className="flex items-center gap-1.5 rounded-md p-2 transition-colors hover:bg-muted"
                                       >
                                         <span className="size-1.5 shrink-0 rounded-full bg-primary/60" />
-                                        <span className="truncate text-sm leading-snug font-medium text-foreground">
+                                        <span className="truncate text-sm leading-snug font-medium text-foreground link-underline-slide">
                                           {sub.label}
                                         </span>
                                       </a>
@@ -263,7 +263,7 @@ export function Header({
                                         className="flex items-center gap-1.5 rounded-md p-2 transition-colors hover:bg-muted"
                                       >
                                         <span className="size-1.5 shrink-0 rounded-full bg-amber-500/80" />
-                                        <span className="truncate text-sm leading-snug font-medium text-foreground">
+                                        <span className="truncate text-sm leading-snug font-medium text-foreground link-underline-slide">
                                           {sub.label}
                                         </span>
                                       </a>
@@ -284,7 +284,7 @@ export function Header({
                                   >
                                     <div className="flex items-center gap-1.5">
                                       <span className="size-1.5 rounded-full bg-primary/60" />
-                                      <span className="text-sm leading-snug font-medium text-foreground">
+                                      <span className="text-sm leading-snug font-medium text-foreground link-underline-slide">
                                         {sub.label}
                                       </span>
                                     </div>
@@ -509,7 +509,7 @@ export function Header({
                                     onClick={() => setMobileOpen(false)}
                                     className="py-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
                                   >
-                                    {sub.label}
+                                    <span className="link-underline-slide">{sub.label}</span>
                                   </a>
                                 )
                               })}
@@ -549,7 +549,7 @@ export function Header({
                                 onClick={() => setMobileOpen(false)}
                                 className="py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
                               >
-                                {sub.label}
+                                <span className="link-underline-slide">{sub.label}</span>
                               </a>
                             )
                           })}

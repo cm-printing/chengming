@@ -19,7 +19,7 @@ export function MachineCard({ lang, machine, categoryName }: MachineCardProps) {
 
   return (
     <Card className="group gap-0 overflow-hidden py-0 transition-all duration-300 hover:border-primary hover:shadow-md">
-      {/* 设备封面实拍 (占位底色防 CLS，纯净展示，移除浮动徽标) */}
+      {/* 设备封面实拍 (占位底色防 CLS) */}
       <a href={machineHref} className="relative block overflow-hidden bg-muted">
         <AspectRatio ratio={16 / 10}>
           <img
@@ -31,7 +31,7 @@ export function MachineCard({ lang, machine, categoryName }: MachineCardProps) {
         </AspectRatio>
       </a>
 
-      {/* 头部元数据、分类 Badge 与标题 (字体放大) */}
+      {/* 头部元数据、分类 Badge 与标题 */}
       <CardHeader className="flex flex-col p-3.5 pb-0 sm:p-5 sm:pb-3">
         {/* 分类 Badge 居前 (主分类高光实心)，品牌与在售次级样式 */}
         <div className="flex flex-wrap items-center gap-1.5">
@@ -53,31 +53,33 @@ export function MachineCard({ lang, machine, categoryName }: MachineCardProps) {
         </h3>
       </CardHeader>
 
-      {/* 核心指标参数摘要 (响应式单列/双列，按自定义顺序展示前 4 条) */}
+      {/* 核心指标参数摘要 (标题与参数间带有重叠滑动的动画分割线) */}
       <CardContent className="flex-1 p-3.5 pt-1 sm:p-5 sm:pt-0">
-        <div className="grid grid-cols-1 gap-2 border-t border-border/50 pt-2.5 text-xs text-muted-foreground sm:grid-cols-2">
-          {Array.isArray(m.specs) &&
-            m.specs.slice(0, 4).map((spec, idx) => (
-              <div key={idx} className="flex items-center gap-1.5 overflow-hidden">
-                <span className="size-1.5 shrink-0 rounded-full bg-primary/60" />
-                <span className="shrink-0 text-muted-foreground/85">{spec.label}:</span>
-                <span className="truncate font-medium text-foreground">{spec.value}</span>
-              </div>
-            ))}
+        <div className="relative border-t border-border/50 pt-2.5">
+          {/* 与分割线重叠的滑动动画下划线 */}
+          <div className="absolute inset-x-0 -top-px h-[1.5px] bg-primary scale-x-0 origin-right transition-transform duration-700 ease-out group-hover:scale-x-100 group-hover:origin-left" />
+
+          <div className="grid grid-cols-1 gap-2 text-xs text-muted-foreground sm:grid-cols-2">
+            {Array.isArray(m.specs) &&
+              m.specs.slice(0, 4).map((spec, idx) => (
+                <div key={idx} className="flex items-center gap-1.5 overflow-hidden">
+                  <span className="size-1.5 shrink-0 rounded-full bg-primary/60" />
+                  <span className="shrink-0 text-muted-foreground/85">{spec.label}:</span>
+                  <span className="truncate font-medium text-foreground">{spec.value}</span>
+                </div>
+              ))}
+          </div>
         </div>
       </CardContent>
 
-      {/* 底部行动入口 (消除 pt-0 贴顶不适感，平衡垂直内边距) */}
-      <CardFooter className="mt-auto flex items-center justify-between border-t border-border/40 px-3.5 py-3 sm:px-5 sm:py-3.5">
-        <span className="line-clamp-1 text-[11px] font-medium text-muted-foreground sm:text-xs">
-          {lang === "zh" ? "支持车间实地看机" : "On-site Visit Ready"}
-        </span>
+      {/* 底部行动入口：删除「支持车间实地看机」，两边对齐 */}
+      <CardFooter className="mt-auto border-t border-border/40 p-0">
         <a
           href={machineHref}
-          className="group/link inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-primary hover:underline sm:text-sm"
+          className="group/footer flex w-full items-center justify-between px-3.5 py-3 text-xs font-semibold text-primary transition-colors hover:bg-muted/30 sm:px-5 sm:py-3.5 sm:text-sm"
         >
-          <span>{lang === "zh" ? "技术指标" : "Specs"}</span>
-          <ArrowRight className="size-3.5 transition-transform group-hover/link:translate-x-0.5" />
+          <span>{lang === "zh" ? "技术指标" : "Technical Specs"}</span>
+          <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
         </a>
       </CardFooter>
     </Card>

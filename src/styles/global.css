@@ -151,7 +151,12 @@
     transform-origin: right;
     transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
   }
-  .link-underline-slide:hover::after {
+  .link-underline-slide:hover::after,
+  .group:hover .link-underline-slide::after,
+  .group\/card:hover .link-underline-slide::after,
+  .group\/sub:hover .link-underline-slide::after,
+  .group\/header:hover .link-underline-slide::after,
+  .group\/link:hover .link-underline-slide::after {
     transform: scaleX(1);
     transform-origin: left;
   }
