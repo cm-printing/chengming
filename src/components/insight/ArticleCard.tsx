@@ -67,7 +67,7 @@ export function ArticleCard({ lang, article, categoryName }: ArticleCardProps) {
         {/* 标题与描述文本之间的分割线及动画 */}
         <div className="relative mt-0.5 border-t border-border/50 pt-2">
           {/* 与分割线重叠的滑动动画下划线 */}
-          <div className="absolute inset-x-0 -top-px h-[1.5px] bg-primary scale-x-0 origin-right transition-transform duration-700 ease-out group-hover:scale-x-100 group-hover:origin-left" />
+          <div className="absolute inset-x-0 -top-px h-[1.5px] origin-right scale-x-0 bg-primary transition-transform duration-700 ease-out group-hover:origin-left group-hover:scale-x-100" />
 
           {a.description && (
             <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">

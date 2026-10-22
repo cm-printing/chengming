@@ -14,16 +14,10 @@ import {
 } from "lucide-react"
 import type { Lang } from "@/lib/meta"
 import { cn } from "@/lib/utils"
-import {
-  Sidebar,
-  SidebarContent,
-} from "@/components/ui/sidebar"
+import { Sidebar, SidebarContent } from "@/components/ui/sidebar"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { Button } from "@/components/ui/button"
-import {
-  NativeSelect,
-  NativeSelectOption,
-} from "@/components/ui/native-select"
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import {
   Collapsible,
   CollapsibleContent,
@@ -154,7 +148,7 @@ export function ProductFilterContent({
       {/* 排序方式 */}
       <div className="flex flex-col gap-1.5 border-t border-border/50 pt-2.5">
         <div className="flex items-center justify-between text-xs font-semibold text-foreground/80">
-          <div className="flex items-center gap-1.5">
+          <div className="flex h-9 items-center gap-1.5">
             <SlidersHorizontal className="size-3 text-primary" />
             <span>{lang === "zh" ? "排序方式" : "Sort By"}</span>
           </div>
@@ -173,6 +167,7 @@ export function ProductFilterContent({
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value)}
           aria-label={lang === "zh" ? "排序方式" : "Sort By"}
+          className="w-full"
         >
           <NativeSelectOption value="default">
             {lang === "zh" ? "默认 (SKU 升序)" : "Default (SKU Asc)"}
@@ -409,11 +404,11 @@ export function ProductFilterSidebar(
       <Sidebar
         variant="sticky"
         className={cn(
-          "hidden lg:flex w-72 select-none xl:w-80 shrink-0",
+          "hidden w-72 shrink-0 select-none lg:flex xl:w-80",
           className
         )}
       >
-        <SidebarContent className="p-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden overflow-y-auto">
+        <SidebarContent className="[scrollbar-width:none] overflow-y-auto p-3 [&::-webkit-scrollbar]:hidden">
           <ProductFilterContent {...filterProps} />
         </SidebarContent>
       </Sidebar>
