@@ -438,6 +438,7 @@ const projectsData = [
     status: "已结案",
     client: "故宫文化创意传播中心",
     year: 2025,
+    weight: 10,
     zh: {
       title: "故宫青铜礼乐典藏珍本书册印制项目",
       description: "采用高精度六色宽色域印刷与荷兰灰板布面烫金，展现国宝级青铜重器的古朴厚重。",
@@ -457,6 +458,7 @@ const projectsData = [
     status: "持续服务",
     client: "梅赛德斯-奔驰 (中国)",
     year: 2025,
+    weight: 20,
     zh: {
       title: "梅赛德斯-奔驰迈巴赫贵宾典藏图册",
       description: "深黑触感膜结合局部 3D 浮雕亮光，呈现顶级奢华座驾的非凡质感。",
@@ -476,6 +478,7 @@ const projectsData = [
     status: "持续服务",
     client: "大疆创新科技 (DJI)",
     year: 2026,
+    weight: 30,
     zh: {
       title: "大疆全球旗舰无人机多语种操作指南",
       description: "采用超薄 60g 环保双胶纸与全自动折页技术，精巧便携且图文锐利清晰。",
@@ -495,6 +498,7 @@ const projectsData = [
     status: "已结案",
     client: "保利置业集团",
     year: 2025,
+    weight: 40,
     zh: {
       title: "保利天悦湾顶级滨海豪宅推介画册",
       description: "横开大度八开巨幅画册，双面超高精度微米上光，呈现震撼海景视野。",
@@ -514,6 +518,7 @@ const projectsData = [
     status: "已结案",
     client: "腾讯控股有限公司",
     year: 2025,
+    weight: 50,
     zh: {
       title: "腾讯可持续社会价值与环境发展报告",
       description: "全书获 FSC 100% 环保森林认证，使用植物大豆环保油墨，践行低碳印刷典范。",
@@ -533,6 +538,7 @@ const projectsData = [
     status: "持续服务",
     client: "北京环球度假区",
     year: 2025,
+    weight: 60,
     zh: {
       title: "北京环球度假区沉浸式探索指南与门票封套",
       description: "采用高饱和度高光铜版纸印刷，色彩鲜亮浓郁，耐翻耐磨防水防污。",
@@ -552,6 +558,7 @@ const projectsData = [
     status: "已结案",
     client: "中国国家地理杂志社",
     year: 2024,
+    weight: 70,
     zh: {
       title: "《中国最美秘境》摄影典藏画册",
       description: "FM 调频网点 10 微米极细腻印刷，极致还原雪山、峡谷与星空的细微层次。",
@@ -571,6 +578,7 @@ const projectsData = [
     status: "已结案",
     client: "上海博物馆",
     year: 2025,
+    weight: 80,
     zh: {
       title: "上海博物馆特展文物图录珍藏本",
       description: "专金专银金属油墨丝网点缀，手工锁线圆脊精装，呈现历史文物的庄重沉淀。",
@@ -590,6 +598,7 @@ const projectsData = [
     status: "持续服务",
     client: "华为终端有限公司",
     year: 2026,
+    weight: 90,
     zh: {
       title: "华为顶级商务旗舰折叠屏手机礼品包装方案",
       description: "高精密天地盖结构，吸音阻尼开箱体验，内衬无缝环保纸塑一体成型。",
@@ -609,6 +618,7 @@ const projectsData = [
     status: "已结案",
     client: "黑龙江文化旅游投资集团",
     year: 2025,
+    weight: 100,
     zh: {
       title: "哈尔滨冰雪大世界冬季视觉官方宣传画册",
       description: "采用局部雪花逆向磨砂 UV 与荧光专色，重现冰雕晶莹剔透与绚烂冰灯夜景。",
@@ -2265,6 +2275,7 @@ async function main() {
       title: p.zh.title,
       category: p.category,
       status: p.status,
+      weight: p.weight ?? 100,
       client: p.client,
       year: p.year,
       updated_at: new Date(p.year, (p.slug.length % 12), 15).toISOString(),
@@ -2293,6 +2304,7 @@ async function main() {
       title: p.en.title,
       category: projCategoryEnMap[p.category] || "Commercial Brands",
       status: projStatusEnMap[p.status] || "Completed",
+      weight: p.weight ?? 100,
       client: p.en.client_en,
       year: p.year,
       updated_at: new Date(p.year, (p.slug.length % 12), 15).toISOString(),

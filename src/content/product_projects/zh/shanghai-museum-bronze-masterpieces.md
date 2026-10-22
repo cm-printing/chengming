@@ -2,6 +2,7 @@
 title: 上海博物馆特展文物图录珍藏本
 category: 文化艺术
 status: 已结案
+weight: 80
 client: 上海博物馆
 year: 2025
 updated_at: 2025-12-14T16:00:00.000Z

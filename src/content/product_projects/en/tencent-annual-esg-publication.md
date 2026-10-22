@@ -2,6 +2,7 @@
 title: Tencent Annual ESG & Sustainability Publication
 category: Academic Publishing
 status: Completed
+weight: 50
 client: Tencent Holdings
 year: 2025
 updated_at: 2025-07-14T16:00:00.000Z

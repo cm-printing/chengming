@@ -2,6 +2,7 @@
 title: Shanghai Museum Special Antiquities Exhibition Catalog
 category: Culture & Art
 status: Completed
+weight: 80
 client: Shanghai Museum
 year: 2025
 updated_at: 2025-12-14T16:00:00.000Z

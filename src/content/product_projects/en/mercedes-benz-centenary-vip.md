@@ -2,6 +2,7 @@
 title: Mercedes-Maybach Exclusive Owner Monograph
 category: Commercial Brands
 status: Ongoing Service
+weight: 20
 client: Mercedes-Benz China
 year: 2025
 updated_at: 2025-04-14T16:00:00.000Z

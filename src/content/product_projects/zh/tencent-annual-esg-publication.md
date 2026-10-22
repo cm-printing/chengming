@@ -2,6 +2,7 @@
 title: 腾讯可持续社会价值与环境发展报告
 category: 学术出版
 status: 已结案
+weight: 50
 client: 腾讯控股有限公司
 year: 2025
 updated_at: 2025-07-14T16:00:00.000Z

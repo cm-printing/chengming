@@ -2,6 +2,7 @@
 title: Forbidden City Bronze Artifacts Monograph
 category: Culture & Art
 status: Completed
+weight: 10
 client: Palace Museum Cultural Center
 year: 2025
 updated_at: 2025-08-14T16:00:00.000Z

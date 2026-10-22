@@ -2,6 +2,7 @@
 title: DJI Global Multilingual Drone Operations Manuals
 category: Tech & Innovation
 status: Ongoing Service
+weight: 30
 client: DJI Innovation
 year: 2026
 updated_at: 2026-03-14T16:00:00.000Z

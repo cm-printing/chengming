@@ -212,7 +212,7 @@ function resolveCatIcon(iconName?: string) {
 
                         {/* 内部高频文章快速直达清单 */}
                         <div class="relative mt-2 flex flex-col gap-1.5 border-t border-border/60 pt-3">
-                          <div class="absolute inset-x-0 -top-px h-[1.5px] bg-primary scale-x-0 origin-right transition-transform duration-700 ease-out group-hover:scale-x-100 group-hover:origin-left" />
+                          <div class="absolute inset-x-0 -top-px h-px bg-primary scale-x-0 origin-right transition-transform duration-700 ease-out group-hover:scale-x-100 group-hover:origin-left" />
                           {cat.articles.slice(0, 3).map((art) => (
                             <a
                               href={`/${lang}/help/${art.slug}`}

@@ -57,7 +57,7 @@ export function MachineCard({ lang, machine, categoryName }: MachineCardProps) {
       <CardContent className="flex-1 p-3.5 pt-1 sm:p-5 sm:pt-0">
         <div className="relative border-t border-border/50 pt-2.5">
           {/* 与分割线重叠的滑动动画下划线 */}
-          <div className="absolute inset-x-0 -top-px h-[1.5px] bg-primary scale-x-0 origin-right transition-transform duration-700 ease-out group-hover:scale-x-100 group-hover:origin-left" />
+          <div className="absolute inset-x-0 -top-px h-px bg-primary scale-x-0 origin-right transition-transform duration-700 ease-out group-hover:scale-x-100 group-hover:origin-left" />
 
           <div className="grid grid-cols-1 gap-2 text-xs text-muted-foreground sm:grid-cols-2">
             {Array.isArray(m.specs) &&

@@ -2,6 +2,7 @@
 title: 北京环球度假区沉浸式探索指南与门票封套
 category: 商业品牌
 status: 持续服务
+weight: 60
 client: 北京环球度假区
 year: 2025
 updated_at: 2025-11-14T16:00:00.000Z

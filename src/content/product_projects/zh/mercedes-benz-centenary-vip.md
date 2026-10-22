@@ -2,6 +2,7 @@
 title: 梅赛德斯-奔驰迈巴赫贵宾典藏图册
 category: 商业品牌
 status: 持续服务
+weight: 20
 client: 梅赛德斯-奔驰 (中国)
 year: 2025
 updated_at: 2025-04-14T16:00:00.000Z

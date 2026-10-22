@@ -96,6 +96,7 @@ const product_projects = defineCollection({
     status: z.string().optional(),
     client: z.string().optional(),
     year: z.number().optional(),
+    weight: z.number().optional().default(100),
     updated_at: z.coerce.date().optional().nullable(),
     cover: z
       .object({

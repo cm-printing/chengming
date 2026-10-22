@@ -2,6 +2,7 @@
 title: 哈尔滨冰雪大世界冬季视觉官方宣传画册
 category: 商业品牌
 status: 已结案
+weight: 100
 client: 黑龙江文化旅游投资集团
 year: 2025
 updated_at: 2025-06-14T16:00:00.000Z

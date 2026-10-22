@@ -2,6 +2,7 @@
 title: 保利天悦湾顶级滨海豪宅推介画册
 category: 地产建筑
 status: 已结案
+weight: 40
 client: 保利置业集团
 year: 2025
 updated_at: 2025-08-14T16:00:00.000Z

@@ -2,6 +2,7 @@
 title: Universal Studios Resort Explorer Guide & Ticket Folders
 category: Commercial Brands
 status: Ongoing Service
+weight: 60
 client: Universal Beijing Resort
 year: 2025
 updated_at: 2025-11-14T16:00:00.000Z

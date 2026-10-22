@@ -2,6 +2,7 @@
 title: Poly Real Estate Waterfront Estate Brochure
 category: Real Estate & Architecture
 status: Completed
+weight: 40
 client: Poly Property Group
 year: 2025
 updated_at: 2025-08-14T16:00:00.000Z

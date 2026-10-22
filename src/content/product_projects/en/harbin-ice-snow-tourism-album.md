@@ -2,6 +2,7 @@
 title: Harbin Ice & Snow World Tourism Commemorative Album
 category: Commercial Brands
 status: Completed
+weight: 100
 client: Harbin Tourism Group
 year: 2025
 updated_at: 2025-06-14T16:00:00.000Z

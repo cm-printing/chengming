@@ -19,12 +19,13 @@ export const productprojectsCollection = {
     "title",
     { field: "category", label: "项目分类 (Category)" },
     { field: "status", label: "项目状态 (Status)" },
+    { field: "weight", label: "展示权重 (Weight)" },
     { field: "updated_at", label: "最近更新 (Updated)" },
     { field: "client", label: "合作客户 (Client)" },
     { field: "year", label: "项目年份 (Year)" },
   ],
   sortable_fields: {
-    fields: ["title", "updated_at", "year", "commit_date"],
+    fields: ["title", "updated_at", "weight", "year", "commit_date"],
     default: {
       field: "updated_at",
       direction: "descending",
@@ -73,6 +74,16 @@ export const productprojectsCollection = {
         "Ongoing Service",
       ],
       i18n: true,
+    },
+    {
+      label: "展示权重 / 排序序号 (Weight / Order)",
+      name: "weight",
+      widget: "number",
+      value_type: "int",
+      default: 100,
+      required: false,
+      i18n: "duplicate",
+      hint: "数字越小越靠前，用于控制前台展示排序优先级（例如 10, 20, 30...）",
     },
     {
       label: "合作客户 (Client)",

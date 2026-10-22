@@ -2,6 +2,7 @@
 title: China National Geography Photographic Masterwork
 category: Culture & Art
 status: Completed
+weight: 70
 client: China National Geography Press
 year: 2024
 updated_at: 2024-12-14T16:00:00.000Z

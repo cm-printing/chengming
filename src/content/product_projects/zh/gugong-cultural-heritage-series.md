@@ -2,6 +2,7 @@
 title: 故宫青铜礼乐典藏珍本书册印制项目
 category: 文化艺术
 status: 已结案
+weight: 10
 client: 故宫文化创意传播中心
 year: 2025
 updated_at: 2025-08-14T16:00:00.000Z

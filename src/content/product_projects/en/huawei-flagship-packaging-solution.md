@@ -2,6 +2,7 @@
 title: Huawei Executive Foldable Device Packaging Suite
 category: Tech & Innovation
 status: Ongoing Service
+weight: 90
 client: Huawei Device Corp
 year: 2026
 updated_at: 2026-11-14T16:00:00.000Z

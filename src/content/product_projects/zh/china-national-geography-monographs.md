@@ -2,6 +2,7 @@
 title: 《中国最美秘境》摄影典藏画册
 category: 文化艺术
 status: 已结案
+weight: 70
 client: 中国国家地理杂志社
 year: 2024
 updated_at: 2024-12-14T16:00:00.000Z
