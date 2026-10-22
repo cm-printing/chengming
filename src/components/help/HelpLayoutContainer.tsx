@@ -1,10 +1,7 @@
 "use client"
 
 import * as React from "react"
-import {
-  SidebarProvider,
-  useSidebar,
-} from "@/components/ui/sidebar"
+import { SidebarProvider, useSidebar } from "@/components/ui/sidebar"
 import { Button } from "@/components/ui/button"
 import { BookOpen } from "lucide-react"
 import { HelpSidebarNav, type HelpCategoryItem } from "./HelpSidebarNav"
@@ -31,28 +28,30 @@ function HelpMobileStickyToolbar({ lang }: { lang: Lang }) {
   const [searchQuery, setSearchQuery] = React.useState("")
 
   return (
-    <div className="sticky top-16 z-30 -mx-4 flex items-center gap-2.5 border-b border-border/80 bg-background/95 px-4 py-2.5 backdrop-blur-md sm:-mx-6 sm:px-6 md:hidden">
+    <div className="sticky top-16 z-30 flex w-full items-center justify-between gap-2.5 border-b border-border/80 bg-background/95 py-2.5 backdrop-blur-md sm:-mx-6 sm:px-6 md:hidden">
       {/* 1. 左侧：展开帮助中心 Sheet 的醒目按钮 */}
       <Button
         type="button"
         variant="outline"
-        size="sm"
         onClick={toggleSidebar}
-        className="h-9 shrink-0 gap-1.5 border-border bg-card px-3 text-xs sm:text-sm font-semibold text-foreground shadow-2xs hover:bg-muted active:scale-95 transition-all cursor-pointer"
-        aria-label={lang === "zh" ? "打开帮助中心目录" : "Open Help Center Navigation"}
+        aria-label={
+          lang === "zh" ? "打开帮助中心目录" : "Open Help Center Navigation"
+        }
       >
-        <BookOpen className="size-4 text-primary shrink-0" />
+        <BookOpen className="size-4 shrink-0 text-primary" />
         <span>{lang === "zh" ? "帮助中心" : "Help Center"}</span>
       </Button>
 
       {/* 2. 右侧：Help 页面专用模糊搜索 (Pagefind 自动完成下拉框) */}
-      <div className="flex-1 min-w-0">
+      <div className="min-w-0 flex-1">
         <PagefindAutocompleteInput
           lang={lang}
           filterType="help"
           value={searchQuery}
           onChange={(val) => setSearchQuery(val)}
-          placeholder={lang === "zh" ? "搜索帮助文档..." : "Search help docs..."}
+          placeholder={
+            lang === "zh" ? "搜索帮助文档..." : "Search help docs..."
+          }
           className="w-full"
         />
       </div>
@@ -70,7 +69,7 @@ export function HelpLayoutContainer({
   return (
     <SidebarProvider
       defaultOpen={true}
-      className="min-h-0 w-full items-start gap-6 lg:gap-8 flex-col md:flex-row"
+      className="min-h-0 w-full flex-col items-start gap-6 md:flex-row lg:gap-8"
     >
       {/* 移动端与平板端 (< md) 吸顶快捷栏 */}
       <HelpMobileStickyToolbar lang={lang} />
@@ -84,9 +83,7 @@ export function HelpLayoutContainer({
       />
 
       {/* 右侧主内容展示区 */}
-      <main className="flex-1 min-w-0 w-full flex flex-col">
-        {children}
-      </main>
+      <main className="flex w-full min-w-0 flex-1 flex-col">{children}</main>
     </SidebarProvider>
   )
 }
