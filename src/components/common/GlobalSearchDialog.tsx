@@ -265,10 +265,10 @@ export function GlobalSearchDialog({
           type="button"
           onClick={() => setOpen(true)}
           className={cn(
-            "group relative flex h-9 cursor-pointer items-center justify-between rounded-lg border border-border/80 bg-muted/40 px-2.5 text-xs text-muted-foreground shadow-2xs transition-all hover:border-primary/50 hover:bg-muted active:scale-[0.98]",
+            "group relative flex h-9 cursor-pointer items-center justify-between rounded-lg border border-border/80 bg-muted/40 px-2.5 text-sm text-muted-foreground shadow-2xs transition-all hover:border-primary/50 hover:bg-muted active:scale-[0.98]",
             triggerVariant === "header-input"
               ? "w-44 xl:w-56"
-              : "w-full max-w-[220px] sm:max-w-xs",
+              : "w-full max-w-55 sm:max-w-xs",
             className
           )}
           aria-label={
@@ -387,7 +387,7 @@ export function GlobalSearchDialog({
                   type="button"
                   onClick={() => setActiveTab(tab.type)}
                   className={cn(
-                    "cursor-pointer rounded-lg px-3 py-1.5 text-xs font-medium transition-all select-none sm:text-sm",
+                    "cursor-pointer rounded-lg px-3 py-1.5 text-sm font-medium transition-all select-none sm:text-sm",
                     activeTab === tab.type
                       ? "bg-primary font-semibold text-primary-foreground shadow-2xs"
                       : "bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -402,27 +402,27 @@ export function GlobalSearchDialog({
           {/* 搜索结果滚动列表 (更通透舒适的字号与排版) */}
           <div className="flex-1 scrollbar-none overflow-y-auto p-3 sm:p-5 [&::-webkit-scrollbar]:hidden">
             {!query.trim() ? (
-              <div className="flex flex-col items-center justify-center py-16 text-center text-xs text-muted-foreground sm:py-20">
+              <div className="flex flex-col items-center justify-center py-16 text-center text-sm text-muted-foreground sm:py-20">
                 <Search className="mb-3 size-10 stroke-1 text-muted-foreground/40" />
                 <p className="text-base font-semibold text-foreground sm:text-lg">
                   {lang === "zh"
                     ? "输入关键词开始毫秒级全文检索"
                     : "Type keywords to search"}
                 </p>
-                <p className="mt-1.5 max-w-md text-xs text-muted-foreground sm:text-sm">
+                <p className="mt-1.5 max-w-md text-sm text-muted-foreground sm:text-sm">
                   {lang === "zh"
                     ? "支持按拼音、中文词组、SKU、设备型号与技术标准模糊检索"
                     : "Search by title, specs, SKU, tags or body content"}
                 </p>
               </div>
             ) : results.length === 0 && !loading ? (
-              <div className="flex flex-col items-center justify-center py-16 text-center text-xs text-muted-foreground sm:py-20">
+              <div className="flex flex-col items-center justify-center py-16 text-center text-sm text-muted-foreground sm:py-20">
                 <p className="text-base font-semibold text-foreground sm:text-lg">
                   {lang === "zh"
                     ? `未找到与 “${query}” 相关的结果`
                     : `No results for "${query}"`}
                 </p>
-                <p className="mt-1.5 text-xs text-muted-foreground sm:text-sm">
+                <p className="mt-1.5 text-sm text-muted-foreground sm:text-sm">
                   {lang === "zh"
                     ? "请尝试更换关键词，或切换上方分类过滤器"
                     : "Try different keywords or switch category filter"}
@@ -452,7 +452,7 @@ export function GlobalSearchDialog({
                         <Badge
                           variant="outline"
                           className={cn(
-                            "shrink-0 border px-2 py-0.5 text-xs font-semibold",
+                            "shrink-0 border px-2 py-0.5 text-sm font-semibold",
                             badge.class
                           )}
                         >
@@ -466,7 +466,7 @@ export function GlobalSearchDialog({
 
                       {item.excerpt && (
                         <p
-                          className="line-clamp-2 pl-1 text-xs leading-relaxed text-muted-foreground/90 sm:text-sm"
+                          className="line-clamp-2 pl-1 text-sm leading-relaxed text-muted-foreground/90 sm:text-sm"
                           dangerouslySetInnerHTML={{ __html: item.excerpt }}
                         />
                       )}
@@ -478,7 +478,7 @@ export function GlobalSearchDialog({
           </div>
 
           {/* 底部快捷按键提示栏 */}
-          <div className="flex items-center justify-between border-t border-border/70 bg-muted/20 px-5 py-2.5 text-xs text-muted-foreground">
+          <div className="flex items-center justify-between border-t border-border/70 bg-muted/20 px-5 py-2.5 text-sm text-muted-foreground">
             <div className="flex items-center gap-4">
               <span className="flex items-center gap-1.5">
                 <kbd className="rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px]">

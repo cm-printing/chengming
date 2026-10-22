@@ -1,12 +1,7 @@
 "use client"
 
 import * as React from "react"
-import {
-  Menu,
-  Sparkles,
-  ChevronDown,
-  Check,
-} from "lucide-react"
+import { Menu, Sparkles, ChevronDown, Check } from "lucide-react"
 import { resolveNavUrl, type MenuItem, type SubMenuItem } from "@/lib/nav"
 import type { Lang } from "@/lib/meta"
 import { cn } from "@/lib/utils"
@@ -152,13 +147,8 @@ export function Header({
     <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur-md">
       <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* 1. 品牌 Logo 与企业名称 (支持 CMS 自定义上传，代码兜底) */}
-        <div className="flex items-center gap-6 shrink-0">
-          <Logo
-            lang={lang}
-            logo={logo}
-            siteName={siteName}
-            variant="header"
-          />
+        <div className="flex shrink-0 items-center gap-6">
+          <Logo lang={lang} logo={logo} siteName={siteName} variant="header" />
 
           {/* 2. 桌面端导航菜单 (lg & xl) */}
           <nav className="hidden items-center lg:flex">
@@ -221,11 +211,14 @@ export function Header({
                               {/* 左侧：分类 Box */}
                               <div className="col-span-7 flex flex-col rounded-xl border border-border/70 bg-muted/20 p-3">
                                 <div className="mb-2 flex items-center justify-between border-b border-border/40 px-1 pb-1.5">
-                                  <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                                    {lang === "zh" ? "产品工艺分类" : "Product Categories"}
+                                  <span className="text-sm font-semibold tracking-wider text-muted-foreground uppercase">
+                                    {lang === "zh"
+                                      ? "产品工艺分类"
+                                      : "Product Categories"}
                                   </span>
                                   <span className="text-[11px] text-muted-foreground/80">
-                                    {categoryItems.length} {lang === "zh" ? "个品类" : "Types"}
+                                    {categoryItems.length}{" "}
+                                    {lang === "zh" ? "个品类" : "Types"}
                                   </span>
                                 </div>
                                 <div className="grid grid-cols-2 gap-1">
@@ -238,7 +231,7 @@ export function Header({
                                         className="flex items-center gap-1.5 rounded-md p-2 transition-colors hover:bg-muted"
                                       >
                                         <span className="size-1.5 shrink-0 rounded-full bg-primary/60" />
-                                        <span className="truncate text-xs font-medium leading-snug text-foreground">
+                                        <span className="truncate text-sm leading-snug font-medium text-foreground">
                                           {sub.label}
                                         </span>
                                       </a>
@@ -250,11 +243,14 @@ export function Header({
                               {/* 右侧：项目案例 Box */}
                               <div className="col-span-5 flex flex-col rounded-xl border border-border/70 bg-muted/20 p-3">
                                 <div className="mb-2 flex items-center justify-between border-b border-border/40 px-1 pb-1.5">
-                                  <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                                    {lang === "zh" ? "客户案例 / 项目" : "Client Projects"}
+                                  <span className="text-sm font-semibold tracking-wider text-muted-foreground uppercase">
+                                    {lang === "zh"
+                                      ? "客户案例 / 项目"
+                                      : "Client Projects"}
                                   </span>
                                   <span className="text-[11px] text-muted-foreground/80">
-                                    {projectItems.length} {lang === "zh" ? "个项目" : "Projects"}
+                                    {projectItems.length}{" "}
+                                    {lang === "zh" ? "个项目" : "Projects"}
                                   </span>
                                 </div>
                                 <div className="flex flex-col gap-1">
@@ -267,7 +263,7 @@ export function Header({
                                         className="flex items-center gap-1.5 rounded-md p-2 transition-colors hover:bg-muted"
                                       >
                                         <span className="size-1.5 shrink-0 rounded-full bg-amber-500/80" />
-                                        <span className="truncate text-xs font-medium leading-snug text-foreground">
+                                        <span className="truncate text-sm leading-snug font-medium text-foreground">
                                           {sub.label}
                                         </span>
                                       </a>
@@ -308,7 +304,7 @@ export function Header({
         </div>
 
         {/* 2.5 移动端与平板端 (< lg) 顶栏居中搜索输入框 (InputGroup 样式，点击呼出全局大搜索弹窗) */}
-        <div className="flex flex-1 items-center justify-center px-1.5 sm:px-4 lg:hidden min-w-0">
+        <div className="flex min-w-0 flex-1 items-center justify-center px-1.5 sm:px-4 lg:hidden">
           <GlobalSearchDialog
             lang={lang}
             triggerVariant="mobile-header-input"
@@ -372,7 +368,7 @@ export function Header({
         </div>
 
         {/* 4. 移动端 (sm & md) 汉堡菜单入口与快捷操作 */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 lg:hidden">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:hidden">
           {/* 移动端语言切换下拉 */}
           <DropdownMenu>
             <DropdownMenuTrigger
@@ -500,7 +496,7 @@ export function Header({
                         <div className="flex flex-col gap-2.5 pt-1">
                           {/* 分类 Box */}
                           <div className="rounded-lg border border-border/60 bg-muted/20 p-2.5">
-                            <span className="mb-1 block text-xs font-semibold text-muted-foreground">
+                            <span className="mb-1 block text-sm font-semibold text-muted-foreground">
                               {lang === "zh" ? "产品分类" : "Categories"}
                             </span>
                             <div className="grid grid-cols-1 gap-1">
@@ -522,7 +518,7 @@ export function Header({
 
                           {/* 项目 Box */}
                           <div className="rounded-lg border border-border/60 bg-muted/20 p-2.5">
-                            <span className="mb-1 block text-xs font-semibold text-muted-foreground">
+                            <span className="mb-1 block text-sm font-semibold text-muted-foreground">
                               {lang === "zh" ? "客户案例" : "Projects"}
                             </span>
                             <div className="grid grid-cols-1 gap-1">
@@ -573,7 +569,7 @@ export function Header({
                 >
                   {lang === "zh" ? "申请免费打样" : "Request a Sample"}
                 </Button>
-                <div className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
+                <div className="flex items-center justify-center gap-1.5 text-sm text-muted-foreground">
                   <span>{lang === "zh" ? "客服热线：" : "Support: "}</span>
                   <a
                     href="tel:+8675788886666"
