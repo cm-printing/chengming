@@ -34,11 +34,24 @@ export function ProductCard({ lang, product, categoryName }: ProductCardProps) {
 
       {/* 标题与描述信息 */}
       <CardContent className="p-3 md:p-4">
-        {/* 分类与状态标签 */}
-        <div className="flex flex-wrap items-center gap-1.5">
-          {categoryName && <Badge>{categoryName}</Badge>}
+        {/* 分类与状态标签 (Badge 限制最大容器宽度，超长截断并以省略号...展示) */}
+        <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+          {categoryName && (
+            <Badge
+              className="max-w-full min-w-0 shrink justify-start"
+              title={categoryName}
+            >
+              <span className="block truncate text-left">{categoryName}</span>
+            </Badge>
+          )}
           {p.inquiry_status && (
-            <Badge variant="secondary">{p.inquiry_status}</Badge>
+            <Badge
+              variant="secondary"
+              className="max-w-full min-w-0 shrink justify-start"
+              title={p.inquiry_status}
+            >
+              <span className="block truncate text-left">{p.inquiry_status}</span>
+            </Badge>
           )}
         </div>
 

@@ -1,0 +1,216 @@
+---
+import Layout from "@/layouts/main.astro"
+import {
+  getProductCategories,
+  getProducts,
+  parseEntryId,
+  type Lang,
+} from "@/lib/content"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+import { Badge } from "@/components/ui/badge"
+import { AspectRatio } from "@/components/ui/aspect-ratio"
+import { BookOpen, Layers, ArrowRight } from "lucide-react"
+
+export async function getStaticPaths() {
+  return [{ params: { lang: "zh" } }, { params: { lang: "en" } }]
+}
+
+const { lang } = Astro.params as { lang: Lang }
+
+const [categories, products] = await Promise.all([
+  getProductCategories(lang),
+  getProducts(lang),
+])
+
+// 统计各分类关联的产品数量
+const productCountMap = new Map<string, number>()
+products.forEach((p) => {
+  if (p.data.category) {
+    productCountMap.set(
+      p.data.category,
+      (productCountMap.get(p.data.category) || 0) + 1
+    )
+  }
+})
+
+const pageTitle =
+  lang === "zh"
+    ? "装订工艺与定制品类全景 · 诚铭印刷"
+    : "Binding Crafts & Product Categories Matrix · Chengming"
+const pageDesc =
+  lang === "zh"
+    ? "诚铭印刷 20 余年精研装订与特种印刷，汇聚精装画册、无线胶装、PUR高耐候胶装、骑马订、双线圈装订与精品礼品盒等工艺品类全貌。"
+    : "Explore Chengming Printing's complete industrial binding matrix, featuring hardcover, perfect binding, PUR binding, saddle stitching, wire-o, and luxury packaging solutions."
+---
+
+<Layout
+  lang={lang}
+  title={pageTitle}
+  description={pageDesc}
+  seo={{
+    title: pageTitle,
+    description: pageDesc,
+    og_image: categories[0]?.data.cover?.image,
+  }}
+>
+  <div class="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
+    {/* 1. 面包屑导航 */}
+    <nav aria-label="Breadcrumb" class="mb-6">
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink href={`/${lang}`}>
+              {lang === "zh" ? "首页" : "Home"}
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbLink href={`/${lang}/products`}>
+              {lang === "zh" ? "产品中心" : "Products"}
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>
+              {lang === "zh" ? "装订工艺品类" : "Craft Categories"}
+            </BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+    </nav>
+
+    {/* 2. 工艺品类专属 Hero 横幅 */}
+    <div
+      class="relative mb-10 overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-br from-card via-muted/30 to-card p-6 shadow-xs sm:p-10"
+    >
+      <div class="flex max-w-3xl flex-col gap-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <Badge
+            variant="default"
+            className="bg-primary px-2.5 py-0.5 font-semibold text-primary-foreground"
+          >
+            <BookOpen className="mr-1.5 size-3.5" />
+            {lang === "zh" ? "全系工艺矩阵" : "Binding Crafts Matrix"}
+          </Badge>
+          <span class="text-sm text-muted-foreground">
+            {categories.length} {lang === "zh" ? "大核心品类" : "Categories"} · {
+              products.length
+            } {lang === "zh" ? "款定制产品" : "Products"}
+          </span>
+        </div>
+
+        <h1
+          class="font-heading text-2xl leading-tight font-extrabold tracking-tight text-foreground sm:text-3xl lg:text-4xl"
+        >
+          {
+            lang === "zh"
+              ? "专业装订工艺与定制品类总览"
+              : "Industrial Binding Crafts & Custom Product Categories"
+          }
+        </h1>
+
+        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          {
+            lang === "zh"
+              ? "依托海德堡、小森等进口印刷机群与瑞士马天尼全自动联动线，诚铭提供从精装锁线到高耐候PUR胶装的全流程装订解决方案，满足不同行业客户对品质与耐候性的严苛要求。"
+              : "Backed by Heidelberg and Komori press lines alongside Swiss Muller Martini automated binding systems, we provide comprehensive industrial binding solutions tailored for demanding quality standards."
+          }
+        </p>
+
+        <div class="pt-1">
+          <a
+            href={`/${lang}/products`}
+            class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:underline"
+          >
+            <span>{lang === "zh" ? "← 返回产品中心总览" : "← Back to Product Catalog"}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    {/* 3. 品类卡片矩阵网格 (3列响应式) */}
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        categories.map((cat) => {
+          const { slug } = parseEntryId(cat.id)
+          const href = `/${lang}/products/category/${slug}`
+          const count = productCountMap.get(slug) || 0
+          const coverImg = cat.data.cover?.image
+
+          return (
+            <div class="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xs transition-all duration-300 hover:border-primary hover:bg-secondary/40 hover:shadow-md">
+              {/* 卡片封面图 */}
+              <a href={href} class="relative block overflow-hidden bg-muted">
+                <AspectRatio ratio={16 / 9}>
+                  {coverImg ? (
+                    <img
+                      src={coverImg}
+                      alt={cat.data.cover?.alt || cat.data.title}
+                      loading="lazy"
+                      class="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div class="flex size-full items-center justify-center bg-muted/60 text-muted-foreground">
+                      <Layers className="size-10 stroke-1 opacity-50" />
+                    </div>
+                  )}
+                </AspectRatio>
+              </a>
+
+              {/* 卡片主体内容 */}
+              <div class="flex flex-1 flex-col justify-between p-5">
+                <div>
+                  {/* 分类元数据 Badge */}
+                  <div class="flex items-center justify-between gap-2">
+                    <Badge
+                      variant="secondary"
+                      className="bg-muted text-muted-foreground text-xs"
+                    >
+                      {count} {lang === "zh" ? "款相关产品" : "Products"}
+                    </Badge>
+                  </div>
+
+                  {/* 分割线与滑动动画 */}
+                  <div class="relative mt-3 border-t border-border/50 pt-2.5">
+                    <div class="absolute inset-x-0 -top-px h-[1.5px] origin-right scale-x-0 bg-primary transition-transform duration-700 ease-out group-hover:origin-left group-hover:scale-x-100" />
+
+                    <h2 class="font-heading text-base font-bold text-foreground transition-colors group-hover:text-primary sm:text-lg">
+                      <a href={href}>{cat.data.title}</a>
+                    </h2>
+                  </div>
+
+                  {/* 分类简介 */}
+                  {cat.data.description && (
+                    <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+                      {cat.data.description}
+                    </p>
+                  )}
+                </div>
+
+                {/* 卡片底部操作按钮 */}
+                <div class="mt-4 border-t border-border/40 pt-3">
+                  <a
+                    href={href}
+                    class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors group-hover:underline"
+                  >
+                    <span>
+                      {lang === "zh" ? "查看工艺规格与落地产品" : "Explore Craft & Products"}
+                    </span>
+                    <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          )
+        })
+      }
+    </div>
+  </div>
+</Layout>

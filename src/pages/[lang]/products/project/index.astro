@@ -1,0 +1,228 @@
+---
+import Layout from "@/layouts/main.astro"
+import {
+  getProductProjects,
+  getProducts,
+  parseEntryId,
+  type Lang,
+} from "@/lib/content"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+import { Badge } from "@/components/ui/badge"
+import { AspectRatio } from "@/components/ui/aspect-ratio"
+import { Briefcase, Building2, Calendar, ArrowRight, FolderKanban } from "lucide-react"
+
+export async function getStaticPaths() {
+  return [{ params: { lang: "zh" } }, { params: { lang: "en" } }]
+}
+
+const { lang } = Astro.params as { lang: Lang }
+
+const [projects, products] = await Promise.all([
+  getProductProjects(lang),
+  getProducts(lang),
+])
+
+// 统计各项目关联的产品数量
+const productCountMap = new Map<string, number>()
+products.forEach((p) => {
+  if (p.data.project) {
+    productCountMap.set(
+      p.data.project,
+      (productCountMap.get(p.data.project) || 0) + 1
+    )
+  }
+})
+
+const pageTitle =
+  lang === "zh"
+    ? "精选客户项目案例总览 · 诚铭印刷"
+    : "Client Project Case Studies Matrix · Chengming"
+const pageDesc =
+  lang === "zh"
+    ? "诚铭印刷精选世界500强、文博机构与全球科技品牌的实标工程案例，展示从精密结构打样、特种纸张选型到大规模量产的工业化交付实力。"
+    : "Explore Chengming Printing's featured client case studies for global brands, cultural heritage institutions, and technology leaders."
+---
+
+<Layout
+  lang={lang}
+  title={pageTitle}
+  description={pageDesc}
+  seo={{
+    title: pageTitle,
+    description: pageDesc,
+    og_image: projects[0]?.data.cover?.image,
+  }}
+>
+  <div class="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
+    {/* 1. 面包屑导航 */}
+    <nav aria-label="Breadcrumb" class="mb-6">
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink href={`/${lang}`}>
+              {lang === "zh" ? "首页" : "Home"}
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbLink href={`/${lang}/products`}>
+              {lang === "zh" ? "产品中心" : "Products"}
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>
+              {lang === "zh" ? "客户项目案例" : "Client Projects"}
+            </BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+    </nav>
+
+    {/* 2. 项目案例专属 Hero 横幅 */}
+    <div
+      class="relative mb-10 overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-br from-card via-muted/30 to-card p-6 shadow-xs sm:p-10"
+    >
+      <div class="flex max-w-3xl flex-col gap-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <Badge
+            variant="default"
+            className="bg-primary px-2.5 py-0.5 font-semibold text-primary-foreground"
+          >
+            <Briefcase className="mr-1.5 size-3.5" />
+            {lang === "zh" ? "实标工程案例" : "Project Case Studies"}
+          </Badge>
+          <span class="text-sm text-muted-foreground">
+            {projects.length} {lang === "zh" ? "个标杆案例" : "Projects"} · {
+              products.length
+            } {lang === "zh" ? "款交付产品" : "Products"}
+          </span>
+        </div>
+
+        <h1
+          class="font-heading text-2xl leading-tight font-extrabold tracking-tight text-foreground sm:text-3xl lg:text-4xl"
+        >
+          {
+            lang === "zh"
+              ? "高端定制与精工交付客户案例"
+              : "High-End Customization & Industrial Delivery Case Studies"
+          }
+        </h1>
+
+        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          {
+            lang === "zh"
+              ? "深入解析诚铭印刷为华为终端、大疆创新、故宫文保、北京环球影城等知名品牌与机构提供的印刷装订全案，展现严苛公差把控与色彩管理实力。"
+              : "In-depth insights into turnkey printing and binding solutions engineered for Huawei, DJI, Palace Museum, Universal Resort, and global brands, demonstrating strict tolerance control and color fidelity."
+          }
+        </p>
+
+        <div class="pt-1">
+          <a
+            href={`/${lang}/products`}
+            class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:underline"
+          >
+            <span>{lang === "zh" ? "← 返回产品中心总览" : "← Back to Product Catalog"}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    {/* 3. 项目卡片矩阵网格 (3列响应式) */}
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        projects.map((proj) => {
+          const { slug } = parseEntryId(proj.id)
+          const href = `/${lang}/products/project/${slug}`
+          const count = productCountMap.get(slug) || 0
+          const coverImg = proj.data.cover?.image
+
+          return (
+            <div class="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xs transition-all duration-300 hover:border-primary hover:bg-secondary/40 hover:shadow-md">
+              {/* 卡片封面图 */}
+              <a href={href} class="relative block overflow-hidden bg-muted">
+                <AspectRatio ratio={16 / 9}>
+                  {coverImg ? (
+                    <img
+                      src={coverImg}
+                      alt={proj.data.cover?.alt || proj.data.title}
+                      loading="lazy"
+                      class="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div class="flex size-full items-center justify-center bg-muted/60 text-muted-foreground">
+                      <FolderKanban className="size-10 stroke-1 opacity-50" />
+                    </div>
+                  )}
+                </AspectRatio>
+              </a>
+
+              {/* 卡片主体内容 */}
+              <div class="flex flex-1 flex-col justify-between p-5">
+                <div>
+                  {/* 项目元数据 Badge 组 */}
+                  <div class="flex flex-wrap items-center gap-2">
+                    {proj.data.client && (
+                      <span class="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground">
+                        <Building2 className="size-3" />
+                        <span class="max-w-[130px] truncate">{proj.data.client}</span>
+                      </span>
+                    )}
+                    {proj.data.year && (
+                      <span class="inline-flex items-center gap-1 text-xs text-muted-foreground/80">
+                        <Calendar className="size-3" />
+                        <span>{proj.data.year}</span>
+                      </span>
+                    )}
+                    <Badge
+                      variant="secondary"
+                      className="ml-auto bg-muted text-muted-foreground text-xs"
+                    >
+                      {count} {lang === "zh" ? "款产品" : "Products"}
+                    </Badge>
+                  </div>
+
+                  {/* 分割线与滑动动画 */}
+                  <div class="relative mt-3 border-t border-border/50 pt-2.5">
+                    <div class="absolute inset-x-0 -top-px h-[1.5px] origin-right scale-x-0 bg-primary transition-transform duration-700 ease-out group-hover:origin-left group-hover:scale-x-100" />
+
+                    <h2 class="font-heading text-base font-bold text-foreground transition-colors group-hover:text-primary sm:text-lg">
+                      <a href={href}>{proj.data.title}</a>
+                    </h2>
+                  </div>
+
+                  {/* 项目简介 */}
+                  {proj.data.description && (
+                    <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+                      {proj.data.description}
+                    </p>
+                  )}
+                </div>
+
+                {/* 卡片底部操作按钮 */}
+                <div class="mt-4 border-t border-border/40 pt-3">
+                  <a
+                    href={href}
+                    class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors group-hover:underline"
+                  >
+                    <span>
+                      {lang === "zh" ? "查看案例方案与交付实物" : "View Case Study & Products"}
+                    </span>
+                    <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          )
+        })
+      }
+    </div>
+  </div>
+</Layout>

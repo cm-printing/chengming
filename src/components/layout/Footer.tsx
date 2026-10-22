@@ -8,9 +8,15 @@ export interface FooterColumnLink {
   url: string
 }
 
+export interface FooterColumnSection {
+  subTitle?: string
+  links: FooterColumnLink[]
+}
+
 export interface FooterColumn {
   title: string
-  links: FooterColumnLink[]
+  links?: FooterColumnLink[]
+  sections?: FooterColumnSection[]
 }
 
 export interface FooterSocial {
@@ -351,18 +357,47 @@ export function Footer({ lang, data, siteName, logo }: FooterProps) {
               <h4 className="border-b border-border/40 pb-2 text-sm font-bold tracking-wider text-foreground uppercase">
                 {col.title}
               </h4>
-              <ul className="flex flex-col gap-2.5 text-sm">
-                {col.links.map((link, lIdx) => (
-                  <li key={lIdx}>
-                    <a
-                      href={formatUrl(link.url)}
-                      className="link-underline-slide text-muted-foreground transition-colors hover:text-primary"
+              {col.sections && col.sections.length > 0 ? (
+                <div className="flex flex-col gap-3">
+                  {col.sections.map((sec, sIdx) => (
+                    <div
+                      key={sIdx}
+                      className={cn(sIdx > 0 && "border-t border-border/50 pt-2.5")}
                     >
-                      <span>{link.label}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
+                      {sec.subTitle && (
+                        <span className="mb-1.5 block text-xs font-semibold tracking-wider text-muted-foreground/80 uppercase">
+                          {sec.subTitle}
+                        </span>
+                      )}
+                      <ul className="flex flex-col gap-2 text-sm">
+                        {sec.links.map((link, lIdx) => (
+                          <li key={lIdx}>
+                            <a
+                              href={formatUrl(link.url)}
+                              className="link-underline-slide text-muted-foreground transition-colors hover:text-primary"
+                            >
+                              <span>{link.label}</span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <ul className="flex flex-col gap-2.5 text-sm">
+                  {col.links?.map((link, lIdx) => (
+                    <li key={lIdx}>
+                      <a
+                        href={formatUrl(link.url)}
+                        className="link-underline-slide text-muted-foreground transition-colors hover:text-primary"
+                      >
+                        <span>{link.label}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           ))}
         </div>

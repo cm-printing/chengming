@@ -162,7 +162,9 @@ export function Header({
                           href={formatSingleUrl(item.url)}
                           className="text-sm font-medium text-foreground/80 hover:text-foreground"
                         >
-                          <span className="link-underline-slide">{item.label}</span>
+                          <span className="link-underline-slide">
+                            {item.label}
+                          </span>
                         </NavigationMenuLink>
                       </NavigationMenuItem>
                     )
@@ -196,7 +198,7 @@ export function Header({
                             >
                               <div className="flex items-center gap-2">
                                 <Sparkles className="size-4 text-primary" />
-                                <span className="text-sm font-semibold text-foreground link-underline-slide">
+                                <span className="link-underline-slide text-sm font-semibold text-foreground">
                                   {item.overview_label}
                                 </span>
                               </div>
@@ -231,12 +233,24 @@ export function Header({
                                         className="flex items-center gap-1.5 rounded-md p-2 transition-colors hover:bg-muted"
                                       >
                                         <span className="size-1.5 shrink-0 rounded-full bg-primary/60" />
-                                        <span className="text-sm leading-snug font-medium text-foreground link-underline-slide">
+                                        <span className="link-underline-slide text-sm leading-snug font-medium text-foreground">
                                           {sub.label}
                                         </span>
                                       </a>
                                     )
                                   })}
+                                </div>
+                                <div className="mt-2.5 border-t border-border/40 px-1 pt-2">
+                                  <a
+                                    href={`/${lang}/products/category`}
+                                    className="flex items-center justify-between text-sm font-semibold text-primary transition-colors"
+                                  >
+                                    <span className="link-underline-slide">
+                                      {lang === "zh"
+                                        ? "查看所有工艺品类与简介 →"
+                                        : "All Craft Categories →"}
+                                    </span>
+                                  </a>
                                 </div>
                               </div>
 
@@ -263,12 +277,24 @@ export function Header({
                                         className="flex items-center gap-1.5 rounded-md p-2 transition-colors hover:bg-muted"
                                       >
                                         <span className="size-1.5 shrink-0 rounded-full bg-amber-500/80" />
-                                        <span className="text-sm leading-snug font-medium text-foreground link-underline-slide">
+                                        <span className="link-underline-slide text-sm leading-snug font-medium text-foreground">
                                           {sub.label}
                                         </span>
                                       </a>
                                     )
                                   })}
+                                </div>
+                                <div className="mt-2.5 border-t border-border/40 px-1 pt-2">
+                                  <a
+                                    href={`/${lang}/products/project`}
+                                    className="flex items-center justify-between text-sm font-semibold text-primary transition-colors"
+                                  >
+                                    <span className="link-underline-slide">
+                                      {lang === "zh"
+                                        ? "查看所有精选案例项目 →"
+                                        : "All Client Projects →"}
+                                    </span>
+                                  </a>
                                 </div>
                               </div>
                             </div>
@@ -284,7 +310,7 @@ export function Header({
                                   >
                                     <div className="flex items-center gap-1.5">
                                       <span className="size-1.5 rounded-full bg-primary/60" />
-                                      <span className="text-sm leading-snug font-medium text-foreground link-underline-slide">
+                                      <span className="link-underline-slide text-sm leading-snug font-medium text-foreground">
                                         {sub.label}
                                       </span>
                                     </div>
@@ -509,10 +535,23 @@ export function Header({
                                     onClick={() => setMobileOpen(false)}
                                     className="py-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
                                   >
-                                    <span className="link-underline-slide">{sub.label}</span>
+                                    <span className="link-underline-slide">
+                                      {sub.label}
+                                    </span>
                                   </a>
                                 )
                               })}
+                            </div>
+                            <div className="mt-2 border-t border-border/40 pt-1.5">
+                              <a
+                                href={`/${lang}/products/category`}
+                                onClick={() => setMobileOpen(false)}
+                                className="block py-1 text-sm font-medium text-primary hover:underline"
+                              >
+                                {lang === "zh"
+                                  ? "查看全部工艺品类 →"
+                                  : "All Categories →"}
+                              </a>
                             </div>
                           </div>
 
@@ -536,6 +575,17 @@ export function Header({
                                 )
                               })}
                             </div>
+                            <div className="mt-2 border-t border-border/40 pt-1.5">
+                              <a
+                                href={`/${lang}/products/project`}
+                                onClick={() => setMobileOpen(false)}
+                                className="block py-1 text-sm font-medium text-primary hover:underline"
+                              >
+                                {lang === "zh"
+                                  ? "查看全部客户案例 →"
+                                  : "All Projects →"}
+                              </a>
+                            </div>
                           </div>
                         </div>
                       ) : (
@@ -549,7 +599,9 @@ export function Header({
                                 onClick={() => setMobileOpen(false)}
                                 className="py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
                               >
-                                <span className="link-underline-slide">{sub.label}</span>
+                                <span className="link-underline-slide">
+                                  {sub.label}
+                                </span>
                               </a>
                             )
                           })}

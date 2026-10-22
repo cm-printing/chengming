@@ -26,9 +26,15 @@ export interface FooterColumnLink {
   url: string
 }
 
+export interface FooterColumnSection {
+  subTitle?: string
+  links: FooterColumnLink[]
+}
+
 export interface FooterColumn {
   title: string
-  links: FooterColumnLink[]
+  links?: FooterColumnLink[]
+  sections?: FooterColumnSection[]
 }
 
 export interface FooterSocial {

@@ -70,6 +70,12 @@ const pageDesc =
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
+            <BreadcrumbLink href={`/${lang}/products/category`}>
+              {lang === "zh" ? "工艺分类" : "Categories"}
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
             <BreadcrumbPage>{category.data.title}</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>

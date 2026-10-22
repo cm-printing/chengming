@@ -73,6 +73,12 @@ const pageDesc = project.data.description || project.data.seo?.description || ""
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
+            <BreadcrumbLink href={`/${lang}/products/project`}>
+              {lang === "zh" ? "客户案例" : "Projects"}
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
             <BreadcrumbPage>{project.data.title}</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>

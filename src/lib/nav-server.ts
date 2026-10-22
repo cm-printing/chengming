@@ -185,21 +185,32 @@ export async function getDynamicFooterData(lang: Lang): Promise<FooterData> {
     getHelpArticles(lang),
   ])
 
-  // 1. 产品体系列
-  const productLinks: FooterColumnLink[] = [
-    ...prodCategories.map((c) => ({
+  // 1. 产品体系列 (上下分层：上面分类，下面项目；最多展示 10 条 item)
+  const topCategories = prodCategories.slice(0, 4)
+  const categoryLinks: FooterColumnLink[] = [
+    ...topCategories.map((c) => ({
       label: c.data.title,
       url: `/products/category/${parseEntryId(c.id).slug}`,
     })),
-    ...prodProjects.slice(0, 3).map((p) => ({
+    {
+      label: lang === "zh" ? "全部工艺分类 →" : "All Categories →",
+      url: "/products/category",
+    },
+  ]
+
+  const topProjects = prodProjects.slice(0, 4)
+  const projectLinks: FooterColumnLink[] = [
+    ...topProjects.map((p) => ({
       label: p.data.title,
       url: `/products/project/${parseEntryId(p.id).slug}`,
     })),
     {
-      label: lang === "zh" ? "浏览全部产品 →" : "All Products →",
-      url: "/products",
+      label: lang === "zh" ? "全部案例项目 →" : "All Projects →",
+      url: "/products/project",
     },
   ]
+
+  const productLinks: FooterColumnLink[] = [...categoryLinks, ...projectLinks]
 
   // 2. 生产设备列
   const machineLinks: FooterColumnLink[] = [
@@ -275,6 +286,16 @@ export async function getDynamicFooterData(lang: Lang): Promise<FooterData> {
     {
       title: lang === "zh" ? "产品体系" : "Products",
       links: productLinks,
+      sections: [
+        {
+          subTitle: lang === "zh" ? "工艺分类" : "Categories",
+          links: categoryLinks,
+        },
+        {
+          subTitle: lang === "zh" ? "客户案例" : "Projects",
+          links: projectLinks,
+        },
+      ],
     },
     {
       title: lang === "zh" ? "生产设备" : "Machinery",
