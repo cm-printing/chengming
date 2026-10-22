@@ -31,6 +31,7 @@ import {
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { Badge } from "@/components/ui/badge"
 import { PagefindAutocompleteInput } from "@/components/common/PagefindAutocompleteInput"
+import { Button } from "@/components/ui/button"
 
 export interface HelpCategoryItem {
   slug: string
@@ -80,7 +81,9 @@ export function HelpSidebarNav({
   const [searchQuery, setSearchQuery] = React.useState("")
 
   // 记录每个分类的折叠与展开状态 (默认当前文章所属分类或全展开)
-  const [openCategories, setOpenCategories] = React.useState<Record<string, boolean>>(() => {
+  const [openCategories, setOpenCategories] = React.useState<
+    Record<string, boolean>
+  >(() => {
     const initial: Record<string, boolean> = {}
     categories.forEach((cat) => {
       // 如果当前文章或分类处于此分组内，或者总数较少，默认全部展开方便查阅
@@ -111,7 +114,8 @@ export function HelpSidebarNav({
         if (matchesCat || matchingArticles.length > 0) {
           return {
             ...cat,
-            articles: matchingArticles.length > 0 ? matchingArticles : cat.articles,
+            articles:
+              matchingArticles.length > 0 ? matchingArticles : cat.articles,
           }
         }
         return null
@@ -123,24 +127,21 @@ export function HelpSidebarNav({
     <TooltipProvider>
       <Sidebar
         variant="sticky"
-        className={cn("w-72 xl:w-80 select-none", className)}
+        className={cn("w-72 select-none xl:w-80", className)}
       >
         {/* 顶部头部：门户标题与搜索框 (桌面端常驻，小屏在外部吸顶条呈现) */}
-        <SidebarHeader className="p-3 border-b border-border/70 flex flex-col gap-2.5">
+        <SidebarHeader className="flex flex-col gap-2.5 border-b border-border/70 p-3">
           <div className="flex w-full items-center justify-between gap-2">
             <a
               href={`/${lang}/help`}
-              className="flex items-center gap-2.5 group truncate transition-colors"
+              className="group flex items-center gap-2.5 truncate transition-colors"
             >
-              <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all">
+              <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-all">
                 <BookMarked className="size-4" />
               </div>
               <div className="flex flex-col truncate">
-                <span className="font-heading text-sm font-bold text-foreground truncate">
+                <span className="truncate font-heading font-bold text-foreground">
                   {lang === "zh" ? "诚铭帮助中心" : "Help Center"}
-                </span>
-                <span className="text-[11px] text-muted-foreground truncate">
-                  {lang === "zh" ? "知识库与印前规范" : "Docs & Guidelines"}
                 </span>
               </div>
             </a>
@@ -153,29 +154,29 @@ export function HelpSidebarNav({
               filterType="help"
               value={searchQuery}
               onChange={(val) => setSearchQuery(val)}
-              placeholder={lang === "zh" ? "在帮助中心搜索..." : "Search help docs..."}
+              placeholder={
+                lang === "zh" ? "在帮助中心搜索..." : "Search help docs..."
+              }
             />
           </div>
         </SidebarHeader>
 
         {/* 侧边栏主体：分类树与文章列表 */}
-        <SidebarContent className="p-2.5 gap-1.5 overflow-y-auto">
+        <SidebarContent className="gap-1.5 overflow-y-auto p-2.5">
           {/* 首页总览快速链接 */}
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton
                 isActive={!currentSlug && !currentCategorySlug}
                 render={<a href={`/${lang}/help`} />}
-                tooltip={lang === "zh" ? "帮助中心总览" : "Help Portal Overview"}
-                className={cn(
-                  "font-medium text-sm rounded-r-lg rounded-l-none border-l-2 h-9 px-2.5 transition-colors duration-150",
-                  !currentSlug && !currentCategorySlug
-                    ? "border-l-primary bg-primary/10 text-primary font-semibold"
-                    : "border-l-transparent text-muted-foreground hover:bg-muted/70 hover:text-foreground"
-                )}
+                tooltip={
+                  lang === "zh" ? "帮助中心总览" : "Help Portal Overview"
+                }
               >
                 <FolderOpen className="size-4 shrink-0 text-primary" />
-                <span className="truncate">{lang === "zh" ? "帮助中心首页" : "Help Portal"}</span>
+                <span className="truncate">
+                  {lang === "zh" ? "帮助中心首页" : "Help Portal"}
+                </span>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
@@ -196,41 +197,39 @@ export function HelpSidebarNav({
                 <SidebarMenu>
                   <SidebarMenuItem>
                     {/* 分类标题行：点击可跳转分类落地页，右侧箭头控制折叠 */}
-                    <div className="flex items-center gap-1 group/header">
+                    <div className="group/header flex items-center gap-1">
                       <SidebarMenuButton
                         isActive={isCatActive}
-                        render={<a href={`/${lang}/help/category/${category.slug}`} />}
+                        render={
+                          <a href={`/${lang}/help/category/${category.slug}`} />
+                        }
                         tooltip={category.title}
-                        className={cn(
-                          "flex-1 justify-start gap-2.5 rounded-r-lg rounded-l-none border-l-2 text-sm font-semibold tracking-tight h-9 px-2.5 transition-colors duration-150",
-                          isCatActive
-                            ? "border-l-primary bg-primary/10 text-primary font-semibold"
-                            : "border-l-transparent text-foreground hover:bg-muted/70"
-                        )}
+                        className="link-underline-slide"
                       >
                         {resolveCategoryIcon(category.icon)}
                         <span className="truncate">{category.title}</span>
                       </SidebarMenuButton>
 
                       {/* 折叠切换手风琴小按钮 */}
-                      <button
-                        type="button"
+                      <Button
+                        variant="secondary"
                         onClick={() => toggleCategory(category.slug)}
                         aria-label="Toggle category articles"
-                        className="flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-all cursor-pointer"
                       >
                         <ChevronDown
                           className={cn(
                             "size-3.5 transition-transform duration-200",
-                            isOpen ? "rotate-0" : "-rotate-90 text-muted-foreground/60"
+                            isOpen
+                              ? "rotate-0"
+                              : "-rotate-90 text-muted-foreground/60"
                           )}
                         />
-                      </button>
+                      </Button>
                     </div>
 
                     {/* 所属文章列表 */}
                     {isOpen && (
-                      <SidebarMenuSub className="mt-1 ml-3 border-l border-border/70 pl-2 space-y-0.5">
+                      <SidebarMenuSub className="mt-1 ml-3 space-y-0.5 border-l border-border/70 pl-2">
                         {category.articles.map((article) => {
                           const isArticleActive = currentSlug === article.slug
 
@@ -238,22 +237,18 @@ export function HelpSidebarNav({
                             <SidebarMenuSubItem key={article.slug}>
                               <SidebarMenuSubButton
                                 isActive={isArticleActive}
-                                render={<a href={`/${lang}/help/${article.slug}`} />}
-                                className={cn(
-                                  "group/sub flex items-center justify-between gap-1.5 rounded-r-md rounded-l-none border-l-2 px-2.5 py-1.5 text-sm min-h-[34px] transition-colors duration-150",
-                                  isArticleActive
-                                    ? "border-l-primary bg-primary/10 text-primary font-medium shadow-2xs"
-                                    : "border-l-transparent text-muted-foreground hover:border-l-border/60 hover:bg-muted/70 hover:text-foreground"
-                                )}
+                                render={
+                                  <a href={`/${lang}/help/${article.slug}`} />
+                                }
                               >
-                                <span className="line-clamp-1 truncate flex-1 text-left">
+                                <span className="line-clamp-1 flex-1 truncate text-left">
                                   {article.title}
                                 </span>
                                 {article.is_faq && (
                                   <Badge
                                     variant="outline"
                                     className={cn(
-                                      "px-1.5 py-0 text-[10px] font-mono shrink-0",
+                                      "shrink-0 px-1.5 py-0 font-mono",
                                       isArticleActive
                                         ? "border-primary/40 bg-primary/20 text-primary"
                                         : "border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400"

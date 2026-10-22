@@ -71,7 +71,9 @@ const sidebarCategories: HelpCategoryItem[] = categories.map((cat) => {
 const currentCategory = categories.find(
   (c) => parseEntryId(c.id).slug === article.data.category
 )
-const currentCategorySlug = currentCategory ? parseEntryId(currentCategory.id).slug : ""
+const currentCategorySlug = currentCategory
+  ? parseEntryId(currentCategory.id).slug
+  : ""
 
 // 提取相邻文章
 const { prev, next } = await getAdjacentHelpArticles(lang, slug)
@@ -101,7 +103,6 @@ const pageDesc =
 >
   <div class="w-full bg-background py-6 sm:py-10">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-
       {/* 2. 帮助中心核心架构 (左侧可折叠 Shadcn Sidebar + 右侧主内容) */}
       <HelpLayoutContainer
         client:load
@@ -116,68 +117,97 @@ const pageDesc =
             {/* 文章头部元数据 */}
             <header class="flex flex-col gap-4 border-b border-border/70 pb-6">
               <div class="flex flex-wrap items-center gap-2">
-                {currentCategory && (
-                  <a href={`/${lang}/help/category/${currentCategorySlug}`}>
-                    <Badge variant="default" className="bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors">
-                      {currentCategory.data.title}
+                {
+                  currentCategory && (
+                    <a href={`/${lang}/help/category/${currentCategorySlug}`}>
+                      <Badge
+                        variant="default"
+                        className="bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors"
+                      >
+                        {currentCategory.data.title}
+                      </Badge>
+                    </a>
+                  )
+                }
+                {
+                  article.data.is_faq && (
+                    <Badge
+                      variant="outline"
+                      className="border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400"
+                    >
+                      <Sparkles className="mr-1 size-3" />
+                      {lang === "zh" ? "高频问题 FAQ" : "Frequent FAQ"}
                     </Badge>
-                  </a>
-                )}
-                {article.data.is_faq && (
-                  <Badge variant="outline" className="border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400">
-                    <Sparkles className="mr-1 size-3" />
-                    {lang === "zh" ? "高频问题 FAQ" : "Frequent FAQ"}
-                  </Badge>
-                )}
-                {formattedDate && (
-                  <span class="flex items-center gap-1 text-xs text-muted-foreground ml-auto">
-                    <Calendar className="size-3.5" />
-                    <span>{lang === "zh" ? "更新于" : "Updated"} {formattedDate}</span>
-                  </span>
-                )}
+                  )
+                }
+                {
+                  formattedDate && (
+                    <span class="ml-auto flex items-center gap-1 text-sm text-muted-foreground">
+                      <Calendar className="size-3.5" />
+                      <span>
+                        {lang === "zh" ? "更新于" : "Updated"} {formattedDate}
+                      </span>
+                    </span>
+                  )
+                }
               </div>
 
-              <h1 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground leading-tight">
+              <h1
+                class="font-heading text-2xl leading-tight font-extrabold tracking-tight text-foreground sm:text-3xl lg:text-4xl"
+              >
                 {article.data.title}
               </h1>
 
-              {article.data.tags && article.data.tags.length > 0 && (
-                <div class="flex flex-wrap items-center gap-1.5 pt-1">
-                  <TagIcon className="size-3.5 text-muted-foreground" />
-                  {article.data.tags.map((tag) => (
-                    <Badge variant="secondary" className="text-xs font-normal bg-secondary text-secondary-foreground">
-                      {tag}
-                    </Badge>
-                  ))}
-                </div>
-              )}
+              {
+                article.data.tags && article.data.tags.length > 0 && (
+                  <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                    <TagIcon className="size-3.5 text-muted-foreground" />
+                    {article.data.tags.map((tag) => (
+                      <Badge
+                        variant="secondary"
+                        className="text-sm font-normal bg-secondary text-secondary-foreground"
+                      >
+                        {tag}
+                      </Badge>
+                    ))}
+                  </div>
+                )
+              }
             </header>
 
             {/* 移动端/平板端大纲折叠面板 (仅在 xl 屏幕以下展示) */}
-            {headings.length > 0 && (
-              <div class="xl:hidden">
-                <TableOfContents headings={headings} lang={lang} variant="inline" />
-              </div>
-            )}
+            {
+              headings.length > 0 && (
+                <div class="xl:hidden">
+                  <TableOfContents
+                    headings={headings}
+                    lang={lang}
+                    variant="inline"
+                  />
+                </div>
+              )
+            }
 
             {/* 核心答案摘要 (TL;DR Callout Box) */}
-            {article.data.summary && (
-              <div class="flex items-start gap-3 rounded-2xl border border-primary/30 bg-primary/5 p-4 sm:p-5 shadow-2xs">
-                <Info className="size-5 shrink-0 text-primary mt-0.5" />
-                <div class="flex flex-col gap-1 text-sm text-foreground">
-                  <span class="font-bold text-primary">
-                    {lang === "zh" ? "核心要点提炼 (TL;DR)" : "Key Takeaways"}
-                  </span>
-                  <p class="leading-relaxed text-muted-foreground">
-                    {article.data.summary}
-                  </p>
+            {
+              article.data.summary && (
+                <div class="flex items-start gap-3 rounded-2xl border border-primary/30 bg-primary/5 p-4 shadow-2xs sm:p-5">
+                  <Info className="size-5 shrink-0 text-primary mt-0.5" />
+                  <div class="flex flex-col gap-1 text-sm text-foreground">
+                    <span class="font-bold text-primary">
+                      {lang === "zh" ? "核心要点提炼 (TL;DR)" : "Key Takeaways"}
+                    </span>
+                    <p class="leading-relaxed text-muted-foreground">
+                      {article.data.summary}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            )}
+              )
+            }
 
             {/* Markdown 正文内容 */}
             <div
-              class="prose prose-neutral dark:prose-invert max-w-none prose-headings:font-heading prose-headings:text-foreground prose-a:text-primary prose-img:rounded-xl prose-img:border prose-img:border-border/60"
+              class="prose max-w-none prose-neutral dark:prose-invert prose-headings:font-heading prose-headings:text-foreground prose-a:text-primary prose-img:rounded-xl prose-img:border prose-img:border-border/60"
               data-pagefind-body
               data-pagefind-filter="type:help"
             >
@@ -185,52 +215,70 @@ const pageDesc =
             </div>
 
             {/* 上一篇 / 下一篇 顺序导航 */}
-            <div class="mt-8 flex flex-col gap-4 border-t border-border/70 pt-6 sm:flex-row sm:items-center sm:justify-between">
-              {prev ? (
-                <a
-                  href={`/${lang}/help/${parseEntryId(prev.id).slug}`}
-                  class="group flex flex-1 items-center gap-3 rounded-xl border border-border/70 bg-card p-4 transition-all hover:border-primary/50 hover:bg-muted/30"
-                >
-                  <ChevronLeft className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-x-1" />
-                  <div class="flex flex-col text-left">
-                    <span class="text-xs text-muted-foreground">{lang === "zh" ? "上一篇" : "Previous"}</span>
-                    <span class="line-clamp-1 text-sm font-semibold text-foreground group-hover:text-primary">
-                      {prev.data.title}
-                    </span>
-                  </div>
-                </a>
-              ) : (
-                <div class="flex-1" />
-              )}
+            <div
+              class="mt-8 flex flex-col gap-4 border-t border-border/70 pt-6 sm:flex-row sm:items-center sm:justify-between"
+            >
+              {
+                prev ? (
+                  <a
+                    href={`/${lang}/help/${parseEntryId(prev.id).slug}`}
+                    class="group flex flex-1 items-center gap-3 rounded-xl border border-border/70 bg-card p-4 transition-all hover:border-primary/50 hover:bg-muted/30"
+                  >
+                    <ChevronLeft className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-x-1" />
+                    <div class="flex flex-col text-left">
+                      <span class="text-sm text-muted-foreground">
+                        {lang === "zh" ? "上一篇" : "Previous"}
+                      </span>
+                      <span class="line-clamp-1 text-sm font-semibold text-foreground group-hover:text-primary">
+                        {prev.data.title}
+                      </span>
+                    </div>
+                  </a>
+                ) : (
+                  <div class="flex-1" />
+                )
+              }
 
-              {next ? (
-                <a
-                  href={`/${lang}/help/${parseEntryId(next.id).slug}`}
-                  class="group flex flex-1 items-center justify-end gap-3 rounded-xl border border-border/70 bg-card p-4 text-right transition-all hover:border-primary/50 hover:bg-muted/30"
-                >
-                  <div class="flex flex-col text-right">
-                    <span class="text-xs text-muted-foreground">{lang === "zh" ? "下一篇" : "Next"}</span>
-                    <span class="line-clamp-1 text-sm font-semibold text-foreground group-hover:text-primary">
-                      {next.data.title}
-                    </span>
-                  </div>
-                  <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1" />
-                </a>
-              ) : (
-                <div class="flex-1" />
-              )}
+              {
+                next ? (
+                  <a
+                    href={`/${lang}/help/${parseEntryId(next.id).slug}`}
+                    class="group flex flex-1 items-center justify-end gap-3 rounded-xl border border-border/70 bg-card p-4 text-right transition-all hover:border-primary/50 hover:bg-muted/30"
+                  >
+                    <div class="flex flex-col text-right">
+                      <span class="text-sm text-muted-foreground">
+                        {lang === "zh" ? "下一篇" : "Next"}
+                      </span>
+                      <span class="line-clamp-1 text-sm font-semibold text-foreground group-hover:text-primary">
+                        {next.data.title}
+                      </span>
+                    </div>
+                    <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1" />
+                  </a>
+                ) : (
+                  <div class="flex-1" />
+                )
+              }
             </div>
 
             {/* 还有疑问？人工工程顾问直接支持卡片 */}
-            <div class="mt-4 flex flex-col items-center justify-between gap-4 rounded-2xl border border-border/80 bg-muted/20 p-6 sm:flex-row">
+            <div
+              class="mt-4 flex flex-col items-center justify-between gap-4 rounded-2xl border border-border/80 bg-muted/20 p-6 sm:flex-row"
+            >
               <div class="flex flex-col gap-1 text-center sm:text-left">
                 <h3 class="font-heading text-base font-bold text-foreground">
-                  {lang === "zh" ? "没有找到符合您工艺的解答？" : "Still need personalized assistance?"}
+                  {
+                    lang === "zh"
+                      ? "没有找到符合您工艺的解答？"
+                      : "Still need personalized assistance?"
+                  }
                 </h3>
-                <p class="text-xs text-muted-foreground">
-                  {lang === "zh"
-                    ? "诚铭资深印艺顾问随时提供 1 对 1 文件审稿、打样方案及工艺选型建议。"
-                    : "Our prepress engineers offer 1-on-1 artwork inspection and sample box dispatch."}
+                <p class="text-sm text-muted-foreground">
+                  {
+                    lang === "zh"
+                      ? "诚铭资深印艺顾问随时提供 1 对 1 文件审稿、打样方案及工艺选型建议。"
+                      : "Our prepress engineers offer 1-on-1 artwork inspection and sample box dispatch."
+                  }
                 </p>
               </div>
               <a
@@ -244,13 +292,19 @@ const pageDesc =
           </article>
 
           {/* 右侧栏：桌面端粘性大纲 TOC (在 xl 屏幕上展示，占 3-4 列) */}
-          {headings.length > 0 && (
-            <aside class="sticky top-24 hidden xl:col-span-4 2xl:col-span-3 xl:block">
-              <div class="rounded-2xl border border-border/70 bg-card p-4 shadow-2xs">
-                <TableOfContents headings={headings} lang={lang} variant="sticky" />
-              </div>
-            </aside>
-          )}
+          {
+            headings.length > 0 && (
+              <aside class="sticky top-24 hidden xl:col-span-4 xl:block 2xl:col-span-3">
+                <div class="rounded-2xl border border-border/70 bg-card p-4 shadow-2xs">
+                  <TableOfContents
+                    headings={headings}
+                    lang={lang}
+                    variant="sticky"
+                  />
+                </div>
+              </aside>
+            )
+          }
         </div>
       </HelpLayoutContainer>
     </div>

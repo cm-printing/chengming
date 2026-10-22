@@ -37,57 +37,47 @@ export function HelpFaqAccordion({
   const initialValue = items.length > 0 ? [items[0].slug] : []
 
   return (
-    <div
-      className={cn(
-        "rounded-2xl border border-border/80 bg-card p-2 sm:p-3 shadow-2xs",
-        className
-      )}
-    >
+    <div className={cn("rounded-2xl p-2 sm:p-3", className)}>
       <Accordion
         defaultValue={initialValue}
         multiple={false}
         hiddenUntilFound={true}
-        className="w-full divide-y divide-border/60"
+        className="w-full border"
       >
         {items.map((item) => (
           <AccordionItem
             key={item.slug}
             value={item.slug}
-            className="border-none py-1 first:pt-0 last:pb-0"
+            className="py-1 first:pt-0 last:pb-0"
           >
             <AccordionTrigger className="gap-3 text-left">
-              <div className="flex items-center gap-2.5 flex-1 min-w-0 pr-2">
+              <div className="flex min-w-0 flex-1 items-center gap-2.5 pr-2">
                 <Badge
                   variant="outline"
-                  className="border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[10px] px-1.5 py-0 shrink-0 font-mono"
+                  className="border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400"
                 >
                   FAQ
                 </Badge>
                 {item.tags && item.tags[0] && (
-                  <Badge
-                    variant="secondary"
-                    className="text-[10px] px-1.5 py-0 bg-secondary text-secondary-foreground shrink-0 hidden sm:inline-flex"
-                  >
+                  <Badge variant="secondary" className="hidden sm:inline-flex">
                     {item.tags[0]}
                   </Badge>
                 )}
-                <span className="font-heading text-sm sm:text-base font-bold text-foreground truncate group-hover/accordion-trigger:text-primary transition-colors">
-                  {item.title}
-                </span>
+                <div className="link-underline-slide"> {item.title}</div>
               </div>
             </AccordionTrigger>
 
             <AccordionContent>
-              <div className="flex flex-col gap-3 rounded-xl bg-muted/30 p-3.5 sm:p-4 border border-border/50 text-sm">
+              <div className="flex flex-col gap-3 rounded-xl border bg-muted/30 p-3.5 text-sm sm:p-4">
                 {/* 核心要点解答 */}
                 {item.summary && (
-                  <p className="text-foreground/90 leading-relaxed font-normal text-xs sm:text-sm">
+                  <p className="text-sm leading-relaxed font-normal text-foreground/90 sm:text-sm">
                     {item.summary}
                   </p>
                 )}
 
                 {/* 底部信息：全量标签与直达链接 */}
-                <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-border/40">
+                <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-border/40 pt-2">
                   <div className="flex flex-wrap items-center gap-1.5">
                     {item.tags &&
                       item.tags.length > 0 &&
@@ -95,7 +85,7 @@ export function HelpFaqAccordion({
                         <Badge
                           key={tIdx}
                           variant="secondary"
-                          className="text-[10px] px-1.5 py-0 font-normal bg-background/80 text-muted-foreground border border-border/60"
+                          className="font-normal text-muted-foreground"
                         >
                           {tag}
                         </Badge>
@@ -104,10 +94,12 @@ export function HelpFaqAccordion({
 
                   <a
                     href={`/${lang}/help/${item.slug}`}
-                    className="group/link inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-primary/80 transition-colors ml-auto shrink-0"
+                    className="group/link link-underline-slide ml-auto inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-primary transition-colors"
                   >
                     <span>
-                      {lang === "zh" ? "阅读完整技术指引" : "Read full guidelines"}
+                      {lang === "zh"
+                        ? "阅读完整技术指引"
+                        : "Read full guidelines"}
                     </span>
                     <ArrowRight className="size-3.5 transition-transform duration-200 group-hover/link:translate-x-1" />
                   </a>

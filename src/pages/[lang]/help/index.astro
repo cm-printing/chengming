@@ -7,7 +7,10 @@ import {
   type Lang,
 } from "@/lib/content"
 import { HelpLayoutContainer } from "@/components/help/HelpLayoutContainer"
-import { HelpFaqAccordion, type HelpFaqItem } from "@/components/help/HelpFaqAccordion"
+import {
+  HelpFaqAccordion,
+  type HelpFaqItem,
+} from "@/components/help/HelpFaqAccordion"
 import type { HelpCategoryItem } from "@/components/help/HelpSidebarNav"
 import { GlobalSearchDialog } from "@/components/common/GlobalSearchDialog"
 import { Badge } from "@/components/ui/badge"
@@ -116,7 +119,7 @@ function resolveCatIcon(iconName?: string) {
                 >
                   {lang === "zh" ? "知识库与服务支持" : "Knowledge Base"}
                 </Badge>
-                <span class="text-xs text-muted-foreground">
+                <span class="text-sm text-muted-foreground">
                   {categories.length}
                   {lang === "zh" ? "大核心分类" : "Categories"} · {
                     allArticles.length
@@ -162,7 +165,7 @@ function resolveCatIcon(iconName?: string) {
                 >
                   {lang === "zh" ? "按知识分类浏览" : "Browse by Category"}
                 </h2>
-                <p class="text-xs text-muted-foreground sm:text-sm">
+                <p class="text-sm text-muted-foreground sm:text-sm">
                   {
                     lang === "zh"
                       ? "全流程标准化工业印刷指引，涵盖设计、制版、用纸与发货"
@@ -185,7 +188,7 @@ function resolveCatIcon(iconName?: string) {
                           </div>
                           <Badge
                             variant="secondary"
-                            className="text-xs bg-muted text-muted-foreground"
+                            className="text-sm bg-muted text-muted-foreground"
                           >
                             {cat.articles.length}{" "}
                             {lang === "zh" ? "篇文档" : "Articles"}
@@ -202,7 +205,7 @@ function resolveCatIcon(iconName?: string) {
                         </a>
 
                         {cat.description && (
-                          <p class="line-clamp-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                          <p class="line-clamp-2 text-sm leading-relaxed text-muted-foreground sm:text-sm">
                             {cat.description}
                           </p>
                         )}
@@ -212,7 +215,7 @@ function resolveCatIcon(iconName?: string) {
                           {cat.articles.slice(0, 3).map((art) => (
                             <a
                               href={`/${lang}/help/${art.slug}`}
-                              class="group/link flex items-center justify-between py-0.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
+                              class="group/link flex items-center justify-between py-0.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
                             >
                               <span class="line-clamp-1 transition-transform group-hover/link:translate-x-0.5">
                                 • {art.title}
@@ -226,7 +229,7 @@ function resolveCatIcon(iconName?: string) {
                       <div class="mt-2 pt-4">
                         <a
                           href={`/${lang}/help/category/${cat.slug}`}
-                          class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+                          class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
                         >
                           <span>
                             {lang === "zh"
@@ -246,7 +249,7 @@ function resolveCatIcon(iconName?: string) {
           {/* C. 高频热门问答 (FAQ) 专区 - 风琴栏呈现 */}
           {
             faqItems.length > 0 && (
-              <section class="flex flex-col gap-5 border-t border-border/70 pt-8">
+              <section class="flex flex-col gap-5 border-t pt-8">
                 <div class="flex flex-col gap-1">
                   <div class="flex items-center gap-2">
                     <div class="flex size-6 items-center justify-center rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400">
@@ -258,18 +261,8 @@ function resolveCatIcon(iconName?: string) {
                         : "Frequently Asked Questions"}
                     </h2>
                   </div>
-                  <p class="text-xs text-muted-foreground sm:text-sm">
-                    {lang === "zh"
-                      ? "客户在定制画册、外贸包装和打样过程中最常咨询的工艺与订单疑难"
-                      : "The most common technical questions regarding artwork setup, turnaround, and proofing"}
-                  </p>
                 </div>
-
-                <HelpFaqAccordion
-                  client:visible
-                  lang={lang}
-                  items={faqItems}
-                />
+                <HelpFaqAccordion client:visible lang={lang} items={faqItems} />
               </section>
             )
           }
@@ -288,7 +281,7 @@ function resolveCatIcon(iconName?: string) {
                     : "Have a custom question not covered here?"
                 }
               </h3>
-              <p class="max-w-xl text-xs text-muted-foreground sm:text-sm">
+              <p class="max-w-xl text-sm text-muted-foreground sm:text-sm">
                 {
                   lang === "zh"
                     ? "诚铭资深印艺工程师团队随时在线，提供一对一免打样评估、文件免费审稿与特殊包装结构打样。"

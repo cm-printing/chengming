@@ -368,7 +368,7 @@ export function Footer({ lang, data, siteName, logo }: FooterProps) {
         </div>
 
         {/* 3. 底部版权与海外隐私/条款链接 (彻底移除国内备案号) */}
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-border/60 pt-6 text-xs text-muted-foreground sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-border/60 pt-6 text-sm text-muted-foreground sm:flex-row">
           <div>
             <span>
               {data.copyright ||
