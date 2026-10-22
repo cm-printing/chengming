@@ -42,15 +42,17 @@ export function Logo({
       href={targetHref}
       onClick={onClick}
       className={cn(
-        "group flex transition-opacity hover:opacity-90 select-none",
-        isVertical ? "flex-col items-center gap-3 text-center" : "items-center gap-2.5",
+        "group flex transition-opacity select-none hover:opacity-90",
+        isVertical
+          ? "flex-col items-center gap-3 text-center"
+          : "items-center gap-2.5",
         className
       )}
     >
       {/* 固定方形 Logo 容器 (严格 1:1 正方形比例，支持自适应图片与工业矢量图标) */}
       <div
         className={cn(
-          "flex shrink-0 aspect-square items-center justify-center overflow-hidden rounded-xl border border-border/80 bg-background/80 shadow-2xs transition-transform group-hover:scale-105",
+          "flex aspect-square shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border/80 bg-background/80 shadow-2xs transition-transform group-hover:scale-105",
           variant === "header" ? "size-9.5" : "size-12"
         )}
       >
@@ -63,34 +65,33 @@ export function Logo({
           />
         ) : (
           <div className="flex size-full items-center justify-center bg-primary text-primary-foreground">
-            <Printer className={cn(variant === "header" ? "size-5" : "size-6.5")} />
+            <Printer
+              className={cn(variant === "header" ? "size-5" : "size-6.5")}
+            />
           </div>
         )}
       </div>
 
       {/* 品牌中英双语文字与排版 */}
       {showText && (
-        <div className={cn("flex flex-col", isVertical ? "items-center" : "items-start")}>
+        <div
+          className={cn(
+            "flex flex-col",
+            isVertical ? "items-center" : "items-start"
+          )}
+        >
           {variant === "header" ? (
             <>
-              <span className="font-heading text-base font-bold leading-tight tracking-tight text-foreground">
+              <span className="font-heading text-base leading-tight font-bold tracking-tight text-foreground">
                 {lang === "zh" ? "诚铭印刷" : "Chengming Print"}
-              </span>
-              <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">
-                {lang === "zh" ? "工业级智能印刷工厂" : "Precision Pressroom"}
               </span>
             </>
           ) : (
             <>
-              <span className="font-heading text-base font-bold leading-tight tracking-tight text-foreground">
+              <span className="font-heading text-base leading-tight font-bold tracking-tight text-foreground">
                 {lang === "zh"
                   ? "佛山市诚铭印刷有限公司"
                   : "Foshan Chengming Printing Co., Ltd."}
-              </span>
-              <span className="text-xs font-medium text-muted-foreground mt-0.5">
-                {lang === "zh"
-                  ? "精工智印 · 毫厘质感 · 全球交付"
-                  : "Precision Print Engineering"}
               </span>
             </>
           )}

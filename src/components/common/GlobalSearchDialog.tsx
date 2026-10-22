@@ -261,14 +261,12 @@ export function GlobalSearchDialog({
       {/* 触发器视图呈现 */}
       {triggerVariant === "header-input" ||
       triggerVariant === "mobile-header-input" ? (
-        <button
-          type="button"
+        <Button
+          variant={"outline"}
           onClick={() => setOpen(true)}
           className={cn(
-            "group relative flex h-9 cursor-pointer items-center justify-between rounded-lg border border-border/80 bg-muted/40 px-2.5 text-sm text-muted-foreground shadow-2xs transition-all hover:border-primary/50 hover:bg-muted active:scale-[0.98]",
-            triggerVariant === "header-input"
-              ? "w-44 xl:w-56"
-              : "w-full max-w-55 sm:max-w-xs",
+            "group relative",
+
             className
           )}
           aria-label={
@@ -288,7 +286,7 @@ export function GlobalSearchDialog({
             <span>{isMac ? "⌘" : "Ctrl"}</span>
             <span>K</span>
           </kbd>
-        </button>
+        </Button>
       ) : triggerVariant === "icon" ? (
         <Button
           type="button"

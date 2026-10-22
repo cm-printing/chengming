@@ -186,7 +186,7 @@ export function Header({
                         <div
                           className={cn(
                             "grid gap-2.5",
-                            hasSplitBoxes ? "w-[660px]" : "w-[460px]"
+                            hasSplitBoxes ? "w-[800px]" : "w-[460px]"
                           )}
                         >
                           {item.overview_label && (
@@ -231,7 +231,7 @@ export function Header({
                                         className="flex items-center gap-1.5 rounded-md p-2 transition-colors hover:bg-muted"
                                       >
                                         <span className="size-1.5 shrink-0 rounded-full bg-primary/60" />
-                                        <span className="truncate text-sm leading-snug font-medium text-foreground link-underline-slide">
+                                        <span className="text-sm leading-snug font-medium text-foreground link-underline-slide">
                                           {sub.label}
                                         </span>
                                       </a>
@@ -263,7 +263,7 @@ export function Header({
                                         className="flex items-center gap-1.5 rounded-md p-2 transition-colors hover:bg-muted"
                                       >
                                         <span className="size-1.5 shrink-0 rounded-full bg-amber-500/80" />
-                                        <span className="truncate text-sm leading-snug font-medium text-foreground link-underline-slide">
+                                        <span className="text-sm leading-snug font-medium text-foreground link-underline-slide">
                                           {sub.label}
                                         </span>
                                       </a>

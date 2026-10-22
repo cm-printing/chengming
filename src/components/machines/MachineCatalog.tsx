@@ -12,9 +12,9 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination"
 import { MachineCard } from "./MachineCard"
+import { CategoryFilterBar } from "@/components/common/CategoryFilterBar"
 import { parseEntryId, type Lang } from "@/lib/meta"
 import type { MachineEntry } from "@/lib/content"
-import { Button } from "../ui/button"
 
 export interface MachineCategoryOption {
   slug: string
@@ -94,49 +94,20 @@ export function MachineCatalog({
 
   return (
     <div className="flex flex-col gap-8">
-      {/* 筛选交互区 (分类切换药丸/按钮，移除搜索框，字体适度放大) */}
-      <div className="flex flex-col gap-4 rounded-xl border border-border/80 bg-card p-5 shadow-2xs sm:p-6">
-        <div className="flex items-center justify-between border-b border-border/60 pb-3">
-          <div className="flex items-center gap-2">
-            <Cpu className="size-4 text-primary" />
-            <h2 className="text-lg font-bold tracking-tight text-foreground sm:text-xl">
-              {lang === "zh"
-                ? "按设备工艺分类筛选"
-                : "Browse by Machinery Category"}
-            </h2>
-          </div>
-        </div>
-
-        {/* 分类药丸按钮列表 */}
-        <div className="flex flex-wrap gap-2.5 pt-1">
-          <Button
-            onClick={() => setSelectedCategory("all")}
-            className={`cursor-pointer px-4 py-1.5 text-sm font-semibold shadow-2xs transition-all ${
-              selectedCategory === "all"
-                ? "bg-primary text-primary-foreground shadow-xs"
-                : "border border-border/80 bg-background text-muted-foreground hover:border-primary/50 hover:bg-muted hover:text-foreground"
-            }`}
-          >
-            {lang === "zh" ? "全部机台" : "All Machines"} ({machines.length})
-          </Button>
-          {categories.map((cat) => {
-            const isSelected = selectedCategory === cat.slug
-            return (
-              <Button
-                key={cat.slug}
-                onClick={() => setSelectedCategory(cat.slug)}
-                className={`cursor-pointer px-4 py-1.5 text-sm shadow-2xs transition-all ${
-                  isSelected
-                    ? "bg-primary font-semibold text-primary-foreground shadow-xs"
-                    : "border border-border/80 bg-background font-medium text-muted-foreground hover:border-primary/50 hover:bg-muted hover:text-foreground"
-                }`}
-              >
-                {cat.title} ({cat.count})
-              </Button>
-            )
-          })}
-        </div>
-      </div>
+      {/* 语义化分类切换 Tabs 栏 */}
+      <CategoryFilterBar
+        lang={lang}
+        title={lang === "zh" ? "按设备工艺分类筛选" : "Browse by Machinery Category"}
+        icon={<Cpu className="size-4 text-primary" />}
+        totalCount={machines.length}
+        allLabel={lang === "zh" ? "全部机台" : "All Machines"}
+        categories={categories}
+        selectedCategory={selectedCategory}
+        onSelectCategory={(slug: string) => {
+          setSelectedCategory(slug)
+          setCurrentPage(1)
+        }}
+      />
 
       {/* 机台网格：响应式 2 列 (默认) -> 3 列 (lg) -> 4 列 (xl) */}
       <div id="machine-catalog-grid" className="scroll-mt-24">
@@ -152,7 +123,7 @@ export function MachineCatalog({
               onClick={() => setSelectedCategory("all")}
               className="mt-2 inline-flex cursor-pointer items-center justify-center rounded-lg border border-border bg-background px-4 py-2 text-sm font-medium text-foreground hover:bg-muted"
             >
-              {lang === "zh" ? "查看全部机台" : "View All Machines"}
+              {lang === "zh" ? "重置分类" : "Reset Filter"}
             </button>
           </div>
         ) : (
@@ -172,11 +143,11 @@ export function MachineCatalog({
         )}
       </div>
 
-      {/* 分页控制：参考 Product 和 Insight 样式，完全居中，移除冗余提示文本 */}
+      {/* 紧凑型分页控制系统 */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-center border-t border-border/60 pt-8">
-          <Pagination className="mx-auto w-auto">
-            <PaginationContent className="flex-wrap justify-center">
+        <div className="flex justify-center border-t border-border/60 pt-8 pb-4">
+          <Pagination>
+            <PaginationContent className="gap-1">
               <PaginationItem>
                 <PaginationPrevious
                   href="#machine-catalog-grid"
