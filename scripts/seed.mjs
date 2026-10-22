@@ -95,12 +95,6 @@ const footerData = {
     phone: "+86 (757) 8888-6666",
     business_hours: "周一至周六 08:30 - 18:00 (GMT+8)",
     address: "广东省佛山市南海区诚铭现代印刷工业园 1-3 号厂区",
-    certifications: [
-      "ISO 9001 质量管理体系认证",
-      "ISO 14001 环境管理体系",
-      "FSC 森林产销链认证 (Chain of Custody)",
-      "ISO 12647-2 国际色彩印刷认证",
-    ],
     socials: [
       { platform: "WeChat 官方微信", url: "/contact#wechat" },
       { platform: "WhatsApp 在线咨询", url: "https://wa.me/8613800000000" },
@@ -120,12 +114,6 @@ const footerData = {
     phone: "+86 (757) 8888-6666",
     business_hours: "Mon - Sat 08:30 - 18:00 (GMT+8)",
     address: "Chengming Printing Industrial Park, Nanhai, Foshan, Guangdong, China",
-    certifications: [
-      "ISO 9001 Quality Management Certified",
-      "ISO 14001 Environmental Management",
-      "FSC Chain of Custody Certified",
-      "ISO 12647-2 Color Conformance Certified",
-    ],
     socials: [
       { platform: "WeChat Official", url: "/contact#wechat" },
       { platform: "WhatsApp Inquiry", url: "https://wa.me/8613800000000" },
@@ -1939,6 +1927,222 @@ const pagesSeedData = [
         no_index: false,
       },
       body: "We look forward to creating exceptional print publications with you.",
+    },
+  },
+  {
+    slug: "privacy",
+    zh: {
+      title: "隐私政策 · 佛山市诚铭印刷有限公司",
+      description: "诚铭印刷高度重视您的个人隐私与商业机密保护。本隐私政策阐明了我们如何收集、使用、存储及保护您的信息。",
+      blocks: [
+        {
+          type: "hero_section",
+          title: "隐私政策与数据保密承诺",
+          subtitle: "我们深知商业文件、设计原稿与客户资料的机密性。诚铭印刷严格恪守国际数据安全合规标准，全面守护您的知识产权与商业机密。",
+          badge: "合规与数据安全保障",
+          image: "https://picsum.photos/seed/page-privacy-hero/1920/1080.webp",
+        },
+      ],
+      seo: {
+        title: "隐私政策与保密协议 · 诚铭印刷官网",
+        description: "了解佛山市诚铭印刷有限公司如何收集、使用和保护您的客户资料、印刷设计原稿及个人数据。",
+        og_image: "https://picsum.photos/seed/page-privacy-hero/1200/630.webp",
+        no_index: false,
+      },
+      body: `## 1. 信息收集范围
+
+在您使用诚铭印刷官方网站申请打样、索取报价、上传工程设计文件或与我们的技术团队联络时，我们可能收集以下必要信息：
+- **联络信息**：您的姓名、电子邮箱、联系电话、所在企业名称及收货/验厂地址；
+- **印品设计资产**：您提交用于印前工程预检的 PDF、AI、CDR 等设计图稿与版权资产；
+- **网站技术数据**：匿名化的访问日志、IP 地址、浏览器类型与语言偏好，用于优化网站体验。
+
+## 2. 信息使用目的
+
+我们收集上述信息仅用于以下合法商业目的：
+- 评估工程印刷工艺可行性、精准核算阶梯报价并寄送实物纸样与白样模型；
+- 履行印刷生产合同、跟进机台打样看色进度及安排国际集装箱或国内物流配送；
+- 遵循相关法律法规向海关提供出口通关与货物申报必要凭证；
+- 改善本网站交互体验及向您发送关于设备升级或材料价格波动的定期行业资讯（您可随时退订）。
+
+## 3. 商业图稿与机密资产严格保密承诺
+
+针对客户提交的所有图书书号、设计原稿、商业秘密与品牌包装结构图，诚铭印刷郑重承诺：
+- **签署保密协议（NDA）**：支持在项目启动前签订具有法律效力的双语商业保密协议；
+- **闭环局域网存管**：所有印前设计文件仅保存在工厂隔离内部局域网，严禁未经授权外传；
+- **残次与废品彻底销毁**：印刷调机、校色过程中产生的废张及退样版材，均由专人统一粉碎销毁，绝不流入二手市场。
+
+## 4. 信息的共享与披露
+
+除下列情形外，我们绝不会向任何第三方出售、转让或披露您的个人数据与商业机密：
+- 获得您明确的事先书面授权；
+- 为完成大宗订单交付所必需的第三方合规承运商（如顺德港货运代理、中远海运等国际船务公司）；
+- 依据司法机关或法律法规的强制性合规披露要求。
+
+## 5. 数据安全与权利行使
+
+我们采用业界标准的 SSL/TLS 传输加密与加密存储机制保护您的数据安全。您拥有随时查阅、更正、要求删除您个人信息的法定权利。如有任何疑问或隐私诉求，请随时联络：
+- **隐私保护专员邮箱**：privacy@chengmingprint.com
+- **服务监督专线**：+86 (757) 8888-6666`,
+    },
+    en: {
+      title: "Privacy Policy · Foshan Chengming Printing Co., Ltd.",
+      description: "Chengming Printing takes your confidentiality and privacy seriously. This policy details our data protection principles and prepress confidentiality commitments.",
+      blocks: [
+        {
+          type: "hero_section",
+          title: "Privacy Policy & Artwork Confidentiality",
+          subtitle: "We understand that digital manuscripts, proprietary packaging designs, and client contact information represent valuable intellectual assets.",
+          badge: "Data Protection & IP Safeguard",
+          image: "https://picsum.photos/seed/page-privacy-hero/1920/1080.webp",
+        },
+      ],
+      seo: {
+        title: "Privacy Policy | Chengming Printing",
+        description: "Learn how Foshan Chengming Printing Co., Ltd. protects client contact information, digital artwork, and proprietary brand designs.",
+        og_image: "https://picsum.photos/seed/page-privacy-hero/1200/630.webp",
+        no_index: false,
+      },
+      body: `## 1. Information We Collect
+
+When you visit our website, request quotes, order sample mockups, or submit artwork for prepress assessment, we may collect:
+- **Contact Details**: Name, corporate email address, telephone number, business entity name, and physical delivery address.
+- **Production Files**: Digital vector assets, PDF/X manuscripts, and packaging dielines provided for color preflighting.
+- **Technical Telemetry**: Aggregated server access logs, browser configurations, and language headers to enhance website accessibility.
+
+## 2. How We Utilize Your Data
+
+All data provided is strictly employed for legitimate commercial printing and manufacturing purposes:
+- Assessing technical feasibility, calculating tiered manufacturing costs, and dispatching paper dummy proofs.
+- Executing purchase orders, scheduling press runs, and arranging international freight container consignments.
+- Fulfilling export customs compliance documentation and bilateral trade certifications.
+- Sending technical print bulletins and seasonal paper market updates (opt-out available at any time).
+
+## 3. Strict Prepress Confidentiality & Non-Disclosure (NDA)
+
+For all proprietary manuscripts, unpublished book titles, and luxury packaging engineering drawings:
+- **NDA Conformance**: We readily execute bilateral Non-Disclosure Agreements prior to receiving production artwork.
+- **Air-Gapped Workstations**: Digital files are stored exclusively on secure local servers within our color management lab.
+- **Secure Destruction**: Setup scrap sheets, trimming waste, and CTP aluminum plates are routinely recycled or shredded under strict supervisor control.
+
+## 4. Third-Party Disclosures
+
+We never sell, rent, or trade your corporate information to external marketers. Information is disclosed solely under the following conditions:
+- When explicitly authorized by your organization.
+- To certified logistics carriers (e.g., COSCO, Maersk, DHL) solely for freight delivery fulfillment.
+- In compliance with lawful judicial subpoenas or international export regulations.
+
+## 5. Security & Your Legal Rights
+
+All digital transmissions across our platform are secured with modern TLS encryption. You retain the right to inspect, rectify, or request the deletion of your personal records. For inquiries:
+- **Data Protection Officer**: privacy@chengmingprint.com
+- **Corporate Hotline**: +86 (757) 8888-6666`,
+    },
+  },
+  {
+    slug: "terms",
+    zh: {
+      title: "服务条款 · 佛山市诚铭印刷有限公司",
+      description: "诚铭印刷定制印务服务条款与业务准则，包含文件规范、色彩验收标准、打样签样流程、生产周期与交付约定。",
+      blocks: [
+        {
+          type: "hero_section",
+          title: "服务条款与定制印务约定",
+          subtitle: "本条款明确了定制印刷合作中的技术规范、签样准则、色彩验收公差与交货保障，保障双方商业合作顺畅高效。",
+          badge: "工业制造与合作规范",
+          image: "https://picsum.photos/seed/page-terms-hero/1920/1080.webp",
+        },
+      ],
+      seo: {
+        title: "服务条款与业务合作准则 · 诚铭印刷官网",
+        description: "查阅佛山市诚铭印刷有限公司定制书刊画册与包装礼盒的技术规范、色差标准、起印量及交期质保条款。",
+        og_image: "https://picsum.photos/seed/page-terms-hero/1200/630.webp",
+        no_index: false,
+      },
+      body: `## 1. 条款适用范围
+
+本服务条款适用于您与佛山市诚铭印刷有限公司（以下简称“诚铭印刷”或“我司”）之间关于书刊画册、商业样本、精装礼盒、特种纸印件等所有定制制造与配套服务。下单即代表您已充分理解并同意遵守本约定。
+
+## 2. 客户供稿与印前技术规范
+
+为确保最佳印制还原度，客户应遵循以下文件技术规范提供稿件：
+- **格式与色彩模式**：推荐提交 PDF/X-1a 或 PDF/X-4 矢量文件；所有图文必须预先转换为 CMYK 色彩模式，避免 RGB 自动转换产生色彩偏差；
+- **出血位与出血安全线**：所有页面四边必须预留不少于 3mm 的外出血位，正文重要文字与标志距离裁切线应大于 5mm；
+- **图像分辨率**：位图图像分辨率在实际印刷尺寸下不得低于 300 DPI；
+- **文字转曲**：所有矢量格式（AI/CDR/PDF）中的文字必须全部转为轮廓曲线，避免字体缺失导致排版跑位。
+
+## 3. 数码打样与签样确认流程
+
+定制印刷严格执行“先签样、后量产”原则：
+- 我司提供基于高保真爱普生（Epson）数码打样机输出的数码色彩样册，或基于实际机台生产的上机数码样；
+- 签样一旦经客户书面或邮件盖章确认，即作为最终大货验收的法定标准；
+- 生产过程中若客户临时提出变更设计稿或调整开本工艺，因此产生的重新出片、改版及机台延误费用由责任方承担。
+
+## 4. 色彩公差与质量验收标准
+
+印刷系复杂的物理与化学还原过程，受纸张吸墨性、环境湿度及特种涂层影响：
+- **色彩还原标准**：大货生产严格遵照 ISO 12647-2 国际色彩认证标准，实地密度偏差控制在行业允许公差范围内（主观视觉色彩与签样相似度达 95% 以上，色差值 Delta E ≤ 2.5）；
+- **异议受理期限**：客户收到大货后，应在 7 个工作日内完成抽检清点；如对数量或印刷装订质量存在异议，应在此期限内提交书面异议报告与实物照片。
+
+## 5. 交货周期与不可抗力
+
+- 常规批量订单的生产周期自最终签样确认及预付款到账之日起计算；
+- 若因不可抗力因素（如极端台风、海运港口封锁、全国性法定能源配额管制等）导致交期延误，双方应友好协商顺延交付日期并尽力减小损失。
+
+## 6. 知识产权与合法性声明
+
+客户必须保证其委托印制的内容拥有合法合规的出版物许可证、商标授权或完整版权，不得含有侵犯第三方合法权益或违背国家法律法规的图文信息。因稿件内容合法性产生的所有法律纠纷均由委托方独立承担。`,
+    },
+    en: {
+      title: "Terms of Service · Foshan Chengming Printing Co., Ltd.",
+      description: "Manufacturing standards, prepress specifications, color tolerances, and delivery terms for custom print projects with Chengming Printing.",
+      blocks: [
+        {
+          type: "hero_section",
+          title: "Terms of Service & Manufacturing Agreement",
+          subtitle: "Clear technical standards, proof sign-off protocols, ISO color tolerances, and shipping warranties for seamless commercial partnerships.",
+          badge: "Manufacturing & Quality Standards",
+          image: "https://picsum.photos/seed/page-terms-hero/1920/1080.webp",
+        },
+      ],
+      seo: {
+        title: "Terms of Service | Chengming Printing Custom Manufacturing",
+        description: "Review custom book, catalog, and packaging print specifications, color fidelity thresholds, and shipping policies from Chengming Printing.",
+        og_image: "https://picsum.photos/seed/page-terms-hero/1200/630.webp",
+        no_index: false,
+      },
+      body: `## 1. Scope of Agreement
+
+These Terms of Service govern all custom print manufacturing, binding, prepress prototyping, and packaging engineering services provided by Foshan Chengming Printing Co., Ltd. ("Chengming Printing") to global corporate clients. Placing a purchase order constitutes acceptance of these conditions.
+
+## 2. Artwork File Requirements & Prepress Standards
+
+To ensure optimal print fidelity, all client-supplied files must adhere to the following prepress parameters:
+- **Format & Color Space**: High-resolution PDF/X-1a or PDF/X-4 files formatted strictly in CMYK color space. RGB raster files are subject to automated gamut mapping.
+- **Bleed Margins**: A minimum outer bleed of 3mm (0.125 inches) is required on all trims. Live typography and crucial brand marks must sit at least 5mm clear of the trim line.
+- **Image Resolution**: Continuous-tone raster imagery must possess at least 300 DPI at 100% final output dimension.
+- **Font Outlines**: All typography across vector layouts must be converted to curves/outlines prior to transmission.
+
+## 3. Proofing & Sign-Off Protocol
+
+Custom publication and packaging orders operate strictly on an approved sign-off foundation:
+- Chengming Printing provides calibrated contract digital proofs or structural blank mockups prior to plate imaging.
+- Written approval (via digital sign-off or physical signed specimen) serves as the definitive manufacturing benchmark for mass runs.
+- Mid-production changes requested after plate exposure incur associated CTP re-imaging and press downtime charges.
+
+## 4. Color Tolerance & Quality Acceptance Standards
+
+Offset lithography involves complex fluid and substrate interactions:
+- **ISO Conformance**: Mass production is calibrated to ISO 12647-2 standards. Permissible solid ink density variations are maintained within a strict Delta E threshold (Delta E ≤ 2.5 against signed proofs).
+- **Inspection Period**: Consignments must be inspected within seven (7) business days following receipt. Any discrepancies regarding quantities or manufacturing flaws must be registered in writing with photographic documentation.
+
+## 5. Production Timelines & Force Majeure
+
+- Production lead times commence upon receipt of signed proof confirmation and required project deposit.
+- Delays resulting from certified Force Majeure events (such as severe oceanic weather, port congestion, or power rationing) warrant mutual schedule extensions without punitive damages.
+
+## 6. Intellectual Property & Indemnification
+
+The ordering party warrants that all manuscripts, photographic assets, and trademarked logos submitted are fully authorized for reproduction under applicable international copyright and trademark laws. Clients agree to indemnify Chengming Printing against third-party infringement claims.`,
     },
   },
 ]
