@@ -7,6 +7,7 @@ import {
   type Lang,
 } from "@/lib/content"
 import { HelpLayoutContainer } from "@/components/help/HelpLayoutContainer"
+import { HelpFaqAccordion, type HelpFaqItem } from "@/components/help/HelpFaqAccordion"
 import type { HelpCategoryItem } from "@/components/help/HelpSidebarNav"
 import { GlobalSearchDialog } from "@/components/common/GlobalSearchDialog"
 import { Badge } from "@/components/ui/badge"
@@ -58,6 +59,13 @@ const sidebarCategories: HelpCategoryItem[] = categories.map((cat) => {
 
 // 提取高频 FAQ 文章
 const faqArticles = allArticles.filter((a) => a.data.is_faq)
+const faqItems: HelpFaqItem[] = faqArticles.map((art) => ({
+  slug: parseEntryId(art.id).slug,
+  title: art.data.title,
+  summary: art.data.summary,
+  tags: art.data.tags,
+  category: art.data.category,
+}))
 
 const pageTitle =
   lang === "zh"
@@ -235,9 +243,9 @@ function resolveCatIcon(iconName?: string) {
             </div>
           </section>
 
-          {/* C. 高频常见问答 (FAQ) 专区 */}
+          {/* C. 高频热门问答 (FAQ) 专区 - 风琴栏呈现 */}
           {
-            faqArticles.length > 0 && (
+            faqItems.length > 0 && (
               <section class="flex flex-col gap-5 border-t border-border/70 pt-8">
                 <div class="flex flex-col gap-1">
                   <div class="flex items-center gap-2">
@@ -257,53 +265,11 @@ function resolveCatIcon(iconName?: string) {
                   </p>
                 </div>
 
-                <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-                  {faqArticles.map((art) => {
-                    const artSlug = parseEntryId(art.id).slug
-                    return (
-                      <a
-                        href={`/${lang}/help/${artSlug}`}
-                        class="group flex flex-col justify-between gap-3 rounded-2xl border border-border/70 bg-card p-5 shadow-2xs transition-all hover:border-primary/50 hover:bg-muted/20"
-                      >
-                        <div class="flex flex-col gap-2">
-                          <div class="flex items-center gap-2">
-                            <Badge
-                              variant="outline"
-                              className="border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[10px] px-1.5 py-0"
-                            >
-                              FAQ
-                            </Badge>
-                            {art.data.tags && art.data.tags[0] && (
-                              <Badge
-                                variant="secondary"
-                                className="text-[10px] px-1.5 py-0 bg-secondary text-secondary-foreground"
-                              >
-                                {art.data.tags[0]}
-                              </Badge>
-                            )}
-                          </div>
-
-                          <h3 class="font-heading text-sm leading-snug font-bold text-foreground transition-colors group-hover:text-primary sm:text-base">
-                            {art.data.title}
-                          </h3>
-
-                          {art.data.summary && (
-                            <p class="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
-                              {art.data.summary}
-                            </p>
-                          )}
-                        </div>
-
-                        <div class="flex items-center justify-between pt-1 text-xs font-medium text-primary">
-                          <span>
-                            {lang === "zh" ? "阅读完整解答" : "Read solution"}
-                          </span>
-                          <ArrowRight className="size-3 transition-transform group-hover:translate-x-1" />
-                        </div>
-                      </a>
-                    )
-                  })}
-                </div>
+                <HelpFaqAccordion
+                  client:visible
+                  lang={lang}
+                  items={faqItems}
+                />
               </section>
             )
           }

@@ -23,7 +23,12 @@ import { Badge } from "@/components/ui/badge"
 import type { Lang } from "@/lib/meta"
 import { cn } from "@/lib/utils"
 
-export type SearchFilterType = "all" | "product" | "machine" | "insight" | "help"
+export type SearchFilterType =
+  | "all"
+  | "product"
+  | "machine"
+  | "insight"
+  | "help"
 
 export interface SearchResultItem {
   url: string
@@ -35,7 +40,13 @@ export interface SearchResultItem {
 export interface GlobalSearchDialogProps {
   lang: Lang
   defaultFilterType?: SearchFilterType
-  triggerVariant?: "header-input" | "mobile-header-input" | "header-button" | "inline-button" | "icon" | "custom"
+  triggerVariant?:
+    | "header-input"
+    | "mobile-header-input"
+    | "header-button"
+    | "inline-button"
+    | "icon"
+    | "custom"
   className?: string
   placeholder?: string
   children?: React.ReactNode
@@ -51,7 +62,8 @@ export function GlobalSearchDialog({
 }: GlobalSearchDialogProps) {
   const [open, setOpen] = React.useState(false)
   const [query, setQuery] = React.useState("")
-  const [activeTab, setActiveTab] = React.useState<SearchFilterType>(defaultFilterType)
+  const [activeTab, setActiveTab] =
+    React.useState<SearchFilterType>(defaultFilterType)
   const [results, setResults] = React.useState<SearchResultItem[]>([])
   const [loading, setLoading] = React.useState(false)
   const [selectedIndex, setSelectedIndex] = React.useState(0)
@@ -60,7 +72,10 @@ export function GlobalSearchDialog({
 
   // 检测操作系统快捷键标识
   React.useEffect(() => {
-    setIsMac(typeof navigator !== "undefined" && /(Mac|iPhone|iPod|iPad)/i.test(navigator.userAgent))
+    setIsMac(
+      typeof navigator !== "undefined" &&
+        /(Mac|iPhone|iPod|iPad)/i.test(navigator.userAgent)
+    )
   }, [])
 
   // 监听全局快捷键 (Ctrl+K / ⌘K)
@@ -127,7 +142,8 @@ export function GlobalSearchDialog({
         }
 
         const searchRes = await pf.search(query.trim(), {
-          filters: Object.keys(filterOptions).length > 0 ? filterOptions : undefined,
+          filters:
+            Object.keys(filterOptions).length > 0 ? filterOptions : undefined,
         })
 
         if (!isMounted) return
@@ -195,54 +211,80 @@ export function GlobalSearchDialog({
   const resolveBadgeInfo = (type?: string) => {
     switch (type) {
       case "help":
-        return { label: lang === "zh" ? "印艺规范" : "Help", class: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/30" }
+        return {
+          label: lang === "zh" ? "印艺规范" : "Help",
+          class:
+            "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/30",
+        }
       case "insight":
-        return { label: lang === "zh" ? "专栏洞察" : "Insight", class: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30" }
+        return {
+          label: lang === "zh" ? "专栏洞察" : "Insight",
+          class:
+            "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30",
+        }
       case "product":
-        return { label: lang === "zh" ? "产品定制" : "Product", class: "bg-primary/10 text-primary border-primary/30" }
+        return {
+          label: lang === "zh" ? "产品定制" : "Product",
+          class: "bg-primary/10 text-primary border-primary/30",
+        }
       case "machine":
-        return { label: lang === "zh" ? "生产设备" : "Machine", class: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30" }
+        return {
+          label: lang === "zh" ? "生产设备" : "Machine",
+          class:
+            "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30",
+        }
       default:
-        return { label: lang === "zh" ? "内容" : "Doc", class: "bg-muted text-muted-foreground border-border" }
+        return {
+          label: lang === "zh" ? "内容" : "Doc",
+          class: "bg-muted text-muted-foreground border-border",
+        }
     }
   }
 
   const resolveIcon = (type?: string) => {
     switch (type) {
       case "help":
-        return <FileText className="size-4 text-blue-500 shrink-0" />
+        return <FileText className="size-4 shrink-0 text-blue-500" />
       case "insight":
-        return <BookOpen className="size-4 text-emerald-500 shrink-0" />
+        return <BookOpen className="size-4 shrink-0 text-emerald-500" />
       case "product":
-        return <Printer className="size-4 text-primary shrink-0" />
+        return <Printer className="size-4 shrink-0 text-primary" />
       case "machine":
-        return <Cpu className="size-4 text-amber-500 shrink-0" />
+        return <Cpu className="size-4 shrink-0 text-amber-500" />
       default:
-        return <Sparkles className="size-4 text-muted-foreground shrink-0" />
+        return <Sparkles className="size-4 shrink-0 text-muted-foreground" />
     }
   }
 
   return (
     <>
       {/* 触发器视图呈现 */}
-      {triggerVariant === "header-input" || triggerVariant === "mobile-header-input" ? (
+      {triggerVariant === "header-input" ||
+      triggerVariant === "mobile-header-input" ? (
         <button
           type="button"
           onClick={() => setOpen(true)}
           className={cn(
-            "group relative flex h-9 items-center justify-between rounded-lg border border-border/80 bg-muted/40 px-2.5 text-xs text-muted-foreground shadow-2xs transition-all hover:border-primary/50 hover:bg-muted active:scale-[0.98] cursor-pointer",
-            triggerVariant === "header-input" ? "w-44 xl:w-56" : "w-full max-w-[220px] sm:max-w-xs",
+            "group relative flex h-9 cursor-pointer items-center justify-between rounded-lg border border-border/80 bg-muted/40 px-2.5 text-xs text-muted-foreground shadow-2xs transition-all hover:border-primary/50 hover:bg-muted active:scale-[0.98]",
+            triggerVariant === "header-input"
+              ? "w-44 xl:w-56"
+              : "w-full max-w-[220px] sm:max-w-xs",
             className
           )}
-          aria-label={lang === "zh" ? "全局搜索 (Ctrl+K)" : "Global Search (Ctrl+K)"}
+          aria-label={
+            lang === "zh" ? "全局搜索 (Ctrl+K)" : "Global Search (Ctrl+K)"
+          }
         >
           <div className="flex items-center gap-1.5 truncate">
-            <Search className="size-3.5 text-muted-foreground/70 transition-colors group-hover:text-primary shrink-0" />
+            <Search className="size-3.5 shrink-0 text-muted-foreground/70 transition-colors group-hover:text-primary" />
             <span className="truncate">
-              {placeholder || (lang === "zh" ? "搜索全站内容..." : "Search docs, products...")}
+              {placeholder ||
+                (lang === "zh"
+                  ? "搜索全站内容..."
+                  : "Search docs, products...")}
             </span>
           </div>
-          <kbd className="pointer-events-none hidden select-none items-center gap-0.5 rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground shadow-2xs sm:inline-flex">
+          <kbd className="pointer-events-none hidden items-center gap-0.5 rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground shadow-2xs select-none sm:inline-flex">
             <span>{isMac ? "⌘" : "Ctrl"}</span>
             <span>K</span>
           </kbd>
@@ -251,7 +293,6 @@ export function GlobalSearchDialog({
         <Button
           type="button"
           variant="ghost"
-          size="icon-sm"
           onClick={() => setOpen(true)}
           className={cn("size-8 text-foreground", className)}
           aria-label={lang === "zh" ? "全局搜索" : "Global Search"}
@@ -264,12 +305,17 @@ export function GlobalSearchDialog({
           variant="outline"
           size="sm"
           onClick={() => setOpen(true)}
-          className={cn("h-8 gap-1.5 px-2.5 text-xs text-muted-foreground", className)}
+          className={cn(
+            "h-8 gap-1.5 px-2.5 text-sm text-muted-foreground",
+            className
+          )}
           aria-label="Search"
         >
           <Search className="size-3.5 text-primary" />
-          <span className="hidden sm:inline">{lang === "zh" ? "搜索" : "Search"}</span>
-          <kbd className="pointer-events-none ml-1 rounded border border-border bg-muted px-1 text-[9px] font-mono">
+          <span className="hidden sm:inline">
+            {lang === "zh" ? "搜索" : "Search"}
+          </span>
+          <kbd className="pointer-events-none ml-1 rounded border border-border bg-muted px-1 font-mono text-[9px]">
             {isMac ? "⌘K" : "Ctrl+K"}
           </kbd>
         </Button>
@@ -285,8 +331,10 @@ export function GlobalSearchDialog({
           className={cn("gap-2", className)}
         >
           <Search className="size-4 text-primary" />
-          <span>{placeholder || (lang === "zh" ? "快速搜索..." : "Search...")}</span>
-          <kbd className="pointer-events-none ml-auto rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] font-mono text-muted-foreground">
+          <span>
+            {placeholder || (lang === "zh" ? "快速搜索..." : "Search...")}
+          </span>
+          <kbd className="pointer-events-none ml-auto rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
             {isMac ? "⌘K" : "Ctrl+K"}
           </kbd>
         </Button>
@@ -295,10 +343,10 @@ export function GlobalSearchDialog({
       {/* 搜索对话框弹窗 (放大至 max-w-3xl / lg:max-w-4xl，高度稳定在 80vh，位于视觉中心) */}
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent
-          className="flex h-[80vh] max-h-[700px] w-[95vw] max-w-3xl lg:max-w-4xl flex-col gap-0 overflow-hidden p-0 shadow-2xl rounded-2xl border border-border/80"
+          className="flex h-[80vh] max-h-[700px] w-[95vw] max-w-3xl flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 p-0 shadow-2xl lg:max-w-4xl"
           onKeyDown={handleKeyDown}
         >
-          <DialogHeader className="border-b border-border/70 p-4 sm:p-5 pb-3">
+          <DialogHeader className="border-b border-border/70 p-4 pb-3 sm:p-5">
             <DialogTitle className="sr-only">
               {lang === "zh" ? "全局搜索" : "Global Search"}
             </DialogTitle>
@@ -315,14 +363,16 @@ export function GlobalSearchDialog({
                     ? "搜索全站产品工艺、机台、专栏或帮助文档..."
                     : "Search products, machinery, articles, or help docs..."
                 }
-                className="h-11 sm:h-12 w-full bg-transparent text-base sm:text-lg font-medium text-foreground outline-none placeholder:text-muted-foreground"
+                className="h-11 w-full bg-transparent text-base font-medium text-foreground outline-none placeholder:text-muted-foreground sm:h-12 sm:text-lg"
               />
-              {loading && <Loader2 className="size-5 animate-spin text-primary shrink-0" />}
+              {loading && (
+                <Loader2 className="size-5 shrink-0 animate-spin text-primary" />
+              )}
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery("")}
-                  className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
+                  className="cursor-pointer rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"
                 >
                   <X className="size-5" />
                 </button>
@@ -330,14 +380,14 @@ export function GlobalSearchDialog({
             </div>
 
             {/* 分类过滤药丸 Tabs */}
-            <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-border/40 mt-3">
+            <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-border/40 pt-3">
               {tabOptions.map((tab) => (
                 <button
                   key={tab.type}
                   type="button"
                   onClick={() => setActiveTab(tab.type)}
                   className={cn(
-                    "cursor-pointer rounded-lg px-3 py-1.5 text-xs sm:text-sm font-medium transition-all select-none",
+                    "cursor-pointer rounded-lg px-3 py-1.5 text-xs font-medium transition-all select-none sm:text-sm",
                     activeTab === tab.type
                       ? "bg-primary font-semibold text-primary-foreground shadow-2xs"
                       : "bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -350,24 +400,32 @@ export function GlobalSearchDialog({
           </DialogHeader>
 
           {/* 搜索结果滚动列表 (更通透舒适的字号与排版) */}
-          <div className="flex-1 overflow-y-auto p-3 sm:p-5 scrollbar-none [&::-webkit-scrollbar]:hidden">
+          <div className="flex-1 scrollbar-none overflow-y-auto p-3 sm:p-5 [&::-webkit-scrollbar]:hidden">
             {!query.trim() ? (
-              <div className="flex flex-col items-center justify-center py-16 sm:py-20 text-center text-xs text-muted-foreground">
-                <Search className="size-10 stroke-1 text-muted-foreground/40 mb-3" />
-                <p className="font-semibold text-base sm:text-lg text-foreground">
-                  {lang === "zh" ? "输入关键词开始毫秒级全文检索" : "Type keywords to search"}
+              <div className="flex flex-col items-center justify-center py-16 text-center text-xs text-muted-foreground sm:py-20">
+                <Search className="mb-3 size-10 stroke-1 text-muted-foreground/40" />
+                <p className="text-base font-semibold text-foreground sm:text-lg">
+                  {lang === "zh"
+                    ? "输入关键词开始毫秒级全文检索"
+                    : "Type keywords to search"}
                 </p>
-                <p className="text-xs sm:text-sm text-muted-foreground mt-1.5 max-w-md">
-                  {lang === "zh" ? "支持按拼音、中文词组、SKU、设备型号与技术标准模糊检索" : "Search by title, specs, SKU, tags or body content"}
+                <p className="mt-1.5 max-w-md text-xs text-muted-foreground sm:text-sm">
+                  {lang === "zh"
+                    ? "支持按拼音、中文词组、SKU、设备型号与技术标准模糊检索"
+                    : "Search by title, specs, SKU, tags or body content"}
                 </p>
               </div>
             ) : results.length === 0 && !loading ? (
-              <div className="flex flex-col items-center justify-center py-16 sm:py-20 text-center text-xs text-muted-foreground">
-                <p className="text-base sm:text-lg font-semibold text-foreground">
-                  {lang === "zh" ? `未找到与 “${query}” 相关的结果` : `No results for "${query}"`}
+              <div className="flex flex-col items-center justify-center py-16 text-center text-xs text-muted-foreground sm:py-20">
+                <p className="text-base font-semibold text-foreground sm:text-lg">
+                  {lang === "zh"
+                    ? `未找到与 “${query}” 相关的结果`
+                    : `No results for "${query}"`}
                 </p>
-                <p className="text-xs sm:text-sm text-muted-foreground mt-1.5">
-                  {lang === "zh" ? "请尝试更换关键词，或切换上方分类过滤器" : "Try different keywords or switch category filter"}
+                <p className="mt-1.5 text-xs text-muted-foreground sm:text-sm">
+                  {lang === "zh"
+                    ? "请尝试更换关键词，或切换上方分类过滤器"
+                    : "Try different keywords or switch category filter"}
                 </p>
               </div>
             ) : (
@@ -383,29 +441,32 @@ export function GlobalSearchDialog({
                       onMouseEnter={() => setSelectedIndex(idx)}
                       onClick={() => setOpen(false)}
                       className={cn(
-                        "group flex flex-col gap-1.5 rounded-xl p-3.5 sm:p-4 text-left transition-all",
+                        "group flex flex-col gap-1.5 rounded-xl p-3.5 text-left transition-all sm:p-4",
                         isSelected
                           ? "bg-muted text-foreground shadow-2xs ring-1 ring-border/80"
-                          : "hover:bg-muted/50 text-foreground"
+                          : "text-foreground hover:bg-muted/50"
                       )}
                     >
                       <div className="flex items-center gap-2.5">
                         {resolveIcon(item.type)}
                         <Badge
                           variant="outline"
-                          className={cn("px-2 py-0.5 text-xs font-semibold border shrink-0", badge.class)}
+                          className={cn(
+                            "shrink-0 border px-2 py-0.5 text-xs font-semibold",
+                            badge.class
+                          )}
                         >
                           {badge.label}
                         </Badge>
-                        <h4 className="font-heading text-sm sm:text-base font-bold text-foreground truncate group-hover:text-primary">
+                        <h4 className="truncate font-heading text-sm font-bold text-foreground group-hover:text-primary sm:text-base">
                           {item.title}
                         </h4>
-                        <ArrowRight className="ml-auto size-4 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 shrink-0" />
+                        <ArrowRight className="ml-auto size-4 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
                       </div>
 
                       {item.excerpt && (
                         <p
-                          className="line-clamp-2 text-xs sm:text-sm leading-relaxed text-muted-foreground/90 pl-1"
+                          className="line-clamp-2 pl-1 text-xs leading-relaxed text-muted-foreground/90 sm:text-sm"
                           dangerouslySetInnerHTML={{ __html: item.excerpt }}
                         />
                       )}
@@ -420,16 +481,24 @@ export function GlobalSearchDialog({
           <div className="flex items-center justify-between border-t border-border/70 bg-muted/20 px-5 py-2.5 text-xs text-muted-foreground">
             <div className="flex items-center gap-4">
               <span className="flex items-center gap-1.5">
-                <kbd className="rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px]">↑</kbd>
-                <kbd className="rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px]">↓</kbd>
+                <kbd className="rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px]">
+                  ↑
+                </kbd>
+                <kbd className="rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px]">
+                  ↓
+                </kbd>
                 <span>{lang === "zh" ? "切换" : "Navigate"}</span>
               </span>
               <span className="flex items-center gap-1.5">
-                <kbd className="rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px]">↵</kbd>
+                <kbd className="rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px]">
+                  ↵
+                </kbd>
                 <span>{lang === "zh" ? "进入" : "Select"}</span>
               </span>
               <span className="flex items-center gap-1.5">
-                <kbd className="rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px]">Esc</kbd>
+                <kbd className="rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px]">
+                  Esc
+                </kbd>
                 <span>{lang === "zh" ? "关闭" : "Close"}</span>
               </span>
             </div>
