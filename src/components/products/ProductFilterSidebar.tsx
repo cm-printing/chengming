@@ -13,16 +13,10 @@ import {
 } from "lucide-react"
 import type { Lang } from "@/lib/meta"
 import { cn } from "@/lib/utils"
-import {
-  Sidebar,
-  SidebarContent,
-} from "@/components/ui/sidebar"
+import { Sidebar, SidebarContent } from "@/components/ui/sidebar"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { Button } from "@/components/ui/button"
-import {
-  NativeSelect,
-  NativeSelectOption,
-} from "@/components/ui/native-select"
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import {
   Collapsible,
   CollapsibleContent,

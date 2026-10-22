@@ -40,19 +40,21 @@ export function ArticleCard({ lang, article, categoryName }: ArticleCardProps) {
         </AspectRatio>
       </a>
 
-      {/* 标题与日期 (保障 date 完整展示不折行，categoryName 超出时以省略号收尾) */}
+      {/* 标题与日期 (严格 Between 模式：左侧分类 Badge 从左往右显示且超长时右端截断...，右侧日期绝对不换行完整展示) */}
       <CardHeader className="flex flex-col gap-2 p-4 pb-2 sm:p-5 sm:pb-2">
-        <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground sm:text-sm">
+        <div className="flex w-full items-center justify-between gap-3 text-xs text-muted-foreground sm:text-sm">
           {categoryName && (
             <Badge
               variant="default"
-              className="min-w-0 max-w-[140px] truncate bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground shadow-2xs hover:bg-primary/90"
+              className="h-6 min-w-0 max-w-[calc(100%-120px)] shrink justify-start bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground shadow-2xs hover:bg-primary/90 sm:max-w-[calc(100%-130px)]"
               title={categoryName}
             >
-              {categoryName}
+              <span className="block truncate text-left">
+                {categoryName}
+              </span>
             </Badge>
           )}
-          <span className="flex shrink-0 items-center gap-1.5 font-medium whitespace-nowrap">
+          <span className="ml-auto flex shrink-0 items-center gap-1.5 font-medium whitespace-nowrap">
             <Calendar className="size-3.5 text-primary" />
             <time dateTime={new Date(a.date).toISOString()}>
               {formattedDate}
