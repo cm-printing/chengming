@@ -125,7 +125,7 @@ export function HelpSidebarNav({
         variant="sticky"
         className={cn("w-72 xl:w-80 select-none", className)}
       >
-        {/* 顶部头部：门户标题与搜索框 */}
+        {/* 顶部头部：门户标题与搜索框 (桌面端常驻，小屏在外部吸顶条呈现) */}
         <SidebarHeader className="p-3 border-b border-border/70 flex flex-col gap-2.5">
           <div className="flex w-full items-center justify-between gap-2">
             <a
@@ -168,10 +168,10 @@ export function HelpSidebarNav({
                 render={<a href={`/${lang}/help`} />}
                 tooltip={lang === "zh" ? "帮助中心总览" : "Help Portal Overview"}
                 className={cn(
-                  "font-medium text-sm rounded-lg transition-all h-9 px-2.5",
+                  "font-medium text-sm rounded-r-lg rounded-l-none border-l-2 h-9 px-2.5 transition-colors duration-150",
                   !currentSlug && !currentCategorySlug
-                    ? "bg-primary/10 text-primary font-semibold border-l-2 border-primary rounded-r-lg rounded-l-none pl-2.5"
-                    : "text-muted-foreground hover:bg-muted/70 hover:text-foreground"
+                    ? "border-l-primary bg-primary/10 text-primary font-semibold"
+                    : "border-l-transparent text-muted-foreground hover:bg-muted/70 hover:text-foreground"
                 )}
               >
                 <FolderOpen className="size-4 shrink-0 text-primary" />
@@ -202,10 +202,10 @@ export function HelpSidebarNav({
                         render={<a href={`/${lang}/help/category/${category.slug}`} />}
                         tooltip={category.title}
                         className={cn(
-                          "flex-1 justify-start gap-2.5 rounded-lg text-sm font-semibold tracking-tight transition-all h-9 px-2.5",
+                          "flex-1 justify-start gap-2.5 rounded-r-lg rounded-l-none border-l-2 text-sm font-semibold tracking-tight h-9 px-2.5 transition-colors duration-150",
                           isCatActive
-                            ? "bg-primary/10 text-primary font-semibold border-l-2 border-primary rounded-r-lg rounded-l-none pl-2.5"
-                            : "text-foreground hover:bg-muted/70"
+                            ? "border-l-primary bg-primary/10 text-primary font-semibold"
+                            : "border-l-transparent text-foreground hover:bg-muted/70"
                         )}
                       >
                         {resolveCategoryIcon(category.icon)}
@@ -240,10 +240,10 @@ export function HelpSidebarNav({
                                 isActive={isArticleActive}
                                 render={<a href={`/${lang}/help/${article.slug}`} />}
                                 className={cn(
-                                  "group/sub flex items-center justify-between gap-1.5 rounded-md px-2.5 py-1.5 text-sm transition-all min-h-[34px]",
+                                  "group/sub flex items-center justify-between gap-1.5 rounded-r-md rounded-l-none border-l-2 px-2.5 py-1.5 text-sm min-h-[34px] transition-colors duration-150",
                                   isArticleActive
-                                    ? "bg-primary/10 text-primary font-medium border-l-2 border-primary rounded-r-md rounded-l-none pl-2.5 shadow-2xs"
-                                    : "text-muted-foreground hover:bg-muted/70 hover:text-foreground"
+                                    ? "border-l-primary bg-primary/10 text-primary font-medium shadow-2xs"
+                                    : "border-l-transparent text-muted-foreground hover:border-l-border/60 hover:bg-muted/70 hover:text-foreground"
                                 )}
                               >
                                 <span className="line-clamp-1 truncate flex-1 text-left">

@@ -152,7 +152,7 @@ export function Header({
     <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur-md">
       <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* 1. 品牌 Logo 与企业名称 (支持 CMS 自定义上传，代码兜底) */}
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-6 shrink-0">
           <Logo
             lang={lang}
             logo={logo}
@@ -307,6 +307,15 @@ export function Header({
           </nav>
         </div>
 
+        {/* 2.5 移动端与平板端 (< lg) 顶栏居中搜索输入框 (InputGroup 样式，点击呼出全局大搜索弹窗) */}
+        <div className="flex flex-1 items-center justify-center px-1.5 sm:px-4 lg:hidden min-w-0">
+          <GlobalSearchDialog
+            lang={lang}
+            triggerVariant="mobile-header-input"
+            className="w-full max-w-[200px] sm:max-w-xs"
+          />
+        </div>
+
         {/* 3. 桌面端右侧操作区 (高度严格统一为 h-9，极致对称体验) */}
         <div className="hidden items-center gap-2.5 lg:flex">
           <GlobalSearchDialog lang={lang} triggerVariant="header-input" />
@@ -363,8 +372,7 @@ export function Header({
         </div>
 
         {/* 4. 移动端 (sm & md) 汉堡菜单入口与快捷操作 */}
-        <div className="flex items-center gap-2 lg:hidden">
-          <GlobalSearchDialog lang={lang} triggerVariant="icon" />
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 lg:hidden">
           {/* 移动端语言切换下拉 */}
           <DropdownMenu>
             <DropdownMenuTrigger
