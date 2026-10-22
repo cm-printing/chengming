@@ -40,18 +40,19 @@ export function ArticleCard({ lang, article, categoryName }: ArticleCardProps) {
         </AspectRatio>
       </a>
 
-      {/* 标题与日期 (放大字号层次) */}
+      {/* 标题与日期 (保障 date 完整展示不折行，categoryName 超出时以省略号收尾) */}
       <CardHeader className="flex flex-col gap-2 p-4 pb-2 sm:p-5 sm:pb-2">
-        <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+        <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground sm:text-sm">
           {categoryName && (
             <Badge
               variant="default"
-              className="bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground shadow-2xs hover:bg-primary/90"
+              className="min-w-0 max-w-[140px] truncate bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground shadow-2xs hover:bg-primary/90"
+              title={categoryName}
             >
               {categoryName}
             </Badge>
           )}
-          <span className="flex items-center gap-1.5 font-medium">
+          <span className="flex shrink-0 items-center gap-1.5 font-medium whitespace-nowrap">
             <Calendar className="size-3.5 text-primary" />
             <time dateTime={new Date(a.date).toISOString()}>
               {formattedDate}
