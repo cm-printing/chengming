@@ -111,7 +111,7 @@ export function HelpSidebarNav({
           <div className="flex w-full items-center justify-between gap-2">
             <a
               href={`/${lang}/help`}
-              className="group flex items-center gap-2.5 truncate transition-colors"
+              className="flex items-center gap-2.5 truncate transition-colors hover:opacity-85"
             >
               <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-all">
                 <BookMarked className="size-4" />
@@ -150,7 +150,7 @@ export function HelpSidebarNav({
                   lang === "zh" ? "帮助中心总览" : "Help Portal Overview"
                 }
                 className={cn(
-                  "group flex items-center gap-2.5 rounded-r-lg rounded-l-none border-l-2 text-sm font-semibold h-9 px-2.5 transition-colors duration-150",
+                  "flex items-center gap-2.5 rounded-r-lg rounded-l-none border-l-2 text-sm font-semibold h-9 px-2.5 transition-colors duration-150",
                   !currentSlug && !currentCategorySlug
                     ? "border-l-primary bg-primary/10 text-primary font-semibold"
                     : "border-l-transparent text-foreground hover:bg-muted/70"
@@ -178,8 +178,8 @@ export function HelpSidebarNav({
 
                 <SidebarMenu>
                   <SidebarMenuItem>
-                    {/* 分类标题行：点击跳转分类落地页，支持下划线动画 */}
-                    <div className="group/header flex items-center">
+                    {/* 分类标题行：点击跳转分类落地页，支持独立下划线动画 */}
+                    <div className="flex items-center">
                       <SidebarMenuButton
                         isActive={isCatActive}
                         render={
@@ -187,7 +187,7 @@ export function HelpSidebarNav({
                         }
                         tooltip={category.title}
                         className={cn(
-                          "group flex items-center gap-2.5 rounded-r-lg rounded-l-none border-l-2 text-sm font-semibold tracking-tight h-9 px-2.5 transition-colors duration-150 w-full justify-start",
+                          "flex items-center gap-2.5 rounded-r-lg rounded-l-none border-l-2 text-sm font-semibold tracking-tight h-9 px-2.5 transition-colors duration-150 w-full justify-start",
                           isCatActive
                             ? "border-l-primary bg-primary/10 text-primary font-semibold"
                             : "border-l-transparent text-foreground hover:bg-muted/70"
@@ -198,7 +198,7 @@ export function HelpSidebarNav({
                       </SidebarMenuButton>
                     </div>
 
-                    {/* 所属文章列表：全展开，支持下划线动画 */}
+                    {/* 所属文章列表：全展开，支持独立下划线动画 */}
                     <SidebarMenuSub className="mt-1 ml-3 space-y-0.5 border-l border-border/70 pl-2">
                       {category.articles.map((article) => {
                         const isArticleActive = currentSlug === article.slug
@@ -211,7 +211,7 @@ export function HelpSidebarNav({
                                 <a href={`/${lang}/help/${article.slug}`} />
                               }
                               className={cn(
-                                "group/sub flex items-center justify-between gap-1.5 rounded-r-md rounded-l-none border-l-2 px-2.5 py-1.5 text-sm min-h-[34px] transition-colors duration-150",
+                                "flex items-center justify-between gap-1.5 rounded-r-md rounded-l-none border-l-2 px-2.5 py-1.5 text-sm min-h-[34px] transition-colors duration-150",
                                 isArticleActive
                                   ? "border-l-primary bg-primary/10 text-primary font-medium shadow-2xs"
                                   : "border-l-transparent text-muted-foreground hover:border-l-border/60 hover:bg-muted/70 hover:text-foreground"

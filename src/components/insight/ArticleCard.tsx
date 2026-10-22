@@ -59,18 +59,22 @@ export function ArticleCard({ lang, article, categoryName }: ArticleCardProps) {
           </span>
         </div>
 
-        {/* 标题 (支持下划线动画) */}
+        {/* 标题 (移除标题下划线动画) */}
         <h3 className="line-clamp-2 font-heading text-base leading-snug font-bold text-foreground transition-colors group-hover:text-primary sm:text-lg">
-          <a href={articleHref} className="link-underline-slide">
-            <span>{a.title}</span>
-          </a>
+          <a href={articleHref}>{a.title}</a>
         </h3>
 
-        {a.description && (
-          <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-            {a.description}
-          </p>
-        )}
+        {/* 标题与描述文本之间的分割线及动画 */}
+        <div className="relative mt-0.5 border-t border-border/50 pt-2">
+          {/* 与分割线重叠的滑动动画下划线 */}
+          <div className="absolute inset-x-0 -top-px h-[1.5px] bg-primary scale-x-0 origin-right transition-transform duration-700 ease-out group-hover:scale-x-100 group-hover:origin-left" />
+
+          {a.description && (
+            <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+              {a.description}
+            </p>
+          )}
+        </div>
       </CardHeader>
 
       {/* 分类 Badge 与标签列表 (分类 Badge 置于 tag 前方) */}
