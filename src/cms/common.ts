@@ -45,7 +45,7 @@ export const seoObjectField = {
       default: false,
       required: false,
       i18n: "duplicate",
-      hint: "开启后前端将输出 <meta name=\"robots\" content=\"noindex\" />",
+      hint: '开启后前端将输出 <meta name="robots" content="noindex" />',
     },
   ],
 }

@@ -16,7 +16,7 @@ function AccordionItem({ className, ...props }: AccordionPrimitive.Item.Props) {
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
-      className={cn("not-last:border-b border-border/70", className)}
+      className={cn("border-border/70 not-last:border-b", className)}
       {...props}
     />
   )
@@ -32,7 +32,7 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "group/accordion-trigger relative flex flex-1 items-center justify-between rounded-xl py-3.5 px-3 sm:px-4 text-left text-sm sm:text-base font-semibold text-foreground transition-all outline-none hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-primary/40 cursor-pointer select-none",
+          "group/accordion-trigger relative flex flex-1 cursor-pointer items-center justify-between rounded-xl px-3 py-3.5 text-left text-sm font-semibold text-foreground transition-all outline-none select-none hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-primary/40 sm:px-4 sm:text-base",
           className
         )}
         {...props}
@@ -40,7 +40,7 @@ function AccordionTrigger({
         {children}
         <ChevronDownIcon
           data-slot="accordion-trigger-icon"
-          className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-data-[panel-open]:rotate-180 group-hover/accordion-trigger:text-primary pointer-events-none ml-2"
+          className="pointer-events-none ml-2 size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-hover/accordion-trigger:text-primary group-data-[panel-open]:rotate-180"
         />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
@@ -60,7 +60,7 @@ function AccordionContent({
     >
       <div
         className={cn(
-          "px-3 sm:px-4 pt-1 pb-4 text-muted-foreground leading-relaxed",
+          "px-3 pt-1 pb-4 leading-relaxed text-muted-foreground sm:px-4",
           className
         )}
       >

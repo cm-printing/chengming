@@ -16,6 +16,8 @@ import {
 } from "@/components/ui/breadcrumb"
 import { Badge } from "@/components/ui/badge"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
+import { Image } from "astro:assets"
+import { cleanAltText } from "@/lib/image"
 import { BookOpen, Layers, ArrowRight } from "lucide-react"
 
 export async function getStaticPaths() {
@@ -100,9 +102,9 @@ const pageDesc =
             {lang === "zh" ? "全系工艺矩阵" : "Binding Crafts Matrix"}
           </Badge>
           <span class="text-sm text-muted-foreground">
-            {categories.length} {lang === "zh" ? "大核心品类" : "Categories"} · {
-              products.length
-            } {lang === "zh" ? "款定制产品" : "Products"}
+            {categories.length}
+            {lang === "zh" ? "大核心品类" : "Categories"} · {products.length}
+            {lang === "zh" ? "款定制产品" : "Products"}
           </span>
         </div>
 
@@ -129,7 +131,13 @@ const pageDesc =
             href={`/${lang}/products`}
             class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:underline"
           >
-            <span>{lang === "zh" ? "← 返回产品中心总览" : "← Back to Product Catalog"}</span>
+            <span
+              >{
+                lang === "zh"
+                  ? "← 返回产品中心总览"
+                  : "← Back to Product Catalog"
+              }</span
+            >
           </a>
         </div>
       </div>
@@ -138,7 +146,7 @@ const pageDesc =
     {/* 3. 品类卡片矩阵网格 (3列响应式) */}
     <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {
-        categories.map((cat) => {
+        categories.map((cat, idx) => {
           const { slug } = parseEntryId(cat.id)
           const href = `/${lang}/products/category/${slug}`
           const count = productCountMap.get(slug) || 0
@@ -150,10 +158,14 @@ const pageDesc =
               <a href={href} class="relative block overflow-hidden bg-muted">
                 <AspectRatio ratio={16 / 9}>
                   {coverImg ? (
-                    <img
+                    <Image
                       src={coverImg}
-                      alt={cat.data.cover?.alt || cat.data.title}
-                      loading="lazy"
+                      alt={cleanAltText(cat.data.cover?.alt, cat.data.title)}
+                      width={800}
+                      height={450}
+                      format="webp"
+                      loading={idx < 3 ? "eager" : "lazy"}
+                      decoding="async"
                       class="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   ) : (
@@ -201,7 +213,9 @@ const pageDesc =
                     class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors group-hover:underline"
                   >
                     <span>
-                      {lang === "zh" ? "查看工艺规格与落地产品" : "Explore Craft & Products"}
+                      {lang === "zh"
+                        ? "查看工艺规格与落地产品"
+                        : "Explore Craft & Products"}
                     </span>
                     <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </a>

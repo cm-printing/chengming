@@ -150,14 +150,14 @@ export function HelpSidebarNav({
                   lang === "zh" ? "帮助中心总览" : "Help Portal Overview"
                 }
                 className={cn(
-                  "flex items-center gap-2.5 rounded-r-lg rounded-l-none border-l-2 text-sm font-semibold h-9 px-2.5 transition-colors duration-150",
+                  "flex h-9 items-center gap-2.5 rounded-l-none rounded-r-lg border-l-2 px-2.5 text-sm font-semibold transition-colors duration-150",
                   !currentSlug && !currentCategorySlug
-                    ? "border-l-primary bg-primary/10 text-primary font-semibold"
+                    ? "border-l-primary bg-primary/10 font-semibold text-primary"
                     : "border-l-transparent text-foreground hover:bg-muted/70"
                 )}
               >
                 <FolderOpen className="size-4 shrink-0 text-primary" />
-                <span className="truncate link-underline-slide">
+                <span className="link-underline-slide truncate">
                   {lang === "zh" ? "帮助中心首页" : "Help Portal"}
                 </span>
               </SidebarMenuButton>
@@ -187,14 +187,16 @@ export function HelpSidebarNav({
                         }
                         tooltip={category.title}
                         className={cn(
-                          "flex items-center gap-2.5 rounded-r-lg rounded-l-none border-l-2 text-sm font-semibold tracking-tight h-9 px-2.5 transition-colors duration-150 w-full justify-start",
+                          "flex h-9 w-full items-center justify-start gap-2.5 rounded-l-none rounded-r-lg border-l-2 px-2.5 text-sm font-semibold tracking-tight transition-colors duration-150",
                           isCatActive
-                            ? "border-l-primary bg-primary/10 text-primary font-semibold"
+                            ? "border-l-primary bg-primary/10 font-semibold text-primary"
                             : "border-l-transparent text-foreground hover:bg-muted/70"
                         )}
                       >
                         {resolveCategoryIcon(category.icon)}
-                        <span className="truncate link-underline-slide">{category.title}</span>
+                        <span className="link-underline-slide truncate">
+                          {category.title}
+                        </span>
                       </SidebarMenuButton>
                     </div>
 
@@ -211,13 +213,13 @@ export function HelpSidebarNav({
                                 <a href={`/${lang}/help/${article.slug}`} />
                               }
                               className={cn(
-                                "flex items-center justify-between gap-1.5 rounded-r-md rounded-l-none border-l-2 px-2.5 py-1.5 text-sm min-h-[34px] transition-colors duration-150",
+                                "flex min-h-[34px] items-center justify-between gap-1.5 rounded-l-none rounded-r-md border-l-2 px-2.5 py-1.5 text-sm transition-colors duration-150",
                                 isArticleActive
-                                  ? "border-l-primary bg-primary/10 text-primary font-medium shadow-2xs"
+                                  ? "border-l-primary bg-primary/10 font-medium text-primary shadow-2xs"
                                   : "border-l-transparent text-muted-foreground hover:border-l-border/60 hover:bg-muted/70 hover:text-foreground"
                               )}
                             >
-                              <span className="line-clamp-1 flex-1 truncate text-left link-underline-slide">
+                              <span className="link-underline-slide line-clamp-1 flex-1 truncate text-left">
                                 {article.title}
                               </span>
                               {article.is_faq && (

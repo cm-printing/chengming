@@ -16,7 +16,15 @@ import {
 } from "@/components/ui/breadcrumb"
 import { Badge } from "@/components/ui/badge"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
-import { Briefcase, Building2, Calendar, ArrowRight, FolderKanban } from "lucide-react"
+import { Image } from "astro:assets"
+import { cleanAltText } from "@/lib/image"
+import {
+  Briefcase,
+  Building2,
+  Calendar,
+  ArrowRight,
+  FolderKanban,
+} from "lucide-react"
 
 export async function getStaticPaths() {
   return [{ params: { lang: "zh" } }, { params: { lang: "en" } }]
@@ -100,9 +108,9 @@ const pageDesc =
             {lang === "zh" ? "实标工程案例" : "Project Case Studies"}
           </Badge>
           <span class="text-sm text-muted-foreground">
-            {projects.length} {lang === "zh" ? "个标杆案例" : "Projects"} · {
-              products.length
-            } {lang === "zh" ? "款交付产品" : "Products"}
+            {projects.length}
+            {lang === "zh" ? "个标杆案例" : "Projects"} · {products.length}
+            {lang === "zh" ? "款交付产品" : "Products"}
           </span>
         </div>
 
@@ -129,7 +137,13 @@ const pageDesc =
             href={`/${lang}/products`}
             class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:underline"
           >
-            <span>{lang === "zh" ? "← 返回产品中心总览" : "← Back to Product Catalog"}</span>
+            <span
+              >{
+                lang === "zh"
+                  ? "← 返回产品中心总览"
+                  : "← Back to Product Catalog"
+              }</span
+            >
           </a>
         </div>
       </div>
@@ -138,7 +152,7 @@ const pageDesc =
     {/* 3. 项目卡片矩阵网格 (3列响应式) */}
     <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {
-        projects.map((proj) => {
+        projects.map((proj, idx) => {
           const { slug } = parseEntryId(proj.id)
           const href = `/${lang}/products/project/${slug}`
           const count = productCountMap.get(slug) || 0
@@ -150,10 +164,14 @@ const pageDesc =
               <a href={href} class="relative block overflow-hidden bg-muted">
                 <AspectRatio ratio={16 / 9}>
                   {coverImg ? (
-                    <img
+                    <Image
                       src={coverImg}
-                      alt={proj.data.cover?.alt || proj.data.title}
-                      loading="lazy"
+                      alt={cleanAltText(proj.data.cover?.alt, proj.data.title)}
+                      width={800}
+                      height={450}
+                      format="webp"
+                      loading={idx < 3 ? "eager" : "lazy"}
+                      decoding="async"
                       class="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   ) : (
@@ -172,7 +190,9 @@ const pageDesc =
                     {proj.data.client && (
                       <span class="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground">
                         <Building2 className="size-3" />
-                        <span class="max-w-[130px] truncate">{proj.data.client}</span>
+                        <span class="max-w-[130px] truncate">
+                          {proj.data.client}
+                        </span>
                       </span>
                     )}
                     {proj.data.year && (
@@ -213,7 +233,9 @@ const pageDesc =
                     class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors group-hover:underline"
                   >
                     <span>
-                      {lang === "zh" ? "查看案例方案与交付实物" : "View Case Study & Products"}
+                      {lang === "zh"
+                        ? "查看案例方案与交付实物"
+                        : "View Case Study & Products"}
                     </span>
                     <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </a>

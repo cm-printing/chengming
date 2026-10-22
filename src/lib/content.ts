@@ -46,7 +46,9 @@ export async function getProducts(
   })
 
   // 按 SKU 或标题升序排序
-  entries.sort((a, b) => (a.data.sku || a.data.title).localeCompare(b.data.sku || b.data.title))
+  entries.sort((a, b) =>
+    (a.data.sku || a.data.title).localeCompare(b.data.sku || b.data.title)
+  )
 
   if (filter?.limit && filter.limit > 0) {
     return entries.slice(0, filter.limit)
@@ -59,7 +61,10 @@ export async function getProductBySlug(
   slug: string
 ): Promise<ProductEntry | undefined> {
   const targetId = `${lang}/${slug}`
-  const entries = await getCollection("products", (item) => item.id === targetId)
+  const entries = await getCollection(
+    "products",
+    (item) => item.id === targetId
+  )
   return entries[0]
 }
 
@@ -70,10 +75,14 @@ export async function getRelatedProducts(
   limit: number = 4
 ): Promise<ProductEntry[]> {
   const all = await getProducts(lang, { category })
-  return all.filter((p) => parseEntryId(p.id).slug !== currentSlug).slice(0, limit)
+  return all
+    .filter((p) => parseEntryId(p.id).slug !== currentSlug)
+    .slice(0, limit)
 }
 
-export async function getProductCategories(lang: Lang): Promise<ProductCategoryEntry[]> {
+export async function getProductCategories(
+  lang: Lang
+): Promise<ProductCategoryEntry[]> {
   const entries = await getCollection("product_categories", (item) => {
     return parseEntryId(item.id).lang === lang
   })
@@ -85,11 +94,16 @@ export async function getProductCategoryBySlug(
   slug: string
 ): Promise<ProductCategoryEntry | undefined> {
   const targetId = `${lang}/${slug}`
-  const entries = await getCollection("product_categories", (item) => item.id === targetId)
+  const entries = await getCollection(
+    "product_categories",
+    (item) => item.id === targetId
+  )
   return entries[0]
 }
 
-export async function getProductProjects(lang: Lang): Promise<ProductProjectEntry[]> {
+export async function getProductProjects(
+  lang: Lang
+): Promise<ProductProjectEntry[]> {
   const entries = await getCollection("product_projects", (item) => {
     return parseEntryId(item.id).lang === lang
   })
@@ -101,7 +115,10 @@ export async function getProductProjectBySlug(
   slug: string
 ): Promise<ProductProjectEntry | undefined> {
   const targetId = `${lang}/${slug}`
-  const entries = await getCollection("product_projects", (item) => item.id === targetId)
+  const entries = await getCollection(
+    "product_projects",
+    (item) => item.id === targetId
+  )
   return entries[0]
 }
 
@@ -124,7 +141,10 @@ export async function getMachines(
     const meta = parseEntryId(item.id)
     if (meta.lang !== lang) return false
     if (filter?.category && item.data.category !== filter.category) return false
-    if (typeof filter?.for_sale === "boolean" && item.data.for_sale !== filter.for_sale) {
+    if (
+      typeof filter?.for_sale === "boolean" &&
+      item.data.for_sale !== filter.for_sale
+    ) {
       return false
     }
     if (filter?.search) {
@@ -165,11 +185,16 @@ export async function getMachineBySlug(
   slug: string
 ): Promise<MachineEntry | undefined> {
   const targetId = `${lang}/${slug}`
-  const entries = await getCollection("machines", (item) => item.id === targetId)
+  const entries = await getCollection(
+    "machines",
+    (item) => item.id === targetId
+  )
   return entries[0]
 }
 
-export async function getMachineCategories(lang: Lang): Promise<MachineCategoryEntry[]> {
+export async function getMachineCategories(
+  lang: Lang
+): Promise<MachineCategoryEntry[]> {
   const entries = await getCollection("machine_categories", (item) => {
     return parseEntryId(item.id).lang === lang
   })
@@ -181,7 +206,10 @@ export async function getMachineCategoryBySlug(
   slug: string
 ): Promise<MachineCategoryEntry | undefined> {
   const targetId = `${lang}/${slug}`
-  const entries = await getCollection("machine_categories", (item) => item.id === targetId)
+  const entries = await getCollection(
+    "machine_categories",
+    (item) => item.id === targetId
+  )
   return entries[0]
 }
 
@@ -207,7 +235,10 @@ export async function getArticles(
     // 默认过滤草稿
     if (!filter?.draft && item.data.draft) return false
     if (filter?.category && item.data.category !== filter.category) return false
-    if (typeof filter?.is_hot === "boolean" && item.data.is_hot !== filter.is_hot) {
+    if (
+      typeof filter?.is_hot === "boolean" &&
+      item.data.is_hot !== filter.is_hot
+    ) {
       return false
     }
     if (filter?.search) {
@@ -221,7 +252,9 @@ export async function getArticles(
   })
 
   // 按日期降序排列
-  entries.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
+  entries.sort(
+    (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
+  )
 
   if (filter?.limit && filter.limit > 0) {
     return entries.slice(0, filter.limit)
@@ -234,11 +267,16 @@ export async function getArticleBySlug(
   slug: string
 ): Promise<ArticleEntry | undefined> {
   const targetId = `${lang}/${slug}`
-  const entries = await getCollection("articles", (item) => item.id === targetId)
+  const entries = await getCollection(
+    "articles",
+    (item) => item.id === targetId
+  )
   return entries[0]
 }
 
-export async function getArticleCategories(lang: Lang): Promise<ArticleCategoryEntry[]> {
+export async function getArticleCategories(
+  lang: Lang
+): Promise<ArticleCategoryEntry[]> {
   const entries = await getCollection("article_categories", (item) => {
     return parseEntryId(item.id).lang === lang
   })
@@ -250,7 +288,10 @@ export async function getArticleCategoryBySlug(
   slug: string
 ): Promise<ArticleCategoryEntry | undefined> {
   const targetId = `${lang}/${slug}`
-  const entries = await getCollection("article_categories", (item) => item.id === targetId)
+  const entries = await getCollection(
+    "article_categories",
+    (item) => item.id === targetId
+  )
   return entries[0]
 }
 
@@ -259,7 +300,9 @@ export async function getAdjacentArticles(
   currentSlug: string
 ): Promise<{ prev?: ArticleEntry; next?: ArticleEntry }> {
   const all = await getArticles(lang)
-  const idx = all.findIndex((item) => parseEntryId(item.id).slug === currentSlug)
+  const idx = all.findIndex(
+    (item) => parseEntryId(item.id).slug === currentSlug
+  )
   if (idx === -1) return {}
   return {
     prev: idx > 0 ? all[idx - 1] : undefined,
@@ -274,7 +317,9 @@ export async function getRelatedArticles(
   limit: number = 3
 ): Promise<ArticleEntry[]> {
   const all = await getArticles(lang, { category })
-  return all.filter((a) => parseEntryId(a.id).slug !== currentSlug).slice(0, limit)
+  return all
+    .filter((a) => parseEntryId(a.id).slug !== currentSlug)
+    .slice(0, limit)
 }
 
 // ==========================================
@@ -314,7 +359,10 @@ export async function getFooter(lang: Lang) {
 // ==========================================
 
 export async function getPages(lang: Lang): Promise<PageEntry[]> {
-  return await getCollection("pages", (item) => parseEntryId(item.id).lang === lang)
+  return await getCollection(
+    "pages",
+    (item) => parseEntryId(item.id).lang === lang
+  )
 }
 
 export async function getPageBySlug(
@@ -337,7 +385,9 @@ export interface HelpArticleFilter {
   limit?: number
 }
 
-export async function getHelpCategories(lang: Lang): Promise<HelpCategoryEntry[]> {
+export async function getHelpCategories(
+  lang: Lang
+): Promise<HelpCategoryEntry[]> {
   const entries = await getCollection("help_categories", (item) => {
     return parseEntryId(item.id).lang === lang
   })
@@ -349,7 +399,10 @@ export async function getHelpCategoryBySlug(
   slug: string
 ): Promise<HelpCategoryEntry | undefined> {
   const targetId = `${lang}/${slug}`
-  const entries = await getCollection("help_categories", (item) => item.id === targetId)
+  const entries = await getCollection(
+    "help_categories",
+    (item) => item.id === targetId
+  )
   return entries[0]
 }
 
@@ -361,7 +414,10 @@ export async function getHelpArticles(
     const meta = parseEntryId(item.id)
     if (meta.lang !== lang) return false
     if (filter?.category && item.data.category !== filter.category) return false
-    if (typeof filter?.is_faq === "boolean" && item.data.is_faq !== filter.is_faq) {
+    if (
+      typeof filter?.is_faq === "boolean" &&
+      item.data.is_faq !== filter.is_faq
+    ) {
       return false
     }
     if (filter?.search) {
@@ -392,7 +448,10 @@ export async function getHelpArticleBySlug(
   slug: string
 ): Promise<HelpArticleEntry | undefined> {
   const targetId = `${lang}/${slug}`
-  const entries = await getCollection("help_articles", (item) => item.id === targetId)
+  const entries = await getCollection(
+    "help_articles",
+    (item) => item.id === targetId
+  )
   return entries[0]
 }
 
@@ -402,11 +461,12 @@ export async function getAdjacentHelpArticles(
   category?: string
 ): Promise<{ prev?: HelpArticleEntry; next?: HelpArticleEntry }> {
   const all = await getHelpArticles(lang, { category })
-  const idx = all.findIndex((item) => parseEntryId(item.id).slug === currentSlug)
+  const idx = all.findIndex(
+    (item) => parseEntryId(item.id).slug === currentSlug
+  )
   if (idx === -1) return {}
   return {
     prev: idx > 0 ? all[idx - 1] : undefined,
     next: idx < all.length - 1 ? all[idx + 1] : undefined,
   }
 }
-

@@ -237,9 +237,7 @@ export async function getDynamicFooterData(lang: Lang): Promise<FooterData> {
   ]
 
   // 4. 走进诚铭列 (单页文章 + 询价打样入口)
-  const companyPages = pages.filter(
-    (p) => parseEntryId(p.id).slug !== "home"
-  )
+  const companyPages = pages.filter((p) => parseEntryId(p.id).slug !== "home")
   companyPages.sort((a, b) => {
     const slugA = parseEntryId(a.id).slug
     const slugB = parseEntryId(b.id).slug

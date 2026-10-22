@@ -13,11 +13,6 @@ import type { HelpCategoryItem } from "@/components/help/HelpSidebarNav"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
 import {
-  FileCheck,
-  Layers,
-  Clock,
-  Truck,
-  HelpCircle,
   BookOpen,
   ArrowRight,
   Sparkles,
@@ -79,25 +74,6 @@ const pageDesc =
   currentCategory.data.seo?.description ||
   currentCategory.data.description ||
   currentCategory.data.title
-
-function resolveCatIcon(iconName?: string) {
-  switch (iconName?.toLowerCase()) {
-    case "filecheck":
-      return FileCheck
-    case "layers":
-      return Layers
-    case "clock":
-      return Clock
-    case "truck":
-      return Truck
-    case "bookopen":
-      return BookOpen
-    default:
-      return HelpCircle
-  }
-}
-
-const IconComponent = resolveCatIcon(currentCategory.data.icon)
 ---
 
 <Layout

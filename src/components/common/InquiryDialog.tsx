@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Phone, CheckCircle2, Send } from "lucide-react"
+import { CheckCircle2, Send } from "lucide-react"
 import {
   Dialog,
   DialogContent,
@@ -11,7 +11,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { Badge } from "@/components/ui/badge"
+
 import { Field, FieldLabel } from "@/components/ui/field"
 import type { Lang } from "@/lib/meta"
 

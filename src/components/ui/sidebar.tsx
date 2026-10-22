@@ -209,7 +209,7 @@ function Sidebar({
     return (
       <aside
         className={cn(
-          "group peer hidden text-sidebar-foreground md:flex md:flex-col md:shrink-0 md:sticky md:top-24 md:h-[calc(100vh-7.5rem)] transition-[width] duration-200 ease-linear",
+          "group peer hidden text-sidebar-foreground transition-[width] duration-200 ease-linear md:sticky md:top-24 md:flex md:h-[calc(100vh-7.5rem)] md:shrink-0 md:flex-col",
           state === "collapsed"
             ? collapsible === "icon"
               ? "w-(--sidebar-width-icon)"
@@ -227,7 +227,7 @@ function Sidebar({
         <div
           data-sidebar="sidebar"
           data-slot="sidebar-inner"
-          className="flex size-full flex-col rounded-2xl border border-border/70 bg-card p-2.5 shadow-2xs overflow-hidden"
+          className="flex size-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card p-2.5 shadow-2xs"
         >
           {children}
         </div>

@@ -65,10 +65,14 @@ const tagOptions = Object.entries(tagCountMap)
   .map(([tag, count]) => ({ tag, count }))
   .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag))
 
-const pageTitle = lang === "zh" ? "产品中心 · 高端精装画册与包装定制" : "Product Catalog · High-End Hardcover Books & Packaging"
-const pageDesc = lang === "zh" 
-  ? "诚铭印刷 20 余年精研装订与特种印刷，提供精装画册、无线胶装、PUR高耐候胶装、精品包装礼盒等定制生产方案。"
-  : "Explore our range of precision-manufactured hardcover books, perfect-bound catalogs, and luxury rigid packaging boxes."
+const pageTitle =
+  lang === "zh"
+    ? "产品中心 · 高端精装画册与包装定制"
+    : "Product Catalog · High-End Hardcover Books & Packaging"
+const pageDesc =
+  lang === "zh"
+    ? "诚铭印刷 20 余年精研装订与特种印刷，提供精装画册、无线胶装、PUR高耐候胶装、精品包装礼盒等定制生产方案。"
+    : "Explore our range of precision-manufactured hardcover books, perfect-bound catalogs, and luxury rigid packaging boxes."
 ---
 
 <Layout
@@ -83,36 +87,65 @@ const pageDesc = lang === "zh"
 >
   <div class="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
     <!-- 1. 顶部 Hero 区域与制造实力背书 -->
-    <div class="relative overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-muted/50 via-background to-muted/30 p-8 sm:p-12 mb-10 shadow-xs">
-      <div class="max-w-3xl flex flex-col gap-4">
-        <Badge variant="outline" className="bg-background text-primary border-primary/30 w-fit">
+    <div
+      class="relative mb-10 overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-muted/50 via-background to-muted/30 p-8 shadow-xs sm:p-12"
+    >
+      <div class="flex max-w-3xl flex-col gap-4">
+        <Badge
+          variant="outline"
+          className="w-fit border-primary/30 bg-background text-primary"
+        >
           <Factory className="mr-1.5 size-3.5" />
           {lang === "zh" ? "源头工业级制造工厂" : "Direct Precision Pressroom"}
         </Badge>
-        <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground leading-tight">
-          {lang === "zh" ? "出版物与高定包装产品中心" : "High-Fidelity Book & Packaging Catalog"}
+        <h1
+          class="font-heading text-3xl leading-tight font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl"
+        >
+          {
+            lang === "zh"
+              ? "出版物与高定包装产品中心"
+              : "High-Fidelity Book & Packaging Catalog"
+          }
         </h1>
-        <p class="text-sm sm:text-base text-muted-foreground leading-relaxed">
+        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
           {pageDesc}
         </p>
 
         <!-- 核心指标统计 -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-border/60">
+        <div
+          class="grid grid-cols-2 gap-4 border-t border-border/60 pt-4 sm:grid-cols-4"
+        >
           <div>
-            <span class="block text-xl sm:text-2xl font-bold text-foreground">20+</span>
-            <span class="text-xs text-muted-foreground">{lang === "zh" ? "年工艺沉淀" : "Years Experience"}</span>
+            <span class="block text-xl font-bold text-foreground sm:text-2xl"
+              >20+</span
+            >
+            <span class="text-xs text-muted-foreground"
+              >{lang === "zh" ? "年工艺沉淀" : "Years Experience"}</span
+            >
           </div>
           <div>
-            <span class="block text-xl sm:text-2xl font-bold text-foreground">18,000</span>
-            <span class="text-xs text-muted-foreground">{lang === "zh" ? "张/小时 生产时速" : "Sheets/Hour Speed"}</span>
+            <span class="block text-xl font-bold text-foreground sm:text-2xl"
+              >18,000</span
+            >
+            <span class="text-xs text-muted-foreground"
+              >{lang === "zh" ? "张/小时 生产时速" : "Sheets/Hour Speed"}</span
+            >
           </div>
           <div>
-            <span class="block text-xl sm:text-2xl font-bold text-foreground">ΔE &lt; 1.5</span>
-            <span class="text-xs text-muted-foreground">{lang === "zh" ? "ISO 12647 色差控制" : "Color Tolerance"}</span>
+            <span class="block text-xl font-bold text-foreground sm:text-2xl"
+              >ΔE &lt; 1.5</span
+            >
+            <span class="text-xs text-muted-foreground"
+              >{lang === "zh" ? "ISO 12647 色差控制" : "Color Tolerance"}</span
+            >
           </div>
           <div>
-            <span class="block text-xl sm:text-2xl font-bold text-foreground">{products.length}+</span>
-            <span class="text-xs text-muted-foreground">{lang === "zh" ? "现成工艺实样" : "Active Products"}</span>
+            <span class="block text-xl font-bold text-foreground sm:text-2xl"
+              >{products.length}+</span
+            >
+            <span class="text-xs text-muted-foreground"
+              >{lang === "zh" ? "现成工艺实样" : "Active Products"}</span
+            >
           </div>
         </div>
       </div>
