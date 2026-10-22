@@ -12,12 +12,7 @@ import {
   RotateCcw,
   ChevronDown,
 } from "lucide-react"
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
-} from "@/components/ui/input-group"
+import { PagefindAutocompleteInput } from "@/components/common/PagefindAutocompleteInput"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import {
@@ -265,34 +260,17 @@ export function ProductCatalog({
           <Search className="size-3.5 text-primary" />
           <span>{lang === "zh" ? "产品关键词搜索" : "Search Products"}</span>
         </label>
-        <InputGroup className="bg-background">
-          <InputGroupAddon align="inline-start">
-            <Search />
-          </InputGroupAddon>
-          <InputGroupInput
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={
-              lang === "zh"
-                ? "搜索产品、SKU或工艺..."
-                : "Search products or SKU..."
-            }
-            aria-label={
-              lang === "zh" ? "搜索产品、SKU或工艺" : "Search products or SKU"
-            }
-          />
-          {searchQuery && (
-            <InputGroupAddon align="inline-end">
-              <InputGroupButton
-                size="icon-xs"
-                onClick={() => setSearchQuery("")}
-                aria-label={lang === "zh" ? "清空搜索" : "Clear search"}
-              >
-                <X />
-              </InputGroupButton>
-            </InputGroupAddon>
-          )}
-        </InputGroup>
+        <PagefindAutocompleteInput
+          lang={lang}
+          filterType="product"
+          value={searchQuery}
+          onChange={(val) => setSearchQuery(val)}
+          placeholder={
+            lang === "zh"
+              ? "搜索产品、SKU或工艺..."
+              : "Search products or SKU..."
+          }
+        />
       </div>
 
       {/* 排序方式 (在筛选栏内部展示) */}
@@ -602,34 +580,19 @@ export function ProductCatalog({
         <div className="h-5 w-px shrink-0 bg-border/70" aria-hidden="true" />
 
         {/* 2. 搜索框 (占用剩余空间) */}
-        <InputGroup className="flex-1 bg-background">
-          <InputGroupAddon align="inline-start">
-            <Search />
-          </InputGroupAddon>
-          <InputGroupInput
+        <div className="flex-1">
+          <PagefindAutocompleteInput
+            lang={lang}
+            filterType="product"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(val) => setSearchQuery(val)}
             placeholder={
               lang === "zh"
                 ? "搜索产品、SKU或工艺..."
                 : "Search products or SKU..."
             }
-            aria-label={
-              lang === "zh" ? "搜索产品、SKU或工艺" : "Search products or SKU"
-            }
           />
-          {searchQuery && (
-            <InputGroupAddon align="inline-end">
-              <InputGroupButton
-                size="icon-xs"
-                onClick={() => setSearchQuery("")}
-                aria-label={lang === "zh" ? "清空搜索" : "Clear search"}
-              >
-                <X />
-              </InputGroupButton>
-            </InputGroupAddon>
-          )}
-        </InputGroup>
+        </div>
 
         {/* 垂直分割线 */}
         <div className="h-5 w-px shrink-0 bg-border/70" aria-hidden="true" />

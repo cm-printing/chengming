@@ -12,14 +12,6 @@ import {
 import { HelpLayoutContainer } from "@/components/help/HelpLayoutContainer"
 import type { HelpCategoryItem } from "@/components/help/HelpSidebarNav"
 import TableOfContents from "@/components/insight/TableOfContents.astro"
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
 import {
@@ -109,40 +101,6 @@ const pageDesc =
 >
   <div class="w-full bg-background py-6 sm:py-10">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-      {/* 1. 面包屑导航 (受控于 container 宽度) */}
-      <div class="mb-6">
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href={`/${lang}`}>
-                {lang === "zh" ? "首页" : "Home"}
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbLink href={`/${lang}/help`}>
-                {lang === "zh" ? "帮助中心" : "Help Center"}
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-            {currentCategory && (
-              <>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  <BreadcrumbLink href={`/${lang}/help/category/${currentCategorySlug}`}>
-                    {currentCategory.data.title}
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-              </>
-            )}
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage className="line-clamp-1 max-w-[240px] sm:max-w-md">
-                {article.data.title}
-              </BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-      </div>
 
       {/* 2. 帮助中心核心架构 (左侧可折叠 Shadcn Sidebar + 右侧主内容) */}
       <HelpLayoutContainer

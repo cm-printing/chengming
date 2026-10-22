@@ -17,7 +17,6 @@ import { cn } from "@/lib/utils"
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter,
   SidebarGroup,
   SidebarGroupLabel,
   SidebarHeader,
@@ -28,11 +27,10 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
   SidebarSeparator,
-  SidebarTrigger,
 } from "@/components/ui/sidebar"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { Badge } from "@/components/ui/badge"
-import { GlobalSearchDialog } from "@/components/common/GlobalSearchDialog"
+import { PagefindAutocompleteInput } from "@/components/common/PagefindAutocompleteInput"
 
 export interface HelpCategoryItem {
   slug: string
@@ -79,6 +77,8 @@ export function HelpSidebarNav({
   currentCategorySlug = "",
   className,
 }: HelpSidebarNavProps) {
+  const [searchQuery, setSearchQuery] = React.useState("")
+
   // 记录每个分类的折叠与展开状态 (默认当前文章所属分类或全展开)
   const [openCategories, setOpenCategories] = React.useState<Record<string, boolean>>(() => {
     const initial: Record<string, boolean> = {}
@@ -98,60 +98,68 @@ export function HelpSidebarNav({
     }))
   }
 
+  // 若用户在侧边栏搜索框输入检索词，亦联动本地分类树展开与过滤
+  const displayedCategories = React.useMemo(() => {
+    if (!searchQuery.trim()) return categories
+    const q = searchQuery.toLowerCase().trim()
+    return categories
+      .map((cat) => {
+        const matchesCat = cat.title.toLowerCase().includes(q)
+        const matchingArticles = cat.articles.filter((a) =>
+          a.title.toLowerCase().includes(q)
+        )
+        if (matchesCat || matchingArticles.length > 0) {
+          return {
+            ...cat,
+            articles: matchingArticles.length > 0 ? matchingArticles : cat.articles,
+          }
+        }
+        return null
+      })
+      .filter(Boolean) as HelpCategoryItem[]
+  }, [categories, searchQuery])
+
   return (
     <TooltipProvider>
       <Sidebar
         variant="sticky"
-        collapsible="icon"
-        className={cn("w-64 xl:w-72 select-none", className)}
+        className={cn("w-72 xl:w-80 select-none", className)}
       >
-        {/* 顶部头部：门户标题、折叠触发器与搜索 */}
-        <SidebarHeader className="p-2.5 border-b border-border/70 flex flex-col items-center">
-          <div className="flex w-full items-center justify-between gap-2 group-data-[collapsible=icon]:justify-center">
+        {/* 顶部头部：门户标题与搜索框 */}
+        <SidebarHeader className="p-3 border-b border-border/70 flex flex-col gap-2.5">
+          <div className="flex w-full items-center justify-between gap-2">
             <a
               href={`/${lang}/help`}
-              className="flex items-center gap-2 group truncate transition-colors group-data-[collapsible=icon]:hidden"
+              className="flex items-center gap-2.5 group truncate transition-colors"
             >
-              <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all">
+              <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all">
                 <BookMarked className="size-4" />
               </div>
               <div className="flex flex-col truncate">
-                <span className="font-heading text-xs font-bold text-foreground truncate">
+                <span className="font-heading text-sm font-bold text-foreground truncate">
                   {lang === "zh" ? "诚铭帮助中心" : "Help Center"}
                 </span>
-                <span className="text-[10px] text-muted-foreground truncate">
+                <span className="text-[11px] text-muted-foreground truncate">
                   {lang === "zh" ? "知识库与印前规范" : "Docs & Guidelines"}
                 </span>
               </div>
             </a>
-
-            <SidebarTrigger className="text-muted-foreground hover:text-foreground hover:bg-muted size-7 shrink-0" />
           </div>
 
-          {/* 搜索触发按钮 (全宽搜索框或折叠时的搜索小图标) */}
-          <div className="pt-2 w-full flex justify-center">
-            <div className="w-full group-data-[collapsible=icon]:hidden">
-              <GlobalSearchDialog
-                lang={lang}
-                defaultFilterType="help"
-                triggerVariant="header-input"
-                className="w-full"
-                placeholder={lang === "zh" ? "在帮助中心搜索..." : "Search help docs..."}
-              />
-            </div>
-            <div className="hidden group-data-[collapsible=icon]:block">
-              <GlobalSearchDialog
-                lang={lang}
-                defaultFilterType="help"
-                triggerVariant="icon"
-                className="size-7"
-              />
-            </div>
+          {/* 搜索输入框 (样式与 Product Index 保持完全一致，通过 Pagefind 模糊检索并弹出建议下拉框) */}
+          <div className="w-full">
+            <PagefindAutocompleteInput
+              lang={lang}
+              filterType="help"
+              value={searchQuery}
+              onChange={(val) => setSearchQuery(val)}
+              placeholder={lang === "zh" ? "在帮助中心搜索..." : "Search help docs..."}
+            />
           </div>
         </SidebarHeader>
 
         {/* 侧边栏主体：分类树与文章列表 */}
-        <SidebarContent className="p-2 gap-1 overflow-y-auto">
+        <SidebarContent className="p-2.5 gap-1.5 overflow-y-auto">
           {/* 首页总览快速链接 */}
           <SidebarMenu>
             <SidebarMenuItem>
@@ -160,13 +168,13 @@ export function HelpSidebarNav({
                 render={<a href={`/${lang}/help`} />}
                 tooltip={lang === "zh" ? "帮助中心总览" : "Help Portal Overview"}
                 className={cn(
-                  "font-medium text-xs rounded-lg transition-all",
+                  "font-medium text-sm rounded-lg transition-all h-9 px-2.5",
                   !currentSlug && !currentCategorySlug
-                    ? "bg-primary text-primary-foreground font-semibold"
-                    : "text-foreground hover:bg-muted"
+                    ? "bg-primary/10 text-primary font-semibold border-l-2 border-primary rounded-r-lg rounded-l-none pl-2.5"
+                    : "text-muted-foreground hover:bg-muted/70 hover:text-foreground"
                 )}
               >
-                <FolderOpen className="size-4 shrink-0" />
+                <FolderOpen className="size-4 shrink-0 text-primary" />
                 <span className="truncate">{lang === "zh" ? "帮助中心首页" : "Help Portal"}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -175,7 +183,7 @@ export function HelpSidebarNav({
           <SidebarSeparator className="my-1.5" />
 
           {/* 各分类分组 */}
-          {categories.map((category) => {
+          {displayedCategories.map((category) => {
             const isCatActive = currentCategorySlug === category.slug
             const isOpen = !!openCategories[category.slug]
 
@@ -194,10 +202,10 @@ export function HelpSidebarNav({
                         render={<a href={`/${lang}/help/category/${category.slug}`} />}
                         tooltip={category.title}
                         className={cn(
-                          "flex-1 justify-start gap-2 rounded-lg text-xs font-semibold tracking-tight transition-all",
+                          "flex-1 justify-start gap-2.5 rounded-lg text-sm font-semibold tracking-tight transition-all h-9 px-2.5",
                           isCatActive
-                            ? "bg-muted text-primary font-bold"
-                            : "text-foreground hover:bg-muted/80"
+                            ? "bg-primary/10 text-primary font-semibold border-l-2 border-primary rounded-r-lg rounded-l-none pl-2.5"
+                            : "text-foreground hover:bg-muted/70"
                         )}
                       >
                         {resolveCategoryIcon(category.icon)}
@@ -209,7 +217,7 @@ export function HelpSidebarNav({
                         type="button"
                         onClick={() => toggleCategory(category.slug)}
                         aria-label="Toggle category articles"
-                        className="flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-all group-data-[collapsible=icon]:hidden"
+                        className="flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-all cursor-pointer"
                       >
                         <ChevronDown
                           className={cn(
@@ -222,7 +230,7 @@ export function HelpSidebarNav({
 
                     {/* 所属文章列表 */}
                     {isOpen && (
-                      <SidebarMenuSub className="mt-1 ml-3 border-l border-border/70 pl-2">
+                      <SidebarMenuSub className="mt-1 ml-3 border-l border-border/70 pl-2 space-y-0.5">
                         {category.articles.map((article) => {
                           const isArticleActive = currentSlug === article.slug
 
@@ -232,10 +240,10 @@ export function HelpSidebarNav({
                                 isActive={isArticleActive}
                                 render={<a href={`/${lang}/help/${article.slug}`} />}
                                 className={cn(
-                                  "group/sub flex items-center justify-between gap-1.5 rounded-md px-2 py-1.5 text-xs transition-all",
+                                  "group/sub flex items-center justify-between gap-1.5 rounded-md px-2.5 py-1.5 text-sm transition-all min-h-[34px]",
                                   isArticleActive
-                                    ? "bg-primary text-primary-foreground font-semibold shadow-2xs hover:bg-primary/95 hover:text-primary-foreground"
-                                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                                    ? "bg-primary/10 text-primary font-medium border-l-2 border-primary rounded-r-md rounded-l-none pl-2.5 shadow-2xs"
+                                    : "text-muted-foreground hover:bg-muted/70 hover:text-foreground"
                                 )}
                               >
                                 <span className="line-clamp-1 truncate flex-1 text-left">
@@ -245,9 +253,9 @@ export function HelpSidebarNav({
                                   <Badge
                                     variant="outline"
                                     className={cn(
-                                      "px-1 py-0 text-[9px] font-mono shrink-0",
+                                      "px-1.5 py-0 text-[10px] font-mono shrink-0",
                                       isArticleActive
-                                        ? "border-primary-foreground/40 bg-primary-foreground/20 text-primary-foreground"
+                                        ? "border-primary/40 bg-primary/20 text-primary"
                                         : "border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400"
                                     )}
                                   >
@@ -266,26 +274,6 @@ export function HelpSidebarNav({
             )
           })}
         </SidebarContent>
-
-        {/* 侧边栏底部：人工工程师咨询 CTA */}
-        <SidebarFooter className="p-3 border-t border-border/70 group-data-[collapsible=icon]:hidden">
-          <div className="flex flex-col gap-1.5 rounded-xl border border-border/80 bg-muted/30 p-2.5 text-left">
-            <span className="text-xs font-bold text-foreground">
-              {lang === "zh" ? "工艺方案定制" : "Need Custom Help?"}
-            </span>
-            <p className="text-[11px] leading-relaxed text-muted-foreground line-clamp-2">
-              {lang === "zh"
-                ? "支持 1 对 1 审稿与免费打样评估。"
-                : "Free preflight proofing and material guidance."}
-            </p>
-            <a
-              href={`/${lang}/contact`}
-              className="mt-1 inline-flex items-center justify-center rounded-lg bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground shadow-2xs hover:bg-primary/90 transition-all"
-            >
-              {lang === "zh" ? "咨询工程师" : "Contact Engineers"}
-            </a>
-          </div>
-        </SidebarFooter>
       </Sidebar>
     </TooltipProvider>
   )
