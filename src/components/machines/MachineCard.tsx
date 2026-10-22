@@ -10,9 +10,24 @@ export interface MachineCardProps {
   lang: Lang
   machine: MachineEntry
   categoryName?: string
+  optimizedCover?: {
+    src: string
+    srcSet?: string
+    width?: number
+    height?: number
+  }
+  loading?: "lazy" | "eager"
+  priority?: boolean
 }
 
-export function MachineCard({ lang, machine, categoryName }: MachineCardProps) {
+export function MachineCard({
+  lang,
+  machine,
+  categoryName,
+  optimizedCover,
+  loading,
+  priority,
+}: MachineCardProps) {
   const { slug } = parseEntryId(machine.id)
   const m = machine.data
   const machineHref = `/${lang}/machines/${slug}`
@@ -23,9 +38,18 @@ export function MachineCard({ lang, machine, categoryName }: MachineCardProps) {
       <a href={machineHref} className="relative block overflow-hidden bg-muted">
         <AspectRatio ratio={16 / 10}>
           <img
-            src={m.cover.image}
-            alt={m.cover.alt || m.title}
-            loading="lazy"
+            src={optimizedCover?.src || m.cover.image}
+            srcSet={optimizedCover?.srcSet}
+            width={optimizedCover?.width || 640}
+            height={optimizedCover?.height || 400}
+            decoding="async"
+            fetchPriority={priority ? "high" : "low"}
+            alt={
+              (m.cover.alt || m.title)
+                .replace(/\b(?:image|picture|photo)\b/gi, "")
+                .trim() || m.title
+            }
+            loading={priority ? "eager" : (loading ?? "lazy")}
             className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         </AspectRatio>
@@ -57,15 +81,22 @@ export function MachineCard({ lang, machine, categoryName }: MachineCardProps) {
       <CardContent className="flex-1 p-3.5 pt-1 sm:p-5 sm:pt-0">
         <div className="relative border-t border-border/50 pt-2.5">
           {/* 与分割线重叠的滑动动画下划线 */}
-          <div className="absolute inset-x-0 -top-px h-px bg-primary scale-x-0 origin-right transition-transform duration-700 ease-out group-hover:scale-x-100 group-hover:origin-left" />
+          <div className="absolute inset-x-0 -top-px h-px origin-right scale-x-0 bg-primary transition-transform duration-700 ease-out group-hover:origin-left group-hover:scale-x-100" />
 
           <div className="grid grid-cols-1 gap-2 text-xs text-muted-foreground sm:grid-cols-2">
             {Array.isArray(m.specs) &&
               m.specs.slice(0, 4).map((spec, idx) => (
-                <div key={idx} className="flex items-center gap-1.5 overflow-hidden">
+                <div
+                  key={idx}
+                  className="flex items-center gap-1.5 overflow-hidden"
+                >
                   <span className="size-1.5 shrink-0 rounded-full bg-primary/60" />
-                  <span className="shrink-0 text-muted-foreground/85">{spec.label}:</span>
-                  <span className="truncate font-medium text-foreground">{spec.value}</span>
+                  <span className="shrink-0 text-muted-foreground/85">
+                    {spec.label}:
+                  </span>
+                  <span className="truncate font-medium text-foreground">
+                    {spec.value}
+                  </span>
                 </div>
               ))}
           </div>

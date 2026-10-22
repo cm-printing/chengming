@@ -9,9 +9,24 @@ export interface ArticleCardProps {
   lang: Lang
   article: ArticleEntry
   categoryName?: string
+  optimizedCover?: {
+    src: string
+    srcSet?: string
+    width?: number
+    height?: number
+  }
+  loading?: "lazy" | "eager"
+  priority?: boolean
 }
 
-export function ArticleCard({ lang, article, categoryName }: ArticleCardProps) {
+export function ArticleCard({
+  lang,
+  article,
+  categoryName,
+  optimizedCover,
+  loading,
+  priority,
+}: ArticleCardProps) {
   const { slug } = parseEntryId(article.id)
   const a = article.data
   const articleHref = `/${lang}/insight/${slug}`
@@ -32,9 +47,18 @@ export function ArticleCard({ lang, article, categoryName }: ArticleCardProps) {
       <a href={articleHref} className="relative block overflow-hidden bg-muted">
         <AspectRatio ratio={16 / 9}>
           <img
-            src={a.cover.image}
-            alt={a.cover.alt || a.title}
-            loading="lazy"
+            src={optimizedCover?.src || a.cover.image}
+            srcSet={optimizedCover?.srcSet}
+            width={optimizedCover?.width || 640}
+            height={optimizedCover?.height || 360}
+            decoding="async"
+            fetchPriority={priority ? "high" : "low"}
+            alt={
+              (a.cover.alt || a.title)
+                .replace(/\b(?:image|picture|photo)\b/gi, "")
+                .trim() || a.title
+            }
+            loading={priority ? "eager" : (loading ?? "lazy")}
             className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         </AspectRatio>
@@ -46,12 +70,10 @@ export function ArticleCard({ lang, article, categoryName }: ArticleCardProps) {
           {categoryName && (
             <Badge
               variant="default"
-              className="h-6 min-w-0 max-w-[calc(100%-120px)] shrink justify-start bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground shadow-2xs hover:bg-primary/90 sm:max-w-[calc(100%-130px)]"
+              className="h-6 max-w-[calc(100%-120px)] min-w-0 shrink justify-start bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground shadow-2xs hover:bg-primary/90 sm:max-w-[calc(100%-130px)]"
               title={categoryName}
             >
-              <span className="block truncate text-left">
-                {categoryName}
-              </span>
+              <span className="block truncate text-left">{categoryName}</span>
             </Badge>
           )}
           <span className="ml-auto flex shrink-0 items-center gap-1.5 font-medium whitespace-nowrap">

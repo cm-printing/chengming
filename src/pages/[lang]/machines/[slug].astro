@@ -141,7 +141,11 @@ const machineSpecs = [
     no_index: m.seo?.no_index,
   }}
 >
-  <div class="container mx-auto px-4 py-8 sm:px-6 lg:px-8" data-pagefind-body data-pagefind-filter="type:machine">
+  <div
+    class="container mx-auto px-4 py-8 sm:px-6 lg:px-8"
+    data-pagefind-body
+    data-pagefind-filter="type:machine"
+  >
     <!-- 1. 面包屑导航 (与 Product 样式完全对齐) -->
     <nav aria-label="Breadcrumb" class="mb-6">
       <Breadcrumb>
@@ -257,7 +261,9 @@ const machineSpecs = [
           }
         </div>
 
-        {/* 5. 强化展示的核心工业规格参数区块 (带微立体卡片，按自定义参数顺序展示前 4 项) */}
+        {
+          /* 5. 强化展示的核心工业规格参数区块 (带微立体卡片，按自定义参数顺序展示前 4 项) */
+        }
         {
           Array.isArray(m.specs) && m.specs.length > 0 && (
             <div class="rounded-2xl border border-border/80 bg-muted/20 p-4 shadow-xs sm:p-5">
@@ -285,7 +291,13 @@ const machineSpecs = [
             client:load
             lang={lang}
             productTitle={m.title}
-            sku={Array.isArray(m.specs) ? m.specs.find((s) => s.label.includes("型号") || s.label.toLowerCase().includes("model"))?.value : undefined}
+            sku={Array.isArray(m.specs)
+              ? m.specs.find(
+                  (s) =>
+                    s.label.includes("型号") ||
+                    s.label.toLowerCase().includes("model")
+                )?.value
+              : undefined}
             triggerText={lang === "zh"
               ? "预约实地看机 / 安排机台打样"
               : "Book Factory Visit & Proofing"}
@@ -319,6 +331,7 @@ const machineSpecs = [
             <video
               controls
               playsinline
+              muted
               preload="metadata"
               poster={m.cover.image}
               class="size-full rounded-2xl bg-muted object-contain"

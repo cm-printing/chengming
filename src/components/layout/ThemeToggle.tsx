@@ -84,7 +84,13 @@ export function ThemeToggle({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        render={<Button variant="outline" aria-label="切换网站主题外观" />}
+        render={
+          <Button
+            variant="outline"
+            aria-label="切换网站主题外观 / Toggle theme"
+            className={cn(className)}
+          />
+        }
       >
         <CurrentIcon className="size-4 shrink-0 text-foreground" />
         {showLabel && <span>{getLabel()}</span>}

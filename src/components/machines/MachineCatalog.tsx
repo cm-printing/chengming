@@ -97,7 +97,9 @@ export function MachineCatalog({
       {/* 语义化分类切换 Tabs 栏 */}
       <CategoryFilterBar
         lang={lang}
-        title={lang === "zh" ? "按设备工艺分类筛选" : "Browse by Machinery Category"}
+        title={
+          lang === "zh" ? "按设备工艺分类筛选" : "Browse by Machinery Category"
+        }
         icon={<Cpu className="size-4 text-primary" />}
         totalCount={machines.length}
         allLabel={lang === "zh" ? "全部机台" : "All Machines"}

@@ -29,16 +29,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import {
-  CheckCircle2,
-  Phone,
-  ShieldCheck,
-  Sparkles,
-  Building2,
-  BookOpen,
-  Ruler,
-  FileText,
-} from "lucide-react"
+import { Building2 } from "lucide-react"
 
 export async function getStaticPaths() {
   const products = await getCollection("products")
@@ -141,7 +132,11 @@ const resolvedVideoSrc = resolveVideoSrc(p.video?.src)
     no_index: p.seo?.no_index,
   }}
 >
-  <div class="container mx-auto px-4 py-8 sm:px-6 lg:px-8" data-pagefind-body data-pagefind-filter="type:product">
+  <div
+    class="container mx-auto px-4 py-8 sm:px-6 lg:px-8"
+    data-pagefind-body
+    data-pagefind-filter="type:product"
+  >
     <!-- 1. 面包屑导航 -->
     <nav aria-label="Breadcrumb" class="mb-6">
       <Breadcrumb>
@@ -364,6 +359,7 @@ const resolvedVideoSrc = resolveVideoSrc(p.video?.src)
             <video
               controls
               playsinline
+              muted
               preload="metadata"
               poster={p.cover.image}
               class="size-full rounded-2xl bg-muted object-contain"

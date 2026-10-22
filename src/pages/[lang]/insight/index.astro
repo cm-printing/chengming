@@ -1,10 +1,17 @@
 ---
 import Layout from "@/layouts/main.astro"
 import { InsightCatalog } from "@/components/insight/InsightCatalog"
-import { getArticles, getArticleCategories, parseEntryId, type Lang } from "@/lib/content"
+import {
+  getArticles,
+  getArticleCategories,
+  parseEntryId,
+  type Lang,
+} from "@/lib/content"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
+import { Image } from "astro:assets"
+import { cleanAltText } from "@/lib/image"
 import { Calendar, ArrowRight } from "lucide-react"
 
 export async function getStaticPaths() {
@@ -36,7 +43,9 @@ const categoryOptions = categories.map((c) => {
   }
 })
 
-const featuredSlug = featuredArticle ? parseEntryId(featuredArticle.id).slug : ""
+const featuredSlug = featuredArticle
+  ? parseEntryId(featuredArticle.id).slug
+  : ""
 const featuredDate = featuredArticle
   ? new Date(featuredArticle.data.date).toLocaleDateString(
       lang === "zh" ? "zh-CN" : "en-US",
@@ -44,10 +53,14 @@ const featuredDate = featuredArticle
     )
   : ""
 
-const pageTitle = lang === "zh" ? "技术动态与专栏 · 印刷工艺与行情深度洞察" : "Insights & News · Printing Technology & Market Trends"
-const pageDesc = lang === "zh"
-  ? "诚铭印刷技术专栏，为您深度解析纸浆大宗走势、ISO 12647-2 色彩管理、印前文件出血规范与绿色环保印刷前沿趋势。"
-  : "Explore technical deep-dives on color management, pulp market trends, prepress standards, and eco-friendly print manufacturing."
+const pageTitle =
+  lang === "zh"
+    ? "技术动态与专栏 · 印刷工艺与行情深度洞察"
+    : "Insights & News · Printing Technology & Market Trends"
+const pageDesc =
+  lang === "zh"
+    ? "诚铭印刷技术专栏，为您深度解析纸浆大宗走势、ISO 12647-2 色彩管理、印前文件出血规范与绿色环保印刷前沿趋势。"
+    : "Explore technical deep-dives on color management, pulp market trends, prepress standards, and eco-friendly print manufacturing."
 ---
 
 <Layout
@@ -62,74 +75,96 @@ const pageDesc = lang === "zh"
 >
   <div class="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
     <!-- 1. 顶部置顶热门头条文章 (Featured Hero Article) -->
-    {featuredArticle && (
-      <div class="relative overflow-hidden rounded-2xl border border-border/80 bg-card mb-12 shadow-sm transition-all hover:border-primary/40">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-0">
-          <!-- 左侧大图 (7 列) -->
-          <a
-            href={`/${lang}/insight/${featuredSlug}`}
-            class="block lg:col-span-7 relative overflow-hidden bg-muted group"
-          >
-            <AspectRatio ratio={16 / 9}>
-              <img
-                src={featuredArticle.data.cover.image}
-                alt={featuredArticle.data.cover.alt || featuredArticle.data.title}
-                class="size-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-            </AspectRatio>
-            <div class="absolute top-4 left-4 flex flex-wrap gap-2">
-              {featuredArticle.data.category && (
-                <Badge className="bg-primary text-primary-foreground text-xs font-semibold shadow-xs px-3 py-1">
-                  {categoryRecord[featuredArticle.data.category] || featuredArticle.data.category}
-                </Badge>
-              )}
-            </div>
-          </a>
-
-          <!-- 右侧介绍与直达按钮 (5 列) -->
-          <div class="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-center gap-4">
-            <div class="flex items-center gap-3 text-sm text-muted-foreground">
-              <span class="flex items-center gap-1.5 font-medium">
-                <Calendar className="size-4 text-primary" />
-                <time datetime={new Date(featuredArticle.data.date).toISOString()}>{featuredDate}</time>
-              </span>
-            </div>
-
-            <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground leading-snug hover:text-primary transition-colors">
-              <a href={`/${lang}/insight/${featuredSlug}`}>
-                {featuredArticle.data.title}
-              </a>
-            </h2>
-
-            {featuredArticle.data.description && (
-              <p class="text-base text-muted-foreground leading-relaxed line-clamp-3">
-                {featuredArticle.data.description}
-              </p>
-            )}
-
-            {featuredArticle.data.tags && featuredArticle.data.tags.length > 0 && (
-              <div class="flex flex-wrap gap-2 pt-1">
-                {featuredArticle.data.tags.map((tag) => (
-                  <span class="rounded-md bg-muted px-2.5 py-1 text-xs sm:text-sm text-muted-foreground font-medium border border-border/50">
-                    #{tag}
-                  </span>
-                ))}
+    {
+      featuredArticle && (
+        <div class="relative mb-12 overflow-hidden rounded-2xl border border-border/80 bg-card shadow-sm transition-all hover:border-primary/40">
+          <div class="grid grid-cols-1 gap-0 lg:grid-cols-12">
+            {/* 左侧大图 (7 列) */}
+            <a
+              href={`/${lang}/insight/${featuredSlug}`}
+              class="group relative block overflow-hidden bg-muted lg:col-span-7"
+            >
+              <AspectRatio ratio={16 / 9}>
+                <Image
+                  src={featuredArticle.data.cover.image}
+                  alt={cleanAltText(
+                    featuredArticle.data.cover.alt,
+                    featuredArticle.data.title
+                  )}
+                  width={1200}
+                  height={675}
+                  format="webp"
+                  loading="eager"
+                  fetchpriority="high"
+                  decoding="async"
+                  class="size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </AspectRatio>
+              <div class="absolute top-4 left-4 flex flex-wrap gap-2">
+                {featuredArticle.data.category && (
+                  <Badge className="bg-primary text-primary-foreground text-xs font-semibold shadow-xs px-3 py-1">
+                    {categoryRecord[featuredArticle.data.category] ||
+                      featuredArticle.data.category}
+                  </Badge>
+                )}
               </div>
-            )}
+            </a>
 
-            <div class="pt-3">
-              <a
-                href={`/${lang}/insight/${featuredSlug}`}
-                class={buttonVariants({ className: "font-semibold gap-2 shadow-xs text-sm sm:text-base px-5 py-2.5" })}
-              >
-                <span>{lang === "zh" ? "阅读头条深度解析" : "Read Full Analysis"}</span>
-                <ArrowRight className="size-4" />
-              </a>
+            {/* 右侧介绍与直达按钮 (5 列) */}
+            <div class="flex flex-col justify-center gap-4 p-6 sm:p-8 lg:col-span-5 lg:p-10">
+              <div class="flex items-center gap-3 text-sm text-muted-foreground">
+                <span class="flex items-center gap-1.5 font-medium">
+                  <Calendar className="size-4 text-primary" />
+                  <time
+                    datetime={new Date(featuredArticle.data.date).toISOString()}
+                  >
+                    {featuredDate}
+                  </time>
+                </span>
+              </div>
+
+              <h2 class="font-heading text-2xl leading-snug font-extrabold tracking-tight text-foreground transition-colors hover:text-primary sm:text-3xl lg:text-4xl">
+                <a href={`/${lang}/insight/${featuredSlug}`}>
+                  {featuredArticle.data.title}
+                </a>
+              </h2>
+
+              {featuredArticle.data.description && (
+                <p class="line-clamp-3 text-base leading-relaxed text-muted-foreground">
+                  {featuredArticle.data.description}
+                </p>
+              )}
+
+              {featuredArticle.data.tags &&
+                featuredArticle.data.tags.length > 0 && (
+                  <div class="flex flex-wrap gap-2 pt-1">
+                    {featuredArticle.data.tags.map((tag) => (
+                      <span class="rounded-md border border-border/50 bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground sm:text-sm">
+                        #{tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+              <div class="pt-3">
+                <a
+                  href={`/${lang}/insight/${featuredSlug}`}
+                  class={buttonVariants({
+                    className:
+                      "gap-2 px-5 py-2.5 text-sm font-semibold shadow-xs sm:text-base",
+                  })}
+                >
+                  <span>
+                    {lang === "zh" ? "阅读头条深度解析" : "Read Full Analysis"}
+                  </span>
+                  <ArrowRight className="size-4" />
+                </a>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    )}
+      )
+    }
 
     <!-- 2. 交互式专栏文章中心 (React Island: 分类切换、实时搜索、分页) -->
     <InsightCatalog

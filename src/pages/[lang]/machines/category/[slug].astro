@@ -38,7 +38,8 @@ const machines = await getMachines(lang, { category: slug })
 const { Content } = await render(category)
 
 const pageTitle = `${category.data.title} - ${lang === "zh" ? "先进设备中心" : "Machinery Fleet"} | 诚铭印刷`
-const pageDesc = category.data.description || category.data.seo?.description || ""
+const pageDesc =
+  category.data.description || category.data.seo?.description || ""
 ---
 
 <Layout
@@ -69,62 +70,90 @@ const pageDesc = category.data.description || category.data.seo?.description || 
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbPage className="line-clamp-1 max-w-[200px] sm:max-w-xs">{category.data.title}</BreadcrumbPage>
+            <BreadcrumbPage className="line-clamp-1 max-w-[200px] sm:max-w-xs"
+              >{category.data.title}</BreadcrumbPage
+            >
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
     </nav>
 
     <!-- 2. 分类专属横幅 (字体与层级放大) -->
-    <div class="relative overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-muted/60 via-background to-muted/20 p-8 sm:p-10 mb-10 shadow-xs">
-      <div class="max-w-3xl flex flex-col gap-3">
-        <Badge className="bg-primary text-primary-foreground text-xs sm:text-sm font-semibold px-3 py-1 shadow-2xs w-fit">
+    <div
+      class="relative mb-10 overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-muted/60 via-background to-muted/20 p-8 shadow-xs sm:p-10"
+    >
+      <div class="flex max-w-3xl flex-col gap-3">
+        <Badge
+          className="w-fit bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground shadow-2xs sm:text-sm"
+        >
           <Cpu className="mr-1.5 size-4" />
           {lang === "zh" ? "工业机组类别" : "Machinery Category"}
         </Badge>
-        <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground">
+        <h1
+          class="font-heading text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl"
+        >
           {category.data.title}
         </h1>
-        {category.data.description && (
-          <p class="text-base sm:text-lg text-muted-foreground leading-relaxed">
-            {category.data.description}
-          </p>
-        )}
-        {category.body && (
-          <div class="prose prose-neutral dark:prose-invert max-w-none pt-2 text-muted-foreground border-t border-border/40 prose-headings:font-heading prose-headings:text-foreground prose-strong:text-foreground text-sm sm:text-base">
-            <Content />
-          </div>
-        )}
+        {
+          category.data.description && (
+            <p class="text-base leading-relaxed text-muted-foreground sm:text-lg">
+              {category.data.description}
+            </p>
+          )
+        }
+        {
+          category.body && (
+            <div class="prose max-w-none border-t border-border/40 pt-2 text-sm text-muted-foreground prose-neutral sm:text-base dark:prose-invert prose-headings:font-heading prose-headings:text-foreground prose-strong:text-foreground">
+              <Content />
+            </div>
+          )
+        }
       </div>
     </div>
 
     <!-- 3. 该设备类别下的机台网格 (响应式 2 列 / 3 列 / 4 列) -->
     <div class="flex flex-col gap-6">
-      <div class="flex items-center justify-between pb-3 border-b border-border/60">
-        <h2 class="text-lg sm:text-xl font-bold text-foreground">
-          {lang === "zh" ? "在役主力机型及技术指标" : "Active Equipment & Specifications"}
+      <div
+        class="flex items-center justify-between border-b border-border/60 pb-3"
+      >
+        <h2 class="text-lg font-bold text-foreground sm:text-xl">
+          {
+            lang === "zh"
+              ? "在役主力机型及技术指标"
+              : "Active Equipment & Specifications"
+          }
         </h2>
         <span class="text-sm font-medium text-muted-foreground">
-          {lang === "zh" ? `共 ${machines.length} 台设备` : `${machines.length} units`}
+          {
+            lang === "zh"
+              ? `共 ${machines.length} 台设备`
+              : `${machines.length} units`
+          }
         </span>
       </div>
 
-      {machines.length === 0 ? (
-        <div class="py-16 text-center text-muted-foreground">
-          <p class="text-base">{lang === "zh" ? "该分类暂未收录机器设备，欢迎联系咨询车间机组情况。" : "No machines found in this category."}</p>
-        </div>
-      ) : (
-        <div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 pt-2">
-          {machines.map((machine) => (
-            <MachineCard
-              key={parseEntryId(machine.id).slug}
-              lang={lang}
-              machine={machine}
-              categoryName={category.data.title}
-            />
-          ))}
-        </div>
-      )}
+      {
+        machines.length === 0 ? (
+          <div class="py-16 text-center text-muted-foreground">
+            <p class="text-base">
+              {lang === "zh"
+                ? "该分类暂未收录机器设备，欢迎联系咨询车间机组情况。"
+                : "No machines found in this category."}
+            </p>
+          </div>
+        ) : (
+          <div class="grid grid-cols-2 gap-4 pt-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
+            {machines.map((machine) => (
+              <MachineCard
+                key={parseEntryId(machine.id).slug}
+                lang={lang}
+                machine={machine}
+                categoryName={category.data.title}
+              />
+            ))}
+          </div>
+        )
+      }
     </div>
   </div>
 </Layout>

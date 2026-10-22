@@ -362,7 +362,9 @@ export function Footer({ lang, data, siteName, logo }: FooterProps) {
                   {col.sections.map((sec, sIdx) => (
                     <div
                       key={sIdx}
-                      className={cn(sIdx > 0 && "border-t border-border/50 pt-2.5")}
+                      className={cn(
+                        sIdx > 0 && "border-t border-border/50 pt-2.5"
+                      )}
                     >
                       {sec.subTitle && (
                         <span className="mb-1.5 block text-xs font-semibold tracking-wider text-muted-foreground/80 uppercase">

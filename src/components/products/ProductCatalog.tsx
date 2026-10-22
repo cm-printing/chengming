@@ -1,11 +1,7 @@
 "use client"
 
 import * as React from "react"
-import {
-  SlidersHorizontal,
-  RotateCcw,
-  X,
-} from "lucide-react"
+import { SlidersHorizontal, RotateCcw, X } from "lucide-react"
 import { PagefindAutocompleteInput } from "@/components/common/PagefindAutocompleteInput"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -357,7 +353,7 @@ export function ProductCatalog({
           <ProductFilterSidebar {...filterProps} />
 
           {/* 右侧产品展示与操作区 */}
-          <main className="min-w-0 flex-1 flex flex-col gap-5">
+          <main className="flex min-w-0 flex-1 flex-col gap-5">
             {/* 活跃筛选气泡展示区 (仅在有活跃筛选时展示) */}
             {activeFiltersCount > 0 && (
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-2">

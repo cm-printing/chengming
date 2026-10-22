@@ -37,7 +37,9 @@ if (!project) {
 
 const products = await getProducts(lang, { project: slug })
 const categories = await getProductCategories(lang)
-const categoryMap = new Map(categories.map((c) => [parseEntryId(c.id).slug, c.data.title]))
+const categoryMap = new Map(
+  categories.map((c) => [parseEntryId(c.id).slug, c.data.title])
+)
 
 const { Content } = await render(project)
 
@@ -86,83 +88,126 @@ const pageDesc = project.data.description || project.data.seo?.description || ""
     </nav>
 
     <!-- 2. 项目案例 Header 横幅 -->
-    <div class="relative overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-muted/60 via-background to-muted/20 p-8 sm:p-10 mb-10 shadow-xs">
-      <div class="max-w-3xl flex flex-col gap-4">
+    <div
+      class="relative mb-10 overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-muted/60 via-background to-muted/20 p-8 shadow-xs sm:p-10"
+    >
+      <div class="flex max-w-3xl flex-col gap-4">
         <div class="flex flex-wrap items-center gap-2">
-          {project.data.category && (
-            <Badge variant="outline" className="bg-background text-primary border-primary/30">
-              <Briefcase className="mr-1.5 size-3.5" />
-              {project.data.category}
-            </Badge>
-          )}
-          {project.data.status && (
-            <Badge className="bg-primary/90 text-primary-foreground text-xs">
-              <CheckCircle2 className="mr-1 size-3" />
-              {project.data.status}
-            </Badge>
-          )}
+          {
+            project.data.category && (
+              <Badge
+                variant="outline"
+                className="bg-background text-primary border-primary/30"
+              >
+                <Briefcase className="mr-1.5 size-3.5" />
+                {project.data.category}
+              </Badge>
+            )
+          }
+          {
+            project.data.status && (
+              <Badge className="bg-primary/90 text-primary-foreground text-xs">
+                <CheckCircle2 className="mr-1 size-3" />
+                {project.data.status}
+              </Badge>
+            )
+          }
         </div>
 
-        <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground leading-tight">
+        <h1
+          class="font-heading text-3xl leading-tight font-extrabold tracking-tight text-foreground sm:text-4xl"
+        >
           {project.data.title}
         </h1>
 
         <!-- 合作客户与交付年份 -->
-        <div class="flex flex-wrap items-center gap-6 pt-2 text-xs text-muted-foreground">
-          {project.data.client && (
-            <div class="flex items-center gap-1.5">
-              <Building2 className="size-4 text-primary" />
-              <span>{lang === "zh" ? "合作客户：" : "Client: "}{project.data.client}</span>
-            </div>
-          )}
-          {project.data.year && (
-            <div class="flex items-center gap-1.5">
-              <Calendar className="size-4 text-primary" />
-              <span>{lang === "zh" ? "交付年份：" : "Year: "}{project.data.year}</span>
-            </div>
-          )}
+        <div
+          class="flex flex-wrap items-center gap-6 pt-2 text-xs text-muted-foreground"
+        >
+          {
+            project.data.client && (
+              <div class="flex items-center gap-1.5">
+                <Building2 className="size-4 text-primary" />
+                <span>
+                  {lang === "zh" ? "合作客户：" : "Client: "}
+                  {project.data.client}
+                </span>
+              </div>
+            )
+          }
+          {
+            project.data.year && (
+              <div class="flex items-center gap-1.5">
+                <Calendar className="size-4 text-primary" />
+                <span>
+                  {lang === "zh" ? "交付年份：" : "Year: "}
+                  {project.data.year}
+                </span>
+              </div>
+            )
+          }
         </div>
 
-        {project.data.description && (
-          <p class="text-sm sm:text-base text-muted-foreground leading-relaxed pt-1">
-            {project.data.description}
-          </p>
-        )}
+        {
+          project.data.description && (
+            <p class="pt-1 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              {project.data.description}
+            </p>
+          )
+        }
 
-        {project.body && (
-          <div class="prose prose-sm dark:prose-invert max-w-none pt-3 text-muted-foreground border-t border-border/40">
-            <Content />
-          </div>
-        )}
+        {
+          project.body && (
+            <div class="prose prose-sm max-w-none border-t border-border/40 pt-3 text-muted-foreground dark:prose-invert">
+              <Content />
+            </div>
+          )
+        }
       </div>
     </div>
 
     <!-- 3. 该项目案例下的所有印制成品与出版物 -->
     <div class="flex flex-col gap-4">
-      <div class="flex items-center justify-between pb-2 border-b border-border/60">
+      <div
+        class="flex items-center justify-between border-b border-border/60 pb-2"
+      >
         <h2 class="text-lg font-bold text-foreground">
-          {lang === "zh" ? "该项目定制实物成果与出版物" : "Project Deliverables & Print Collateral"}
+          {
+            lang === "zh"
+              ? "该项目定制实物成果与出版物"
+              : "Project Deliverables & Print Collateral"
+          }
         </h2>
         <span class="text-xs text-muted-foreground">
-          {lang === "zh" ? `共 ${products.length} 款成果样品` : `${products.length} deliverables`}
+          {
+            lang === "zh"
+              ? `共 ${products.length} 款成果样品`
+              : `${products.length} deliverables`
+          }
         </span>
       </div>
 
-      {products.length === 0 ? (
-        <div class="py-16 text-center text-muted-foreground">
-          <p>{lang === "zh" ? "该项目案例暂无直接关联的单品，欢迎咨询定制。" : "No direct products linked to this project."}</p>
-        </div>
-      ) : (
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 pt-4">
-          {products.map((product) => (
-            <ProductCard
-              lang={lang}
-              product={product}
-              categoryName={categoryMap.get(product.data.category)}
-            />
-          ))}
-        </div>
-      )}
+      {
+        products.length === 0 ? (
+          <div class="py-16 text-center text-muted-foreground">
+            <p>
+              {lang === "zh"
+                ? "该项目案例暂无直接关联的单品，欢迎咨询定制。"
+                : "No direct products linked to this project."}
+            </p>
+          </div>
+        ) : (
+          <div class="grid grid-cols-1 gap-6 pt-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {products.map((product) => (
+              <ProductCard
+                lang={lang}
+                product={product}
+                categoryName={categoryMap.get(product.data.category)}
+              />
+            ))}
+          </div>
+        )
+      }
     </div>
   </div>
 </Layout>

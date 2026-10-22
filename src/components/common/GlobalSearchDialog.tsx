@@ -370,9 +370,11 @@ export function GlobalSearchDialog({
                 <button
                   type="button"
                   onClick={() => setQuery("")}
+                  aria-label="清空搜索内容 / Clear search"
                   className="cursor-pointer rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"
                 >
                   <X className="size-5" />
+                  <span className="sr-only">清空搜索</span>
                 </button>
               )}
             </div>

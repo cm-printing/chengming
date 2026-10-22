@@ -60,7 +60,10 @@ export function PagefindAutocompleteInput({
   // 点击外部关闭下拉菜单
   React.useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(e.target as Node)
+      ) {
         setIsOpen(false)
       }
     }
@@ -120,7 +123,8 @@ export function PagefindAutocompleteInput({
         }
 
         const searchRes = await pf.search(value.trim(), {
-          filters: Object.keys(filterOptions).length > 0 ? filterOptions : undefined,
+          filters:
+            Object.keys(filterOptions).length > 0 ? filterOptions : undefined,
         })
 
         if (!isMounted) return
@@ -250,18 +254,20 @@ export function PagefindAutocompleteInput({
         <div
           id={dropdownId}
           role="listbox"
-          className="absolute left-0 right-0 top-full mt-1.5 z-50 flex flex-col gap-1 rounded-xl border border-border/80 bg-popover/95 p-1.5 shadow-xl backdrop-blur-md max-h-80 overflow-y-auto animate-in fade-in-0 zoom-in-95 text-popover-foreground"
+          className="absolute top-full right-0 left-0 z-50 mt-1.5 flex max-h-80 animate-in flex-col gap-1 overflow-y-auto rounded-xl border border-border/80 bg-popover/95 p-1.5 text-popover-foreground shadow-xl backdrop-blur-md fade-in-0 zoom-in-95"
         >
           {results.length > 0 ? (
             <>
-              <div className="flex items-center justify-between px-2.5 py-1 text-[11px] font-medium text-muted-foreground border-b border-border/50 mb-0.5">
+              <div className="mb-0.5 flex items-center justify-between border-b border-border/50 px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
                 <span>
                   {lang === "zh"
                     ? `匹配到 ${results.length} 条检索建议`
                     : `${results.length} results`}
                 </span>
                 <span className="text-[10px] opacity-70">
-                  {lang === "zh" ? "按 ↑↓ 选择，Enter 查看" : "↑↓ to navigate, Enter to view"}
+                  {lang === "zh"
+                    ? "按 ↑↓ 选择，Enter 查看"
+                    : "↑↓ to navigate, Enter to view"}
                 </span>
               </div>
               {results.map((item, idx) => {
@@ -278,21 +284,21 @@ export function PagefindAutocompleteInput({
                       handleSelect(item)
                     }}
                     className={cn(
-                      "flex flex-col gap-0.5 rounded-lg p-2 text-left transition-colors cursor-pointer group",
+                      "group flex cursor-pointer flex-col gap-0.5 rounded-lg p-2 text-left transition-colors",
                       isSelected
-                        ? "bg-primary/10 text-primary border-l-2 border-primary pl-2.5 font-medium"
-                        : "hover:bg-muted/70 text-foreground"
+                        ? "border-l-2 border-primary bg-primary/10 pl-2.5 font-medium text-primary"
+                        : "text-foreground hover:bg-muted/70"
                     )}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-heading text-xs font-semibold truncate group-hover:text-primary">
+                      <span className="truncate font-heading text-xs font-semibold group-hover:text-primary">
                         {item.title}
                       </span>
-                      <ArrowRight className="size-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+                      <ArrowRight className="size-3 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
                     </div>
                     {item.excerpt && (
                       <p
-                        className="line-clamp-1 text-[11px] text-muted-foreground/90 [&>mark]:bg-primary/20 [&>mark]:text-primary [&>mark]:font-medium [&>mark]:rounded-xs"
+                        className="line-clamp-1 text-[11px] text-muted-foreground/90 [&>mark]:rounded-xs [&>mark]:bg-primary/20 [&>mark]:font-medium [&>mark]:text-primary"
                         dangerouslySetInnerHTML={{ __html: item.excerpt }}
                       />
                     )}

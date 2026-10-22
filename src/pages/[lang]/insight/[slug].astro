@@ -21,10 +21,11 @@ import {
 } from "@/components/ui/breadcrumb"
 import { Badge } from "@/components/ui/badge"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
+import { Image } from "astro:assets"
+import { cleanAltText } from "@/lib/image"
 import {
   Calendar,
   Clock,
-  User,
   Flame,
   ArrowLeft,
   ArrowRight,
@@ -131,7 +132,11 @@ const modDate = a.date_modified
     <div
       class="mx-auto max-w-6xl items-start justify-center xl:grid xl:grid-cols-[minmax(0,1fr)_288px] xl:gap-12"
     >
-      <article class="w-full max-w-4xl min-w-0" data-pagefind-body data-pagefind-filter="type:insight">
+      <article
+        class="w-full max-w-4xl min-w-0"
+        data-pagefind-body
+        data-pagefind-filter="type:insight"
+      >
         <!-- 文章标题与元数据头部 -->
         <header class="flex flex-col gap-4 border-b border-border/60 pb-8">
           <div class="flex flex-wrap items-center gap-2">
@@ -192,9 +197,15 @@ const modDate = a.date_modified
           class="my-8 overflow-hidden rounded-2xl border border-border/80 bg-muted shadow-xs"
         >
           <AspectRatio ratio={16 / 9}>
-            <img
+            <Image
               src={a.cover.image}
-              alt={a.cover.alt || a.title}
+              alt={cleanAltText(a.cover.alt, a.title)}
+              width={1200}
+              height={675}
+              format="webp"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
               class="size-full object-cover"
             />
           </AspectRatio>

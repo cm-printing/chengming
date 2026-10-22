@@ -36,7 +36,7 @@ export function CategoryFilterBar({
   return (
     <div
       className={cn(
-        "flex flex-col gap-3 rounded-xl border border-border/80 bg-card p-4 sm:p-5 shadow-2xs",
+        "flex flex-col gap-3 rounded-xl border border-border/80 bg-card p-4 shadow-2xs sm:p-5",
         className
       )}
     >
@@ -59,7 +59,7 @@ export function CategoryFilterBar({
       <nav
         role="tablist"
         aria-label={title}
-        className="flex flex-wrap items-center gap-1 sm:gap-1.5 pt-0.5"
+        className="flex flex-wrap items-center gap-1 pt-0.5 sm:gap-1.5"
       >
         {/* 全部 选项 */}
         <button
@@ -81,8 +81,8 @@ export function CategoryFilterBar({
               className={cn(
                 "absolute inset-x-0 -bottom-1 h-[2px] transition-transform duration-300 ease-out",
                 selectedCategory === "all"
-                  ? "bg-primary scale-x-100 origin-center"
-                  : "bg-primary/80 scale-x-0 origin-right group-hover/tab:scale-x-100 group-hover/tab:origin-left"
+                  ? "origin-center scale-x-100 bg-primary"
+                  : "origin-right scale-x-0 bg-primary/80 group-hover/tab:origin-left group-hover/tab:scale-x-100"
               )}
               aria-hidden="true"
             />
@@ -126,8 +126,8 @@ export function CategoryFilterBar({
                   className={cn(
                     "absolute inset-x-0 -bottom-1 h-[2px] transition-transform duration-300 ease-out",
                     isSelected
-                      ? "bg-primary scale-x-100 origin-center"
-                      : "bg-primary/80 scale-x-0 origin-right group-hover/tab:scale-x-100 group-hover/tab:origin-left"
+                      ? "origin-center scale-x-100 bg-primary"
+                      : "origin-right scale-x-0 bg-primary/80 group-hover/tab:origin-left group-hover/tab:scale-x-100"
                   )}
                   aria-hidden="true"
                 />

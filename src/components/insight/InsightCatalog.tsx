@@ -97,7 +97,9 @@ export function InsightCatalog({
       {/* 语义化分类切换 Tabs 栏 */}
       <CategoryFilterBar
         lang={lang}
-        title={lang === "zh" ? "技术与行业动态专栏" : "Topics & Technical Insights"}
+        title={
+          lang === "zh" ? "技术与行业动态专栏" : "Topics & Technical Insights"
+        }
         icon={<BookOpen className="size-4 text-primary" />}
         totalCount={articles.length}
         allLabel={lang === "zh" ? "全部文章" : "All Articles"}

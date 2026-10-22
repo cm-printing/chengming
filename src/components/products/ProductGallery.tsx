@@ -10,7 +10,7 @@ import {
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { PhotoProvider, PhotoView } from "react-photo-view"
 import "react-photo-view/dist/react-photo-view.css"
-import { Maximize2, ChevronLeft, ChevronRight } from "lucide-react"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 export interface GalleryItem {
@@ -42,7 +42,7 @@ export function ProductGallery({ cover, gallery = [] }: ProductGalleryProps) {
     }
     return list.length > 0
       ? list
-      : [{ image: "/placeholder.svg", alt: "Product image" }]
+      : [{ image: "/placeholder.svg", alt: "Chengming Print Sample" }]
   }, [cover, gallery])
 
   const [api, setApi] = React.useState<CarouselApi>()
@@ -90,9 +90,21 @@ export function ProductGallery({ cover, gallery = [] }: ProductGalleryProps) {
                     <PhotoView src={img.image}>
                       <img
                         src={img.image}
-                        alt={img.alt || cover.alt || `Product image ${idx + 1}`}
+                        alt={
+                          (
+                            img.alt ||
+                            cover.alt ||
+                            `Product detail view ${idx + 1}`
+                          )
+                            .replace(/\b(?:image|picture|photo)\b/gi, "")
+                            .trim() || `Product view ${idx + 1}`
+                        }
                         className="size-full cursor-zoom-in object-cover transition-transform duration-300 hover:scale-[1.02]"
+                        width={960}
+                        height={720}
+                        decoding="async"
                         loading={idx === 0 ? "eager" : "lazy"}
+                        fetchPriority={idx === 0 ? "high" : "low"}
                       />
                     </PhotoView>
                   </AspectRatio>
@@ -112,7 +124,7 @@ export function ProductGallery({ cover, gallery = [] }: ProductGalleryProps) {
                     e.stopPropagation()
                     api?.scrollPrev()
                   }}
-                  aria-label="Previous image"
+                  aria-label="Previous slide"
                   className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-border/80 bg-background/90 text-foreground shadow-lg backdrop-blur-md transition-all hover:bg-background active:scale-90"
                 >
                   <ChevronLeft className="size-5" />
@@ -127,7 +139,7 @@ export function ProductGallery({ cover, gallery = [] }: ProductGalleryProps) {
                     e.stopPropagation()
                     api?.scrollNext()
                   }}
-                  aria-label="Next image"
+                  aria-label="Next slide"
                   className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-border/80 bg-background/90 text-foreground shadow-lg backdrop-blur-md transition-all hover:bg-background active:scale-90"
                 >
                   <ChevronRight className="size-5" />
@@ -147,7 +159,7 @@ export function ProductGallery({ cover, gallery = [] }: ProductGalleryProps) {
                   key={idx}
                   type="button"
                   onClick={() => scrollTo(idx)}
-                  aria-label={`Switch to image ${idx + 1}`}
+                  aria-label={`Switch to slide ${idx + 1}`}
                   className={cn(
                     "relative size-16 shrink-0 cursor-pointer overflow-hidden rounded-xl border-2 bg-muted transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-primary sm:size-20",
                     isSelected
@@ -157,7 +169,12 @@ export function ProductGallery({ cover, gallery = [] }: ProductGalleryProps) {
                 >
                   <img
                     src={img.image}
-                    alt={img.alt || `Thumbnail ${idx + 1}`}
+                    alt={(img.alt || `Thumbnail ${idx + 1}`)
+                      .replace(/\b(?:image|picture|photo)\b/gi, "")
+                      .trim()}
+                    width={80}
+                    height={80}
+                    decoding="async"
                     className="size-full object-cover"
                     loading="lazy"
                   />

@@ -28,12 +28,20 @@ const logo = siteInfo.logo ?? null
 const navigation = await getDynamicNavigation(lang)
 const footerData = await getDynamicFooterData(lang)
 
-const siteName = siteInfo.site_name || (lang === "zh" ? "佛山市诚铭印刷有限公司" : "Chengming Printing")
+const siteName =
+  siteInfo.site_name ||
+  (lang === "zh" ? "佛山市诚铭印刷有限公司" : "Chengming Printing")
 const rawTitle = seo?.title || title || siteInfo.seo_title || siteName
-const titleSuffix = siteInfo.title_template || (lang === "zh" ? " | 诚铭印刷" : " | Chengming Printing")
-const finalTitle = rawTitle.includes("诚铭") || rawTitle.includes("Chengming") ? rawTitle : `${rawTitle} ${titleSuffix}`
+const titleSuffix =
+  siteInfo.title_template ||
+  (lang === "zh" ? " | 诚铭印刷" : " | Chengming Printing")
+const finalTitle =
+  rawTitle.includes("诚铭") || rawTitle.includes("Chengming")
+    ? rawTitle
+    : `${rawTitle} ${titleSuffix}`
 
-const metaDescription = seo?.description || description || siteInfo.seo_description || ""
+const metaDescription =
+  seo?.description || description || siteInfo.seo_description || ""
 const currentPath = Astro.url.pathname
 const siteUrl = siteInfo.site_url || "https://www.chengmingprint.com"
 const canonicalUrl = seo?.canonical_url || `${siteUrl}${currentPath}`
@@ -43,7 +51,10 @@ const pathWithoutLang = currentPath.replace(/^\/(zh|en)/, "")
 const zhUrl = `${siteUrl}/zh${pathWithoutLang}`
 const enUrl = `${siteUrl}/en${pathWithoutLang}`
 
-const ogImage = seo?.og_image || siteInfo.seo_image?.image || "https://picsum.photos/seed/cm-og-cover/1200/630.webp"
+const ogImage =
+  seo?.og_image ||
+  siteInfo.seo_image?.image ||
+  "https://picsum.photos/seed/cm-og-cover/1200/630.webp"
 ---
 
 <!doctype html>
@@ -52,6 +63,10 @@ const ogImage = seo?.og_image || siteInfo.seo_image?.image || "https://picsum.ph
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- 关键图床资源加速预连接 -->
+    <link rel="preconnect" href="https://picsum.photos" />
+    <link rel="preconnect" href="https://fastly.picsum.photos" crossorigin />
 
     <title>{finalTitle}</title>
     {metaDescription && <meta name="description" content={metaDescription} />}
@@ -67,25 +82,41 @@ const ogImage = seo?.og_image || siteInfo.seo_image?.image || "https://picsum.ph
     <!-- OpenGraph 社交标签 -->
     <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={finalTitle} />
-    {metaDescription && <meta property="og:description" content={metaDescription} />}
+    {
+      metaDescription && (
+        <meta property="og:description" content={metaDescription} />
+      )
+    }
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:type" content="website" />
     <meta property="og:image" content={ogImage} />
 
     <!-- 站长平台验证 -->
-    {siteInfo.webmaster_verify?.google && (
-      <meta name="google-site-verification" content={siteInfo.webmaster_verify.google} />
-    )}
-    {siteInfo.webmaster_verify?.bing && (
-      <meta name="msvalidate.01" content={siteInfo.webmaster_verify.bing} />
-    )}
-    {siteInfo.webmaster_verify?.baidu && (
-      <meta name="baidu-site-verification" content={siteInfo.webmaster_verify.baidu} />
-    )}
+    {
+      siteInfo.webmaster_verify?.google && (
+        <meta
+          name="google-site-verification"
+          content={siteInfo.webmaster_verify.google}
+        />
+      )
+    }
+    {
+      siteInfo.webmaster_verify?.bing && (
+        <meta name="msvalidate.01" content={siteInfo.webmaster_verify.bing} />
+      )
+    }
+    {
+      siteInfo.webmaster_verify?.baidu && (
+        <meta
+          name="baidu-site-verification"
+          content={siteInfo.webmaster_verify.baidu}
+        />
+      )
+    }
 
     <!-- 暗黑模式本地持久化预执行脚本 -->
     <script is:inline>
-      (function () {
+      ;(function () {
         function resolveTheme() {
           let saved = "system"
           try {
@@ -111,14 +142,26 @@ const ogImage = seo?.og_image || siteInfo.seo_image?.image || "https://picsum.ph
           mql.addEventListener("change", (e) => {
             const saved = localStorage.getItem("theme") || "system"
             if (saved === "system") {
-              document.documentElement.classList[e.matches ? "add" : "remove"]("dark")
+              document.documentElement.classList[e.matches ? "add" : "remove"](
+                "dark"
+              )
             }
           })
         } catch (e) {}
       })()
     </script>
   </head>
-  <body class="min-h-screen flex flex-col bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary">
+  <body
+    class="flex min-h-screen flex-col bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary"
+  >
+    <!-- 无障碍直接跳至主内容区域链接 -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground focus:shadow-lg focus:ring-2 focus:ring-ring focus:outline-hidden"
+    >
+      {lang === "zh" ? "跳至主要内容" : "Skip to main content"}
+    </a>
+
     <!-- 全局统一 Header -->
     <Header
       client:load
@@ -130,16 +173,11 @@ const ogImage = seo?.og_image || siteInfo.seo_image?.image || "https://picsum.ph
     />
 
     <!-- 页面核心内容 -->
-    <main class="flex-1 w-full">
+    <main id="main-content" class="w-full flex-1">
       <slot />
     </main>
 
     <!-- 全局统一 Footer -->
-    <Footer
-      lang={lang}
-      data={footerData}
-      siteName={siteName}
-      logo={logo}
-    />
+    <Footer lang={lang} data={footerData} siteName={siteName} logo={logo} />
   </body>
 </html>
