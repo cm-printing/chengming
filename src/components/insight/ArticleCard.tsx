@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { Badge } from "@/components/ui/badge"
 import { parseEntryId, type Lang } from "@/lib/meta"
+import { formatLocalizedUrl } from "@/lib/nav"
 import type { ArticleEntry } from "@/lib/content"
 
 export interface ArticleCardProps {
@@ -29,7 +30,7 @@ export function ArticleCard({
 }: ArticleCardProps) {
   const { slug } = parseEntryId(article.id)
   const a = article.data
-  const articleHref = `/${lang}/insight/${slug}`
+  const articleHref = formatLocalizedUrl(lang, `/insight/${slug}`)
 
   // 格式化发布日期
   const formattedDate = new Date(a.date).toLocaleDateString(

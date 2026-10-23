@@ -2,6 +2,7 @@
 import Layout from "@/layouts/main.astro"
 import { getCollection, render } from "astro:content"
 import { parseEntryId, type Lang } from "@/lib/content"
+import { formatLocalizedUrl } from "@/lib/nav"
 import { InquiryDialog } from "@/components/common/InquiryDialog"
 import { Image } from "astro:assets"
 import { cleanAltText } from "@/lib/image"
@@ -27,13 +28,14 @@ export async function getStaticPaths() {
     .map((item) => {
       const { lang, slug } = parseEntryId(item.id)
       return {
-        params: { lang, slug },
+        params: { lang: lang === "zh" ? undefined : lang, slug },
         props: { entry: item },
       }
     })
 }
 
-const { lang, slug } = Astro.params as { lang: Lang; slug: string }
+const { slug } = Astro.params as { slug: string }
+const lang: Lang = (Astro.params.lang as Lang) || "zh"
 const { entry } = Astro.props
 
 const pageData = entry.data
@@ -77,7 +79,7 @@ function formatBlockContent(text: string) {
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
-              <BreadcrumbLink href={`/${lang}`}>
+              <BreadcrumbLink href={formatLocalizedUrl(lang, "/")}>
                 {lang === "zh" ? "首页" : "Home"}
               </BreadcrumbLink>
             </BreadcrumbItem>
@@ -135,12 +137,7 @@ function formatBlockContent(text: string) {
                   {block.cta_text && block.cta_link && (
                     <div class="pt-2">
                       <a
-                        href={
-                          block.cta_link.startsWith("http") ||
-                          block.cta_link.startsWith("tel:")
-                            ? block.cta_link
-                            : `/${lang}${block.cta_link}`
-                        }
+                        href={formatLocalizedUrl(lang, block.cta_link)}
                         class={buttonVariants({
                           variant: "default",
                           size: "lg",
@@ -317,13 +314,10 @@ function formatBlockContent(text: string) {
                     {block.button_text && (
                       <div class="pt-2">
                         <a
-                          href={
-                            block.button_url
-                              ? block.button_url.startsWith("http")
-                                ? block.button_url
-                                : `/${lang}${block.button_url}`
-                              : `/${lang}/contact`
-                          }
+                          href={formatLocalizedUrl(
+                            lang,
+                            block.button_url || "/contact"
+                          )}
                           class={buttonVariants({
                             variant: "default",
                             size: "lg",

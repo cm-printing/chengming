@@ -3,6 +3,7 @@ import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { Badge } from "@/components/ui/badge"
 import { parseEntryId, type Lang } from "@/lib/meta"
+import { formatLocalizedUrl } from "@/lib/nav"
 import type { MachineEntry } from "@/lib/content"
 
 export interface MachineCardProps {
@@ -30,7 +31,7 @@ export function MachineCard({
 }: MachineCardProps) {
   const { slug } = parseEntryId(machine.id)
   const m = machine.data
-  const machineHref = `/${lang}/machines/${slug}`
+  const machineHref = formatLocalizedUrl(lang, `/machines/${slug}`)
 
   return (
     <Card className="group gap-0 overflow-hidden py-0 transition-all duration-300 hover:border-primary hover:shadow-md">

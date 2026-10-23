@@ -11,6 +11,7 @@ import {
   parseEntryId,
   type Lang,
 } from "@/lib/content"
+import { formatLocalizedUrl } from "@/lib/nav"
 import { getCollection, render } from "astro:content"
 import {
   Breadcrumb,
@@ -34,15 +35,16 @@ export async function getStaticPaths() {
   const machines = await getCollection("machines")
   return machines.map((item) => {
     const { lang, slug } = parseEntryId(item.id)
-    return { params: { lang, slug } }
+    return { params: { lang: lang === "zh" ? undefined : lang, slug } }
   })
 }
 
-const { lang, slug } = Astro.params as { lang: Lang; slug: string }
+const { slug } = Astro.params as { slug: string }
+const lang: Lang = (Astro.params.lang as Lang) || "zh"
 
 const machine = await getMachineBySlug(lang, slug)
 if (!machine) {
-  return Astro.redirect(`/${lang}/machines`)
+  return Astro.redirect(formatLocalizedUrl(lang, "/machines"))
 }
 
 const m = machine.data
@@ -151,13 +153,13 @@ const machineSpecs = [
       <Breadcrumb>
         <BreadcrumbList className="text-sm font-medium">
           <BreadcrumbItem>
-            <BreadcrumbLink href={`/${lang}`}>
+            <BreadcrumbLink href={formatLocalizedUrl(lang, "/")}>
               {lang === "zh" ? "首页" : "Home"}
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbLink href={`/${lang}/machines`}>
+            <BreadcrumbLink href={formatLocalizedUrl(lang, "/machines")}>
               {lang === "zh" ? "机器设备" : "Machines"}
             </BreadcrumbLink>
           </BreadcrumbItem>
@@ -167,7 +169,10 @@ const machineSpecs = [
                 <BreadcrumbSeparator />
                 <BreadcrumbItem>
                   <BreadcrumbLink
-                    href={`/${lang}/machines/category/${m.category}`}
+                    href={formatLocalizedUrl(
+                      lang,
+                      `/machines/category/${m.category}`
+                    )}
                   >
                     {category.data.title}
                   </BreadcrumbLink>
@@ -448,7 +453,10 @@ const machineSpecs = [
             </h2>
             {category && (
               <a
-                href={`/${lang}/machines/category/${m.category}`}
+                href={formatLocalizedUrl(
+                  lang,
+                  `/machines/category/${m.category}`
+                )}
                 class="text-sm font-semibold text-primary hover:underline sm:text-base"
               >
                 {lang === "zh" ? "查看全部机组 →" : "View All →"}

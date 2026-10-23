@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Printer } from "lucide-react"
 import type { Lang } from "@/lib/meta"
+import { formatLocalizedUrl } from "@/lib/nav"
 import { cn } from "@/lib/utils"
 
 export interface LogoProps {
@@ -32,7 +33,7 @@ export function Logo({
   onClick,
 }: LogoProps) {
   const [imageError, setImageError] = React.useState(false)
-  const targetHref = href ?? `/${lang}`
+  const targetHref = href ?? formatLocalizedUrl(lang, "/")
 
   const hasValidImage = Boolean(logo?.image) && !imageError
   const isVertical = layout === "vertical"

@@ -9,6 +9,7 @@ import {
   parseEntryId,
   type Lang,
 } from "@/lib/content"
+import { formatLocalizedUrl } from "@/lib/nav"
 import { HelpLayoutContainer } from "@/components/help/HelpLayoutContainer"
 import type { HelpCategoryItem } from "@/components/help/HelpSidebarNav"
 import TableOfContents from "@/components/insight/TableOfContents.astro"
@@ -29,16 +30,17 @@ export async function getStaticPaths() {
   return articles.map((item) => {
     const { lang, slug } = parseEntryId(item.id)
     return {
-      params: { lang, slug },
+      params: { lang: lang === "zh" ? undefined : lang, slug },
     }
   })
 }
 
-const { lang, slug } = Astro.params as { lang: Lang; slug: string }
+const { slug } = Astro.params as { slug: string }
+const lang: Lang = (Astro.params.lang as Lang) || "zh"
 
 const article = await getHelpArticleBySlug(lang, slug)
 if (!article) {
-  return Astro.redirect(`/${lang}/help`)
+  return Astro.redirect(formatLocalizedUrl(lang, "/help"))
 }
 
 const [categories, allArticles] = await Promise.all([
@@ -119,7 +121,12 @@ const pageDesc =
               <div class="flex flex-wrap items-center gap-2">
                 {
                   currentCategory && (
-                    <a href={`/${lang}/help/category/${currentCategorySlug}`}>
+                    <a
+                      href={formatLocalizedUrl(
+                        lang,
+                        `/help/category/${currentCategorySlug}`
+                      )}
+                    >
                       <Badge
                         variant="default"
                         className="bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors"
@@ -221,7 +228,10 @@ const pageDesc =
               {
                 prev ? (
                   <a
-                    href={`/${lang}/help/${parseEntryId(prev.id).slug}`}
+                    href={formatLocalizedUrl(
+                      lang,
+                      `/help/${parseEntryId(prev.id).slug}`
+                    )}
                     class="group flex flex-1 items-center gap-3 rounded-xl border border-border/70 bg-card p-4 transition-all hover:border-primary/50 hover:bg-muted/30"
                   >
                     <ChevronLeft className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-x-1" />
@@ -242,7 +252,10 @@ const pageDesc =
               {
                 next ? (
                   <a
-                    href={`/${lang}/help/${parseEntryId(next.id).slug}`}
+                    href={formatLocalizedUrl(
+                      lang,
+                      `/help/${parseEntryId(next.id).slug}`
+                    )}
                     class="group flex flex-1 items-center justify-end gap-3 rounded-xl border border-border/70 bg-card p-4 text-right transition-all hover:border-primary/50 hover:bg-muted/30"
                   >
                     <div class="flex flex-col text-right">
@@ -282,7 +295,7 @@ const pageDesc =
                 </p>
               </div>
               <a
-                href={`/${lang}/contact`}
+                href={formatLocalizedUrl(lang, "/contact")}
                 class={buttonVariants({ variant: "default", size: "sm" })}
               >
                 <Phone className="mr-1.5 size-3.5" />

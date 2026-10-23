@@ -11,10 +11,10 @@ import { Badge } from "@/components/ui/badge"
 import { Factory } from "lucide-react"
 
 export async function getStaticPaths() {
-  return [{ params: { lang: "zh" } }, { params: { lang: "en" } }]
+  return [{ params: { lang: undefined } }, { params: { lang: "en" } }]
 }
 
-const { lang } = Astro.params as { lang: Lang }
+const lang: Lang = (Astro.params.lang as Lang) || "zh"
 
 const machines = await getMachines(lang)
 const categories = await getMachineCategories(lang)

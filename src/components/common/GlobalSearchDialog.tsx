@@ -354,6 +354,13 @@ export function GlobalSearchDialog({
               <Search className="size-5 shrink-0 text-primary" />
               <input
                 autoFocus
+                type="search"
+                role="searchbox"
+                aria-label={
+                  lang === "zh"
+                    ? "全站内容搜索输入框"
+                    : "Global site search input"
+                }
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={

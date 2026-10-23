@@ -8,6 +8,7 @@ import {
   parseEntryId,
   type Lang,
 } from "@/lib/content"
+import { formatLocalizedUrl } from "@/lib/nav"
 import { HelpLayoutContainer } from "@/components/help/HelpLayoutContainer"
 import type { HelpCategoryItem } from "@/components/help/HelpSidebarNav"
 import { Badge } from "@/components/ui/badge"
@@ -26,16 +27,17 @@ export async function getStaticPaths() {
   return categories.map((item) => {
     const { lang, slug } = parseEntryId(item.id)
     return {
-      params: { lang, slug },
+      params: { lang: lang === "zh" ? undefined : lang, slug },
     }
   })
 }
 
-const { lang, slug } = Astro.params as { lang: Lang; slug: string }
+const { slug } = Astro.params as { slug: string }
+const lang: Lang = (Astro.params.lang as Lang) || "zh"
 
 const currentCategory = await getHelpCategoryBySlug(lang, slug)
 if (!currentCategory) {
-  return Astro.redirect(`/${lang}/help`)
+  return Astro.redirect(formatLocalizedUrl(lang, "/help"))
 }
 
 const [categories, allArticles] = await Promise.all([
@@ -108,7 +110,7 @@ const pageDesc =
               </div>
 
               <a
-                href={`/${lang}/help`}
+                href={formatLocalizedUrl(lang, "/help")}
                 class={buttonVariants({ variant: "outline", size: "sm" })}
               >
                 <ChevronLeft className="mr-1 size-3.5" />
@@ -148,7 +150,7 @@ const pageDesc =
 
                     return (
                       <a
-                        href={`/${lang}/help/${artSlug}`}
+                        href={formatLocalizedUrl(lang, `/help/${artSlug}`)}
                         class="group flex flex-col justify-between gap-3 rounded-2xl border border-border/80 bg-card p-5 shadow-2xs transition-all hover:border-primary/50 hover:bg-muted/20"
                       >
                         <div class="flex flex-col gap-2.5">
@@ -247,7 +249,7 @@ const pageDesc =
               </p>
             </div>
             <a
-              href={`/${lang}/contact`}
+              href={formatLocalizedUrl(lang, "/contact")}
               class={buttonVariants({ variant: "default", size: "lg" })}
             >
               <Phone className="mr-1.5 size-4" />

@@ -9,6 +9,7 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { ArrowRight } from "lucide-react"
 import type { Lang } from "@/lib/meta"
+import { formatLocalizedUrl } from "@/lib/nav"
 import { cn } from "@/lib/utils"
 
 export interface HelpFaqItem {
@@ -92,7 +93,7 @@ export function HelpFaqAccordion({
                   </div>
 
                   <a
-                    href={`/${lang}/help/${item.slug}`}
+                    href={formatLocalizedUrl(lang, `/help/${item.slug}`)}
                     className="group/link link-underline-slide ml-auto inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-primary transition-colors"
                   >
                     <span>

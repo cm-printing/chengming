@@ -6,6 +6,7 @@ import {
   parseEntryId,
   type Lang,
 } from "@/lib/content"
+import { formatLocalizedUrl } from "@/lib/nav"
 import { HelpLayoutContainer } from "@/components/help/HelpLayoutContainer"
 import {
   HelpFaqAccordion,
@@ -28,10 +29,10 @@ import {
 } from "lucide-react"
 
 export async function getStaticPaths() {
-  return [{ params: { lang: "zh" } }, { params: { lang: "en" } }]
+  return [{ params: { lang: undefined } }, { params: { lang: "en" } }]
 }
 
-const { lang } = Astro.params as { lang: Lang }
+const lang: Lang = (Astro.params.lang as Lang) || "zh"
 
 const [categories, allArticles] = await Promise.all([
   getHelpCategories(lang),
@@ -195,7 +196,10 @@ function resolveCatIcon(iconName?: string) {
                         </div>
 
                         <a
-                          href={`/${lang}/help/category/${cat.slug}`}
+                          href={formatLocalizedUrl(
+                            lang,
+                            `/help/category/${cat.slug}`
+                          )}
                           class="transition-colors group-hover:text-primary"
                         >
                           <h3 class="font-heading text-lg font-bold text-foreground">
@@ -214,7 +218,10 @@ function resolveCatIcon(iconName?: string) {
                           <div class="absolute inset-x-0 -top-px h-px origin-right scale-x-0 bg-primary transition-transform duration-700 ease-out group-hover:origin-left group-hover:scale-x-100" />
                           {cat.articles.slice(0, 3).map((art) => (
                             <a
-                              href={`/${lang}/help/${art.slug}`}
+                              href={formatLocalizedUrl(
+                                lang,
+                                `/help/${art.slug}`
+                              )}
                               class="group/link flex items-center justify-between py-0.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
                             >
                               <span class="line-clamp-1 transition-transform group-hover/link:translate-x-0.5">
@@ -228,7 +235,10 @@ function resolveCatIcon(iconName?: string) {
 
                       <div class="mt-2 pt-4">
                         <a
-                          href={`/${lang}/help/category/${cat.slug}`}
+                          href={formatLocalizedUrl(
+                            lang,
+                            `/help/category/${cat.slug}`
+                          )}
                           class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
                         >
                           <span>
@@ -290,7 +300,7 @@ function resolveCatIcon(iconName?: string) {
               </p>
             </div>
             <a
-              href={`/${lang}/contact`}
+              href={formatLocalizedUrl(lang, "/contact")}
               class={buttonVariants({ variant: "default", size: "lg" })}
             >
               <Phone className="mr-1.5 size-4" />

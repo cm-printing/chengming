@@ -7,6 +7,7 @@ import {
   parseEntryId,
   type Lang,
 } from "@/lib/content"
+import { formatLocalizedUrl } from "@/lib/nav"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
@@ -15,10 +16,10 @@ import { cleanAltText } from "@/lib/image"
 import { Calendar, ArrowRight } from "lucide-react"
 
 export async function getStaticPaths() {
-  return [{ params: { lang: "zh" } }, { params: { lang: "en" } }]
+  return [{ params: { lang: undefined } }, { params: { lang: "en" } }]
 }
 
-const { lang } = Astro.params as { lang: Lang }
+const lang: Lang = (Astro.params.lang as Lang) || "zh"
 
 const articles = await getArticles(lang)
 const categories = await getArticleCategories(lang)
@@ -81,7 +82,7 @@ const pageDesc =
           <div class="grid grid-cols-1 gap-0 lg:grid-cols-12">
             {/* 左侧大图 (7 列) */}
             <a
-              href={`/${lang}/insight/${featuredSlug}`}
+              href={formatLocalizedUrl(lang, `/insight/${featuredSlug}`)}
               class="group relative block overflow-hidden bg-muted lg:col-span-7"
             >
               <AspectRatio ratio={16 / 9}>
@@ -124,7 +125,7 @@ const pageDesc =
               </div>
 
               <h2 class="font-heading text-2xl leading-snug font-extrabold tracking-tight text-foreground transition-colors hover:text-primary sm:text-3xl lg:text-4xl">
-                <a href={`/${lang}/insight/${featuredSlug}`}>
+                <a href={formatLocalizedUrl(lang, `/insight/${featuredSlug}`)}>
                   {featuredArticle.data.title}
                 </a>
               </h2>
@@ -148,7 +149,7 @@ const pageDesc =
 
               <div class="pt-3">
                 <a
-                  href={`/${lang}/insight/${featuredSlug}`}
+                  href={formatLocalizedUrl(lang, `/insight/${featuredSlug}`)}
                   class={buttonVariants({
                     className:
                       "gap-2 px-5 py-2.5 text-sm font-semibold shadow-xs sm:text-base",

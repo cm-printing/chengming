@@ -12,6 +12,7 @@ import {
   FolderOpen,
 } from "lucide-react"
 import type { Lang } from "@/lib/meta"
+import { formatLocalizedUrl } from "@/lib/nav"
 import { cn } from "@/lib/utils"
 import {
   Sidebar,
@@ -110,7 +111,7 @@ export function HelpSidebarNav({
         <SidebarHeader className="flex flex-col gap-2.5 border-b border-border/70 p-3">
           <div className="flex w-full items-center justify-between gap-2">
             <a
-              href={`/${lang}/help`}
+              href={formatLocalizedUrl(lang, "/help")}
               className="flex items-center gap-2.5 truncate transition-colors hover:opacity-85"
             >
               <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-all">
@@ -145,7 +146,7 @@ export function HelpSidebarNav({
             <SidebarMenuItem>
               <SidebarMenuButton
                 isActive={!currentSlug && !currentCategorySlug}
-                render={<a href={`/${lang}/help`} />}
+                render={<a href={formatLocalizedUrl(lang, "/help")} />}
                 tooltip={
                   lang === "zh" ? "帮助中心总览" : "Help Portal Overview"
                 }
@@ -183,7 +184,12 @@ export function HelpSidebarNav({
                       <SidebarMenuButton
                         isActive={isCatActive}
                         render={
-                          <a href={`/${lang}/help/category/${category.slug}`} />
+                          <a
+                            href={formatLocalizedUrl(
+                              lang,
+                              `/help/category/${category.slug}`
+                            )}
+                          />
                         }
                         tooltip={category.title}
                         className={cn(
@@ -210,7 +216,12 @@ export function HelpSidebarNav({
                             <SidebarMenuSubButton
                               isActive={isArticleActive}
                               render={
-                                <a href={`/${lang}/help/${article.slug}`} />
+                                <a
+                                  href={formatLocalizedUrl(
+                                    lang,
+                                    `/help/${article.slug}`
+                                  )}
+                                />
                               }
                               className={cn(
                                 "flex min-h-[34px] items-center justify-between gap-1.5 rounded-l-none rounded-r-md border-l-2 px-2.5 py-1.5 text-sm transition-colors duration-150",
