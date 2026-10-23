@@ -381,6 +381,7 @@ export function Header({
 
           <Button
             size="default"
+            nativeButton={false}
             render={<a href={formatLocalizedUrl(lang, "/contact")} />}
           >
             {lang === "zh" ? "申请打样 / 询价" : "Get a Quote"}
@@ -616,6 +617,7 @@ export function Header({
               <div className="flex flex-col gap-3 border-t border-border bg-muted/30 p-4">
                 <Button
                   className="w-full"
+                  nativeButton={false}
                   render={<a href={formatLocalizedUrl(lang, "/contact")} />}
                   onClick={() => setMobileOpen(false)}
                 >
