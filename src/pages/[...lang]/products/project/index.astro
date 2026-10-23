@@ -6,6 +6,7 @@ import {
   parseEntryId,
   type Lang,
 } from "@/lib/content"
+import { formatLocalizedUrl } from "@/lib/nav"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -27,10 +28,10 @@ import {
 } from "lucide-react"
 
 export async function getStaticPaths() {
-  return [{ params: { lang: "zh" } }, { params: { lang: "en" } }]
+  return [{ params: { lang: undefined } }, { params: { lang: "en" } }]
 }
 
-const { lang } = Astro.params as { lang: Lang }
+const lang: Lang = (Astro.params.lang as Lang) || "zh"
 
 const [projects, products] = await Promise.all([
   getProductProjects(lang),
@@ -74,13 +75,13 @@ const pageDesc =
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
-            <BreadcrumbLink href={`/${lang}`}>
+            <BreadcrumbLink href={formatLocalizedUrl(lang, "/")}>
               {lang === "zh" ? "首页" : "Home"}
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbLink href={`/${lang}/products`}>
+            <BreadcrumbLink href={formatLocalizedUrl(lang, "/products")}>
               {lang === "zh" ? "产品中心" : "Products"}
             </BreadcrumbLink>
           </BreadcrumbItem>
@@ -134,7 +135,7 @@ const pageDesc =
 
         <div class="pt-1">
           <a
-            href={`/${lang}/products`}
+            href={formatLocalizedUrl(lang, "/products")}
             class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:underline"
           >
             <span
@@ -154,7 +155,7 @@ const pageDesc =
       {
         projects.map((proj, idx) => {
           const { slug } = parseEntryId(proj.id)
-          const href = `/${lang}/products/project/${slug}`
+          const href = formatLocalizedUrl(lang, `/products/project/${slug}`)
           const count = productCountMap.get(slug) || 0
           const coverImg = proj.data.cover?.image
 

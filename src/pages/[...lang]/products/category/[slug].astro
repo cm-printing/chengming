@@ -7,6 +7,7 @@ import {
   parseEntryId,
   type Lang,
 } from "@/lib/content"
+import { formatLocalizedUrl } from "@/lib/nav"
 import { getCollection, render } from "astro:content"
 import {
   Breadcrumb,
@@ -23,15 +24,16 @@ export async function getStaticPaths() {
   const categories = await getCollection("product_categories")
   return categories.map((cat) => {
     const { lang, slug } = parseEntryId(cat.id)
-    return { params: { lang, slug } }
+    return { params: { lang: lang === "zh" ? undefined : lang, slug } }
   })
 }
 
-const { lang, slug } = Astro.params as { lang: Lang; slug: string }
+const { slug } = Astro.params as { slug: string }
+const lang: Lang = (Astro.params.lang as Lang) || "zh"
 
 const category = await getProductCategoryBySlug(lang, slug)
 if (!category) {
-  return Astro.redirect(`/${lang}/products`)
+  return Astro.redirect(formatLocalizedUrl(lang, "/products"))
 }
 
 const products = await getProducts(lang, { category: slug })
@@ -58,19 +60,21 @@ const pageDesc =
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
-            <BreadcrumbLink href={`/${lang}`}>
+            <BreadcrumbLink href={formatLocalizedUrl(lang, "/")}>
               {lang === "zh" ? "首页" : "Home"}
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbLink href={`/${lang}/products`}>
+            <BreadcrumbLink href={formatLocalizedUrl(lang, "/products")}>
               {lang === "zh" ? "产品中心" : "Products"}
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbLink href={`/${lang}/products/category`}>
+            <BreadcrumbLink
+              href={formatLocalizedUrl(lang, "/products/category")}
+            >
               {lang === "zh" ? "工艺分类" : "Categories"}
             </BreadcrumbLink>
           </BreadcrumbItem>

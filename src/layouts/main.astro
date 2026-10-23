@@ -46,10 +46,14 @@ const currentPath = Astro.url.pathname
 const siteUrl = siteInfo.site_url || "https://www.chengmingprint.com"
 const canonicalUrl = seo?.canonical_url || `${siteUrl}${currentPath}`
 
-// 计算中英文 hreflang 网址
-const pathWithoutLang = currentPath.replace(/^\/(zh|en)/, "")
-const zhUrl = `${siteUrl}/zh${pathWithoutLang}`
-const enUrl = `${siteUrl}/en${pathWithoutLang}`
+// 计算中英文 hreflang 网址与无前缀默认语言规范
+const pathWithoutLang = currentPath.replace(/^\/(?:zh|en)(?=\/|$)/, "")
+const normalizedSubPath = pathWithoutLang.startsWith("/")
+  ? pathWithoutLang
+  : `/${pathWithoutLang}`
+const cleanSubPath = normalizedSubPath === "/" ? "" : normalizedSubPath
+const zhUrl = `${siteUrl}${cleanSubPath || "/"}`
+const enUrl = `${siteUrl}/en${cleanSubPath}`
 
 const ogImage =
   seo?.og_image ||
@@ -63,6 +67,15 @@ const ogImage =
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- 站点地图与 RSS 订阅自动发现 -->
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${siteName} RSS Feed`}
+      href="/rss.xml"
+    />
 
     <!-- 关键图床资源加速预连接 -->
     <link rel="preconnect" href="https://picsum.photos" />

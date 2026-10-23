@@ -96,3 +96,45 @@ export function resolveNavUrl(
   }
   return cleanBase
 }
+
+/**
+ * 格式化多语言路径：
+ * - 默认中文 (zh): 采用根路由无前缀规范，如 "/"、"/products"、"/insight/abc"
+ * - 英文 (en): 带 "/en" 前缀，如 "/en"、"/en/products"、"/en/insight/abc"
+ */
+export function formatLocalizedUrl(
+  lang: "zh" | "en" | string | undefined,
+  path: string = ""
+): string {
+  if (
+    !path ||
+    path.startsWith("http://") ||
+    path.startsWith("https://") ||
+    path.startsWith("#") ||
+    path.startsWith("mailto:") ||
+    path.startsWith("tel:")
+  ) {
+    return path || "/"
+  }
+
+  // 规范化 path，统一以 "/" 开头
+  let cleanPath = path.startsWith("/") ? path : `/${path}`
+
+  // 去除可能已有的前导 /zh 或 /en 前缀
+  cleanPath = cleanPath.replace(/^\/(?:zh|en)(?=\/|$)/, "")
+  if (!cleanPath.startsWith("/")) {
+    cleanPath = `/${cleanPath}`
+  }
+
+  // 如果最终为空或双斜杠，归一化为 "/"
+  if (!cleanPath || cleanPath === "//") {
+    cleanPath = "/"
+  }
+
+  if (lang === "en") {
+    return cleanPath === "/" ? "/en" : `/en${cleanPath}`
+  }
+
+  return cleanPath
+}
+

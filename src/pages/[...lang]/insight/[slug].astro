@@ -10,6 +10,7 @@ import {
   parseEntryId,
   type Lang,
 } from "@/lib/content"
+import { formatLocalizedUrl } from "@/lib/nav"
 import { getCollection, render } from "astro:content"
 import {
   Breadcrumb,
@@ -36,15 +37,16 @@ export async function getStaticPaths() {
   const articles = await getCollection("articles")
   return articles.map((item) => {
     const { lang, slug } = parseEntryId(item.id)
-    return { params: { lang, slug } }
+    return { params: { lang: lang === "zh" ? undefined : lang, slug } }
   })
 }
 
-const { lang, slug } = Astro.params as { lang: Lang; slug: string }
+const { slug } = Astro.params as { slug: string }
+const lang: Lang = (Astro.params.lang as Lang) || "zh"
 
 const article = await getArticleBySlug(lang, slug)
 if (!article) {
-  return Astro.redirect(`/${lang}/insight`)
+  return Astro.redirect(formatLocalizedUrl(lang, "/insight"))
 }
 
 const a = article.data
@@ -94,13 +96,13 @@ const modDate = a.date_modified
       <Breadcrumb>
         <BreadcrumbList className="text-sm">
           <BreadcrumbItem>
-            <BreadcrumbLink href={`/${lang}`}>
+            <BreadcrumbLink href={formatLocalizedUrl(lang, "/")}>
               {lang === "zh" ? "首页" : "Home"}
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbLink href={`/${lang}/insight`}>
+            <BreadcrumbLink href={formatLocalizedUrl(lang, "/insight")}>
               {lang === "zh" ? "技术动态" : "Insights"}
             </BreadcrumbLink>
           </BreadcrumbItem>
@@ -110,7 +112,10 @@ const modDate = a.date_modified
                 <BreadcrumbSeparator />
                 <BreadcrumbItem>
                   <BreadcrumbLink
-                    href={`/${lang}/insight/category/${a.category}`}
+                    href={formatLocalizedUrl(
+                      lang,
+                      `/insight/category/${a.category}`
+                    )}
                   >
                     {category.data.title}
                   </BreadcrumbLink>
@@ -254,7 +259,10 @@ const modDate = a.date_modified
           {
             prev ? (
               <a
-                href={`/${lang}/insight/${parseEntryId(prev.id).slug}`}
+                href={formatLocalizedUrl(
+                  lang,
+                  `/insight/${parseEntryId(prev.id).slug}`
+                )}
                 class="group flex flex-col justify-between rounded-xl border border-border/70 bg-card p-4 transition-colors hover:border-primary/50 hover:bg-muted/30 sm:p-5"
               >
                 <span class="mb-1.5 flex items-center gap-1.5 text-sm font-medium text-muted-foreground sm:text-sm">
@@ -273,7 +281,10 @@ const modDate = a.date_modified
           {
             next ? (
               <a
-                href={`/${lang}/insight/${parseEntryId(next.id).slug}`}
+                href={formatLocalizedUrl(
+                  lang,
+                  `/insight/${parseEntryId(next.id).slug}`
+                )}
                 class="group flex flex-col justify-between rounded-xl border border-border/70 bg-card p-4 text-right transition-colors hover:border-primary/50 hover:bg-muted/30 sm:p-5 sm:text-right"
               >
                 <span class="mb-1.5 flex items-center justify-end gap-1.5 text-sm font-medium text-muted-foreground sm:text-sm">
@@ -313,7 +324,10 @@ const modDate = a.date_modified
             </h3>
             {category && (
               <a
-                href={`/${lang}/insight/category/${a.category}`}
+                href={formatLocalizedUrl(
+                  lang,
+                  `/insight/category/${a.category}`
+                )}
                 class="text-sm font-semibold text-primary hover:underline"
               >
                 {lang === "zh" ? "查看全部专栏 →" : "View Topic →"}

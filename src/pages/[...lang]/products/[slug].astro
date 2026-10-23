@@ -11,6 +11,7 @@ import {
   parseEntryId,
   type Lang,
 } from "@/lib/content"
+import { formatLocalizedUrl } from "@/lib/nav"
 import { getCollection, render } from "astro:content"
 import {
   Breadcrumb,
@@ -35,15 +36,16 @@ export async function getStaticPaths() {
   const products = await getCollection("products")
   return products.map((item) => {
     const { lang, slug } = parseEntryId(item.id)
-    return { params: { lang, slug } }
+    return { params: { lang: lang === "zh" ? undefined : lang, slug } }
   })
 }
 
-const { lang, slug } = Astro.params as { lang: Lang; slug: string }
+const { slug } = Astro.params as { slug: string }
+const lang: Lang = (Astro.params.lang as Lang) || "zh"
 
 const product = await getProductBySlug(lang, slug)
 if (!product) {
-  return Astro.redirect(`/${lang}/products`)
+  return Astro.redirect(formatLocalizedUrl(lang, "/products"))
 }
 
 const p = product.data
@@ -142,13 +144,13 @@ const resolvedVideoSrc = resolveVideoSrc(p.video?.src)
       <Breadcrumb>
         <BreadcrumbList className="text-sm font-medium">
           <BreadcrumbItem>
-            <BreadcrumbLink href={`/${lang}`}>
+            <BreadcrumbLink href={formatLocalizedUrl(lang, "/")}>
               {lang === "zh" ? "首页" : "Home"}
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbLink href={`/${lang}/products`}>
+            <BreadcrumbLink href={formatLocalizedUrl(lang, "/products")}>
               {lang === "zh" ? "产品中心" : "Products"}
             </BreadcrumbLink>
           </BreadcrumbItem>
@@ -158,7 +160,10 @@ const resolvedVideoSrc = resolveVideoSrc(p.video?.src)
                 <BreadcrumbSeparator />
                 <BreadcrumbItem>
                   <BreadcrumbLink
-                    href={`/${lang}/products/category/${p.category}`}
+                    href={formatLocalizedUrl(
+                      lang,
+                      `/products/category/${p.category}`
+                    )}
                   >
                     {category.data.title}
                   </BreadcrumbLink>
@@ -239,7 +244,10 @@ const resolvedVideoSrc = resolveVideoSrc(p.video?.src)
                   </span>
                 </div>
                 <a
-                  href={`/${lang}/products/project/${p.project}`}
+                  href={formatLocalizedUrl(
+                    lang,
+                    `/products/project/${p.project}`
+                  )}
                   class="ml-3 inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-primary hover:underline"
                 >
                   {lang === "zh" ? "查看案例 →" : "View Case →"}
@@ -486,7 +494,10 @@ const resolvedVideoSrc = resolveVideoSrc(p.video?.src)
             </h2>
             {category && (
               <a
-                href={`/${lang}/products/category/${p.category}`}
+                href={formatLocalizedUrl(
+                  lang,
+                  `/products/category/${p.category}`
+                )}
                 class="text-sm font-semibold text-primary hover:underline sm:text-base"
               >
                 {lang === "zh" ? "查看更多 →" : "View More →"}

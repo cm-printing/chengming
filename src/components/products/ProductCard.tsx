@@ -2,6 +2,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { Badge } from "@/components/ui/badge"
 import { parseEntryId, type Lang } from "@/lib/meta"
+import { formatLocalizedUrl } from "@/lib/nav"
 import type { ProductEntry } from "@/lib/content"
 
 export interface ProductCardProps {
@@ -28,7 +29,7 @@ export function ProductCard({
 }: ProductCardProps) {
   const { slug } = parseEntryId(product.id)
   const p = product.data
-  const productHref = `/${lang}/products/${slug}`
+  const productHref = formatLocalizedUrl(lang, `/products/${slug}`)
 
   return (
     <Card className="group gap-0 p-0 transition-all duration-300 hover:border-primary hover:bg-secondary hover:shadow-md">

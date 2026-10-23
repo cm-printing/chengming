@@ -1,5 +1,6 @@
 import * as React from "react"
 import type { Lang } from "@/lib/meta"
+import { formatLocalizedUrl } from "@/lib/nav"
 import { cn } from "@/lib/utils"
 import { Logo } from "@/components/common/Logo"
 
@@ -284,18 +285,7 @@ function resolveSocialBrand(platform: string): SocialBrandDef {
 
 export function Footer({ lang, data, siteName, logo }: FooterProps) {
   const formatUrl = (url: string) => {
-    if (
-      url.startsWith("http://") ||
-      url.startsWith("https://") ||
-      url.startsWith("#")
-    ) {
-      return url
-    }
-    if (url.startsWith(`/${lang}/`) || url === `/${lang}`) {
-      return url
-    }
-    const clean = url.startsWith("/") ? url : `/${url}`
-    return `/${lang}${clean}`
+    return formatLocalizedUrl(lang, url)
   }
 
   return (

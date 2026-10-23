@@ -2,7 +2,12 @@
 
 import * as React from "react"
 import { Menu, Sparkles, ChevronDown, Check } from "lucide-react"
-import { resolveNavUrl, type MenuItem, type SubMenuItem } from "@/lib/nav"
+import {
+  resolveNavUrl,
+  formatLocalizedUrl,
+  type MenuItem,
+  type SubMenuItem,
+} from "@/lib/nav"
 import type { Lang } from "@/lib/meta"
 import { cn } from "@/lib/utils"
 import { Logo } from "@/components/common/Logo"
@@ -99,41 +104,21 @@ export function Header({
 
   // 计算语言切换目标链接
   const getLangSwitchUrl = (targetLang: Lang) => {
-    if (targetLang === lang) return currentPath
-    if (currentPath.startsWith(`/${lang}`)) {
-      return currentPath.replace(`/${lang}`, `/${targetLang}`)
-    }
-    return `/${targetLang}`
+    return formatLocalizedUrl(targetLang, currentPath)
   }
 
   // 拼接多语言 URL
   const formatUrl = React.useCallback(
     (subItem: SubMenuItem, basePath: string) => {
       const rawUrl = resolveNavUrl(subItem, basePath)
-      if (
-        rawUrl.startsWith("http://") ||
-        rawUrl.startsWith("https://") ||
-        rawUrl.startsWith("#")
-      ) {
-        return rawUrl
-      }
-      const clean = rawUrl.startsWith("/") ? rawUrl : `/${rawUrl}`
-      return `/${lang}${clean}`
+      return formatLocalizedUrl(lang, rawUrl)
     },
     [lang]
   )
 
   const formatSingleUrl = React.useCallback(
     (url: string) => {
-      if (
-        url.startsWith("http://") ||
-        url.startsWith("https://") ||
-        url.startsWith("#")
-      ) {
-        return url
-      }
-      const clean = url.startsWith("/") ? url : `/${url}`
-      return `/${lang}${clean}`
+      return formatLocalizedUrl(lang, url)
     },
     [lang]
   )
@@ -193,7 +178,7 @@ export function Header({
                         >
                           {item.overview_label && (
                             <a
-                              href={`/${lang}${item.base_path}`}
+                              href={formatLocalizedUrl(lang, item.base_path)}
                               className="group flex items-center justify-between rounded-lg border border-border/60 bg-muted/40 p-2.5 transition-colors hover:bg-muted"
                             >
                               <div className="flex items-center gap-2">
@@ -242,7 +227,10 @@ export function Header({
                                 </div>
                                 <div className="mt-2.5 border-t border-border/40 px-1 pt-2">
                                   <a
-                                    href={`/${lang}/products/category`}
+                                    href={formatLocalizedUrl(
+                                      lang,
+                                      "/products/category"
+                                    )}
                                     className="flex items-center justify-between text-sm font-semibold text-primary transition-colors"
                                   >
                                     <span className="link-underline-slide">
@@ -286,7 +274,10 @@ export function Header({
                                 </div>
                                 <div className="mt-2.5 border-t border-border/40 px-1 pt-2">
                                   <a
-                                    href={`/${lang}/products/project`}
+                                    href={formatLocalizedUrl(
+                                      lang,
+                                      "/products/project"
+                                    )}
                                     className="flex items-center justify-between text-sm font-semibold text-primary transition-colors"
                                   >
                                     <span className="link-underline-slide">
@@ -388,7 +379,10 @@ export function Header({
 
           <ThemeToggle />
 
-          <Button size="default" render={<a href={`/${lang}/contact`} />}>
+          <Button
+            size="default"
+            render={<a href={formatLocalizedUrl(lang, "/contact")} />}
+          >
             {lang === "zh" ? "申请打样 / 询价" : "Get a Quote"}
           </Button>
         </div>
@@ -509,7 +503,7 @@ export function Header({
                         </span>
                         {item.overview_label && (
                           <a
-                            href={`/${lang}${item.base_path}`}
+                            href={formatLocalizedUrl(lang, item.base_path)}
                             onClick={() => setMobileOpen(false)}
                             className="text-sm font-medium text-primary"
                           >
@@ -544,7 +538,10 @@ export function Header({
                             </div>
                             <div className="mt-2 border-t border-border/40 pt-1.5">
                               <a
-                                href={`/${lang}/products/category`}
+                                href={formatLocalizedUrl(
+                                  lang,
+                                  "/products/category"
+                                )}
                                 onClick={() => setMobileOpen(false)}
                                 className="block py-1 text-sm font-medium text-primary hover:underline"
                               >
@@ -577,7 +574,10 @@ export function Header({
                             </div>
                             <div className="mt-2 border-t border-border/40 pt-1.5">
                               <a
-                                href={`/${lang}/products/project`}
+                                href={formatLocalizedUrl(
+                                  lang,
+                                  "/products/project"
+                                )}
                                 onClick={() => setMobileOpen(false)}
                                 className="block py-1 text-sm font-medium text-primary hover:underline"
                               >
@@ -616,7 +616,7 @@ export function Header({
               <div className="flex flex-col gap-3 border-t border-border bg-muted/30 p-4">
                 <Button
                   className="w-full"
-                  render={<a href={`/${lang}/contact`} />}
+                  render={<a href={formatLocalizedUrl(lang, "/contact")} />}
                   onClick={() => setMobileOpen(false)}
                 >
                   {lang === "zh" ? "申请免费打样" : "Request a Sample"}

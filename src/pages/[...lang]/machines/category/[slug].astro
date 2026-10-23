@@ -7,6 +7,7 @@ import {
   parseEntryId,
   type Lang,
 } from "@/lib/content"
+import { formatLocalizedUrl } from "@/lib/nav"
 import { getCollection, render } from "astro:content"
 import {
   Breadcrumb,
@@ -23,15 +24,16 @@ export async function getStaticPaths() {
   const categories = await getCollection("machine_categories")
   return categories.map((cat) => {
     const { lang, slug } = parseEntryId(cat.id)
-    return { params: { lang, slug } }
+    return { params: { lang: lang === "zh" ? undefined : lang, slug } }
   })
 }
 
-const { lang, slug } = Astro.params as { lang: Lang; slug: string }
+const { slug } = Astro.params as { slug: string }
+const lang: Lang = (Astro.params.lang as Lang) || "zh"
 
 const category = await getMachineCategoryBySlug(lang, slug)
 if (!category) {
-  return Astro.redirect(`/${lang}/machines`)
+  return Astro.redirect(formatLocalizedUrl(lang, "/machines"))
 }
 
 const machines = await getMachines(lang, { category: slug })
@@ -58,13 +60,13 @@ const pageDesc =
       <Breadcrumb>
         <BreadcrumbList className="text-sm">
           <BreadcrumbItem>
-            <BreadcrumbLink href={`/${lang}`}>
+            <BreadcrumbLink href={formatLocalizedUrl(lang, "/")}>
               {lang === "zh" ? "首页" : "Home"}
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbLink href={`/${lang}/machines`}>
+            <BreadcrumbLink href={formatLocalizedUrl(lang, "/machines")}>
               {lang === "zh" ? "机器设备" : "Machines"}
             </BreadcrumbLink>
           </BreadcrumbItem>
