@@ -1,13 +1,41 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "chengming",
+  "main": "src/worker/index.ts",
   "compatibility_date": "2026-10-19",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "none"
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "chengmingprinting.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.chengmingprinting.com",
+      "custom_domain": true
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "chengming",
+      "database_id": "17c5dd3f-4ae0-4d69-ba6f-966c666ce799",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "CF_TURNSTILE_SITE_KEY": "0x4AAAAAAFk8hH6oMk5okre8",
+    "TURNSTILE_HOSTNAMES": "127.0.0.1,localhost,chengmingprinting.com,www.chengmingprinting.com"
   },
   "observability": {
+    "enabled": false,
+    "head_sampling_rate": 1,
+    "redact_query_string": false,
     "logs": {
       "enabled": true,
       "head_sampling_rate": 1,
@@ -15,7 +43,7 @@
       "persist": true
     },
     "traces": {
-      "enabled": false,
+      "enabled": true,
       "head_sampling_rate": 1,
       "persist": true
     }

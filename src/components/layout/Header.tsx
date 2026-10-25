@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Menu, Sparkles, ChevronDown, Check } from "lucide-react"
+import { Menu, Sparkles, ChevronDown, Check, Globe } from "lucide-react"
 import {
   resolveNavUrl,
   formatLocalizedUrl,
@@ -36,49 +36,6 @@ import {
 import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "./ThemeToggle"
 import { GlobalSearchDialog } from "@/components/common/GlobalSearchDialog"
-
-// 高清矢量国旗组件 (确保跨平台与 Windows 系统绝对一致展示)
-export function ChinaFlag({ className = "size-4" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 16"
-      className={cn(
-        "shrink-0 overflow-hidden rounded-[2px] shadow-xs",
-        className
-      )}
-      aria-hidden="true"
-    >
-      <rect width="24" height="16" fill="#DE2910" />
-      <polygon
-        points="4.8,2.4 5.3,3.8 6.7,3.8 5.6,4.6 6.0,6.0 4.8,5.1 3.6,6.0 4.0,4.6 2.9,3.8 4.3,3.8"
-        fill="#FFDE00"
-      />
-      <circle cx="8" cy="2" r="0.7" fill="#FFDE00" />
-      <circle cx="9.5" cy="3.5" r="0.7" fill="#FFDE00" />
-      <circle cx="9.5" cy="5.8" r="0.7" fill="#FFDE00" />
-      <circle cx="8" cy="7.2" r="0.7" fill="#FFDE00" />
-    </svg>
-  )
-}
-
-export function UKFlag({ className = "size-4" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 16"
-      className={cn(
-        "shrink-0 overflow-hidden rounded-[2px] shadow-xs",
-        className
-      )}
-      aria-hidden="true"
-    >
-      <rect width="24" height="16" fill="#012169" />
-      <path d="M0,0 L24,16 M24,0 L0,16" stroke="#FFFFFF" strokeWidth="3" />
-      <path d="M0,0 L24,16 M24,0 L0,16" stroke="#C8102E" strokeWidth="1.5" />
-      <path d="M12,0 V16 M0,8 H24" stroke="#FFFFFF" strokeWidth="5" />
-      <path d="M12,0 V16 M0,8 H24" stroke="#C8102E" strokeWidth="2.8" />
-    </svg>
-  )
-}
 
 export interface HeaderProps {
   lang: Lang
@@ -332,7 +289,7 @@ export function Header({
         {/* 3. 桌面端右侧操作区 (高度严格统一为 h-9，极致对称体验) */}
         <div className="hidden items-center gap-2.5 lg:flex">
           <GlobalSearchDialog lang={lang} triggerVariant="header-input" />
-          {/* 语言切换下拉菜单 (点击触发，带国旗与状态勾选) */}
+          {/* 语言切换下拉菜单 (点击触发，带 Globe 图标与状态勾选，无国旗避免冲突) */}
           <DropdownMenu>
             <DropdownMenuTrigger
               render={
@@ -342,7 +299,7 @@ export function Header({
                 />
               }
             >
-              {lang === "zh" ? <ChinaFlag /> : <UKFlag />}
+              <Globe className="size-4 text-muted-foreground" />
               <span>{lang === "zh" ? "简体中文" : "English"}</span>
               <ChevronDown className="size-3 text-muted-foreground opacity-70" />
             </DropdownMenuTrigger>
@@ -352,10 +309,7 @@ export function Header({
                   onClick={() => handleLangNavigate("zh")}
                   className="flex cursor-pointer items-center justify-between text-sm"
                 >
-                  <div className="flex items-center gap-2">
-                    <ChinaFlag />
-                    <span>简体中文</span>
-                  </div>
+                  <span>简体中文</span>
                   {lang === "zh" && (
                     <Check className="size-3.5 shrink-0 text-primary" />
                   )}
@@ -365,10 +319,7 @@ export function Header({
                   onClick={() => handleLangNavigate("en")}
                   className="flex cursor-pointer items-center justify-between text-sm"
                 >
-                  <div className="flex items-center gap-2">
-                    <UKFlag />
-                    <span>English</span>
-                  </div>
+                  <span>English</span>
                   {lang === "en" && (
                     <Check className="size-3.5 shrink-0 text-primary" />
                   )}
@@ -377,7 +328,7 @@ export function Header({
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <ThemeToggle />
+          <ThemeToggle lang={lang} />
 
           <Button
             size="default"
@@ -390,53 +341,40 @@ export function Header({
 
         {/* 4. 移动端 (sm & md) 汉堡菜单入口与快捷操作 */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:hidden">
-          {/* 移动端语言切换下拉 */}
+          {/* 移动端语言切换下拉 (仅展示语言缩写，无国旗) */}
           <DropdownMenu>
             <DropdownMenuTrigger
               render={
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-8 gap-1 px-2 text-sm font-medium"
-                  aria-label="语言切换"
+                  className="h-8 gap-1 px-2 text-xs font-semibold tracking-wider"
+                  aria-label="语言切换 (Switch Language)"
                 />
               }
             >
-              {lang === "zh" ? (
-                <ChinaFlag className="size-3.5" />
-              ) : (
-                <UKFlag className="size-3.5" />
-              )}
-              <span>{lang === "zh" ? "中" : "EN"}</span>
+              <span>{lang === "zh" ? "ZH" : "EN"}</span>
               <ChevronDown className="size-3 opacity-60" />
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-32 p-1">
+            <DropdownMenuContent align="end" className="w-28 p-1">
               <DropdownMenuGroup>
                 <DropdownMenuItem
                   onClick={() => handleLangNavigate("zh")}
                   className="flex cursor-pointer items-center justify-between text-sm"
                 >
-                  <div className="flex items-center gap-1.5">
-                    <ChinaFlag className="size-3.5" />
-                    <span>中文</span>
-                  </div>
+                  <span>中文</span>
                   {lang === "zh" && <Check className="size-3 text-primary" />}
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => handleLangNavigate("en")}
                   className="flex cursor-pointer items-center justify-between text-sm"
                 >
-                  <div className="flex items-center gap-1.5">
-                    <UKFlag className="size-3.5" />
-                    <span>English</span>
-                  </div>
+                  <span>English</span>
                   {lang === "en" && <Check className="size-3 text-primary" />}
                 </DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
-
-          <ThemeToggle />
 
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger
@@ -613,8 +551,14 @@ export function Header({
                 })}
               </div>
 
-              {/* 移动端底部快捷联系区 */}
+              {/* 移动端底部快捷控制与联系区 */}
               <div className="flex flex-col gap-3 border-t border-border bg-muted/30 p-4">
+                <div className="flex items-center justify-between py-0.5">
+                  <span className="text-sm font-medium text-muted-foreground">
+                    {lang === "zh" ? "外观主题" : "Theme"}
+                  </span>
+                  <ThemeToggle lang={lang} showLabel />
+                </div>
                 <Button
                   className="w-full"
                   nativeButton={false}

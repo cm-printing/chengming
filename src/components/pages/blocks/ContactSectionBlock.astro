@@ -1,0 +1,192 @@
+---
+import type { Lang } from "@/lib/content"
+import { Mail, MessageCircle, MapPin, Phone } from "lucide-react"
+import { ContactForm } from "@/components/common/ContactForm"
+
+interface Props {
+  block?: {
+    type?: "contact_section"
+    badge?: string
+    section_title?: string
+    section_subtitle?: string
+    email?: string
+    email_desc?: string
+    live_chat_title?: string
+    live_chat_desc?: string
+    live_chat_link?: string
+    office_address?: string
+    office_link?: string
+    phone?: string
+    phone_hours?: string
+    form_title?: string
+    form_description?: string
+  }
+  lang: Lang
+  mode?: "default" | "landing"
+}
+
+const { block, lang, mode = "default" } = Astro.props
+
+const badge =
+  block?.badge || (lang === "zh" ? "联系我们" : "Contact Us")
+
+const sectionTitle =
+  block?.section_title ||
+  (lang === "zh"
+    ? "与诚铭资深印艺顾问即时沟通"
+    : "Chat with our friendly team!")
+
+const sectionSubtitle =
+  block?.section_subtitle ||
+  (lang === "zh"
+    ? "无论您需要大宗精装出版物报价、特种包装打样还是工艺咨询，请随时填写表单或直接联络我们。"
+    : "We'd love to hear from you. Please fill out this form or shoot us an email.")
+
+// 联络卡片数据 (支持 CMS 自定义，兼顾默认工业厂区配置)
+const email = block?.email || "contact@chengmingprint.com"
+const emailDesc =
+  block?.email_desc ||
+  (lang === "zh"
+    ? "工务工程团队 2 小时极速答复"
+    : "Our friendly team is here to help.")
+
+const liveChatTitle =
+  block?.live_chat_title || (lang === "zh" ? "在线咨询" : "Live chat")
+const liveChatDesc =
+  block?.live_chat_desc ||
+  (lang === "zh"
+    ? "专属印务顾问 1 对 1 工艺选型"
+    : "Our friendly team is here to help.")
+const liveChatLink = block?.live_chat_link || "#"
+
+const officeAddress =
+  block?.office_address ||
+  (lang === "zh"
+    ? "广东省佛山市南海区诚铭现代工业智造园 1-3 号厂区"
+    : "Chengming Modern Print Campus, Nanhai, Foshan, GD, China")
+const officeLink =
+  block?.office_link ||
+  "https://maps.google.com/?q=Foshan+Chengming+Printing"
+
+const phone = block?.phone || "+86 (757) 8888-6666"
+const phoneHours =
+  block?.phone_hours ||
+  (lang === "zh"
+    ? "周一至周六 08:30 - 18:00 (GMT+8)"
+    : "Mon-Sat from 8:30am to 6pm.")
+---
+
+<div class={mode === "landing" ? "py-16 sm:py-20 bg-background" : "py-8 sm:py-12"}>
+  <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+    <b class="font-medium text-muted-foreground text-sm uppercase tracking-wide">
+      {badge}
+    </b>
+    <h2 class="mt-3 font-heading font-medium text-3xl sm:text-4xl tracking-tight text-foreground">
+      {sectionTitle}
+    </h2>
+    <p class="mt-3 text-base sm:text-lg text-muted-foreground md:text-xl max-w-3xl leading-relaxed">
+      {sectionSubtitle}
+    </p>
+
+    <div class="mt-12 sm:mt-16 flex flex-col gap-12 lg:flex-row lg:items-start justify-between">
+      {/* 4 大联络方式卡片网格 */}
+      <div class="grid w-full max-w-2xl grid-cols-1 gap-3 rounded-2xl border border-border/80 bg-muted/60 p-2 sm:grid-cols-2 dark:border-foreground/20">
+        {/* 1. Email */}
+        <div class="flex flex-col justify-between rounded-xl border border-border/70 bg-card p-6 shadow-2xs dark:border-foreground/10">
+          <div>
+            <div class="flex size-12 items-center justify-center rounded-xl border border-foreground/5 bg-foreground/5 text-foreground dark:border-foreground/20 dark:bg-foreground/10">
+              <Mail className="size-6 text-primary" />
+            </div>
+            <h3 class="mt-6 font-heading font-medium text-xl text-foreground">
+              {lang === "zh" ? "商务邮箱" : "Email"}
+            </h3>
+            <p class="my-2.5 text-sm text-muted-foreground leading-relaxed">
+              {emailDesc}
+            </p>
+          </div>
+          <a
+            class="mt-2 font-medium text-primary hover:underline break-all text-sm sm:text-base"
+            href={`mailto:${email}`}
+          >
+            {email}
+          </a>
+        </div>
+
+        {/* 2. Live chat */}
+        <div class="flex flex-col justify-between rounded-xl border border-border/70 bg-card p-6 shadow-2xs dark:border-foreground/10">
+          <div>
+            <div class="flex size-12 items-center justify-center rounded-xl border border-foreground/5 bg-foreground/5 text-foreground dark:border-foreground/20 dark:bg-foreground/10">
+              <MessageCircle className="size-6 text-primary" />
+            </div>
+            <h3 class="mt-6 font-heading font-medium text-xl text-foreground">
+              {liveChatTitle}
+            </h3>
+            <p class="my-2.5 text-sm text-muted-foreground leading-relaxed">
+              {liveChatDesc}
+            </p>
+          </div>
+          <a
+            class="mt-2 font-medium text-primary hover:underline text-sm sm:text-base inline-flex items-center gap-1"
+            href={liveChatLink}
+          >
+            {lang === "zh" ? "发起即时咨询 →" : "Start new chat →"}
+          </a>
+        </div>
+
+        {/* 3. Office */}
+        <div class="flex flex-col justify-between rounded-xl border border-border/70 bg-card p-6 shadow-2xs dark:border-foreground/10">
+          <div>
+            <div class="flex size-12 items-center justify-center rounded-xl border border-foreground/5 bg-foreground/5 text-foreground dark:border-foreground/20 dark:bg-foreground/10">
+              <MapPin className="size-6 text-primary" />
+            </div>
+            <h3 class="mt-6 font-heading font-medium text-xl text-foreground">
+              {lang === "zh" ? "厂区地址" : "Office HQ"}
+            </h3>
+            <p class="my-2.5 text-sm text-muted-foreground leading-relaxed">
+              {lang === "zh" ? "欢迎莅临车间实地看机与考察" : "Come say hello at our pressroom."}
+            </p>
+          </div>
+          <a
+            class="mt-2 font-medium text-primary hover:underline text-xs sm:text-sm leading-snug"
+            href={officeLink}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {officeAddress}
+          </a>
+        </div>
+
+        {/* 4. Phone */}
+        <div class="flex flex-col justify-between rounded-xl border border-border/70 bg-card p-6 shadow-2xs dark:border-foreground/10">
+          <div>
+            <div class="flex size-12 items-center justify-center rounded-xl border border-foreground/5 bg-foreground/5 text-foreground dark:border-foreground/20 dark:bg-foreground/10">
+              <Phone className="size-6 text-primary" />
+            </div>
+            <h3 class="mt-6 font-heading font-medium text-xl text-foreground">
+              {lang === "zh" ? "服务专线" : "Phone"}
+            </h3>
+            <p class="my-2.5 text-sm text-muted-foreground leading-relaxed">
+              {phoneHours}
+            </p>
+          </div>
+          <a
+            class="mt-2 font-medium text-primary hover:underline text-sm sm:text-base"
+            href={`tel:${phone.replace(/[^+\d]/g, "")}`}
+          >
+            {phone}
+          </a>
+        </div>
+      </div>
+
+      {/* 右侧表单卡片 (独立共享组件) */}
+      <div class="w-full lg:max-w-lg shrink-0">
+        <ContactForm
+          client:load
+          lang={lang}
+          title={block?.form_title}
+          description={block?.form_description}
+        />
+      </div>
+    </div>
+  </div>
+</div>

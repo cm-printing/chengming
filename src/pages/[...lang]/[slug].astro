@@ -3,8 +3,6 @@ import Layout from "@/layouts/main.astro"
 import { getCollection, render } from "astro:content"
 import { parseEntryId, type Lang } from "@/lib/content"
 import { formatLocalizedUrl } from "@/lib/nav"
-import { InquiryDialog } from "@/components/common/InquiryDialog"
-import { Badge } from "@/components/ui/badge"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -14,6 +12,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import PageBlockRenderer from "@/components/pages/PageBlockRenderer.astro"
+import { cn } from "@/lib/utils"
 
 export async function getStaticPaths() {
   const fixedPages = await getCollection("pages")
@@ -48,7 +47,7 @@ const pageDesc = pageData.seo?.description || pageData.description
   <div class="w-full bg-background py-8 sm:py-12">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8">
       {/* 1. 面包屑导航 */}
-      <div class="mx-auto mb-8 w-full max-w-4xl">
+      <div class={cn("mx-auto mb-8 w-full", slug === "contact" ? "max-w-7xl" : "max-w-4xl")}>
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
@@ -67,50 +66,12 @@ const pageDesc = pageData.seo?.description || pageData.description
       </div>
 
       {/* 2. 核心 Blocks 体系化渲染 (通过统一调度器分发) */}
-      <div class="mx-auto flex w-full max-w-4xl flex-col gap-12 sm:gap-16">
+      <div class={cn("mx-auto flex w-full flex-col gap-12 sm:gap-16", slug === "contact" ? "max-w-7xl" : "max-w-4xl")}>
         {pageData.blocks && pageData.blocks.length > 0 && (
           <PageBlockRenderer blocks={pageData.blocks} lang={lang} />
         )}
 
-        {/* 3. 如果是 Contact 页面，额外提供即时打样与在线留言交互入口 */}
-        {
-          slug === "contact" && (
-            <section class="flex flex-col gap-6 rounded-3xl border border-primary/30 bg-primary/5 p-6 sm:p-10 shadow-xs">
-              <div class="flex flex-col gap-2">
-                <Badge
-                  variant="default"
-                  className="w-fit bg-primary text-primary-foreground font-semibold"
-                >
-                  {lang === "zh" ? "极速响应通道" : "Direct Inquiry Channel"}
-                </Badge>
-                <h3 class="font-heading text-2xl font-bold text-foreground sm:text-3xl">
-                  {lang === "zh"
-                    ? "提交定制需求 · 获取精准工程报价"
-                    : "Submit Custom Inquiries & Get Instant Proofing"}
-                </h3>
-                <p class="text-sm text-muted-foreground sm:text-base leading-relaxed">
-                  {lang === "zh"
-                    ? "我们的资深印艺工程师将在 2 小时内与您联络，并可免费顺丰快递寄送实物纸样与工艺样品盒。"
-                    : "Our engineering consultants will get in touch within 2 hours, offering complimentary paper sample kits and dummy book proofs."}
-                </p>
-              </div>
-              <div class="pt-2">
-                <InquiryDialog
-                  client:load
-                  lang={lang}
-                  triggerText={
-                    lang === "zh"
-                      ? "填写工程打样与询价单"
-                      : "Submit RFQ & Proofing Form"
-                  }
-                  triggerVariant="default"
-                />
-              </div>
-            </section>
-          )
-        }
-
-        {/* 4. Markdown 正文与落款 (若存在正文内容) */}
+        {/* 3. Markdown 正文与落款 (若存在正文内容) */}
         {entry.body && entry.body.trim().length > 0 && (
           <section
             class="prose max-w-none border-t border-border/50 pt-6 text-foreground prose-neutral dark:prose-invert"

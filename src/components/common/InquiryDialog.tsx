@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CheckCircle2, Send } from "lucide-react"
+import { Send } from "lucide-react"
 import {
   Dialog,
   DialogContent,
@@ -9,10 +9,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-
-import { Field, FieldLabel } from "@/components/ui/field"
+import { ContactForm } from "@/components/common/ContactForm"
 import type { Lang } from "@/lib/meta"
 
 export interface InquiryDialogProps {
@@ -33,29 +30,10 @@ export function InquiryDialog({
   triggerClassName = "",
 }: InquiryDialogProps) {
   const [open, setOpen] = React.useState(false)
-  const [submitted, setSubmitted] = React.useState(false)
-  const [formData, setFormData] = React.useState({
-    name: "",
-    phone: "",
-    company: "",
-    quantity: "",
-    notes: "",
-  })
 
   const defaultTriggerText =
     triggerText ||
     (lang === "zh" ? "申请免费打样 & 询价" : "Request Free Proof & Quote")
-
-  const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    // 模拟提交
-    setSubmitted(true)
-    setTimeout(() => {
-      setSubmitted(false)
-      setOpen(false)
-      setFormData({ name: "", phone: "", company: "", quantity: "", notes: "" })
-    }, 2500)
-  }
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -68,15 +46,13 @@ export function InquiryDialog({
         {defaultTriggerText}
       </DialogTrigger>
 
-      <DialogContent className="w-[95vw] rounded-2xl border-border/80 p-6 shadow-2xl sm:max-w-3xl sm:p-8">
+      <DialogContent className="max-h-[90vh] overflow-y-auto w-[95vw] rounded-2xl border-border/80 p-6 shadow-2xl sm:max-w-2xl sm:p-8">
         <DialogHeader className="flex flex-col gap-2 text-left">
-          <div className="flex items-center gap-2.5">
-            {sku && (
-              <span className="font-mono text-xs text-muted-foreground sm:text-sm">
-                SKU: {sku}
-              </span>
-            )}
-          </div>
+          {sku && (
+            <span className="font-mono text-xs text-muted-foreground sm:text-sm">
+              SKU: {sku}
+            </span>
+          )}
           <DialogTitle className="font-heading text-xl font-bold text-foreground sm:text-2xl">
             {lang === "zh"
               ? "申请免费打样 / 商务采购询价"
@@ -91,118 +67,18 @@ export function InquiryDialog({
           </DialogDescription>
         </DialogHeader>
 
-        {submitted ? (
-          <div className="flex flex-col items-center justify-center gap-4 py-12 text-center">
-            <div className="flex size-16 items-center justify-center rounded-full bg-primary/10 text-primary">
-              <CheckCircle2 className="size-8" />
-            </div>
-            <h4 className="text-lg font-bold text-foreground">
-              {lang === "zh"
-                ? "打样需求已成功提交！"
-                : "Request Submitted Successfully!"}
-            </h4>
-            <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-              {lang === "zh"
-                ? "我们已收到您的询价与样品申请，专业工程师将尽快致电并寄出色谱纸样。"
-                : "Our technical team will review your specs and contact you with sample proofs."}
-            </p>
-          </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="flex flex-col gap-5 pt-3">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <Field className="gap-1.5">
-                <FieldLabel className="text-xs font-semibold text-foreground sm:text-sm">
-                  {lang === "zh" ? "您的姓名 *" : "Contact Name *"}
-                </FieldLabel>
-                <Input
-                  required
-                  placeholder={lang === "zh" ? "例如：张经理" : "e.g. John Doe"}
-                  value={formData.name}
-                  onChange={(e) =>
-                    setFormData({ ...formData, name: e.target.value })
-                  }
-                  className="h-10 text-sm"
-                />
-              </Field>
-              <Field className="gap-1.5">
-                <FieldLabel className="text-xs font-semibold text-foreground sm:text-sm">
-                  {lang === "zh" ? "联系电话 / 微信 *" : "Phone / Mobile *"}
-                </FieldLabel>
-                <Input
-                  required
-                  placeholder={
-                    lang === "zh" ? "13800000000" : "+86 138 0000 0000"
-                  }
-                  value={formData.phone}
-                  onChange={(e) =>
-                    setFormData({ ...formData, phone: e.target.value })
-                  }
-                  className="h-10 text-sm"
-                />
-              </Field>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <Field className="gap-1.5">
-                <FieldLabel className="text-xs font-semibold text-foreground sm:text-sm">
-                  {lang === "zh" ? "企业 / 机构名称" : "Company / Organization"}
-                </FieldLabel>
-                <Input
-                  placeholder={
-                    lang === "zh" ? "企业全称" : "Company legal name"
-                  }
-                  value={formData.company}
-                  onChange={(e) =>
-                    setFormData({ ...formData, company: e.target.value })
-                  }
-                  className="h-10 text-sm"
-                />
-              </Field>
-              <Field className="gap-1.5">
-                <FieldLabel className="text-xs font-semibold text-foreground sm:text-sm">
-                  {lang === "zh" ? "预估印量 (本/套)" : "Estimated Quantity"}
-                </FieldLabel>
-                <Input
-                  placeholder={lang === "zh" ? "如：500本" : "e.g. 1,000 pcs"}
-                  value={formData.quantity}
-                  onChange={(e) =>
-                    setFormData({ ...formData, quantity: e.target.value })
-                  }
-                  className="h-10 text-sm"
-                />
-              </Field>
-            </div>
-
-            <Field className="gap-1.5">
-              <FieldLabel className="text-xs font-semibold text-foreground sm:text-sm">
-                {lang === "zh"
-                  ? "定制需求与特殊工艺备注"
-                  : "Specifications & Custom Requirements"}
-              </FieldLabel>
-              <Textarea
-                placeholder={
-                  lang === "zh"
-                    ? "如纸张克重、特殊烫金、UV工艺、期望交期或需要寄送实体色样..."
-                    : "Paper stock, binding style, finishes (hot foil, spot UV), delivery timeline..."
-                }
-                value={formData.notes}
-                onChange={(e) =>
-                  setFormData({ ...formData, notes: e.target.value })
-                }
-              />
-            </Field>
-
-            <div className="flex items-center justify-center border-t border-border/60 pt-4">
-              <Button
-                type="submit"
-                size="lg"
-                className="h-11 cursor-pointer px-8 text-sm font-bold shadow-md sm:text-base"
-              >
-                {lang === "zh" ? "立即提交申请" : "Submit Request"}
-              </Button>
-            </div>
-          </form>
-        )}
+        <div className="mt-2 w-full flex justify-center">
+          <ContactForm
+            lang={lang}
+            source="inquiry_dialog"
+            productSku={sku}
+            productTitle={productTitle}
+            className="w-full max-w-none border-none bg-transparent p-0"
+            onSuccess={() => {
+              setTimeout(() => setOpen(false), 2500)
+            }}
+          />
+        </div>
       </DialogContent>
     </Dialog>
   )

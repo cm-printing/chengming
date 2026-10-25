@@ -12,17 +12,20 @@ import {
 } from "@/components/ui/dropdown-menu"
 
 import { cn } from "@/lib/utils"
+import type { Lang } from "@/lib/meta"
 
 export type ThemeMode = "system" | "light" | "dark"
 
-interface ThemeToggleProps {
+export interface ThemeToggleProps {
   className?: string
   showLabel?: boolean
+  lang?: Lang
 }
 
 export function ThemeToggle({
   className,
   showLabel = false,
+  lang = "zh",
 }: ThemeToggleProps) {
   const [themeMode, setThemeMode] = React.useState<ThemeMode>("system")
   const [mounted, setMounted] = React.useState(false)
@@ -76,9 +79,9 @@ export function ThemeToggle({
         : Sun
 
   const getLabel = () => {
-    if (themeMode === "dark") return "深色"
-    if (themeMode === "light") return "浅色"
-    return "系统"
+    if (themeMode === "dark") return lang === "en" ? "Dark" : "深色"
+    if (themeMode === "light") return lang === "en" ? "Light" : "浅色"
+    return lang === "en" ? "System" : "系统"
   }
 
   return (
@@ -104,7 +107,7 @@ export function ThemeToggle({
           >
             <div className="flex items-center gap-2">
               <Sun className="size-3.5 text-foreground" />
-              <span>浅色模式</span>
+              <span>{lang === "en" ? "Light Mode" : "浅色模式"}</span>
             </div>
             {themeMode === "light" && (
               <Check className="size-3.5 shrink-0 text-primary" />
@@ -117,7 +120,7 @@ export function ThemeToggle({
           >
             <div className="flex items-center gap-2">
               <Moon className="size-3.5 text-foreground" />
-              <span>深色模式</span>
+              <span>{lang === "en" ? "Dark Mode" : "深色模式"}</span>
             </div>
             {themeMode === "dark" && (
               <Check className="size-3.5 shrink-0 text-primary" />
@@ -130,7 +133,7 @@ export function ThemeToggle({
           >
             <div className="flex items-center gap-2">
               <Monitor className="size-3.5 text-foreground" />
-              <span>系统模式</span>
+              <span>{lang === "en" ? "System Mode" : "系统模式"}</span>
             </div>
             {themeMode === "system" && (
               <Check className="size-3.5 shrink-0 text-primary" />
