@@ -1,0 +1,170 @@
+---
+import type { Lang } from "@/lib/content"
+import { formatLocalizedUrl } from "@/lib/nav"
+import { buttonVariants } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
+import { InquiryDialog } from "@/components/common/InquiryDialog"
+import { ArrowRight, Sparkles, Phone } from "lucide-react"
+
+interface Props {
+  block: {
+    type: "cta_banner"
+    title: string
+    description?: string
+    badge?: string
+    button_text?: string
+    button_url?: string
+    show_inquiry?: boolean
+    phone?: string
+    background_image?: string
+  }
+  lang: Lang
+  mode?: "default" | "landing"
+}
+
+const { block, lang, mode = "default" } = Astro.props
+
+const badgeText =
+  block.badge ||
+  (mode === "landing"
+    ? lang === "zh"
+      ? "高标准实物打样与色样寄送"
+      : "Precision Proofing & Physical Dummies"
+    : undefined)
+
+const showInquiry =
+  block.show_inquiry ??
+  (mode === "landing" ? true : false)
+
+const phone = block.phone || (mode === "landing" ? "+86 (757) 8888-6666" : undefined)
+---
+
+{
+  mode === "landing" ? (
+    <section class="pb-16 sm:pb-24 pt-8">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="relative flex flex-col items-center gap-4 overflow-hidden rounded-2xl border border-border/80 bg-gradient-to-r from-primary/10 via-background to-muted/60 p-8 text-center shadow-sm sm:p-12">
+          {badgeText && (
+            <Badge
+              variant="outline"
+              className="border-primary/30 bg-background text-primary"
+            >
+              <Sparkles className="mr-1 size-3.5" />
+              {badgeText}
+            </Badge>
+          )}
+
+          <h2 class="font-heading text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
+            {block.title}
+          </h2>
+
+          {block.description && (
+            <p class="max-w-xl text-xs text-muted-foreground sm:text-sm">
+              {block.description}
+            </p>
+          )}
+
+          <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+            {showInquiry ? (
+              <InquiryDialog
+                client:load
+                lang={lang}
+                triggerText={
+                  block.button_text ||
+                  (lang === "zh"
+                    ? "立即申请免费白样 / 色谱"
+                    : "Request Free Sample Proof")
+                }
+                triggerClassName="h-11 px-6 font-semibold shadow-sm"
+              />
+            ) : block.button_text ? (
+              <a
+                href={formatLocalizedUrl(lang, block.button_url || "/contact")}
+                class={buttonVariants({
+                  variant: "default",
+                  size: "lg",
+                  className: "font-semibold shadow-sm",
+                })}
+              >
+                <span>{block.button_text}</span>
+                <ArrowRight className="size-4 ml-1.5" />
+              </a>
+            ) : null}
+
+            {phone && (
+              <a
+                href={`tel:${phone.replace(/[^+\d]/g, "")}`}
+                class="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground"
+              >
+                <Phone className="size-3.5 text-primary" />
+                <span>{phone}</span>
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  ) : (
+    <section class="relative overflow-hidden rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/10 via-background to-primary/5 p-8 text-center shadow-xs sm:p-14">
+      <div class="relative z-10 mx-auto flex max-w-2xl flex-col items-center gap-4">
+        {badgeText && (
+          <Badge
+            variant="outline"
+            className="border-primary/30 bg-background text-primary"
+          >
+            <Sparkles className="mr-1 size-3.5" />
+            {badgeText}
+          </Badge>
+        )}
+
+        <h3 class="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+          {block.title}
+        </h3>
+
+        {block.description && (
+          <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+            {block.description}
+          </p>
+        )}
+
+        <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+          {showInquiry ? (
+            <InquiryDialog
+              client:load
+              lang={lang}
+              triggerText={
+                block.button_text ||
+                (lang === "zh"
+                  ? "立即申请免费白样 / 色谱"
+                  : "Request Free Sample Proof")
+              }
+              triggerClassName="h-11 px-6 font-semibold shadow-sm"
+            />
+          ) : block.button_text ? (
+            <a
+              href={formatLocalizedUrl(lang, block.button_url || "/contact")}
+              class={buttonVariants({
+                variant: "default",
+                size: "lg",
+                className: "font-semibold shadow-xs",
+              })}
+            >
+              <span>{block.button_text}</span>
+              <ArrowRight className="size-4 ml-1.5" />
+            </a>
+          ) : null}
+
+          {phone && (
+            <a
+              href={`tel:${phone.replace(/[^+\d]/g, "")}`}
+              class="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground"
+            >
+              <Phone className="size-3.5 text-primary" />
+              <span>{phone}</span>
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}

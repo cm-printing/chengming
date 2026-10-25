@@ -1,0 +1,226 @@
+---
+import type { Lang } from "@/lib/content"
+import { formatLocalizedUrl } from "@/lib/nav"
+import { Image } from "astro:assets"
+import { cleanAltText } from "@/lib/image"
+import { Badge } from "@/components/ui/badge"
+import { buttonVariants } from "@/components/ui/button"
+import { InquiryDialog } from "@/components/common/InquiryDialog"
+import {
+  ChevronRight,
+  ArrowRight,
+  Factory,
+  ShieldCheck,
+  CheckCircle2,
+} from "lucide-react"
+
+interface Props {
+  block: {
+    type: "hero_section"
+    title: string
+    subtitle?: string
+    badge?: string
+    secondary_badge?: string
+    cta_text?: string
+    cta_link?: string
+    show_inquiry?: boolean
+    secondary_cta_text?: string
+    secondary_cta_link?: string
+    image?: string
+    video_url?: string
+    guarantees?: string[]
+    variant?: "banner" | "card"
+  }
+  lang: Lang
+  mode?: "default" | "landing"
+}
+
+const { block, lang, mode = "default" } = Astro.props
+
+const isBannerMode = mode === "landing" || block.variant === "banner"
+
+const defaultGuarantees =
+  lang === "zh"
+    ? [
+        "海德堡原装闭环分光校色",
+        "2 小时急速工务方案响应",
+        "支持全球海运与空运专线",
+      ]
+    : [
+        "Closed-Loop Color Spectrophotometry",
+        "2-Hour Fast Technical Response",
+        "Worldwide Freight & Port Delivery",
+      ]
+
+const guarantees = block.guarantees || (isBannerMode ? defaultGuarantees : [])
+---
+
+{
+  isBannerMode ? (
+    <section class="relative overflow-hidden border-b border-border/80 bg-gradient-to-b from-muted/60 via-background to-background py-16 sm:py-24">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto flex max-w-4xl flex-col items-center gap-6 text-center">
+          {/* 顶部标签组 */}
+          {(block.badge || block.secondary_badge) && (
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              {block.badge && (
+                <Badge
+                  variant="outline"
+                  className="border-primary/30 bg-background px-3 py-1 text-xs text-primary"
+                >
+                  <Factory className="mr-1.5 size-3.5" />
+                  {block.badge}
+                </Badge>
+              )}
+              {block.secondary_badge && (
+                <Badge variant="secondary" className="text-xs">
+                  <ShieldCheck className="mr-1 size-3.5 text-primary" />
+                  {block.secondary_badge}
+                </Badge>
+              )}
+            </div>
+          )}
+
+          {/* 主标题 */}
+          <h1 class="font-heading text-3xl leading-[1.15] font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+            {block.title}
+          </h1>
+
+          {/* 副标题 */}
+          {block.subtitle && (
+            <p class="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+              {block.subtitle}
+            </p>
+          )}
+
+          {/* 行动号召组 */}
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            {block.show_inquiry !== false ? (
+              <InquiryDialog
+                client:load
+                lang={lang}
+                triggerText={
+                  block.cta_text ||
+                  (lang === "zh"
+                    ? "申请免费打样 & 商务询价"
+                    : "Request Free Dummy & Quote")
+                }
+                triggerClassName="h-11 px-6 font-semibold shadow-sm"
+              />
+            ) : block.cta_text && block.cta_link ? (
+              <a
+                href={formatLocalizedUrl(lang, block.cta_link)}
+                class={buttonVariants({
+                  variant: "default",
+                  size: "lg",
+                  className: "h-11 px-6 font-semibold shadow-sm",
+                })}
+              >
+                <span>{block.cta_text}</span>
+                <ArrowRight className="size-4 ml-1.5" />
+              </a>
+            ) : null}
+
+            {block.secondary_cta_link && (
+              <a
+                href={formatLocalizedUrl(lang, block.secondary_cta_link)}
+                class={buttonVariants({
+                  variant: "outline",
+                  className: "h-11 px-6 font-medium gap-1.5 border-border/80",
+                })}
+              >
+                <span>
+                  {block.secondary_cta_text ||
+                    (lang === "zh" ? "浏览工艺实样" : "Explore Products")}
+                </span>
+                <ArrowRight className="size-4" />
+              </a>
+            )}
+          </div>
+
+          {/* 关键保障背书 */}
+          {guarantees.length > 0 && (
+            <div class="flex flex-wrap items-center justify-center gap-6 pt-4 text-xs text-muted-foreground">
+              {guarantees.map((item) => (
+                <span class="flex items-center gap-1.5">
+                  <CheckCircle2 className="size-4 text-primary" />
+                  {item}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  ) : (
+    <section class="flex flex-col gap-6 rounded-3xl border border-border/70 bg-gradient-to-b from-muted/40 via-background to-background p-6 shadow-xs sm:p-10">
+      {block.badge && (
+        <div>
+          <Badge
+            variant="default"
+            className="bg-primary text-primary-foreground font-semibold px-3 py-0.5 text-xs"
+          >
+            {block.badge}
+          </Badge>
+        </div>
+      )}
+
+      <h1 class="font-heading text-3xl leading-tight font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+        {block.title}
+      </h1>
+
+      {block.subtitle && (
+        <p class="text-base leading-relaxed text-muted-foreground sm:text-lg">
+          {block.subtitle}
+        </p>
+      )}
+
+      {block.image && (
+        <div class="relative mt-2 aspect-16/9 w-full overflow-hidden rounded-2xl border border-border/60 bg-muted/80 shadow-xs">
+          <Image
+            src={block.image}
+            alt={cleanAltText(block.title, block.title)}
+            width={1200}
+            height={675}
+            format="webp"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="size-full object-cover"
+          />
+        </div>
+      )}
+
+      {((block.cta_text && block.cta_link) ||
+        (block.secondary_cta_text && block.secondary_cta_link)) && (
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          {block.cta_text && block.cta_link && (
+            <a
+              href={formatLocalizedUrl(lang, block.cta_link)}
+              class={buttonVariants({
+                variant: "default",
+                size: "lg",
+                className: "font-semibold shadow-xs",
+              })}
+            >
+              <span>{block.cta_text}</span>
+              <ChevronRight className="size-4 ml-1" />
+            </a>
+          )}
+          {block.secondary_cta_text && block.secondary_cta_link && (
+            <a
+              href={formatLocalizedUrl(lang, block.secondary_cta_link)}
+              class={buttonVariants({
+                variant: "outline",
+                size: "lg",
+                className: "font-medium border-border/80",
+              })}
+            >
+              <span>{block.secondary_cta_text}</span>
+            </a>
+          )}
+        </div>
+      )}
+    </section>
+  )
+}

@@ -2717,6 +2717,55 @@ async function main() {
     await writeMarkdown(path.join(CONTENT_DIR, "pages", "en", `${page.slug}.md`), fmEn, page.en.body || "")
   }
 
+  // 8.1 生成通用多页面示例 (Common Pages)
+  console.log("📑 正在生成通用多页面 (Common Pages)...")
+  await cleanMarkdownDir(path.join(CONTENT_DIR, "pages_common", "zh"))
+  await cleanMarkdownDir(path.join(CONTENT_DIR, "pages_common", "en"))
+  const sampleCommonZh = {
+    title: "2026 绿色印刷与环保纸张推广专题",
+    slug: "sample-landing",
+    updated_at: new Date("2026-10-24T10:00:00Z").toISOString(),
+    description: "诚铭印刷 2026 全球绿色印刷与大豆环保油墨应用推广专题活动页。",
+    blocks: [
+      {
+        type: "hero_section",
+        title: "践行绿色低碳 · 引领环保印刷新未来",
+        subtitle: "100% 植物大豆油墨、无醇润版与 FSC 认证森林纸张，助力品牌实现国际碳关税合规交付。",
+        badge: "2026 绿色智印专项行动",
+        cta_text: "申请免费环保样册",
+        cta_link: "/contact",
+      },
+    ],
+    seo: {
+      title: "2026 绿色印刷专题 | 诚铭印刷",
+      description: "探索诚铭印刷环保绿色材料与国际合规制造。",
+      no_index: false,
+    },
+  }
+  const sampleCommonEn = {
+    title: "2026 Sustainable Printing & Eco-Paper Initiative",
+    slug: "sample-landing",
+    updated_at: new Date("2026-10-24T10:00:00Z").toISOString(),
+    description: "Chengming Printing 2026 sustainable print manufacturing and soy ink application showcase.",
+    blocks: [
+      {
+        type: "hero_section",
+        title: "Sustainable Print Engineering for Global Brands",
+        subtitle: "100% bio soy inks, alcohol-free dampening, and FSC certified stocks tailored for international carbon compliance.",
+        badge: "2026 Sustainability Initiative",
+        cta_text: "Request Eco Sample Kit",
+        cta_link: "/contact",
+      },
+    ],
+    seo: {
+      title: "2026 Sustainable Printing Campaign | Chengming Printing",
+      description: "Discover Chengming Printing eco-friendly materials and global certifications.",
+      no_index: false,
+    },
+  }
+  await writeMarkdown(path.join(CONTENT_DIR, "pages_common", "zh", "sample-landing.md"), sampleCommonZh, "本页面为通过「通用多页面」创建的推广专题示例内容。支持自由添加、排序各种动态组件。")
+  await writeMarkdown(path.join(CONTENT_DIR, "pages_common", "en", "sample-landing.md"), sampleCommonEn, "This page is a sample custom promotional landing page created via Common Pages collection.")
+
   // 9. 生成帮助中心分类 (Help Categories)
   console.log("💡 正在写入帮助中心分类 (Help Categories)...")
   await cleanMarkdownDir(path.join(CONTENT_DIR, "help_categories", "zh"))

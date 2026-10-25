@@ -22,6 +22,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { Badge } from "@/components/ui/badge"
+import { resolveVideoSrc } from "@/lib/video"
 import {
   Table,
   TableBody,
@@ -94,30 +95,8 @@ if (Array.isArray(rawCustomSpecs)) {
   customSpecs = Object.entries(rawCustomSpecs)
 }
 
-// 视频资源动态解析（兼容 @/assets 本地资源、public 资源以及外部 https 视频流）
-const videoModules = import.meta.glob<string>(
-  "/src/assets/**/*.{mp4,webm,ogg,mov}",
-  {
-    eager: true,
-    query: "?url",
-    import: "default",
-  }
-)
+// 遵循 Vite 静态资源解析规范预加载视频
 
-function resolveVideoSrc(src?: string | null): string | undefined {
-  if (!src) return undefined
-  if (src.startsWith("http://") || src.startsWith("https://")) return src
-  let normalized = src
-  if (normalized.startsWith("@/assets/")) {
-    normalized = normalized.replace("@/assets/", "/src/assets/")
-  } else if (normalized.startsWith("src/assets/")) {
-    normalized = "/" + normalized
-  }
-  if (videoModules[normalized]) {
-    return videoModules[normalized]
-  }
-  return src
-}
 
 const resolvedVideoSrc = resolveVideoSrc(p.video?.src)
 ---

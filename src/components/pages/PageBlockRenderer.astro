@@ -1,0 +1,126 @@
+---
+import type { Lang } from "@/lib/content"
+import HeroSectionBlock from "./blocks/HeroSectionBlock.astro"
+import RichTextBlock from "./blocks/RichTextBlock.astro"
+import GalleryShowcaseBlock from "./blocks/GalleryShowcaseBlock.astro"
+import FaqAccordionBlock from "./blocks/FaqAccordionBlock.astro"
+import CtaBannerBlock from "./blocks/CtaBannerBlock.astro"
+import FeaturesGridBlock from "./blocks/FeaturesGridBlock.astro"
+import StatsCounterBlock from "./blocks/StatsCounterBlock.astro"
+import ProcessStepsBlock from "./blocks/ProcessStepsBlock.astro"
+import CertificationsShowcase from "./blocks/CertificationsShowcase.astro"
+import SurfaceFinishesShowcase from "./blocks/SurfaceFinishesShowcase.astro"
+import CenteredVideoPlayer from "./blocks/CenteredVideoPlayer.astro"
+import FeaturedProjectsShowcase from "./blocks/FeaturedProjectsShowcase.astro"
+import FeaturedProductsBlock from "./blocks/FeaturedProductsBlock.astro"
+import FeaturedMachinesBlock from "./blocks/FeaturedMachinesBlock.astro"
+import LatestArticlesBlock from "./blocks/LatestArticlesBlock.astro"
+
+interface Props {
+  blocks?: any[]
+  lang: Lang
+  mode?: "default" | "landing"
+}
+
+const { blocks = [], lang, mode = "default" } = Astro.props
+---
+
+<div class={mode === "landing" ? "flex flex-col w-full" : "flex flex-col gap-12 sm:gap-16 w-full"}>
+  {
+    blocks.map((block: any) => {
+      if (!block || !block.type) return null
+
+      switch (block.type) {
+        case "hero_section":
+          return <HeroSectionBlock block={block} lang={lang} mode={mode} />
+        case "stats_counter":
+          return <StatsCounterBlock block={block} lang={lang} mode={mode} />
+        case "featured_products":
+          return <FeaturedProductsBlock block={block} lang={lang} mode={mode} />
+        case "surface_finishes_showcase":
+          return <SurfaceFinishesShowcase block={block} lang={lang} mode={mode} />
+        case "featured_machines":
+          return <FeaturedMachinesBlock block={block} lang={lang} mode={mode} />
+        case "centered_video":
+          return <CenteredVideoPlayer block={block} lang={lang} mode={mode} />
+        case "featured_projects":
+          return <FeaturedProjectsShowcase block={block} lang={lang} mode={mode} />
+        case "certifications_showcase":
+          return <CertificationsShowcase block={block} lang={lang} mode={mode} />
+        case "latest_articles":
+          return <LatestArticlesBlock block={block} lang={lang} mode={mode} />
+        case "cta_banner":
+          return <CtaBannerBlock block={block} lang={lang} mode={mode} />
+
+        // 标准正文与辅助区块在 landing 模式下自动获得全屏带与居中黄金阅读宽度
+        case "rich_text":
+          return mode === "landing" ? (
+            <section class="border-b border-border/60 py-16 sm:py-20 bg-background">
+              <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mx-auto w-full max-w-4xl">
+                  <RichTextBlock block={block} lang={lang} />
+                </div>
+              </div>
+            </section>
+          ) : (
+            <RichTextBlock block={block} lang={lang} />
+          )
+
+        case "gallery_showcase":
+          return mode === "landing" ? (
+            <section class="border-b border-border/60 py-16 sm:py-20 bg-background">
+              <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mx-auto w-full max-w-4xl">
+                  <GalleryShowcaseBlock block={block} lang={lang} />
+                </div>
+              </div>
+            </section>
+          ) : (
+            <GalleryShowcaseBlock block={block} lang={lang} />
+          )
+
+        case "faq_accordion":
+          return mode === "landing" ? (
+            <section class="border-b border-border/60 py-16 sm:py-20 bg-background">
+              <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mx-auto w-full max-w-4xl">
+                  <FaqAccordionBlock block={block} lang={lang} />
+                </div>
+              </div>
+            </section>
+          ) : (
+            <FaqAccordionBlock block={block} lang={lang} />
+          )
+
+        case "features_grid":
+          return mode === "landing" ? (
+            <section class="border-b border-border/60 py-16 sm:py-20 bg-muted/20">
+              <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mx-auto w-full max-w-4xl">
+                  <FeaturesGridBlock block={block} lang={lang} />
+                </div>
+              </div>
+            </section>
+          ) : (
+            <FeaturesGridBlock block={block} lang={lang} />
+          )
+
+        case "process_steps":
+          return mode === "landing" ? (
+            <section class="border-b border-border/60 py-16 sm:py-20 bg-background">
+              <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mx-auto w-full max-w-4xl">
+                  <ProcessStepsBlock block={block} lang={lang} />
+                </div>
+              </div>
+            </section>
+          ) : (
+            <ProcessStepsBlock block={block} lang={lang} />
+          )
+
+        default:
+          return null
+      }
+    })
+  }
+</div>

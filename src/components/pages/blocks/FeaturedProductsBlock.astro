@@ -1,0 +1,147 @@
+---
+import type { Lang } from "@/lib/content"
+import { getProducts, getProductCategories, parseEntryId } from "@/lib/content"
+import { getImageHelper } from "@/lib/image"
+import { formatLocalizedUrl } from "@/lib/nav"
+import { ProductCard } from "@/components/products/ProductCard"
+import { BookOpen } from "lucide-react"
+
+interface Props {
+  block?: {
+    type?: "featured_products"
+    badge?: string
+    section_title?: string
+    section_subtitle?: string
+    limit?: number
+    view_all_text?: string
+    view_all_link?: string
+    category?: string
+  }
+  lang: Lang
+  mode?: "default" | "landing"
+}
+
+const { block, lang, mode = "default" } = Astro.props
+
+const limit = block?.limit || 4
+const featuredProducts = await getProducts(lang, {
+  limit,
+  category: block?.category,
+})
+
+const productCategories = await getProductCategories(lang)
+const prodCatMap = new Map(
+  productCategories.map((c) => [parseEntryId(c.id).slug, c.data.title])
+)
+
+const featuredProductCovers = await Promise.all(
+  featuredProducts.map((p) =>
+    getImageHelper({ src: p.data.cover.image, preset: "card-product" })
+  )
+)
+
+const badgeText =
+  block?.badge || (lang === "zh" ? "产品工艺体系" : "Product Capabilities")
+
+const titleText =
+  block?.section_title ||
+  (lang === "zh"
+    ? "精选出版物画册与特种包装"
+    : "Selected Publications & Packaging")
+
+const subtitleText =
+  block?.section_subtitle ||
+  (lang === "zh"
+    ? "涵盖精装书籍、无线胶装、PUR耐候高强度胶订、精品礼盒及特种特异型工艺成品。"
+    : "Hardcover monographs, PUR high-durability catalogs, luxury rigid packaging and corporate collateral.")
+
+const viewAllText =
+  block?.view_all_text ||
+  (lang === "zh"
+    ? "查看全部 200+ 款工艺样品 →"
+    : "View All 200+ Products →")
+
+const viewAllLink = block?.view_all_link || "/products"
+---
+
+{
+  mode === "landing" ? (
+    <section class="border-b border-border/60 py-16 sm:py-20 bg-background">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 flex flex-col justify-between gap-4 border-b border-border/60 pb-4 sm:flex-row sm:items-end">
+          <div class="flex max-w-2xl flex-col gap-2">
+            <div class="flex items-center gap-2">
+              <BookOpen className="size-4 text-primary" />
+              <span class="text-xs font-semibold tracking-wider text-primary uppercase">
+                {badgeText}
+              </span>
+            </div>
+            <h2 class="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+              {titleText}
+            </h2>
+            <p class="text-xs text-muted-foreground sm:text-sm">
+              {subtitleText}
+            </p>
+          </div>
+
+          <a
+            href={formatLocalizedUrl(lang, viewAllLink)}
+            class="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+          >
+            <span>{viewAllText}</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {featuredProducts.map((p, idx) => (
+            <ProductCard
+              lang={lang}
+              product={p}
+              categoryName={prodCatMap.get(p.data.category)}
+              optimizedCover={featuredProductCovers[idx]}
+              loading="lazy"
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  ) : (
+    <section class="flex flex-col gap-8 w-full">
+      <div class="flex flex-col justify-between gap-4 border-b border-border/60 pb-4 sm:flex-row sm:items-end">
+        <div class="flex max-w-2xl flex-col gap-2">
+          <div class="flex items-center gap-2">
+            <BookOpen className="size-4 text-primary" />
+            <span class="text-xs font-semibold tracking-wider text-primary uppercase">
+              {badgeText}
+            </span>
+          </div>
+          <h2 class="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+            {titleText}
+          </h2>
+          <p class="text-xs text-muted-foreground sm:text-sm">
+            {subtitleText}
+          </p>
+        </div>
+
+        <a
+          href={formatLocalizedUrl(lang, viewAllLink)}
+          class="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+        >
+          <span>{viewAllText}</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        {featuredProducts.map((p, idx) => (
+          <ProductCard
+            lang={lang}
+            product={p}
+            categoryName={prodCatMap.get(p.data.category)}
+            optimizedCover={featuredProductCovers[idx]}
+            loading="lazy"
+          />
+        ))}
+      </div>
+    </section>
+  )
+}

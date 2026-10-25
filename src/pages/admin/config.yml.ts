@@ -1,6 +1,9 @@
 import { stringify } from "yaml"
 import { settingsCollection } from "@/cms/settings"
-import { pagesCollection } from "@/cms/pages"
+import {
+  pagesCollection,
+  pagesCommonCollection,
+} from "@/cms/pages"
 import { productprojectsCollection } from "@/cms/product_projects"
 import { productsCollection } from "@/cms/products"
 import { machinesCollection } from "@/cms/machines"
@@ -53,7 +56,9 @@ export async function GET() {
     // 在这里导入所有模块化集合
     collections: [
       settingsCollection,
+      { divider: true },
       pagesCollection,
+      pagesCommonCollection,
       { divider: true },
       productsCollection,
       productprojectsCollection,

@@ -232,6 +232,22 @@ const pages = defineCollection({
   }),
 })
 
+const pages_common = defineCollection({
+  loader: glob({
+    pattern: "**/*.md",
+    base: "./src/content/pages_common",
+    generateId: ({ entry }) => entry.replace(/\.md$/, ""),
+  }),
+  schema: z.object({
+    title: z.string(),
+    slug: z.string().optional(),
+    updated_at: z.coerce.date().optional().nullable(),
+    description: z.string().optional(),
+    blocks: z.array(z.record(z.string(), z.any())).optional().default([]),
+    seo: seoSchema,
+  }),
+})
+
 const help_categories = defineCollection({
   loader: glob({
     pattern: "**/*.md",
@@ -273,6 +289,7 @@ export const collections = {
   article_categories,
   settings,
   pages,
+  pages_common,
   help_categories,
   help_articles,
 }
