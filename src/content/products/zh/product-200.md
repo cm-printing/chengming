@@ -21,6 +21,12 @@ gallery:
     alt: 现代科技智慧城市综合解决方案集 [NO.200] - 内页工艺与色彩微距实拍 01
   - image: https://picsum.photos/seed/cm-prd-g2-200/1200/800.webp
     alt: 现代科技智慧城市综合解决方案集 [NO.200] - 封面装订与材质特写 02
+  - image: https://picsum.photos/id/532/1920/1280.webp
+  - image: https://picsum.photos/id/218/1920/1280.webp
+  - image: https://picsum.photos/id/567/1280/1920.webp
+  - image: https://picsum.photos/id/538/1920/1280.webp
+  - image: https://picsum.photos/id/806/1280/1920.webp
+  - image: https://picsum.photos/id/379/1920/1280.webp
 video:
   src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: 现代科技智慧城市综合解决方案集 [NO.200] 车间高清工况与打样翻阅演示视频
@@ -30,6 +36,7 @@ specs:
   cover_paper: 300g 进口日本金东哑粉纸
   inner_paper: 128g 哑粉纸 (柔和护眼)
   binding: 无线胶装 (进口环保热熔胶)
+  page_count: 16
   custom_specs:
     - label: 色彩认证
       value: ISO 12647-2 国际色彩认证
@@ -39,7 +46,6 @@ specs:
       value: 打样确认后 5-7 个工作日
     - label: 环保标准
       value: FSC 森林产销监管链认证
-  page_count: 16
 seo:
   title: 现代科技智慧城市综合解决方案集 [NO.200] 定制印刷报价与工艺选型 - 诚铭印刷
   description: 提供 现代科技智慧城市综合解决方案集 [NO.200] 的专业印刷定制服务，支持免费色彩打样与全国极速送货。选用优质环保纸张，通过国际色彩标准认证。

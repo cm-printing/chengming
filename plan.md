@@ -1,51 +1,18 @@
 # 任务规划与全站 LCP 优化记录
 
-## 优化全部页面的 LCP（已完成 ✅）
+## 修复轮播图的缩略图不可滚动的问题（已完成 ✅）
 
-全站所有体系化页面（不仅包含 `Page` 动态页面，还涵盖产品、设备、专栏、品类、客户案例等全量静态页面）均已完成 LCP（最大内容绘制）工程化升级：
+- 当图片过多的时候（如产品详情、机器详情包含 8~15 张大图），缩略图导航栏已实现多维平滑滚动与智能居中跟随：
+  1. **自动居中跟随**：主图滑动或切换时，当前激活的缩略图通过 `container.scrollTo` 计算几何偏移量，平滑自动滚动居中至视口中央。
+  2. **双向步进翻页按钮**：当缩略图溢出视口时，左右两侧自动浮现微交互步进切换按钮（`ChevronLeft` / `ChevronRight`），点击平滑翻页。
+  3. **横向滚轮支持**：在缩略图区域滚动鼠标垂直滚轮时，自动平滑重定向为横向滚动，桌面端操作毫无阻滞感。
+  4. **无障碍与视觉反馈**：激活态设置 `aria-current="true"`，保留 `ring-2 ring-primary/30` 高亮外框与 `data-image-component` 优化。
 
-1. **CMS 动态页面与落地页 (`PageBlockRenderer.astro`)**：
-   - 部署「首个视觉区块自适应探测引擎」，动态捕获排在最上方的视觉区块（Hero、RichText、Gallery、Featured 等），赋予全局唯一的 `isLcp={true}`（`fetchpriority="high"` + `loading="eager"`）；其后的所有区块与图片统一继承 `isLcp={false}`（`loading="lazy"`）。
-   - 彻底解决编辑人员后续在顶部插入内容或拖拽调序时的 LCP 错位问题。
+## 优化Product的Project（已完成 ✅）
 
-2. **核心业务列表与大目录页面**：
-   - **产品中心 (`/products` - `ProductCatalog.tsx`)**：首张卡片赋予 `priority={true}`（`fetchPriority="high"` + `loading="eager"`），第 2~4 张首屏可见卡片采用 `loading="eager"`，第 4 张以后全部 `loading="lazy"`。
-   - **设备中心 (`/machines` - `MachineCatalog.tsx`)**：首张机台实拍卡片赋予 `priority={true}`，首屏可见机台采用 `loading="eager"`，其余卡片 `loading="lazy"`。
-   - **行业专栏 (`/insight` - `InsightCatalog.tsx`)**：首篇文章配图赋予 `priority={true}`，首屏文章采用 `loading="eager"`，其余卡片 `loading="lazy"`。
-
-3. **品类与案例总览大图矩阵**：
-   - **装订工艺品类 (`/products/category` - `index.astro`)**：升级为 `<ResponsivePicture>`，首张品类封面应用 `isLcp={true}`，前 3 张首屏卡片 `eager`，其余 `lazy`。
-   - **标杆案例总览 (`/products/project` - `index.astro`)**：升级为 `<ResponsivePicture>`，首个案例封面应用 `isLcp={true}`，前 3 张首屏卡片 `eager`，其余 `lazy`。
-
-4. **分类过滤与单项落地页**：
-   - **特定品类产品列表 (`/products/category/[slug]`)**：首张卡片 `priority={true}`，首屏 4 张 `eager`，其余 `lazy`。
-   - **特定案例单品成果 (`/products/project/[slug]`)**：首张卡片 `priority={true}`，首屏 4 张 `eager`，其余 `lazy`。
-   - **特定设备品类列表 (`/machines/category/[slug]`)**：首张卡片 `priority={true}`，首屏 4 张 `eager`，其余 `lazy`。
-   - **特定专栏主题列表 (`/insight/category/[slug]`)**：首张卡片 `priority={true}`，首屏 4 张 `eager`，其余 `lazy`。
-
-5. **详情页**：
-   - **文章详情 (`/insight/[slug]`)**：文章 Hero 头图采用 `<ResponsivePicture isLcp={true} />`，多分辨率阶梯切片 + AVIF/WebP 格式协商。
-   - **产品与设备详情 (`/products/[slug]`, `/machines/[slug]`)**：`ProductGallery.tsx` 严格指定首张幻灯片 `fetchPriority="high"` + `loading="eager"`，下方缩略图及后续幻灯片使用 `loading="lazy"`。
-
----
-
-## 基于 Astro 审计工具反馈的无障碍（A11y）与图像组件优化（已完成 ✅）
-
-通过对用户提供的 Dev Toolbar 审计截图（`image/plan/` 目录）深入排查，逐一完成了底层修复：
-
-1. **消除冗余 ARIA 角色警告 (`a11y-no-redundant-roles`)**：
-   - **问题现象**：提示 `HTML element has redundant ARIA roles: Giving these elements an ARIA role that is already set by the browser has no effect and is redundant.`，高亮分页器区域。
-   - **根因分析**：[`src/components/ui/pagination.tsx`](file:///d:/CommonFile/Web_Project/Astro/chengming/src/components/ui/pagination.tsx) 的 `<nav>` 元素硬编码了 `role="navigation"`。在 HTML5 规范中，`<nav>` 标签自带隐式 `navigation` 地标角色，再次显式设置属于规范冗余。
-   - **优化实施**：移除 `<nav>` 上的 `role="navigation"`，保留 `aria-label="pagination"`。
-
-2. **修复表单 Label 关联与无障碍可访问性 (`a11y-invalid-label`)**：
-   - **问题现象**：提示 `` `label` element should have an associated control and a text content. ``，高亮产品中心侧边栏搜索框。
-   - **根因分析**：[`src/components/products/ProductFilterSidebar.tsx`](file:///d:/CommonFile/Web_Project/Astro/chengming/src/components/products/ProductFilterSidebar.tsx) 的 `<label>` 缺少 `htmlFor` 关联属性，且其兄弟组件 `<PagefindAutocompleteInput>` 未绑定对应的 `id`。
-   - **优化实施**：在 `<label>` 上指定 `htmlFor="product-search-input"`，并向 `<PagefindAutocompleteInput>` 传递对应的 `id="product-search-input"`，建立标准表单控件双向绑定。
-
-3. **解决 Astro 图像优化审计告警 (`perf-use-image-component`)**：
-   - **问题现象**：提示 `Use the Image component: This image could be replaced with the Image component to improve performance.`，高亮 Footer Logo 图标与相关图片区块。
-   - **根因分析**：Astro Dev Toolbar 的审计规则 `img:not([data-image-component])` 检查所有未带有 `data-image-component` 属性的原生 `img` 标签。
-   - **优化实施**：
-     - 在所有动态 React 组件（[`Logo.tsx`](file:///d:/CommonFile/Web_Project/Astro/chengming/src/components/common/Logo.tsx)、[`ProductCard.tsx`](file:///d:/CommonFile/Web_Project/Astro/chengming/src/components/products/ProductCard.tsx)、[`MachineCard.tsx`](file:///d:/CommonFile/Web_Project/Astro/chengming/src/components/machines/MachineCard.tsx)、[`ArticleCard.tsx`](file:///d:/CommonFile/Web_Project/Astro/chengming/src/components/insight/ArticleCard.tsx)、[`ProductGallery.tsx`](file:///d:/CommonFile/Web_Project/Astro/chengming/src/components/products/ProductGallery.tsx)）中统一附加 `data-image-component=""` 属性并引入 `cleanAltText` 深度过滤 `image` / `picture` / `photo` 违规关键词。
-     - 在所有 Astro 展示区块（[`FeaturedProjectsShowcase.astro`](file:///d:/CommonFile/Web_Project/Astro/chengming/src/components/pages/blocks/FeaturedProjectsShowcase.astro)、[`SurfaceFinishesShowcase.astro`](file:///d:/CommonFile/Web_Project/Astro/chengming/src/components/pages/blocks/SurfaceFinishesShowcase.astro)）中，将原生的 `<img>` 标签全量替换为 `<ResponsivePicture>` 组件，由 Astro 底层 Sharp 引擎自动编译切片并注入 `data-image-component`。
+- 在移动端/小屏幕视口下，全站所有展示 Product Project（客户案例与定制项目）的模块均统一重构为标准两列（`grid-cols-2`）网格：
+  1. **客户项目案例大列表 (`/products/project` - `index.astro`)**：小屏幕由原先的单列改为两列网格（`grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3`），卡片主体适配紧凑排版与微调字号。
+  2. **首页/落地页精选项目展演区块 (`FeaturedProjectsShowcase.astro`)**：移动端小屏幕同步调整为双列（`grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3`）。
+  3. **单项案例成果列表 (`/products/project/[slug].astro`)**：项目交付产品网格调整为双列（`grid-cols-2 gap-3 sm:gap-6 pt-4`）。
+  4. **全站导航栏移动端抽屉 (`Header.tsx`)**：移动端 Sheet 抽屉下的 Product Project 链接列表与 Category 列表重构为规整的双列排布（`grid grid-cols-2 gap-x-2 gap-y-1`）。
+  5. **装订工艺品类总览 (`/products/category/index.astro`)**：协同优化为小屏幕双列网格（`grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3`），保持视觉韵律一致。

@@ -144,7 +144,7 @@ const pageDesc =
     </div>
 
     {/* 3. 品类卡片矩阵网格 (3列响应式) */}
-    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
       {
         categories.map((cat, idx) => {
           const { slug } = parseEntryId(cat.id)
@@ -179,7 +179,7 @@ const pageDesc =
               </a>
 
               {/* 卡片主体内容 */}
-              <div class="flex flex-1 flex-col justify-between p-5">
+              <div class="flex flex-1 flex-col justify-between p-3 sm:p-5">
                 <div>
                   {/* 分类元数据 Badge */}
                   <div class="flex items-center justify-between gap-2">
@@ -195,29 +195,32 @@ const pageDesc =
                   <div class="relative mt-3 border-t border-border/50 pt-2.5">
                     <div class="absolute inset-x-0 -top-px h-px origin-right scale-x-0 bg-primary transition-transform duration-700 ease-out group-hover:origin-left group-hover:scale-x-100" />
 
-                    <h2 class="font-heading text-base font-bold text-foreground transition-colors group-hover:text-primary sm:text-lg">
+                    <h2 class="font-heading text-sm font-bold text-foreground transition-colors group-hover:text-primary sm:text-lg line-clamp-2">
                       <a href={href}>{cat.data.title}</a>
                     </h2>
                   </div>
 
                   {/* 分类简介 */}
                   {cat.data.description && (
-                    <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+                    <p class="mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground sm:text-sm sm:line-clamp-3">
                       {cat.data.description}
                     </p>
                   )}
                 </div>
 
                 {/* 卡片底部操作按钮 */}
-                <div class="mt-4 border-t border-border/40 pt-3">
+                <div class="mt-3 border-t border-border/40 pt-2 sm:mt-4 sm:pt-3">
                   <a
                     href={href}
                     class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors group-hover:underline"
                   >
-                    <span>
+                    <span class="hidden sm:inline">
                       {lang === "zh"
                         ? "查看工艺规格与落地产品"
                         : "Explore Craft & Products"}
+                    </span>
+                    <span class="sm:hidden text-xs">
+                      {lang === "zh" ? "查看品类" : "Explore"}
                     </span>
                     <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </a>

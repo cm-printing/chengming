@@ -458,7 +458,7 @@ export function Header({
                             <span className="mb-1 block text-sm font-semibold text-muted-foreground">
                               {lang === "zh" ? "产品分类" : "Categories"}
                             </span>
-                            <div className="grid grid-cols-1 gap-1">
+                            <div className="grid grid-cols-2 gap-x-2 gap-y-1">
                               {categoryItems.map((sub, sIdx) => {
                                 const href = formatUrl(sub, item.base_path)
                                 return (
@@ -496,7 +496,7 @@ export function Header({
                             <span className="mb-1 block text-sm font-semibold text-muted-foreground">
                               {lang === "zh" ? "客户案例" : "Projects"}
                             </span>
-                            <div className="grid grid-cols-1 gap-1">
+                            <div className="grid grid-cols-2 gap-x-2 gap-y-1">
                               {projectItems.map((sub, sIdx) => {
                                 const href = formatUrl(sub, item.base_path)
                                 return (

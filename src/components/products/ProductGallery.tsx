@@ -13,6 +13,7 @@ import "react-photo-view/dist/react-photo-view.css"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { resolveImageSrc } from "@/lib/media"
+import { cleanAltText } from "@/lib/image"
 
 export interface GalleryItem {
   image: string
@@ -49,6 +50,74 @@ export function ProductGallery({ cover, gallery = [] }: ProductGalleryProps) {
   const [api, setApi] = React.useState<CarouselApi>()
   const [current, setCurrent] = React.useState(0)
 
+  // 缩略图容器与按键 ref 引用 (实现自动跟随与居中)
+  const thumbContainerRef = React.useRef<HTMLDivElement>(null)
+  const thumbRefs = React.useRef<(HTMLButtonElement | null)[]>([])
+
+  // 缩略图左右溢出滚动状态
+  const [canScrollLeft, setCanScrollLeft] = React.useState(false)
+  const [canScrollRight, setCanScrollRight] = React.useState(false)
+
+  const updateScrollState = React.useCallback(() => {
+    const el = thumbContainerRef.current
+    if (!el) return
+    setCanScrollLeft(el.scrollLeft > 6)
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 6)
+  }, [])
+
+  // 监听缩略图容器滚动与窗口大小调整
+  React.useEffect(() => {
+    const el = thumbContainerRef.current
+    if (!el) return
+
+    updateScrollState()
+    el.addEventListener("scroll", updateScrollState, { passive: true })
+    window.addEventListener("resize", updateScrollState)
+
+    return () => {
+      el.removeEventListener("scroll", updateScrollState)
+      window.removeEventListener("resize", updateScrollState)
+    }
+  }, [allImages.length, updateScrollState])
+
+  // 支持在缩略图区域使用垂直滚轮平滑进行横向滚动
+  React.useEffect(() => {
+    const el = thumbContainerRef.current
+    if (!el) return
+
+    const handleWheel = (e: WheelEvent) => {
+      if (el.scrollWidth > el.clientWidth && e.deltaY !== 0) {
+        e.preventDefault()
+        el.scrollBy({
+          left: e.deltaY,
+          behavior: "smooth",
+        })
+      }
+    }
+
+    el.addEventListener("wheel", handleWheel, { passive: false })
+    return () => {
+      el.removeEventListener("wheel", handleWheel)
+    }
+  }, [])
+
+  // 核心特性：当主轮播索引改变时，自动居中当前激活的缩略图到可视窗口中
+  React.useEffect(() => {
+    const container = thumbContainerRef.current
+    const activeThumb = thumbRefs.current[current]
+    if (container && activeThumb) {
+      const containerWidth = container.offsetWidth
+      const thumbLeft = activeThumb.offsetLeft
+      const thumbWidth = activeThumb.offsetWidth
+      const targetScrollLeft = thumbLeft - containerWidth / 2 + thumbWidth / 2
+
+      container.scrollTo({
+        left: Math.max(0, targetScrollLeft),
+        behavior: "smooth",
+      })
+    }
+  }, [current])
+
   // 当轮播滑动或选中项改变时同步当前索引
   React.useEffect(() => {
     if (!api) return
@@ -71,6 +140,13 @@ export function ProductGallery({ cover, gallery = [] }: ProductGalleryProps) {
     api?.scrollTo(index)
   }
 
+  const scrollThumbs = (direction: "left" | "right") => {
+    const el = thumbContainerRef.current
+    if (!el) return
+    const offset = direction === "left" ? -180 : 180
+    el.scrollBy({ left: offset, behavior: "smooth" })
+  }
+
   return (
     <PhotoProvider maskOpacity={0.88} bannerVisible={false} speed={() => 260}>
       <div className="flex w-full flex-col gap-3.5 sm:gap-4">
@@ -91,15 +167,10 @@ export function ProductGallery({ cover, gallery = [] }: ProductGalleryProps) {
                     <PhotoView src={resolveImageSrc(img.image) || img.image}>
                       <img
                         src={resolveImageSrc(img.image) || img.image}
-                        alt={
-                          (
-                            img.alt ||
-                            cover.alt ||
-                            `Product detail view ${idx + 1}`
-                          )
-                            .replace(/\b(?:image|picture|photo)\b/gi, "")
-                            .trim() || `Product view ${idx + 1}`
-                        }
+                        alt={cleanAltText(
+                          img.alt || cover.alt,
+                          `Product detail view ${idx + 1}`
+                        )}
                         className="size-full cursor-zoom-in object-cover transition-transform duration-300 hover:scale-[1.02]"
                         width={960}
                         height={720}
@@ -151,39 +222,75 @@ export function ProductGallery({ cover, gallery = [] }: ProductGalleryProps) {
           )}
         </div>
 
-        {/* 2. 缩略图横向导航栏 (点击直接跳转到对应幻灯片) */}
+        {/* 2. 缩略图横向导航栏 (支持多图自动跟随居中、左右渐变步进翻页与平滑横向滚轮) */}
         {allImages.length > 1 && (
-          <div className="flex [scrollbar-width:none] gap-2.5 overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden">
-            {allImages.map((img, idx) => {
-              const isSelected = idx === current
-              return (
+          <div className="relative group/thumbs w-full">
+            {/* 左侧平滑步进按钮 */}
+            {canScrollLeft && (
+              <div className="absolute left-1 top-1/2 z-10 -translate-y-1/2">
                 <button
-                  key={idx}
                   type="button"
-                  onClick={() => scrollTo(idx)}
-                  aria-label={`Switch to slide ${idx + 1}`}
-                  className={cn(
-                    "relative size-16 shrink-0 cursor-pointer overflow-hidden rounded-xl border-2 bg-muted transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-primary sm:size-20",
-                    isSelected
-                      ? "border-primary opacity-100 shadow-xs ring-2 ring-primary/30"
-                      : "border-border/60 opacity-60 hover:border-foreground/30 hover:opacity-100"
-                  )}
+                  onClick={() => scrollThumbs("left")}
+                  aria-label="Scroll thumbnails left"
+                  className="flex size-7.5 cursor-pointer items-center justify-center rounded-full border border-border/90 bg-background/95 text-foreground shadow-md backdrop-blur-sm transition-all hover:scale-105 hover:bg-background active:scale-95"
                 >
-                  <img
-                    src={resolveImageSrc(img.image) || img.image}
-                    alt={(img.alt || `Thumbnail ${idx + 1}`)
-                      .replace(/\b(?:image|picture|photo)\b/gi, "")
-                      .trim()}
-                    width={80}
-                    height={80}
-                    decoding="async"
-                    className="size-full object-cover"
-                    loading="lazy"
-                    data-image-component=""
-                  />
+                  <ChevronLeft className="size-4" />
                 </button>
-              )
-            })}
+              </div>
+            )}
+
+            {/* 缩略图横向滚动轨道 */}
+            <div
+              ref={thumbContainerRef}
+              className="flex gap-2.5 overflow-x-auto pb-1.5 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-1"
+            >
+              {allImages.map((img, idx) => {
+                const isSelected = idx === current
+                return (
+                  <button
+                    key={idx}
+                    ref={(el) => {
+                      thumbRefs.current[idx] = el
+                    }}
+                    type="button"
+                    onClick={() => scrollTo(idx)}
+                    aria-label={`Switch to slide ${idx + 1}`}
+                    aria-current={isSelected ? "true" : undefined}
+                    className={cn(
+                      "relative size-16 shrink-0 cursor-pointer overflow-hidden rounded-xl border-2 bg-muted transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-primary sm:size-20",
+                      isSelected
+                        ? "border-primary opacity-100 shadow-xs ring-2 ring-primary/30"
+                        : "border-border/60 opacity-60 hover:border-foreground/30 hover:opacity-100"
+                    )}
+                  >
+                    <img
+                      src={resolveImageSrc(img.image) || img.image}
+                      alt={cleanAltText(img.alt, `Thumbnail ${idx + 1}`)}
+                      width={80}
+                      height={80}
+                      decoding="async"
+                      className="size-full object-cover"
+                      loading="lazy"
+                      data-image-component=""
+                    />
+                  </button>
+                )
+              })}
+            </div>
+
+            {/* 右侧平滑步进按钮 */}
+            {canScrollRight && (
+              <div className="absolute right-1 top-1/2 z-10 -translate-y-1/2">
+                <button
+                  type="button"
+                  onClick={() => scrollThumbs("right")}
+                  aria-label="Scroll thumbnails right"
+                  className="flex size-7.5 cursor-pointer items-center justify-center rounded-full border border-border/90 bg-background/95 text-foreground shadow-md backdrop-blur-sm transition-all hover:scale-105 hover:bg-background active:scale-95"
+                >
+                  <ChevronRight className="size-4" />
+                </button>
+              </div>
+            )}
           </div>
         )}
       </div>

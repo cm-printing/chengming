@@ -21,6 +21,18 @@ gallery:
     alt: Smart Metropolis Future Infrastructure Solutions Atlas [NO.200] - Inner spread color detail 01
   - image: https://picsum.photos/seed/cm-prd-g2-200/1200/800.webp
     alt: Smart Metropolis Future Infrastructure Solutions Atlas [NO.200] - Cover texture and binding angle 02
+  - image: https://picsum.photos/id/532/1920/1280.webp
+    alt: Smart Metropolis Future Infrastructure Solutions Atlas [NO.200] - Cover texture and binding angle 02
+  - image: https://picsum.photos/id/218/1920/1280.webp
+    alt: Smart Metropolis Future Infrastructure Solutions Atlas [NO.200] - Cover texture and binding angle 02
+  - image: https://picsum.photos/id/567/1280/1920.webp
+    alt: Smart Metropolis Future Infrastructure Solutions Atlas [NO.200] - Cover texture and binding angle 02
+  - image: https://picsum.photos/id/538/1920/1280.webp
+    alt: Smart Metropolis Future Infrastructure Solutions Atlas [NO.200] - Cover texture and binding angle 02
+  - image: https://picsum.photos/id/806/1280/1920.webp
+    alt: Smart Metropolis Future Infrastructure Solutions Atlas [NO.200] - Cover texture and binding angle 02
+  - image: https://picsum.photos/id/379/1920/1280.webp
+    alt: Smart Metropolis Future Infrastructure Solutions Atlas [NO.200] - Cover texture and binding angle 02
 video:
   src: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
   title: Smart Metropolis Future Infrastructure Solutions Atlas [NO.200] Automated Prototyping Showcase Video
@@ -30,6 +42,7 @@ specs:
   cover_paper: 300gsm Japanese Silk Matte Board
   inner_paper: 128gsm Eye-Care Silk Matte
   binding: Industrial Perfect Bound (Hot-Melt Adhesive)
+  page_count: 16
   custom_specs:
     - label: Color Certification
       value: ISO 12647-2 Certified Standards
@@ -39,7 +52,6 @@ specs:
       value: 5-7 business days post proofing
     - label: Eco Credentials
       value: FSC Chain of Custody Standard
-  page_count: 16
 seo:
   title: Smart Metropolis Future Infrastructure Solutions Atlas [NO.200] Custom Printing & Manufacturing | Chengming
   description: High-fidelity custom printing for Smart Metropolis Future Infrastructure Solutions Atlas [NO.200]. Free color proofing and worldwide export shipping. ISO 12647-2 certified production.

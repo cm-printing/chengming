@@ -99,7 +99,7 @@ const subtitle =
           </div>
 
           {/* 3 列精选标杆项目卡片 */}
-          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
             {featuredProjects.map((proj, idx) => {
               const { slug } = parseEntryId(proj.id)
               const href = `/${lang}/products/project/${slug}`
@@ -124,7 +124,7 @@ const subtitle =
                   </a>
 
                   {/* 卡片主体 */}
-                  <div class="flex flex-1 flex-col justify-between p-5">
+                  <div class="flex flex-1 flex-col justify-between p-3 sm:p-5">
                     <div>
                       {/* 顶部标签元数据 */}
                       <div class="flex flex-wrap items-center gap-2">
@@ -160,7 +160,7 @@ const subtitle =
                       {/* 1px 滑动分割线动画 */}
                       <div class="relative mt-3.5 border-t border-border/50 pt-2.5">
                         <div class="absolute inset-x-0 -top-px h-px origin-right scale-x-0 bg-primary transition-transform duration-700 ease-out group-hover:origin-left group-hover:scale-x-100" />
-                        <h3 class="font-heading text-base font-bold text-foreground transition-colors group-hover:text-primary sm:text-lg">
+                        <h3 class="font-heading text-sm font-bold text-foreground transition-colors group-hover:text-primary sm:text-lg line-clamp-2">
                           <a href={href}>{proj.data.title}</a>
                         </h3>
                       </div>
@@ -232,7 +232,7 @@ const subtitle =
       </div>
 
       {/* 3 列精选标杆项目卡片 */}
-      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
         {featuredProjects.map((proj) => {
           const { slug } = parseEntryId(proj.id)
           const href = `/${lang}/products/project/${slug}`
@@ -256,7 +256,7 @@ const subtitle =
               </a>
 
               {/* 卡片主体 */}
-              <div class="flex flex-1 flex-col justify-between p-5">
+              <div class="flex flex-1 flex-col justify-between p-3 sm:p-5">
                 <div>
                   {/* 顶部标签元数据 */}
                   <div class="flex flex-wrap items-center gap-2">
@@ -292,7 +292,7 @@ const subtitle =
                   {/* 1px 滑动分割线动画 */}
                   <div class="relative mt-3.5 border-t border-border/50 pt-2.5">
                     <div class="absolute inset-x-0 -top-px h-px origin-right scale-x-0 bg-primary transition-transform duration-700 ease-out group-hover:origin-left group-hover:scale-x-100" />
-                    <h3 class="font-heading text-base font-bold text-foreground transition-colors group-hover:text-primary sm:text-lg">
+                    <h3 class="font-heading text-sm font-bold text-foreground transition-colors group-hover:text-primary sm:text-lg line-clamp-2">
                       <a href={href}>{proj.data.title}</a>
                     </h3>
                   </div>

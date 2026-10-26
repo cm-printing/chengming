@@ -23,7 +23,12 @@ const { lang = "zh", title, description, seo } = Astro.props
 
 const settings = await getSettings(lang)
 const siteInfo = settings.site_info ?? {}
-const logo = siteInfo.logo ? { ...siteInfo.logo, image: resolveImageSrc(siteInfo.logo.image) || siteInfo.logo.image } : null
+const logo = siteInfo.logo
+  ? {
+      ...siteInfo.logo,
+      image: resolveImageSrc(siteInfo.logo.image) || siteInfo.logo.image,
+    }
+  : null
 
 // 核心优化：彻底废弃文件静态读取，完全由代码动态读取各体系内容集合生成强类型导航
 const navigation = await getDynamicNavigation(lang)
