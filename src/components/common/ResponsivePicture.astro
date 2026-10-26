@@ -1,5 +1,5 @@
 ---
-import { Picture } from "astro:assets"
+import { Picture, Image } from "astro:assets"
 import { resolveImageMetadata } from "@/lib/media"
 import { cleanAltText } from "@/lib/image"
 
@@ -40,7 +40,7 @@ const {
 const resolvedTarget = resolveImageMetadata(src) || fallbackSrc
 const cleanedAlt = cleanAltText(alt, "诚铭印刷")
 
-// 如果是 SVG 或 Data URI，Picture 无法缩放格式转换，降级为原生 img
+// 如果是 SVG 或 Data URI，Picture 无法缩放格式转换，统一使用 Astro 的 Image 组件渲染
 const isPlainImage =
   typeof resolvedTarget === "string" &&
   (resolvedTarget.endsWith(".svg") || resolvedTarget.startsWith("data:"))
@@ -48,7 +48,7 @@ const isPlainImage =
 
 {
   isPlainImage ? (
-    <img
+    <Image
       src={resolvedTarget}
       alt={cleanedAlt}
       class={className}

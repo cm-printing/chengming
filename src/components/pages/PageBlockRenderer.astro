@@ -24,18 +24,37 @@ interface Props {
 }
 
 const { blocks = [], lang, mode = "default" } = Astro.props
+
+// 动态侦测全页面中首个承载核心视觉大图的区块，作为该页唯一的动态 LCP 候选者
+let firstVisualBlockIndex = -1
+for (let i = 0; i < blocks.length; i++) {
+  const b = blocks[i]
+  if (!b || !b.type) continue
+  if (
+    (b.type === "hero_section" && b.image) ||
+    (b.type === "rich_text" && b.image) ||
+    (b.type === "gallery_showcase" && b.images && b.images.length > 0) ||
+    b.type === "featured_products" ||
+    b.type === "featured_projects" ||
+    b.type === "featured_machines"
+  ) {
+    firstVisualBlockIndex = i
+    break
+  }
+}
 ---
 
 <div class={mode === "landing" ? "flex flex-col w-full" : "flex flex-col gap-12 sm:gap-16 w-full"}>
   {
-    blocks.map((block: any) => {
+    blocks.map((block: any, index: number) => {
+      const isLcp = index === firstVisualBlockIndex
       if (!block || !block.type) return null
 
       switch (block.type) {
         case "contact_section":
           return <ContactSectionBlock block={block} lang={lang} mode={mode} />
         case "hero_section":
-          return <HeroSectionBlock block={block} lang={lang} mode={mode} />
+          return <HeroSectionBlock block={block} lang={lang} mode={mode} isLcp={isLcp} />
         case "features_grid":
           return <FeaturesGridBlock block={block} lang={lang} />
         case "stats_counter":
@@ -45,9 +64,9 @@ const { blocks = [], lang, mode = "default" } = Astro.props
         case "faq_accordion":
           return <FaqAccordionBlock block={block} lang={lang} />
         case "rich_text":
-          return <RichTextBlock block={block} lang={lang} />
+          return <RichTextBlock block={block} lang={lang} isLcp={isLcp} />
         case "gallery_showcase":
-          return <GalleryShowcaseBlock block={block} lang={lang} />
+          return <GalleryShowcaseBlock block={block} lang={lang} isLcp={isLcp} />
         case "featured_products":
           return <FeaturedProductsBlock block={block} lang={lang} mode={mode} />
         case "surface_finishes_showcase":

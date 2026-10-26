@@ -32,9 +32,10 @@ interface Props {
   }
   lang: Lang
   mode?: "default" | "landing"
+  isLcp?: boolean
 }
 
-const { block, lang, mode = "default" } = Astro.props
+const { block, lang, mode = "default", isLcp = false } = Astro.props
 
 const isBannerMode = mode === "landing" || block.variant === "banner"
 
@@ -179,7 +180,7 @@ const guarantees = block.guarantees || (isBannerMode ? defaultGuarantees : [])
           <ResponsivePicture
             src={block.image}
             alt={block.title}
-            isLcp={true}
+            isLcp={isLcp}
             width={1200}
             height={675}
             class="size-full object-cover"

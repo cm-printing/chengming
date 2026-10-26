@@ -11,9 +11,10 @@ interface Props {
     image_position?: "left" | "right"
   }
   lang: Lang
+  isLcp?: boolean
 }
 
-const { block } = Astro.props
+const { block, isLcp = false } = Astro.props
 const hasImage = Boolean(block.image)
 const isImageLeft = block.image_position === "left"
 
@@ -66,7 +67,7 @@ function formatBlockContent(text: string) {
             alt={block.section_title || "诚铭印刷"}
             width={800}
             height={600}
-            isLcp={false}
+            isLcp={isLcp}
             class="size-full object-cover"
           />
         </div>
@@ -86,7 +87,7 @@ function formatBlockContent(text: string) {
             alt={block.section_title || "诚铭印刷"}
             width={800}
             height={600}
-            isLcp={false}
+            isLcp={isLcp}
             class="size-full object-cover"
           />
         </div>
