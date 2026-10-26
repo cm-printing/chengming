@@ -3,6 +3,8 @@ import type { Lang } from "@/lib/content"
 import { getProductProjects, getProducts, parseEntryId } from "@/lib/content"
 import { Badge } from "@/components/ui/badge"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
+import ResponsivePicture from "@/components/common/ResponsivePicture.astro"
+import { cleanAltText } from "@/lib/image"
 import {
   Briefcase,
   Building2,
@@ -111,13 +113,11 @@ const subtitle =
                     class="relative block overflow-hidden bg-muted"
                   >
                     <AspectRatio ratio={16 / 9}>
-                      <img
-                        src={
-                          proj.data.cover?.image ||
-                          "https://picsum.photos/seed/project-cover-default/800/450.webp"
-                        }
-                        alt={proj.data.cover?.alt || proj.data.title}
-                        loading={isLcp && idx < 3 ? "eager" : "lazy"} fetchpriority={isLcp && idx === 0 ? "high" : undefined}
+                      <ResponsivePicture
+                        src={proj.data.cover?.image || "https://picsum.photos/seed/project-cover-default/800/450.webp"}
+                        alt={cleanAltText(proj.data.cover?.alt, proj.data.title)}
+                        isLcp={isLcp && idx === 0}
+                        loading={isLcp && idx < 3 ? "eager" : "lazy"}
                         class="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     </AspectRatio>
@@ -246,12 +246,9 @@ const subtitle =
                 class="relative block overflow-hidden bg-muted"
               >
                 <AspectRatio ratio={16 / 9}>
-                  <img
-                    src={
-                      proj.data.cover?.image ||
-                      "https://picsum.photos/seed/project-cover-default/800/450.webp"
-                    }
-                    alt={proj.data.cover?.alt || proj.data.title}
+                  <ResponsivePicture
+                    src={proj.data.cover?.image || "https://picsum.photos/seed/project-cover-default/800/450.webp"}
+                    alt={cleanAltText(proj.data.cover?.alt, proj.data.title)}
                     loading="lazy"
                     class="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />

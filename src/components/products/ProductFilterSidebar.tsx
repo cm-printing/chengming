@@ -128,11 +128,15 @@ export function ProductFilterContent({
 
       {/* 搜索框 */}
       <div className="flex flex-col gap-1.5 pt-1">
-        <label className="flex items-center gap-1.5 text-sm font-semibold text-muted-foreground">
+        <label
+          htmlFor="product-search-input"
+          className="flex items-center gap-1.5 text-sm font-semibold text-muted-foreground"
+        >
           <Search className="size-3.5 text-primary" />
           <span>{lang === "zh" ? "产品关键词搜索" : "Search Products"}</span>
         </label>
         <PagefindAutocompleteInput
+          id="product-search-input"
           lang={lang}
           filterType="product"
           value={searchQuery}

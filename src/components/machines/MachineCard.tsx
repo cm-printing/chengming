@@ -3,6 +3,7 @@ import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { Badge } from "@/components/ui/badge"
 import { parseEntryId, type Lang } from "@/lib/meta"
+import { cleanAltText } from "@/lib/image"
 import { formatLocalizedUrl } from "@/lib/nav"
 import type { MachineEntry } from "@/lib/content"
 
@@ -45,12 +46,9 @@ export function MachineCard({
             height={optimizedCover?.height || 400}
             decoding="async"
             fetchPriority={priority ? "high" : "low"}
-            alt={
-              (m.cover.alt || m.title)
-                .replace(/\b(?:image|picture|photo)\b/gi, "")
-                .trim() || m.title
-            }
+            alt={cleanAltText(m.cover.alt, m.title)}
             loading={priority ? "eager" : (loading ?? "lazy")}
+            data-image-component=""
             className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         </AspectRatio>

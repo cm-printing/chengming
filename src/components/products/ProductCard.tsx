@@ -2,6 +2,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { Badge } from "@/components/ui/badge"
 import { parseEntryId, type Lang } from "@/lib/meta"
+import { cleanAltText } from "@/lib/image"
 import { formatLocalizedUrl } from "@/lib/nav"
 import type { ProductEntry } from "@/lib/content"
 
@@ -46,12 +47,9 @@ export function ProductCard({
             height={optimizedCover?.height || 400}
             decoding="async"
             fetchPriority={priority ? "high" : "low"}
-            alt={
-              (p.cover.alt || p.title)
-                .replace(/\b(?:image|picture|photo)\b/gi, "")
-                .trim() || p.title
-            }
+            alt={cleanAltText(p.cover.alt, p.title)}
             loading={priority ? "eager" : (loading ?? "lazy")}
+            data-image-component=""
             className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         </AspectRatio>

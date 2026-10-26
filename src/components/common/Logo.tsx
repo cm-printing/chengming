@@ -5,6 +5,7 @@ import { Printer } from "lucide-react"
 import type { Lang } from "@/lib/meta"
 import { formatLocalizedUrl } from "@/lib/nav"
 import { resolveImageSrc } from "@/lib/media"
+import { cleanAltText } from "@/lib/image"
 import { cn } from "@/lib/utils"
 
 export interface LogoProps {
@@ -61,15 +62,13 @@ export function Logo({
         {hasValidImage ? (
           <img
             src={resolveImageSrc(logo?.image) || logo!.image}
-            alt={
-              logo?.alt?.replace(/\b(?:image|picture|photo)\b/gi, "").trim() ||
-              siteName
-            }
+            alt={cleanAltText(logo?.alt, siteName)}
             width={variant === "header" ? 38 : 48}
             height={variant === "header" ? 38 : 48}
             loading={variant === "header" ? "eager" : "lazy"}
             fetchPriority={variant === "header" ? "high" : "low"}
             decoding="async"
+            data-image-component=""
             onError={() => setImageError(true)}
             className="size-full object-contain p-1"
           />

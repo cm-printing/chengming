@@ -106,6 +106,7 @@ export function ProductGallery({ cover, gallery = [] }: ProductGalleryProps) {
                         decoding="async"
                         loading={idx === 0 ? "eager" : "lazy"}
                         fetchPriority={idx === 0 ? "high" : "low"}
+                        data-image-component=""
                       />
                     </PhotoView>
                   </AspectRatio>
@@ -178,6 +179,7 @@ export function ProductGallery({ cover, gallery = [] }: ProductGalleryProps) {
                     decoding="async"
                     className="size-full object-cover"
                     loading="lazy"
+                    data-image-component=""
                   />
                 </button>
               )
