@@ -12,6 +12,7 @@ import {
 } from "lucide-react"
 
 interface Props {
+  isLcp?: boolean
   block?: {
     type?: string
     section_title?: string
@@ -22,7 +23,7 @@ interface Props {
   mode?: "default" | "landing"
 }
 
-const { block, lang, mode = "default" } = Astro.props
+const { block, lang, mode = "default", isLcp = false } = Astro.props
 
 const limit = block?.limit || 3
 const [allProjects, allProducts] = await Promise.all([
@@ -97,7 +98,7 @@ const subtitle =
 
           {/* 3 列精选标杆项目卡片 */}
           <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredProjects.map((proj) => {
+            {featuredProjects.map((proj, idx) => {
               const { slug } = parseEntryId(proj.id)
               const href = `/${lang}/products/project/${slug}`
               const count = productCountMap.get(slug) || 0
@@ -116,7 +117,7 @@ const subtitle =
                           "https://picsum.photos/seed/project-cover-default/800/450.webp"
                         }
                         alt={proj.data.cover?.alt || proj.data.title}
-                        loading="lazy"
+                        loading={isLcp && idx < 3 ? "eager" : "lazy"} fetchpriority={isLcp && idx === 0 ? "high" : undefined}
                         class="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     </AspectRatio>

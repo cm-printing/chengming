@@ -130,7 +130,7 @@ export function InsightCatalog({
           </div>
         ) : (
           <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
-            {paginatedArticles.map((article) => {
+            {paginatedArticles.map((article, idx) => {
               const { slug } = parseEntryId(article.id)
               return (
                 <ArticleCard
@@ -138,6 +138,8 @@ export function InsightCatalog({
                   lang={lang}
                   article={article}
                   categoryName={categoryMap[article.data.category]}
+                  priority={currentPage === 1 && idx === 0}
+                  loading={currentPage === 1 && idx < 4 ? "eager" : "lazy"}
                 />
               )
             })}

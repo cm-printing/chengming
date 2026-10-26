@@ -486,7 +486,7 @@ export function ProductCatalog({
                 </div>
               ) : (
                 <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
-                  {paginatedProducts.map((product) => {
+                  {paginatedProducts.map((product, idx) => {
                     const { slug } = parseEntryId(product.id)
                     return (
                       <ProductCard
@@ -494,6 +494,8 @@ export function ProductCatalog({
                         lang={lang}
                         product={product}
                         categoryName={categoryMap[product.data.category]}
+                        priority={currentPage === 1 && idx === 0}
+                        loading={currentPage === 1 && idx < 4 ? "eager" : "lazy"}
                       />
                     )
                   })}

@@ -7,6 +7,7 @@ import { ProductCard } from "@/components/products/ProductCard"
 import { BookOpen } from "lucide-react"
 
 interface Props {
+  isLcp?: boolean
   block?: {
     type?: "featured_products"
     badge?: string
@@ -21,7 +22,7 @@ interface Props {
   mode?: "default" | "landing"
 }
 
-const { block, lang, mode = "default" } = Astro.props
+const { block, lang, mode = "default", isLcp = false } = Astro.props
 
 const limit = block?.limit || 4
 const featuredProducts = await getProducts(lang, {
@@ -99,7 +100,8 @@ const viewAllLink = block?.view_all_link || "/products"
               product={p}
               categoryName={prodCatMap.get(p.data.category)}
               optimizedCover={featuredProductCovers[idx]}
-              loading="lazy"
+              priority={isLcp && idx === 0}
+              loading={isLcp && idx < 4 ? "eager" : "lazy"}
             />
           ))}
         </div>
@@ -138,7 +140,8 @@ const viewAllLink = block?.view_all_link || "/products"
             product={p}
             categoryName={prodCatMap.get(p.data.category)}
             optimizedCover={featuredProductCovers[idx]}
-            loading="lazy"
+              priority={isLcp && idx === 0}
+              loading={isLcp && idx < 4 ? "eager" : "lazy"}
           />
         ))}
       </div>

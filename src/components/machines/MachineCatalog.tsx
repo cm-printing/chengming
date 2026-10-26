@@ -130,7 +130,7 @@ export function MachineCatalog({
           </div>
         ) : (
           <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
-            {paginatedMachines.map((machine) => {
+            {paginatedMachines.map((machine, idx) => {
               const { slug } = parseEntryId(machine.id)
               return (
                 <MachineCard
@@ -138,6 +138,8 @@ export function MachineCatalog({
                   lang={lang}
                   machine={machine}
                   categoryName={categoryMap[machine.data.category]}
+                  priority={currentPage === 1 && idx === 0}
+                  loading={currentPage === 1 && idx < 4 ? "eager" : "lazy"}
                 />
               )
             })}

@@ -68,15 +68,15 @@ for (let i = 0; i < blocks.length; i++) {
         case "gallery_showcase":
           return <GalleryShowcaseBlock block={block} lang={lang} isLcp={isLcp} />
         case "featured_products":
-          return <FeaturedProductsBlock block={block} lang={lang} mode={mode} />
+          return <FeaturedProductsBlock block={block} lang={lang} mode={mode} isLcp={isLcp} />
         case "surface_finishes_showcase":
           return <SurfaceFinishesShowcase block={block} lang={lang} mode={mode} />
         case "featured_machines":
-          return <FeaturedMachinesBlock block={block} lang={lang} mode={mode} />
+          return <FeaturedMachinesBlock block={block} lang={lang} mode={mode} isLcp={isLcp} />
         case "centered_video":
           return <CenteredVideoPlayer block={block} lang={lang} mode={mode} />
         case "featured_projects":
-          return <FeaturedProjectsShowcase block={block} lang={lang} mode={mode} />
+          return <FeaturedProjectsShowcase block={block} lang={lang} mode={mode} isLcp={isLcp} />
         case "certifications_showcase":
           return <CertificationsShowcase block={block} lang={lang} mode={mode} />
         case "latest_articles":

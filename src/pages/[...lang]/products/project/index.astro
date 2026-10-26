@@ -17,8 +17,7 @@ import {
 } from "@/components/ui/breadcrumb"
 import { Badge } from "@/components/ui/badge"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
-import { Image } from "astro:assets"
-import { cleanAltText } from "@/lib/image"
+import ResponsivePicture from "@/components/common/ResponsivePicture.astro"
 import {
   Briefcase,
   Building2,
@@ -165,14 +164,13 @@ const pageDesc =
               <a href={href} class="relative block overflow-hidden bg-muted">
                 <AspectRatio ratio={16 / 9}>
                   {coverImg ? (
-                    <Image
+                    <ResponsivePicture
                       src={coverImg}
-                      alt={cleanAltText(proj.data.cover?.alt, proj.data.title)}
+                      alt={proj.data.cover?.alt || proj.data.title}
                       width={800}
                       height={450}
-                      format="webp"
+                      isLcp={idx === 0}
                       loading={idx < 3 ? "eager" : "lazy"}
-                      decoding="async"
                       class="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   ) : (

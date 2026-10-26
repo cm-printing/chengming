@@ -145,11 +145,13 @@ const pageDesc =
           </div>
         ) : (
           <div class="grid grid-cols-2 gap-4 pt-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
-            {articles.map((article) => (
+            {articles.map((article, idx) => (
               <ArticleCard
                 lang={lang}
                 article={article}
                 categoryName={category.data.title}
+                priority={idx === 0}
+                loading={idx < 4 ? "eager" : "lazy"}
               />
             ))}
           </div>
