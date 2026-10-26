@@ -1,0 +1,77 @@
+---
+import { Picture } from "astro:assets"
+import { resolveImageMetadata } from "@/lib/media"
+import { cleanAltText } from "@/lib/image"
+
+interface Props {
+  src?: any
+  alt?: string
+  widths?: number[]
+  sizes?: string
+  formats?: ("avif" | "webp" | "png" | "jpeg")[]
+  isLcp?: boolean
+  loading?: "eager" | "lazy"
+  fetchpriority?: "high" | "low" | "auto"
+  decoding?: "async" | "sync" | "auto"
+  class?: string
+  pictureClass?: string
+  width?: number
+  height?: number
+  fallbackSrc?: string
+}
+
+const {
+  src,
+  alt = "",
+  widths = [480, 768, 1024, 1280, 1920],
+  sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1200px",
+  formats = ["avif", "webp"],
+  isLcp = false,
+  loading = isLcp ? "eager" : "lazy",
+  fetchpriority = isLcp ? "high" : undefined,
+  decoding = "async",
+  class: className = "size-full object-cover",
+  pictureClass = "size-full block overflow-hidden",
+  width = 1200,
+  height = 675,
+  fallbackSrc = "/placeholder.svg",
+} = Astro.props
+
+const resolvedTarget = resolveImageMetadata(src) || fallbackSrc
+const cleanedAlt = cleanAltText(alt, "诚铭印刷")
+
+// 如果是 SVG 或 Data URI，Picture 无法缩放格式转换，降级为原生 img
+const isPlainImage =
+  typeof resolvedTarget === "string" &&
+  (resolvedTarget.endsWith(".svg") || resolvedTarget.startsWith("data:"))
+---
+
+{
+  isPlainImage ? (
+    <img
+      src={resolvedTarget}
+      alt={cleanedAlt}
+      class={className}
+      loading={loading}
+      decoding={decoding}
+      width={width}
+      height={height}
+    />
+  ) : (
+    <Picture
+      src={resolvedTarget}
+      alt={cleanedAlt}
+      widths={widths}
+      sizes={sizes}
+      formats={formats}
+      fallbackFormat="webp"
+      loading={loading}
+      fetchpriority={fetchpriority}
+      decoding={decoding}
+      class={className}
+      pictureAttributes={{ class: pictureClass }}
+      width={width}
+      height={height}
+    />
+  )
+}

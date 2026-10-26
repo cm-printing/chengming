@@ -4,6 +4,7 @@ import * as React from "react"
 import { Printer } from "lucide-react"
 import type { Lang } from "@/lib/meta"
 import { formatLocalizedUrl } from "@/lib/nav"
+import { resolveImageSrc } from "@/lib/media"
 import { cn } from "@/lib/utils"
 
 export interface LogoProps {
@@ -59,7 +60,7 @@ export function Logo({
       >
         {hasValidImage ? (
           <img
-            src={logo!.image}
+            src={resolveImageSrc(logo?.image) || logo!.image}
             alt={
               logo?.alt?.replace(/\b(?:image|picture|photo)\b/gi, "").trim() ||
               siteName

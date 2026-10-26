@@ -1,0 +1,96 @@
+---
+import type { Lang } from "@/lib/content"
+import ResponsivePicture from "@/components/common/ResponsivePicture.astro"
+
+interface Props {
+  block: {
+    type: "rich_text"
+    section_title?: string
+    content?: string
+    image?: string
+    image_position?: "left" | "right"
+  }
+  lang: Lang
+}
+
+const { block } = Astro.props
+const hasImage = Boolean(block.image)
+const isImageLeft = block.image_position === "left"
+
+// Markdown 简易段落与列表格式化
+function formatBlockContent(text: string) {
+  if (!text) return ""
+  return text
+    .split("\n\n")
+    .map((paragraph) => {
+      if (paragraph.trim().startsWith("- ")) {
+        const items = paragraph
+          .split("\n")
+          .filter((line) => line.trim().startsWith("- "))
+          .map((line) => {
+            const raw = line.replace(/^\s*-\s*/, "")
+            const formatted = raw.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+            return `<li class="leading-relaxed">${formatted}</li>`
+          })
+          .join("")
+        return `<ul class="list-disc pl-5 space-y-2 my-3 text-muted-foreground">${items}</ul>`
+      }
+      const formatted = paragraph.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+      return `<p class="leading-relaxed my-3 text-muted-foreground">${formatted}</p>`
+    })
+    .join("")
+}
+---
+
+<section class="flex flex-col gap-4 rounded-3xl border border-border/70 bg-card p-6 shadow-xs sm:p-10">
+  {
+    block.section_title && (
+      <h2 class="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+        {block.section_title}
+      </h2>
+    )
+  }
+
+  <div
+    class={
+      hasImage
+        ? "grid grid-cols-1 items-center gap-8 pt-2 md:grid-cols-2"
+        : "pt-2"
+    }
+  >
+    {
+      hasImage && isImageLeft && block.image && (
+        <div class="aspect-4/3 w-full overflow-hidden rounded-2xl border border-border/60 bg-muted/80 shadow-xs">
+          <ResponsivePicture
+            src={block.image}
+            alt={block.section_title || "诚铭印刷"}
+            width={800}
+            height={600}
+            isLcp={false}
+            class="size-full object-cover"
+          />
+        </div>
+      )
+    }
+
+    <div
+      class="prose max-w-none text-sm text-foreground prose-neutral sm:text-base dark:prose-invert"
+      set:html={formatBlockContent(block.content || "")}
+    />
+
+    {
+      hasImage && !isImageLeft && block.image && (
+        <div class="aspect-4/3 w-full overflow-hidden rounded-2xl border border-border/60 bg-muted/80 shadow-xs">
+          <ResponsivePicture
+            src={block.image}
+            alt={block.section_title || "诚铭印刷"}
+            width={800}
+            height={600}
+            isLcp={false}
+            class="size-full object-cover"
+          />
+        </div>
+      )
+    }
+  </div>
+</section>

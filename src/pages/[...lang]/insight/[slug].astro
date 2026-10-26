@@ -22,8 +22,7 @@ import {
 } from "@/components/ui/breadcrumb"
 import { Badge } from "@/components/ui/badge"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
-import { Image } from "astro:assets"
-import { cleanAltText } from "@/lib/image"
+import ResponsivePicture from "@/components/common/ResponsivePicture.astro"
 import {
   Calendar,
   Clock,
@@ -202,15 +201,12 @@ const modDate = a.date_modified
           class="my-8 overflow-hidden rounded-2xl border border-border/80 bg-muted shadow-xs"
         >
           <AspectRatio ratio={16 / 9}>
-            <Image
+            <ResponsivePicture
               src={a.cover.image}
-              alt={cleanAltText(a.cover.alt, a.title)}
+              alt={a.cover.alt || a.title}
               width={1200}
               height={675}
-              format="webp"
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
+              isLcp={true}
               class="size-full object-cover"
             />
           </AspectRatio>

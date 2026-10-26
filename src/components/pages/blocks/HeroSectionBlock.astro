@@ -1,8 +1,7 @@
 ---
 import type { Lang } from "@/lib/content"
 import { formatLocalizedUrl } from "@/lib/nav"
-import { Image } from "astro:assets"
-import { cleanAltText } from "@/lib/image"
+import ResponsivePicture from "@/components/common/ResponsivePicture.astro"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
 import { InquiryDialog } from "@/components/common/InquiryDialog"
@@ -177,15 +176,12 @@ const guarantees = block.guarantees || (isBannerMode ? defaultGuarantees : [])
 
       {block.image && (
         <div class="relative mt-2 aspect-16/9 w-full overflow-hidden rounded-2xl border border-border/60 bg-muted/80 shadow-xs">
-          <Image
+          <ResponsivePicture
             src={block.image}
-            alt={cleanAltText(block.title, block.title)}
+            alt={block.title}
+            isLcp={true}
             width={1200}
             height={675}
-            format="webp"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
             class="size-full object-cover"
           />
         </div>

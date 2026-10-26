@@ -1,0 +1,67 @@
+---
+import type { Lang } from "@/lib/content"
+import ResponsivePicture from "@/components/common/ResponsivePicture.astro"
+
+interface GalleryItem {
+  image: string
+  alt?: string
+  caption?: string
+}
+
+interface Props {
+  block: {
+    type: "gallery_showcase"
+    section_title?: string
+    section_subtitle?: string
+    images?: GalleryItem[]
+  }
+  lang: Lang
+}
+
+const { block } = Astro.props
+---
+
+<section class="flex flex-col gap-6">
+  {
+    (block.section_title || block.section_subtitle) && (
+      <div class="flex flex-col gap-2">
+        {block.section_title && (
+          <h2 class="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+            {block.section_title}
+          </h2>
+        )}
+        {block.section_subtitle && (
+          <p class="text-sm text-muted-foreground sm:text-base">
+            {block.section_subtitle}
+          </p>
+        )}
+      </div>
+    )
+  }
+
+  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
+    {
+      block.images?.map((imgItem) => (
+        <div class="group flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-xs transition-all duration-300 hover:border-primary/50 hover:shadow-md">
+          <div class="relative aspect-4/3 w-full overflow-hidden bg-muted/80">
+            <ResponsivePicture
+              src={imgItem.image}
+              alt={imgItem.alt || block.section_title || "车间实拍"}
+              width={800}
+              height={600}
+              isLcp={false}
+              class="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
+          {imgItem.caption && (
+            <div class="border-t border-border/50 bg-muted/20 p-3.5">
+              <p class="truncate text-center text-xs font-medium text-foreground sm:text-sm">
+                {imgItem.caption}
+              </p>
+            </div>
+          )}
+        </div>
+      ))
+    }
+  </div>
+</section>

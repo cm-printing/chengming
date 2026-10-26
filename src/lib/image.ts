@@ -1,4 +1,5 @@
 import { getImage } from "astro:assets"
+export { resolveImageSrc } from "./media"
 
 export interface OptimizedImageProps {
   src: string

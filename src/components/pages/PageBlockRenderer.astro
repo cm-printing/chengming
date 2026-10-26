@@ -1,8 +1,13 @@
 ---
 import type { Lang } from "@/lib/content"
 import HeroSectionBlock from "./blocks/HeroSectionBlock.astro"
-import CtaBannerBlock from "./blocks/CtaBannerBlock.astro"
+import FeaturesGridBlock from "./blocks/FeaturesGridBlock.astro"
+import ProcessStepsBlock from "./blocks/ProcessStepsBlock.astro"
 import StatsCounterBlock from "./blocks/StatsCounterBlock.astro"
+import FaqAccordionBlock from "./blocks/FaqAccordionBlock.astro"
+import RichTextBlock from "./blocks/RichTextBlock.astro"
+import GalleryShowcaseBlock from "./blocks/GalleryShowcaseBlock.astro"
+import CtaBannerBlock from "./blocks/CtaBannerBlock.astro"
 import CertificationsShowcase from "./blocks/CertificationsShowcase.astro"
 import SurfaceFinishesShowcase from "./blocks/SurfaceFinishesShowcase.astro"
 import CenteredVideoPlayer from "./blocks/CenteredVideoPlayer.astro"
@@ -31,8 +36,18 @@ const { blocks = [], lang, mode = "default" } = Astro.props
           return <ContactSectionBlock block={block} lang={lang} mode={mode} />
         case "hero_section":
           return <HeroSectionBlock block={block} lang={lang} mode={mode} />
+        case "features_grid":
+          return <FeaturesGridBlock block={block} lang={lang} />
         case "stats_counter":
           return <StatsCounterBlock block={block} lang={lang} mode={mode} />
+        case "process_steps":
+          return <ProcessStepsBlock block={block} lang={lang} />
+        case "faq_accordion":
+          return <FaqAccordionBlock block={block} lang={lang} />
+        case "rich_text":
+          return <RichTextBlock block={block} lang={lang} />
+        case "gallery_showcase":
+          return <GalleryShowcaseBlock block={block} lang={lang} />
         case "featured_products":
           return <FeaturedProductsBlock block={block} lang={lang} mode={mode} />
         case "surface_finishes_showcase":

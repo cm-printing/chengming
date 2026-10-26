@@ -12,6 +12,7 @@ import { PhotoProvider, PhotoView } from "react-photo-view"
 import "react-photo-view/dist/react-photo-view.css"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { resolveImageSrc } from "@/lib/media"
 
 export interface GalleryItem {
   image: string
@@ -87,9 +88,9 @@ export function ProductGallery({ cover, gallery = [] }: ProductGalleryProps) {
               {allImages.map((img, idx) => (
                 <CarouselItem key={idx} className="pl-0">
                   <AspectRatio ratio={4 / 3} className="bg-muted">
-                    <PhotoView src={img.image}>
+                    <PhotoView src={resolveImageSrc(img.image) || img.image}>
                       <img
-                        src={img.image}
+                        src={resolveImageSrc(img.image) || img.image}
                         alt={
                           (
                             img.alt ||
@@ -168,7 +169,7 @@ export function ProductGallery({ cover, gallery = [] }: ProductGalleryProps) {
                   )}
                 >
                   <img
-                    src={img.image}
+                    src={resolveImageSrc(img.image) || img.image}
                     alt={(img.alt || `Thumbnail ${idx + 1}`)
                       .replace(/\b(?:image|picture|photo)\b/gi, "")
                       .trim()}
