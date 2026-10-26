@@ -56,7 +56,7 @@ export function CategoryFilterBar({
       </div>
 
       {/* 语义化 Tabs 分类切换栏 (支持下划线动画与高亮指示) */}
-      <nav
+      <div
         role="tablist"
         aria-label={title}
         className="flex flex-wrap items-center gap-1 pt-0.5 sm:gap-1.5"
@@ -148,7 +148,7 @@ export function CategoryFilterBar({
             </button>
           )
         })}
-      </nav>
+      </div>
     </div>
   )
 }
