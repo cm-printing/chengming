@@ -3,7 +3,7 @@ import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { Badge } from "@/components/ui/badge"
 import { parseEntryId, type Lang } from "@/lib/meta"
-import { cleanAltText } from "@/lib/image"
+import { cleanAltText, resolveImageSrc } from "@/lib/image"
 import { formatLocalizedUrl } from "@/lib/nav"
 import type { MachineEntry } from "@/lib/content"
 
@@ -40,7 +40,11 @@ export function MachineCard({
       <a href={machineHref} className="relative block overflow-hidden bg-muted">
         <AspectRatio ratio={16 / 10}>
           <img
-            src={optimizedCover?.src || m.cover.image}
+            src={
+              resolveImageSrc(optimizedCover?.src) ||
+              resolveImageSrc(m.cover?.image) ||
+              "/placeholder.svg"
+            }
             srcSet={optimizedCover?.srcSet}
             width={optimizedCover?.width || 640}
             height={optimizedCover?.height || 400}

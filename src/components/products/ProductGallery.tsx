@@ -164,9 +164,9 @@ export function ProductGallery({ cover, gallery = [] }: ProductGalleryProps) {
               {allImages.map((img, idx) => (
                 <CarouselItem key={idx} className="pl-0">
                   <AspectRatio ratio={4 / 3} className="bg-muted">
-                    <PhotoView src={resolveImageSrc(img.image) || img.image}>
+                    <PhotoView src={resolveImageSrc(img.image) || "/placeholder.svg"}>
                       <img
-                        src={resolveImageSrc(img.image) || img.image}
+                        src={resolveImageSrc(img.image) || "/placeholder.svg"}
                         alt={cleanAltText(
                           img.alt || cover.alt,
                           `Product detail view ${idx + 1}`
@@ -264,7 +264,7 @@ export function ProductGallery({ cover, gallery = [] }: ProductGalleryProps) {
                     )}
                   >
                     <img
-                      src={resolveImageSrc(img.image) || img.image}
+                      src={resolveImageSrc(img.image) || "/placeholder.svg"}
                       alt={cleanAltText(img.alt, `Thumbnail ${idx + 1}`)}
                       width={80}
                       height={80}

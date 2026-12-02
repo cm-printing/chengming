@@ -1,4 +1,6 @@
-export const settingsCollection = {
+import type { Collection } from "@sveltia/cms"
+
+export const settingsCollection: Collection = {
   name: "settings",
   label: "全局设置 (Global Settings)",
   description: "管理网站全局的 SEO、企业凭据、页脚联系方式等",

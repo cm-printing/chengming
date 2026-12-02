@@ -2,7 +2,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { Badge } from "@/components/ui/badge"
 import { parseEntryId, type Lang } from "@/lib/meta"
-import { cleanAltText } from "@/lib/image"
+import { cleanAltText, resolveImageSrc } from "@/lib/image"
 import { formatLocalizedUrl } from "@/lib/nav"
 import type { ProductEntry } from "@/lib/content"
 
@@ -41,7 +41,11 @@ export function ProductCard({
       >
         <AspectRatio ratio={3 / 2}>
           <img
-            src={optimizedCover?.src || p.cover.image}
+            src={
+              resolveImageSrc(optimizedCover?.src) ||
+              resolveImageSrc(p.cover?.image) ||
+              "/placeholder.svg"
+            }
             srcSet={optimizedCover?.srcSet}
             width={optimizedCover?.width || 600}
             height={optimizedCover?.height || 400}

@@ -1,9 +1,10 @@
+import type { Collection, Field, VariableFieldType } from "@sveltia/cms"
 import { seoObjectField } from "./common"
 
 /**
  * 1. 视觉首屏区块 (Hero Section)
  */
-export const heroSectionBlock = {
+export const heroSectionBlock: VariableFieldType = {
   name: "hero_section",
   label: "1. 视觉首屏 (Hero Section)",
   widget: "object",
@@ -82,7 +83,7 @@ export const heroSectionBlock = {
 /**
  * 2. 特色与优势网格区块 (Features Grid)
  */
-export const featuresGridBlock = {
+export const featuresGridBlock: VariableFieldType = {
   name: "features_grid",
   label: "2. 特色与优势网格 (Features Grid)",
   widget: "object",
@@ -140,7 +141,7 @@ export const featuresGridBlock = {
 /**
  * 3. 工厂实力数据统计区块 (Stats Counter)
  */
-export const statsCounterBlock = {
+export const statsCounterBlock: VariableFieldType = {
   name: "stats_counter",
   label: "3. 工厂实力数据 (Stats Counter)",
   widget: "object",
@@ -205,7 +206,7 @@ export const statsCounterBlock = {
 /**
  * 4. 图文工艺介绍区块 (Rich Text)
  */
-export const richTextBlock = {
+export const richTextBlock: VariableFieldType = {
   name: "rich_text",
   label: "4. 图文工艺介绍 (Rich Text)",
   widget: "object",
@@ -251,7 +252,7 @@ export const richTextBlock = {
 /**
  * 5. 高清画廊图集区块 (Gallery Showcase)
  */
-export const galleryShowcaseBlock = {
+export const galleryShowcaseBlock: VariableFieldType = {
   name: "gallery_showcase",
   label: "5. 高清画廊展示 (Gallery Showcase)",
   widget: "object",
@@ -308,7 +309,7 @@ export const galleryShowcaseBlock = {
 /**
  * 6. 工艺与合作流程区块 (Process Steps)
  */
-export const processStepsBlock = {
+export const processStepsBlock: VariableFieldType = {
   name: "process_steps",
   label: "6. 工艺与合作流程 (Process Steps)",
   widget: "object",
@@ -366,7 +367,7 @@ export const processStepsBlock = {
 /**
  * 7. 常见问题解答手风琴区块 (FAQ Accordion)
  */
-export const faqAccordionBlock = {
+export const faqAccordionBlock: VariableFieldType = {
   name: "faq_accordion",
   label: "7. 常见问题解答 (FAQ Accordion)",
   widget: "object",
@@ -416,7 +417,7 @@ export const faqAccordionBlock = {
 /**
  * 8. 预约打样与询价 CTA 横幅区块 (CTA Banner)
  */
-export const ctaBannerBlock = {
+export const ctaBannerBlock: VariableFieldType = {
   name: "cta_banner",
   label: "8. 行动号召横幅 (CTA Banner)",
   widget: "object",
@@ -468,7 +469,7 @@ export const ctaBannerBlock = {
 /**
  * 9. 权威资质认证背书区块 (Certifications Showcase)
  */
-export const certificationsShowcaseBlock = {
+export const certificationsShowcaseBlock: VariableFieldType = {
   name: "certifications_showcase",
   label: "9. 权威资质认证 (Certifications Showcase)",
   widget: "object",
@@ -496,7 +497,7 @@ export const certificationsShowcaseBlock = {
 /**
  * 10. 印后表面特种工艺展台 (Surface Finishes Showcase)
  */
-export const surfaceFinishesShowcaseBlock = {
+export const surfaceFinishesShowcaseBlock: VariableFieldType = {
   name: "surface_finishes_showcase",
   label: "10. 表面特种工艺 (Surface Finishes Showcase)",
   widget: "object",
@@ -524,7 +525,7 @@ export const surfaceFinishesShowcaseBlock = {
 /**
  * 11. 居中全流程工况视频播放器 (Centered Video Player)
  */
-export const centeredVideoBlock = {
+export const centeredVideoBlock: VariableFieldType = {
   name: "centered_video",
   label: "11. 居中全流程视频 (Centered Video Player)",
   widget: "object",
@@ -567,7 +568,7 @@ export const centeredVideoBlock = {
 /**
  * 12. 优秀标杆项目展示区块 (Featured Projects Showcase)
  */
-export const featuredProjectsBlock = {
+export const featuredProjectsBlock: VariableFieldType = {
   name: "featured_projects",
   label: "12. 优秀标杆项目 (Featured Projects Showcase)",
   widget: "object",
@@ -606,7 +607,7 @@ export const featuredProjectsBlock = {
 /**
  * 13. 精选产品工艺样品区块 (Featured Products)
  */
-export const featuredProductsBlock = {
+export const featuredProductsBlock: VariableFieldType = {
   name: "featured_products",
   label: "13. 精选工艺样品 (Featured Products)",
   widget: "object",
@@ -669,7 +670,7 @@ export const featuredProductsBlock = {
 /**
  * 14. 车间核心重型设备区块 (Featured Machines)
  */
-export const featuredMachinesBlock = {
+export const featuredMachinesBlock: VariableFieldType = {
   name: "featured_machines",
   label: "14. 车间核心装备 (Featured Machines)",
   widget: "object",
@@ -732,7 +733,7 @@ export const featuredMachinesBlock = {
 /**
  * 15. 技术专栏与行业洞察区块 (Latest Articles)
  */
-export const latestArticlesBlock = {
+export const latestArticlesBlock: VariableFieldType = {
   name: "latest_articles",
   label: "15. 技术专栏与深度 (Latest Articles)",
   widget: "object",
@@ -795,7 +796,7 @@ export const latestArticlesBlock = {
 /**
  * 联络与询盘表单区块 (Contact Section)
  */
-export const contactSectionBlock = {
+export const contactSectionBlock: VariableFieldType = {
   name: "contact_section",
   label: "联络与咨询表单 (Contact Section)",
   widget: "object",
@@ -917,7 +918,7 @@ export const contactSectionBlock = {
   ],
 }
 
-export const dynamicBlocksTypes = [
+export const dynamicBlocksTypes: VariableFieldType[] = [
   contactSectionBlock,
   heroSectionBlock,
   featuresGridBlock,
@@ -939,7 +940,7 @@ export const dynamicBlocksTypes = [
 /**
  * 通用页面表单字段定义 (Reusable Page Fields)
  */
-export const pageFields = [
+export const pageFields: Field[] = [
   {
     label: "页面标题 (Page Title)",
     name: "title",
@@ -997,7 +998,7 @@ export const pageFields = [
  * 包含：首页、关于我们、联系我们、服务条款、隐私政策
  * 采用固定单文件集合建模，防止编辑者误删或改动关键访问路径
  */
-export const pagesCollection = {
+export const pagesCollection: Collection = {
   name: "pages",
   label: "核心页面 (Core Pages)",
   icon: "Web_Stories",
@@ -1055,7 +1056,7 @@ export const pagesFixedCollection = pagesCollection
  * 对应目录：src/content/pages_common
  * 支持编辑者自由新建、发布任意多个自定义页面（如落地页、专题活动页等）
  */
-export const pagesCommonCollection = {
+export const pagesCommonCollection: Collection = {
   name: "pages_common",
   label: "通用页面 (Common Pages)",
   icon: "Post_Add",

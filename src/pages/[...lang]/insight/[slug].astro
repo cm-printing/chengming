@@ -1,6 +1,7 @@
 ---
 import Layout from "@/layouts/main.astro"
 import { ArticleCard } from "@/components/insight/ArticleCard"
+import { getImageHelper } from "@/lib/image"
 import TableOfContents from "@/components/insight/TableOfContents.astro"
 import {
   getArticleBySlug,
@@ -55,6 +56,11 @@ const { prev, next } = await getAdjacentArticles(lang, slug)
 const relatedArticles = await getRelatedArticles(lang, slug, a.category, 4)
 
 // 提取 Content 与 Markdown headings (供 Fuwari TOC 使用)
+const relatedArticleCovers = await Promise.all(
+  relatedArticles.map((rel) =>
+    getImageHelper({ src: rel.data.cover.image, preset: "card-article" })
+  )
+)
 const { Content, headings } = await render(article)
 
 const pageTitle =
@@ -332,11 +338,12 @@ const modDate = a.date_modified
           </div>
 
           <div class="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-            {relatedArticles.map((rel) => (
+            {relatedArticles.map((rel, idx) => (
               <ArticleCard
                 lang={lang}
                 article={rel}
                 categoryName={category?.data.title}
+                optimizedCover={relatedArticleCovers[idx]}
               />
             ))}
           </div>

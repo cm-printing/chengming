@@ -1,6 +1,7 @@
 ---
 import Layout from "@/layouts/main.astro"
 import { ArticleCard } from "@/components/insight/ArticleCard"
+import { getImageHelper } from "@/lib/image"
 import {
   getArticleCategoryBySlug,
   getArticles,
@@ -37,6 +38,11 @@ if (!category) {
 }
 
 const articles = await getArticles(lang, { category: slug })
+const articleCovers = await Promise.all(
+  articles.map((a) =>
+    getImageHelper({ src: a.data.cover.image, preset: "card-article" })
+  )
+)
 const { Content } = await render(category)
 
 const pageTitle = `${category.data.title} - ${lang === "zh" ? "技术专栏" : "Insights"} | 诚铭印刷`
@@ -150,6 +156,7 @@ const pageDesc =
                 lang={lang}
                 article={article}
                 categoryName={category.data.title}
+                optimizedCover={articleCovers[idx]}
                 priority={idx === 0}
                 loading={idx < 4 ? "eager" : "lazy"}
               />

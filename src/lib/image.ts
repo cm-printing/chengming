@@ -1,5 +1,6 @@
 import { getImage } from "astro:assets"
-export { resolveImageSrc } from "./media"
+import { resolveImageMetadata, resolveImageSrc } from "./media"
+export { resolveImageSrc, resolveImageMetadata } from "./media"
 
 export interface OptimizedImageProps {
   src: string
@@ -56,12 +57,14 @@ export async function getImageHelper(
 
   // SVG 或 Data URI 不需要 Sharp 处理
   if (src.endsWith(".svg") || src.startsWith("data:")) {
-    return { src, width, height }
+    return { src: resolveImageSrc(src) || src, width, height }
   }
+
+  const resolvedSource = resolveImageMetadata(src) || src
 
   try {
     const optimized = await getImage({
-      src,
+      src: resolvedSource,
       width,
       height,
       format,
@@ -81,9 +84,9 @@ export async function getImageHelper(
       format,
     }
   } catch (_error) {
-    // 降级兜底返回原始 URL，确保构建永远稳定
+    // 降级兜底返回带哈希/占位静态 URL，确保永远不会泄漏未解析的 @/assets 原始相对路径
     return {
-      src,
+      src: resolveImageSrc(src) || "/placeholder.svg",
       width,
       height,
     }

@@ -1,6 +1,7 @@
 ---
 import Layout from "@/layouts/main.astro"
 import { ProductCard } from "@/components/products/ProductCard"
+import { getImageHelper } from "@/lib/image"
 import {
   getProductProjectBySlug,
   getProducts,
@@ -43,6 +44,11 @@ const categoryMap = new Map(
   categories.map((c) => [parseEntryId(c.id).slug, c.data.title])
 )
 
+const productCovers = await Promise.all(
+  products.map((p) =>
+    getImageHelper({ src: p.data.cover.image, preset: "card-product" })
+  )
+)
 const { Content } = await render(project)
 
 const pageTitle = `${project.data.title} - ${lang === "zh" ? "客户项目案例" : "Case Study"} | 诚铭印刷`
@@ -207,6 +213,7 @@ const pageDesc = project.data.description || project.data.seo?.description || ""
                 lang={lang}
                 product={product}
                 categoryName={categoryMap.get(product.data.category)}
+                optimizedCover={productCovers[idx]}
                 priority={idx === 0}
                 loading={idx < 4 ? "eager" : "lazy"}
               />

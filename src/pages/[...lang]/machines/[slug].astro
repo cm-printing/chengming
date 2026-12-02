@@ -2,6 +2,7 @@
 import Layout from "@/layouts/main.astro"
 import { ProductGallery } from "@/components/products/ProductGallery"
 import { MachineCard } from "@/components/machines/MachineCard"
+import { getImageHelper, resolveImageSrc } from "@/lib/image"
 import { InquiryDialog } from "@/components/common/InquiryDialog"
 import {
   getMachineBySlug,
@@ -70,6 +71,11 @@ if (relatedMachines.length < 4) {
   relatedMachines = [...relatedMachines, ...additional]
 }
 
+const relatedMachineCovers = await Promise.all(
+  relatedMachines.map((rel) =>
+    getImageHelper({ src: rel.data.cover.image, preset: "card-machine" })
+  )
+)
 const { Content } = await render(machine)
 
 // 遵循 Vite 静态资源解析规范预加载视频
@@ -317,7 +323,7 @@ const machineSpecs = [
               playsinline
               muted
               preload="metadata"
-              poster={m.cover.image}
+              poster={resolveImageSrc(m.cover.image)}
               class="size-full rounded-2xl bg-muted object-contain"
               width="896"
               height="504"
@@ -444,11 +450,12 @@ const machineSpecs = [
           </div>
 
           <div class="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-            {relatedMachines.map((rel) => (
+            {relatedMachines.map((rel, idx) => (
               <MachineCard
                 key={parseEntryId(rel.id).slug}
                 lang={lang}
                 machine={rel}
+                optimizedCover={relatedMachineCovers[idx]}
                 categoryName={
                   categoryMap.get(rel.data.category) ||
                   (lang === "zh" ? "核心机组" : "Heavy Machinery")

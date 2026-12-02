@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { Badge } from "@/components/ui/badge"
 import { parseEntryId, type Lang } from "@/lib/meta"
-import { cleanAltText } from "@/lib/image"
+import { cleanAltText, resolveImageSrc } from "@/lib/image"
 import { formatLocalizedUrl } from "@/lib/nav"
 import type { ArticleEntry } from "@/lib/content"
 
@@ -49,7 +49,11 @@ export function ArticleCard({
       <a href={articleHref} className="relative block overflow-hidden bg-muted">
         <AspectRatio ratio={16 / 9}>
           <img
-            src={optimizedCover?.src || a.cover.image}
+            src={
+              resolveImageSrc(optimizedCover?.src) ||
+              resolveImageSrc(a.cover?.image) ||
+              "/placeholder.svg"
+            }
             srcSet={optimizedCover?.srcSet}
             width={optimizedCover?.width || 640}
             height={optimizedCover?.height || 360}

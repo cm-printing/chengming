@@ -61,10 +61,14 @@ const cleanSubPath = normalizedSubPath === "/" ? "" : normalizedSubPath
 const zhUrl = `${siteUrl}${cleanSubPath || "/"}`
 const enUrl = `${siteUrl}/en${cleanSubPath}`
 
-const ogImage =
+const rawOgImage =
   seo?.og_image ||
   siteInfo.seo_image?.image ||
   "https://picsum.photos/seed/cm-og-cover/1200/630.webp"
+const resolvedOg = resolveImageSrc(rawOgImage) || rawOgImage
+const ogImage = resolvedOg.startsWith("http")
+  ? resolvedOg
+  : `${siteUrl}${resolvedOg.startsWith("/") ? "" : "/"}${resolvedOg}`
 ---
 
 <!doctype html>

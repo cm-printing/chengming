@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2 4" />
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="600" fill="url(#bg)" />
+  <rect width="800" height="600" fill="url(#grid)" />
+
+  <!-- Central Card & Placeholder Icon -->
+  <g transform="translate(400, 300)">
+    <rect x="-140" y="-90" width="280" height="180" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="drop-shadow(0 4px 6px rgba(0,0,0,0.03))" />
+    
+    <!-- Image Icon Placeholder -->
+    <g transform="translate(0, -20)" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <rect x="-36" y="-28" width="72" height="56" rx="8" />
+      <circle cx="-16" cy="-10" r="6" />
+      <path d="M-36 16 l22 -22 l18 18 l12 -12 l20 20" />
+    </g>
+
+    <!-- Brand / Placeholder Text -->
+    <text y="42" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#64748b" letter-spacing="0.05em">
+      诚铭印刷 · CHENGMING
+    </text>
+    <text y="60" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#94a3b8">
+      Image Placeholder
+    </text>
+
+    <!-- Subtle CMYK Registration Marks at corners -->
+    <circle cx="-120" cy="-70" r="4" stroke="#00b4d8" stroke-width="1" fill="none" opacity="0.6" />
+    <circle cx="120" cy="-70" r="4" stroke="#e63946" stroke-width="1" fill="none" opacity="0.6" />
+    <circle cx="-120" cy="70" r="4" stroke="#ffb703" stroke-width="1" fill="none" opacity="0.6" />
+    <circle cx="120" cy="70" r="4" stroke="#0f172a" stroke-width="1" fill="none" opacity="0.6" />
+  </g>
+</svg>

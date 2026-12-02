@@ -1,4 +1,6 @@
-export const seoObjectField = {
+import type { Field } from "@sveltia/cms"
+
+export const seoObjectField: Field = {
   label: "SEO 与社交分享设置 (SEO & Social)",
   name: "seo",
   widget: "object",

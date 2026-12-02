@@ -37,7 +37,12 @@ export function Logo({
   const [imageError, setImageError] = React.useState(false)
   const targetHref = href ?? formatLocalizedUrl(lang, "/")
 
-  const hasValidImage = Boolean(logo?.image) && !imageError
+  const rawImage = logo?.image
+  const resolvedSrc = rawImage
+    ? resolveImageSrc(rawImage) || rawImage
+    : undefined
+  const isPlaceholder = !resolvedSrc || resolvedSrc === "/placeholder.svg"
+  const hasValidImage = Boolean(resolvedSrc) && !isPlaceholder && !imageError
   const isVertical = layout === "vertical"
 
   return (
@@ -59,9 +64,9 @@ export function Logo({
           variant === "header" ? "size-9.5" : "size-12"
         )}
       >
-        {hasValidImage ? (
+        {hasValidImage && resolvedSrc ? (
           <img
-            src={resolveImageSrc(logo?.image) || logo!.image}
+            src={resolvedSrc}
             alt={cleanAltText(logo?.alt, siteName)}
             width={variant === "header" ? 38 : 48}
             height={variant === "header" ? 38 : 48}

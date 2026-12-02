@@ -1,6 +1,7 @@
+import type { Collection } from "@sveltia/cms"
 import { seoObjectField } from "./common"
 
-export const helpArticlesCollection = {
+export const helpArticlesCollection: Collection = {
   name: "help_articles",
   label: "帮助文档与问答 (Help Articles)",
   folder: "src/content/help_articles",

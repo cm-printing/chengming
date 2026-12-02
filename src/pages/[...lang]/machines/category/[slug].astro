@@ -1,6 +1,7 @@
 ---
 import Layout from "@/layouts/main.astro"
 import { MachineCard } from "@/components/machines/MachineCard"
+import { getImageHelper } from "@/lib/image"
 import {
   getMachineCategoryBySlug,
   getMachines,
@@ -37,6 +38,11 @@ if (!category) {
 }
 
 const machines = await getMachines(lang, { category: slug })
+const machineCovers = await Promise.all(
+  machines.map((m) =>
+    getImageHelper({ src: m.data.cover.image, preset: "card-machine" })
+  )
+)
 const { Content } = await render(category)
 
 const pageTitle = `${category.data.title} - ${lang === "zh" ? "先进设备中心" : "Machinery Fleet"} | 诚铭印刷`
@@ -151,6 +157,7 @@ const pageDesc =
                 lang={lang}
                 machine={machine}
                 categoryName={category.data.title}
+                optimizedCover={machineCovers[idx]}
                 priority={idx === 0}
                 loading={idx < 4 ? "eager" : "lazy"}
               />
