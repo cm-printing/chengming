@@ -22,6 +22,7 @@
 
 | 规则文档               | 路径                                                                                                                                                 | 适用范围与核心要点                                                                                                                                           |
 | :--------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Git 分支与规则演进** | [`.agents/rules/git-workflow.md`](file:///d:/CommonFile/Web_Project/Astro/chengming/.agents/rules/git-workflow.md)                                   | `topic → dev → main` 短分支工作流、破坏性实验隔离保护、`.agents/rules/` 模块化持续演进规范                                                                   |
 | **产品与前端通用规范** | [`.agents/rules/product-development-standards.md`](file:///d:/CommonFile/Web_Project/Astro/chengming/.agents/rules/product-development-standards.md) | Astro Schema 防御性设计 (`.optional().nullable()`)、Vite 静态媒体 Globbing 解析、Shadcn 视觉层级、防抖跳与防 CLS、黄金阅读宽度、响应式筛选器、Git 里程碑流程 |
 | **Shadcn UI 指南**     | [`.agents/skills/shadcn/SKILL.md`](file:///d:/CommonFile/Web_Project/Astro/chengming/.agents/skills/shadcn/SKILL.md)                                 | Shadcn 组件添加、样式微调、组合设计规范                                                                                                                      |
 | **Sveltia CMS 指南**   | [`.agents/skills/sveltia-cms/SKILL.md`](file:///d:/CommonFile/Web_Project/Astro/chengming/.agents/skills/sveltia-cms/SKILL.md)                       | Sveltia CMS 集合建模、字段类型配置、多语言支持与后台故障排查                                                                                                 |
@@ -70,11 +71,12 @@
 
 ### 3.6 Git 分支与发布生命周期
 
-在开发任何新模块（例如 Machine、Insight）或重大功能时，遵循闭环流程：
+所有开发与破坏性实验均遵循 `子分支 → dev → main` 的分层隔离模型（详见 [`.agents/rules/git-workflow.md`](file:///d:/CommonFile/Web_Project/Astro/chengming/.agents/rules/git-workflow.md)）：
 
 ```bash
-# 1. 检出分支
-git checkout -b feat/<module>-<feature>
+# 1. 从 dev 检出短生命周期子分支（按领域前缀：ui/*, cms/*, feat/*, fix/*, chore/*）
+git checkout dev
+git checkout -b <prefix>/<task-name>
 
 # 2. 静态检查门禁 (必须 0 errors, 0 warnings)
 pnpm run typecheck
@@ -82,11 +84,14 @@ pnpm run typecheck
 # 3. 全量构建验证 (所有 SSG 路由生成成功，Pagefind 全文检索同步)
 pnpm run build
 
-# 4. 提交并合入主干
-git commit -m "feat(<module>): <description>"
-git checkout main
-git merge --no-ff feat/<module>-<feature>
+# 4. 验收通过后合回 dev 并清理子分支（若实验失败直接 git branch -D 丢弃）
+git commit -m "<type>(<scope>): <description>"
+git checkout dev
+git merge --no-ff <prefix>/<task-name>
+git branch -d <prefix>/<task-name>
 
-# 5. 打里程碑标签
+# 5. 阶段性回归通过后，由 dev 合入 main 并打里程碑标签
+git checkout main
+git merge --no-ff dev
 git tag milestone/<milestone-name>
 ```
