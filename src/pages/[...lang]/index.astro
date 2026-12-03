@@ -3,6 +3,7 @@ import Layout from "@/layouts/main.astro"
 import { getCollection } from "astro:content"
 import { parseEntryId, type Lang } from "@/lib/content"
 import PageBlockRenderer from "@/components/pages/PageBlockRenderer.astro"
+import HeroVideoBanner from "@/components/pages/blocks/HeroVideoBanner.astro"
 
 export async function getStaticPaths() {
   return [{ params: { lang: undefined } }, { params: { lang: "en" } }]
@@ -31,12 +32,16 @@ const defaultDesc =
 const pageTitle = pageData?.seo?.title || pageData?.title || defaultTitle
 const pageDesc =
   pageData?.seo?.description || pageData?.description || defaultDesc
+const belowFoldBlocks = (pageData?.blocks ?? []).filter(
+  (block) => block.type !== "hero_section"
+)
 ---
 
 <Layout
   lang={lang}
   title={pageTitle}
   description={pageDesc}
+  transparentHeader={true}
   seo={{
     title: pageTitle,
     description: pageDesc,
@@ -44,9 +49,10 @@ const pageDesc =
     no_index: pageData?.seo?.no_index,
   }}
 >
+  <HeroVideoBanner />
   {
-    pageData?.blocks && pageData.blocks.length > 0 ? (
-      <PageBlockRenderer blocks={pageData.blocks} lang={lang} mode="landing" />
+    belowFoldBlocks.length > 0 ? (
+      <PageBlockRenderer blocks={belowFoldBlocks} lang={lang} mode="landing" />
     ) : null
   }
 </Layout>

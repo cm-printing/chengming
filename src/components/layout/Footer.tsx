@@ -340,8 +340,8 @@ export function Footer({ lang, data, siteName, logo }: FooterProps) {
           )}
         </div>
 
-        {/* 2. 中部：多栏结构化导航 (升级为 5 列栅格：产品、机器、专栏、公司、帮助支持) */}
-        <div className="grid grid-cols-2 gap-8 py-10 sm:grid-cols-3 lg:grid-cols-5">
+        {/* 2. 中部：多栏结构化导航 (4 列对称栅格：产品中心、服务能力、走进诚铭、帮助支持) */}
+        <div className="grid grid-cols-2 gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4">
           {data.columns?.map((col, colIdx) => (
             <div key={colIdx} className="flex flex-col gap-3">
               <h4 className="border-b border-border/40 pb-2 text-sm font-bold tracking-wider text-foreground uppercase">

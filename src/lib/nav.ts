@@ -11,6 +11,16 @@ export type SubMenuItem =
   | { type: "project_link"; label: string; slug: string }
   | { type: "custom_link"; label: string; url: string }
 
+export interface SubMenuGroup {
+  title: string
+  accent?: "primary" | "amber"
+  items: SubMenuItem[]
+  footer_link?: {
+    label: string
+    url: string
+  }
+}
+
 export type MenuItem =
   | { type: "single_link"; label: string; url: string }
   | {
@@ -19,6 +29,7 @@ export type MenuItem =
       base_path: string
       overview_label?: string
       sub_menu: SubMenuItem[]
+      groups?: SubMenuGroup[]
     }
 
 export interface FooterColumnLink {

@@ -1,0 +1,127 @@
+---
+import { Picture } from "astro:assets"
+import type { ImageMetadata } from "astro"
+import fallbackPoster from "@/assets/media/hardcover-book/101-books-0.jpg"
+
+// 通过 Vite 静态资源 Glob 解析开发阶段本地素材（避免中文文件名部署后断链，且未放素材时安全兜底）
+const heroImages = import.meta.glob<{ default: ImageMetadata }>(
+  [
+    "/src/assets/media/公司图片.{jpg,jpeg,png,webp,avif}",
+    "/src/assets/media/hero/*.{jpg,jpeg,png,webp,avif}",
+  ],
+  { eager: true }
+)
+
+const heroVideos = import.meta.glob<string>(
+  [
+    "/src/assets/media/公司介绍视频.{mp4,webm,mov}",
+    "/src/assets/media/hero/*.{mp4,webm,mov}",
+  ],
+  { eager: true, query: "?url", import: "default" }
+)
+
+const resolvedPoster: ImageMetadata =
+  heroImages["/src/assets/media/公司图片.jpg"]?.default ||
+  heroImages["/src/assets/media/hero/公司图片.jpg"]?.default ||
+  Object.values(heroImages)[0]?.default ||
+  fallbackPoster
+
+const resolvedVideoUrl: string | undefined =
+  heroVideos["/src/assets/media/公司介绍视频.mp4"] ||
+  heroVideos["/src/assets/media/hero/公司介绍视频.mp4"] ||
+  Object.values(heroVideos)[0]
+
+// 开发阶段英文优先硬编码文案（后续统一接入 CMS）
+const HERO_COPY = {
+  title: "High-Volume Print, Perfected.",
+  description:
+    "Dedicated to large-scale publishing with high-speed, efficient, and economical offset production.",
+} as const
+---
+
+<section
+  class="relative h-svh min-h-[560px] max-h-[1200px] w-full overflow-hidden bg-neutral-950"
+  aria-label={HERO_COPY.title}
+>
+  {/* 1. 首屏高优 LCP 占位大图（立即可见，零 CLS） */}
+  <Picture
+    src={resolvedPoster}
+    formats={["avif", "webp"]}
+    widths={[768, 1280, 1920]}
+    sizes="100vw"
+    alt={HERO_COPY.title}
+    loading="eager"
+    fetchpriority="high"
+    decoding="sync"
+    class="absolute inset-0 z-0 size-full object-cover"
+  />
+
+  {/* 2. 视频就绪后平滑淡入覆盖首图，自动无声循环播放 */}
+  {
+    resolvedVideoUrl && (
+      <video
+        id="hero-banner-video"
+        src={resolvedVideoUrl}
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 z-[1] size-full object-cover opacity-0 transition-opacity duration-700"
+      />
+    )
+  }
+
+  {/* 3. 顶部与底部柔和渐变遮罩：保障透明导航栏与左下角文案在任意视频帧下的高可读性 */}
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-black/75 via-black/25 to-black/30"
+  />
+
+  {/* 4. 左下角极简主标题与描述 */}
+  <div
+    class="relative z-10 container mx-auto flex h-full items-end px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8 lg:pb-20"
+  >
+    <div class="max-w-3xl">
+      <h1
+        class="font-heading text-4xl leading-[1.08] font-bold tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl"
+      >
+        {HERO_COPY.title}
+      </h1>
+      <p
+        class="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg lg:text-xl"
+      >
+        {HERO_COPY.description}
+      </p>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  ;(function () {
+    const video = document.getElementById("hero-banner-video")
+    if (!video || !(video instanceof HTMLVideoElement)) return
+
+    video.muted = true
+    video.defaultMuted = true
+    video.playsInline = true
+
+    const revealAndPlay = () => {
+      video.classList.remove("opacity-0")
+      video.classList.add("opacity-100")
+      const playPromise = video.play()
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {})
+      }
+    }
+
+    if (video.readyState >= 2) {
+      revealAndPlay()
+    } else {
+      video.addEventListener("loadeddata", revealAndPlay, { once: true })
+      video.addEventListener("canplay", revealAndPlay, { once: true })
+      video.addEventListener("playing", revealAndPlay, { once: true })
+    }
+  })()
+</script>

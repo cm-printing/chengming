@@ -19,6 +19,7 @@ export interface LogoProps {
   layout?: "horizontal" | "vertical"
   className?: string
   showText?: boolean
+  inverted?: boolean
   href?: string
   onClick?: React.MouseEventHandler<HTMLAnchorElement>
 }
@@ -31,6 +32,7 @@ export function Logo({
   layout = "horizontal",
   className,
   showText = true,
+  inverted = false,
   href,
   onClick,
 }: LogoProps) {
@@ -50,41 +52,46 @@ export function Logo({
       href={targetHref}
       onClick={onClick}
       className={cn(
-        "group flex transition-opacity select-none hover:opacity-90",
+        "group flex shrink-0 transition-opacity select-none hover:opacity-95",
         isVertical
-          ? "flex-col items-center gap-3 text-center"
-          : "items-center gap-2.5",
+          ? "flex-col items-center gap-3.5 text-center"
+          : "items-center gap-2.5 xl:gap-3",
         className
       )}
     >
-      {/* 固定方形 Logo 容器 (严格 1:1 正方形比例，支持自适应图片与工业矢量图标) */}
-      <div
-        className={cn(
-          "flex aspect-square shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border/80 bg-background/80 shadow-2xs transition-transform group-hover:scale-105",
-          variant === "header" ? "size-9.5" : "size-12"
-        )}
-      >
-        {hasValidImage && resolvedSrc ? (
-          <img
-            src={resolvedSrc}
-            alt={cleanAltText(logo?.alt, siteName)}
-            width={variant === "header" ? 38 : 48}
-            height={variant === "header" ? 38 : 48}
-            loading={variant === "header" ? "eager" : "lazy"}
-            fetchPriority={variant === "header" ? "high" : "low"}
-            decoding="async"
-            data-image-component=""
-            onError={() => setImageError(true)}
-            className="size-full object-contain p-1"
+      {/* 无边框透明 PNG Logo (按原图比例自由展示，无外框包裹；缺失时优雅降级为矢量图标) */}
+      {hasValidImage && resolvedSrc ? (
+        <img
+          src={resolvedSrc}
+          alt={cleanAltText(logo?.alt, siteName)}
+          width={variant === "header" ? 62 : 72}
+          height={variant === "header" ? 48 : 56}
+          loading={variant === "header" ? "eager" : "lazy"}
+          fetchPriority={variant === "header" ? "high" : "low"}
+          decoding="async"
+          data-image-component=""
+          onError={() => setImageError(true)}
+          className={cn(
+            "w-auto shrink-0 object-contain transition-transform duration-200 group-hover:scale-[1.03]",
+            variant === "header" ? "h-10 sm:h-11 lg:h-10 xl:h-12" : "h-14",
+            inverted && "drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)]"
+          )}
+        />
+      ) : (
+        <div
+          className={cn(
+            "flex aspect-square shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105",
+            inverted
+              ? "bg-white/15 text-white"
+              : "bg-primary text-primary-foreground",
+            variant === "header" ? "size-10 lg:size-11" : "size-14"
+          )}
+        >
+          <Printer
+            className={cn(variant === "header" ? "size-5.5" : "size-7")}
           />
-        ) : (
-          <div className="flex size-full items-center justify-center bg-primary text-primary-foreground">
-            <Printer
-              className={cn(variant === "header" ? "size-5" : "size-6.5")}
-            />
-          </div>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* 品牌中英双语文字与排版 */}
       {showText && (
@@ -95,19 +102,29 @@ export function Logo({
           )}
         >
           {variant === "header" ? (
-            <>
-              <span className="font-heading text-base leading-tight font-bold tracking-tight text-foreground">
-                {lang === "zh" ? "诚铭印刷" : "Chengming Print"}
-              </span>
-            </>
+            <span
+              className={cn(
+                "font-heading text-base leading-none font-bold tracking-tight whitespace-nowrap transition-colors sm:text-lg lg:text-base xl:text-xl",
+                inverted
+                  ? "text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]"
+                  : "text-foreground"
+              )}
+            >
+              {lang === "zh" ? "诚铭印刷" : "Chengming Print"}
+            </span>
           ) : (
-            <>
-              <span className="font-heading text-base leading-tight font-bold tracking-tight text-foreground">
-                {lang === "zh"
-                  ? "佛山市诚铭印刷有限公司"
-                  : "Foshan Chengming Printing Co., Ltd."}
-              </span>
-            </>
+            <span
+              className={cn(
+                "font-heading text-lg leading-tight font-bold tracking-tight transition-colors",
+                inverted
+                  ? "text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]"
+                  : "text-foreground"
+              )}
+            >
+              {lang === "zh"
+                ? "佛山市诚铭印刷有限公司"
+                : "Foshan Chengming Printing Co., Ltd."}
+            </span>
           )}
         </div>
       )}

@@ -10,6 +10,7 @@ export interface Props {
   lang?: Lang
   title?: string
   description?: string
+  transparentHeader?: boolean
   seo?: {
     title?: string
     description?: string
@@ -19,7 +20,13 @@ export interface Props {
   }
 }
 
-const { lang = "zh", title, description, seo } = Astro.props
+const {
+  lang = "zh",
+  title,
+  description,
+  transparentHeader = false,
+  seo,
+} = Astro.props
 
 const settings = await getSettings(lang)
 const siteInfo = settings.site_info ?? {}
@@ -193,6 +200,7 @@ const ogImage = resolvedOg.startsWith("http")
       navigation={navigation}
       siteName={siteName}
       logo={logo}
+      transparentHeader={transparentHeader}
     />
 
     <!-- 页面核心内容 -->
