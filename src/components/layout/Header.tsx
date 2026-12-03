@@ -1,41 +1,16 @@
 "use client"
 
 import * as React from "react"
-import { Menu, Sparkles, ChevronDown, Check, Globe } from "lucide-react"
-import {
-  resolveNavUrl,
-  formatLocalizedUrl,
-  type MenuItem,
-  type SubMenuItem,
-} from "@/lib/nav"
+import { formatLocalizedUrl, type MenuItem } from "@/lib/nav"
 import type { Lang } from "@/lib/meta"
 import { cn } from "@/lib/utils"
 import { Logo } from "@/components/common/Logo"
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-} from "@/components/ui/navigation-menu"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-  DropdownMenuGroup,
-} from "@/components/ui/dropdown-menu"
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet"
 import { Button } from "@/components/ui/button"
-import { ThemeToggle } from "./ThemeToggle"
 import { GlobalSearchDialog } from "@/components/common/GlobalSearchDialog"
+import { ThemeToggle } from "./ThemeToggle"
+import { DesktopNav } from "./header/DesktopNav"
+import { MobileNav } from "./header/MobileNav"
+import { LanguageSwitcher } from "./header/LanguageSwitcher"
 
 export interface HeaderProps {
   lang: Lang
@@ -48,538 +23,125 @@ export interface HeaderProps {
     image?: string
     alt?: string
   } | null
+  transparentHeader?: boolean
 }
 
+/**
+ * 全局 Header 薄壳编排器（零 JS 动效库开销，纯 CSS GPU 合成过渡）
+ * - PC 端导航 (DesktopNav，基于 Shadcn NavigationMenu) 与移动端导航 (MobileNav，纯 CSS 全屏 Sheet) 独立解耦
+ */
 export function Header({
   lang,
   currentPath,
   navigation,
   siteName = "诚铭印刷",
   logo,
+  transparentHeader = false,
 }: HeaderProps) {
-  const [mobileOpen, setMobileOpen] = React.useState(false)
+  const [isScrolled, setIsScrolled] = React.useState(false)
+  const [isHeaderHovered, setIsHeaderHovered] = React.useState(false)
+  const [isMenuOpen, setIsMenuOpen] = React.useState(false)
 
-  // 计算语言切换目标链接
-  const getLangSwitchUrl = (targetLang: Lang) => {
-    return formatLocalizedUrl(targetLang, currentPath)
-  }
+  React.useEffect(() => {
+    if (!transparentHeader) {
+      setIsScrolled(false)
+      return
+    }
 
-  // 拼接多语言 URL
-  const formatUrl = React.useCallback(
-    (subItem: SubMenuItem, basePath: string) => {
-      const rawUrl = resolveNavUrl(subItem, basePath)
-      return formatLocalizedUrl(lang, rawUrl)
-    },
-    [lang]
-  )
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 24)
+    }
 
-  const formatSingleUrl = React.useCallback(
-    (url: string) => {
-      return formatLocalizedUrl(lang, url)
-    },
-    [lang]
-  )
+    handleScroll()
+    window.addEventListener("scroll", handleScroll, { passive: true })
+    return () => window.removeEventListener("scroll", handleScroll)
+  }, [transparentHeader])
 
-  const handleLangNavigate = (targetLang: Lang) => {
-    const targetUrl = getLangSwitchUrl(targetLang)
-    window.location.href = targetUrl
-  }
+  const isTransparent =
+    transparentHeader && !isScrolled && !isHeaderHovered && !isMenuOpen
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur-md">
-      <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* 1. 品牌 Logo 与企业名称 (支持 CMS 自定义上传，代码兜底) */}
-        <div className="flex shrink-0 items-center gap-6">
-          <Logo lang={lang} logo={logo} siteName={siteName} variant="header" />
-
-          {/* 2. 桌面端导航菜单 (lg & xl) */}
-          <nav className="hidden items-center lg:flex">
-            <NavigationMenu>
-              <NavigationMenuList className="gap-1">
-                {navigation.menu.map((item, idx) => {
-                  if (item.type === "single_link") {
-                    return (
-                      <NavigationMenuItem key={idx}>
-                        <NavigationMenuLink
-                          href={formatSingleUrl(item.url)}
-                          className="text-sm font-medium text-foreground/80 hover:text-foreground"
-                        >
-                          <span className="link-underline-slide">
-                            {item.label}
-                          </span>
-                        </NavigationMenuLink>
-                      </NavigationMenuItem>
-                    )
-                  }
-
-                  // Dropdown Menu 区分单列或左右分栏 Box 布局 (分类 vs 项目)
-                  const projectItems = item.sub_menu.filter(
-                    (s) => s.type === "project_link"
-                  )
-                  const categoryItems = item.sub_menu.filter(
-                    (s) => s.type !== "project_link"
-                  )
-                  const hasSplitBoxes = projectItems.length > 0
-
-                  return (
-                    <NavigationMenuItem key={idx}>
-                      <NavigationMenuTrigger className="text-sm font-medium text-foreground/80 hover:text-foreground">
-                        {item.label}
-                      </NavigationMenuTrigger>
-                      <NavigationMenuContent className="p-3">
-                        <div
-                          className={cn(
-                            "grid gap-2.5",
-                            hasSplitBoxes ? "w-[800px]" : "w-[460px]"
-                          )}
-                        >
-                          {item.overview_label && (
-                            <a
-                              href={formatLocalizedUrl(lang, item.base_path)}
-                              className="group flex items-center justify-between rounded-lg border border-border/60 bg-muted/40 p-2.5 transition-colors hover:bg-muted"
-                            >
-                              <div className="flex items-center gap-2">
-                                <Sparkles className="size-4 text-primary" />
-                                <span className="link-underline-slide text-sm font-semibold text-foreground">
-                                  {item.overview_label}
-                                </span>
-                              </div>
-                              <span className="text-sm text-muted-foreground group-hover:text-foreground">
-                                {lang === "zh" ? "进入列表 →" : "View All →"}
-                              </span>
-                            </a>
-                          )}
-
-                          {hasSplitBoxes ? (
-                            <div className="grid grid-cols-12 gap-3 pt-0.5">
-                              {/* 左侧：分类 Box */}
-                              <div className="col-span-7 flex flex-col rounded-xl border border-border/70 bg-muted/20 p-3">
-                                <div className="mb-2 flex items-center justify-between border-b border-border/40 px-1 pb-1.5">
-                                  <span className="text-sm font-semibold tracking-wider text-muted-foreground uppercase">
-                                    {lang === "zh"
-                                      ? "产品工艺分类"
-                                      : "Product Categories"}
-                                  </span>
-                                  <span className="text-[11px] text-muted-foreground/80">
-                                    {categoryItems.length}{" "}
-                                    {lang === "zh" ? "个品类" : "Types"}
-                                  </span>
-                                </div>
-                                <div className="grid grid-cols-2 gap-1">
-                                  {categoryItems.map((sub, sIdx) => {
-                                    const href = formatUrl(sub, item.base_path)
-                                    return (
-                                      <a
-                                        key={sIdx}
-                                        href={href}
-                                        className="flex items-center gap-1.5 rounded-md p-2 transition-colors hover:bg-muted"
-                                      >
-                                        <span className="size-1.5 shrink-0 rounded-full bg-primary/60" />
-                                        <span className="link-underline-slide text-sm leading-snug font-medium text-foreground">
-                                          {sub.label}
-                                        </span>
-                                      </a>
-                                    )
-                                  })}
-                                </div>
-                                <div className="mt-2.5 border-t border-border/40 px-1 pt-2">
-                                  <a
-                                    href={formatLocalizedUrl(
-                                      lang,
-                                      "/products/category"
-                                    )}
-                                    className="flex items-center justify-between text-sm font-semibold text-primary transition-colors"
-                                  >
-                                    <span className="link-underline-slide">
-                                      {lang === "zh"
-                                        ? "查看所有工艺品类与简介 →"
-                                        : "All Craft Categories →"}
-                                    </span>
-                                  </a>
-                                </div>
-                              </div>
-
-                              {/* 右侧：项目案例 Box */}
-                              <div className="col-span-5 flex flex-col rounded-xl border border-border/70 bg-muted/20 p-3">
-                                <div className="mb-2 flex items-center justify-between border-b border-border/40 px-1 pb-1.5">
-                                  <span className="text-sm font-semibold tracking-wider text-muted-foreground uppercase">
-                                    {lang === "zh"
-                                      ? "客户案例 / 项目"
-                                      : "Client Projects"}
-                                  </span>
-                                  <span className="text-[11px] text-muted-foreground/80">
-                                    {projectItems.length}{" "}
-                                    {lang === "zh" ? "个项目" : "Projects"}
-                                  </span>
-                                </div>
-                                <div className="flex flex-col gap-1">
-                                  {projectItems.map((sub, sIdx) => {
-                                    const href = formatUrl(sub, item.base_path)
-                                    return (
-                                      <a
-                                        key={sIdx}
-                                        href={href}
-                                        className="flex items-center gap-1.5 rounded-md p-2 transition-colors hover:bg-muted"
-                                      >
-                                        <span className="size-1.5 shrink-0 rounded-full bg-amber-500/80" />
-                                        <span className="link-underline-slide text-sm leading-snug font-medium text-foreground">
-                                          {sub.label}
-                                        </span>
-                                      </a>
-                                    )
-                                  })}
-                                </div>
-                                <div className="mt-2.5 border-t border-border/40 px-1 pt-2">
-                                  <a
-                                    href={formatLocalizedUrl(
-                                      lang,
-                                      "/products/project"
-                                    )}
-                                    className="flex items-center justify-between text-sm font-semibold text-primary transition-colors"
-                                  >
-                                    <span className="link-underline-slide">
-                                      {lang === "zh"
-                                        ? "查看所有精选案例项目 →"
-                                        : "All Client Projects →"}
-                                    </span>
-                                  </a>
-                                </div>
-                              </div>
-                            </div>
-                          ) : (
-                            <div className="grid grid-cols-2 gap-1.5 pt-1">
-                              {item.sub_menu.map((sub, sIdx) => {
-                                const href = formatUrl(sub, item.base_path)
-                                return (
-                                  <a
-                                    key={sIdx}
-                                    href={href}
-                                    className="flex flex-col rounded-md p-2 transition-colors hover:bg-muted"
-                                  >
-                                    <div className="flex items-center gap-1.5">
-                                      <span className="size-1.5 rounded-full bg-primary/60" />
-                                      <span className="link-underline-slide text-sm leading-snug font-medium text-foreground">
-                                        {sub.label}
-                                      </span>
-                                    </div>
-                                  </a>
-                                )
-                              })}
-                            </div>
-                          )}
-                        </div>
-                      </NavigationMenuContent>
-                    </NavigationMenuItem>
-                  )
-                })}
-              </NavigationMenuList>
-            </NavigationMenu>
-          </nav>
-        </div>
-
-        {/* 2.5 移动端与平板端 (< lg) 顶栏居中搜索输入框 (InputGroup 样式，点击呼出全局大搜索弹窗) */}
-        <div className="flex min-w-0 flex-1 items-center justify-center px-1.5 sm:px-4 lg:hidden">
-          <GlobalSearchDialog
+    <header
+      onMouseEnter={() => transparentHeader && setIsHeaderHovered(true)}
+      onMouseLeave={() => transparentHeader && setIsHeaderHovered(false)}
+      className={cn(
+        "z-40 w-full transition-colors duration-300",
+        transparentHeader
+          ? cn(
+              "fixed inset-x-0 top-0",
+              isTransparent
+                ? "border-b-0 bg-gradient-to-b from-black/70 via-black/35 to-transparent text-white"
+                : "border-b border-border bg-background/95 shadow-xs backdrop-blur-md"
+            )
+          : "sticky top-0 border-b border-border bg-background/95 shadow-xs backdrop-blur-md"
+      )}
+    >
+      <div className="flex h-16 w-full items-center justify-between px-4 sm:px-6 lg:h-20 lg:gap-2 lg:px-5 xl:grid xl:grid-cols-[1fr_auto_1fr] xl:items-center xl:gap-4 xl:px-8 2xl:px-12">
+        {/* 1. 左侧：无边框透明 PNG Logo */}
+        <div className="flex shrink-0 items-center xl:justify-self-start">
+          <Logo
             lang={lang}
-            triggerVariant="mobile-header-input"
-            className="w-full max-w-[200px] sm:max-w-xs"
+            logo={logo}
+            siteName={siteName}
+            variant="header"
+            inverted={isTransparent}
+            className="lg:gap-2 xl:gap-3"
           />
         </div>
 
-        {/* 3. 桌面端右侧操作区 (高度严格统一为 h-9，极致对称体验) */}
-        <div className="hidden items-center gap-2.5 lg:flex">
-          <GlobalSearchDialog lang={lang} triggerVariant="header-input" />
-          {/* 语言切换下拉菜单 (点击触发，带 Globe 图标与状态勾选，无国旗避免冲突) */}
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              render={
-                <Button
-                  variant="outline"
-                  aria-label="选择语言 (Select Language)"
-                />
-              }
-            >
-              <Globe className="size-4 text-muted-foreground" />
-              <span>{lang === "zh" ? "简体中文" : "English"}</span>
-              <ChevronDown className="size-3 text-muted-foreground opacity-70" />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-36 p-1">
-              <DropdownMenuGroup>
-                <DropdownMenuItem
-                  onClick={() => handleLangNavigate("zh")}
-                  className="flex cursor-pointer items-center justify-between text-sm"
-                >
-                  <span>简体中文</span>
-                  {lang === "zh" && (
-                    <Check className="size-3.5 shrink-0 text-primary" />
-                  )}
-                </DropdownMenuItem>
+        {/* 2. 中部：PC 端居中导航组件 (Shadcn NavigationMenu + 纯 CSS 下划线) */}
+        <DesktopNav
+          lang={lang}
+          currentPath={currentPath}
+          menu={navigation.menu}
+          inverted={isTransparent}
+          onMenuOpenChange={setIsMenuOpen}
+        />
 
-                <DropdownMenuItem
-                  onClick={() => handleLangNavigate("en")}
-                  className="flex cursor-pointer items-center justify-between text-sm"
-                >
-                  <span>English</span>
-                  {lang === "en" && (
-                    <Check className="size-3.5 shrink-0 text-primary" />
-                  )}
-                </DropdownMenuItem>
-              </DropdownMenuGroup>
-            </DropdownMenuContent>
-          </DropdownMenu>
+        {/* 3. 右侧：PC 端极简工具区 ([搜索] [主题] [ZH/EN] [CTA]) */}
+        <div className="hidden shrink-0 items-center gap-0.5 lg:flex xl:gap-1.5 xl:justify-self-end">
+          <GlobalSearchDialog
+            lang={lang}
+            triggerVariant="icon"
+            className={cn(
+              "size-9 [&_svg]:size-4.5 xl:size-10",
+              isTransparent &&
+                "!bg-transparent !text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)] hover:!bg-white/15 hover:!text-white focus:!bg-white/15 focus:!text-white"
+            )}
+          />
 
-          <ThemeToggle lang={lang} />
+          <ThemeToggle lang={lang} inverted={isTransparent} />
+
+          <LanguageSwitcher
+            lang={lang}
+            currentPath={currentPath}
+            inverted={isTransparent}
+            size="desktop"
+          />
 
           <Button
             size="default"
             nativeButton={false}
+            className={cn(
+              "ml-1 h-9 px-3 text-sm font-semibold whitespace-nowrap xl:ml-1.5 xl:h-10 xl:px-5",
+              isTransparent &&
+                "!bg-white !text-neutral-950 shadow-sm hover:!bg-white/90"
+            )}
             render={<a href={formatLocalizedUrl(lang, "/contact")} />}
           >
             {lang === "zh" ? "申请打样 / 询价" : "Get a Quote"}
           </Button>
         </div>
 
-        {/* 4. 移动端 (sm & md) 汉堡菜单入口与快捷操作 */}
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:hidden">
-          {/* 移动端语言切换下拉 (仅展示语言缩写，无国旗) */}
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              render={
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="h-8 gap-1 px-2 text-xs font-semibold tracking-wider"
-                  aria-label="语言切换 (Switch Language)"
-                />
-              }
-            >
-              <span>{lang === "zh" ? "ZH" : "EN"}</span>
-              <ChevronDown className="size-3 opacity-60" />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-28 p-1">
-              <DropdownMenuGroup>
-                <DropdownMenuItem
-                  onClick={() => handleLangNavigate("zh")}
-                  className="flex cursor-pointer items-center justify-between text-sm"
-                >
-                  <span>中文</span>
-                  {lang === "zh" && <Check className="size-3 text-primary" />}
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={() => handleLangNavigate("en")}
-                  className="flex cursor-pointer items-center justify-between text-sm"
-                >
-                  <span>English</span>
-                  {lang === "en" && <Check className="size-3 text-primary" />}
-                </DropdownMenuItem>
-              </DropdownMenuGroup>
-            </DropdownMenuContent>
-          </DropdownMenu>
-
-          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-            <SheetTrigger
-              render={
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  aria-label="Open mobile navigation"
-                  className="size-8 text-foreground"
-                />
-              }
-            >
-              <Menu className="size-5" />
-            </SheetTrigger>
-            <SheetContent
-              side="right"
-              className="flex w-[300px] flex-col p-0 sm:w-[360px]"
-            >
-              <SheetHeader className="border-b border-border p-4 text-left">
-                <SheetTitle className="flex items-center">
-                  <Logo
-                    lang={lang}
-                    logo={logo}
-                    siteName={siteName}
-                    variant="header"
-                    onClick={() => setMobileOpen(false)}
-                  />
-                </SheetTitle>
-              </SheetHeader>
-
-              {/* 移动端菜单列表滚动区 */}
-              <div className="flex flex-1 flex-col gap-4 overflow-y-auto p-4">
-                {navigation.menu.map((item, idx) => {
-                  if (item.type === "single_link") {
-                    return (
-                      <div key={idx} className="border-b border-border/50 pb-2">
-                        <a
-                          href={formatSingleUrl(item.url)}
-                          onClick={() => setMobileOpen(false)}
-                          className="block py-2 text-base font-medium text-foreground transition-colors hover:text-primary"
-                        >
-                          {item.label}
-                        </a>
-                      </div>
-                    )
-                  }
-
-                  // Dropdown Group in Mobile
-                  const projectItems = item.sub_menu.filter(
-                    (s) => s.type === "project_link"
-                  )
-                  const categoryItems = item.sub_menu.filter(
-                    (s) => s.type !== "project_link"
-                  )
-                  const hasSplitBoxes = projectItems.length > 0
-
-                  return (
-                    <div
-                      key={idx}
-                      className="flex flex-col gap-2 border-b border-border/50 pb-3"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm font-semibold text-foreground/70">
-                          {item.label}
-                        </span>
-                        {item.overview_label && (
-                          <a
-                            href={formatLocalizedUrl(lang, item.base_path)}
-                            onClick={() => setMobileOpen(false)}
-                            className="text-sm font-medium text-primary"
-                          >
-                            {item.overview_label} →
-                          </a>
-                        )}
-                      </div>
-
-                      {hasSplitBoxes ? (
-                        <div className="flex flex-col gap-2.5 pt-1">
-                          {/* 分类 Box */}
-                          <div className="rounded-lg border border-border/60 bg-muted/20 p-2.5">
-                            <span className="mb-1 block text-sm font-semibold text-muted-foreground">
-                              {lang === "zh" ? "产品分类" : "Categories"}
-                            </span>
-                            <div className="grid grid-cols-2 gap-x-2 gap-y-1">
-                              {categoryItems.map((sub, sIdx) => {
-                                const href = formatUrl(sub, item.base_path)
-                                return (
-                                  <a
-                                    key={sIdx}
-                                    href={href}
-                                    onClick={() => setMobileOpen(false)}
-                                    className="py-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
-                                  >
-                                    <span className="link-underline-slide">
-                                      {sub.label}
-                                    </span>
-                                  </a>
-                                )
-                              })}
-                            </div>
-                            <div className="mt-2 border-t border-border/40 pt-1.5">
-                              <a
-                                href={formatLocalizedUrl(
-                                  lang,
-                                  "/products/category"
-                                )}
-                                onClick={() => setMobileOpen(false)}
-                                className="block py-1 text-sm font-medium text-primary hover:underline"
-                              >
-                                {lang === "zh"
-                                  ? "查看全部工艺品类 →"
-                                  : "All Categories →"}
-                              </a>
-                            </div>
-                          </div>
-
-                          {/* 项目 Box */}
-                          <div className="rounded-lg border border-border/60 bg-muted/20 p-2.5">
-                            <span className="mb-1 block text-sm font-semibold text-muted-foreground">
-                              {lang === "zh" ? "客户案例" : "Projects"}
-                            </span>
-                            <div className="grid grid-cols-2 gap-x-2 gap-y-1">
-                              {projectItems.map((sub, sIdx) => {
-                                const href = formatUrl(sub, item.base_path)
-                                return (
-                                  <a
-                                    key={sIdx}
-                                    href={href}
-                                    onClick={() => setMobileOpen(false)}
-                                    className="py-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
-                                  >
-                                    {sub.label}
-                                  </a>
-                                )
-                              })}
-                            </div>
-                            <div className="mt-2 border-t border-border/40 pt-1.5">
-                              <a
-                                href={formatLocalizedUrl(
-                                  lang,
-                                  "/products/project"
-                                )}
-                                onClick={() => setMobileOpen(false)}
-                                className="block py-1 text-sm font-medium text-primary hover:underline"
-                              >
-                                {lang === "zh"
-                                  ? "查看全部客户案例 →"
-                                  : "All Projects →"}
-                              </a>
-                            </div>
-                          </div>
-                        </div>
-                      ) : (
-                        <div className="grid grid-cols-1 gap-1 pl-2">
-                          {item.sub_menu.map((sub, sIdx) => {
-                            const href = formatUrl(sub, item.base_path)
-                            return (
-                              <a
-                                key={sIdx}
-                                href={href}
-                                onClick={() => setMobileOpen(false)}
-                                className="py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-                              >
-                                <span className="link-underline-slide">
-                                  {sub.label}
-                                </span>
-                              </a>
-                            )
-                          })}
-                        </div>
-                      )}
-                    </div>
-                  )
-                })}
-              </div>
-
-              {/* 移动端底部快捷控制与联系区 */}
-              <div className="flex flex-col gap-3 border-t border-border bg-muted/30 p-4">
-                <div className="flex items-center justify-between py-0.5">
-                  <span className="text-sm font-medium text-muted-foreground">
-                    {lang === "zh" ? "外观主题" : "Theme"}
-                  </span>
-                  <ThemeToggle lang={lang} showLabel />
-                </div>
-                <Button
-                  className="w-full"
-                  nativeButton={false}
-                  render={<a href={formatLocalizedUrl(lang, "/contact")} />}
-                  onClick={() => setMobileOpen(false)}
-                >
-                  {lang === "zh" ? "申请免费打样" : "Request a Sample"}
-                </Button>
-                <div className="flex items-center justify-center gap-1.5 text-sm text-muted-foreground">
-                  <span>{lang === "zh" ? "客服热线：" : "Support: "}</span>
-                  <a
-                    href="tel:+8675788886666"
-                    className="font-medium text-foreground hover:underline"
-                  >
-                    +86 (757) 8888-6666
-                  </a>
-                </div>
-              </div>
-            </SheetContent>
-          </Sheet>
-        </div>
+        {/* 4. 移动端独立导航组件 (纯 CSS 全屏 Sheet + 单开互斥手风琴) */}
+        <MobileNav
+          lang={lang}
+          currentPath={currentPath}
+          menu={navigation.menu}
+          siteName={siteName}
+          logo={logo}
+          inverted={isTransparent}
+        />
       </div>
     </header>
   )

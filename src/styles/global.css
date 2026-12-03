@@ -159,4 +159,34 @@
     transform: scaleX(1);
     transform-origin: left;
   }
+
+  /* 顶栏主导航统一 2px 纯 CSS GPU 合成下划线：进入左→右增长，离开左→右减少，丝绒 ease-in-out */
+  .nav-underline-wipe {
+    position: relative;
+  }
+  .nav-underline-wipe::after {
+    content: "";
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0;
+    height: 2px;
+    border-radius: 9999px;
+    background-color: var(--primary);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+    pointer-events: none;
+  }
+  .nav-underline-wipe[data-inverted="true"]::after {
+    background-color: #ffffff;
+  }
+  .nav-underline-wipe:hover::after,
+  .nav-underline-wipe:focus-visible::after,
+  .nav-underline-wipe[data-active="true"]::after,
+  .nav-underline-wipe[data-open]::after,
+  .nav-underline-wipe[data-popup-open]::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
 }

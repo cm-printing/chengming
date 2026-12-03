@@ -1,161 +1,283 @@
-import {
-  getProductCategories,
-  getProductProjects,
-  getMachineCategories,
-  getArticleCategories,
-  getPages,
-  getHelpCategories,
-  getHelpArticles,
-  getFooter,
-  parseEntryId,
-  type Lang,
-} from "./content"
+import { getFooter, type Lang } from "./content"
 import type {
   MenuItem,
   SubMenuItem,
+  SubMenuGroup,
   FooterData,
   FooterColumn,
   FooterColumnLink,
 } from "./nav"
 
 /**
- * 提取页面用于导航菜单的简洁标签
+ * 构建全站标准化的服务能力条目 (Services — 聚焦工厂生产能力与行业解决方案，不与装订重复)
  */
-function getPageNavLabel(rawTitle: string, slug: string, lang: Lang): string {
-  if (slug === "about-us") {
-    return lang === "zh" ? "关于我们" : "About Us"
-  }
-  if (slug === "contact") {
-    return lang === "zh" ? "联系我们" : "Contact Us"
-  }
-  const clean = rawTitle.split(/[\·\-|]/)[0].trim()
-  return clean || rawTitle || slug
+function getServiceItems(lang: Lang): SubMenuItem[] {
+  const isZh = lang === "zh"
+  return [
+    {
+      type: "custom_link",
+      label: isZh ? "大批量教材印制" : "High-Volume Textbooks",
+      url: "/services/textbook-printing",
+    },
+    {
+      type: "custom_link",
+      label: isZh ? "高时效期刊印刷" : "Fast-Turnaround Periodicals",
+      url: "/services/periodical-printing",
+    },
+    {
+      type: "custom_link",
+      label: isZh ? "出版物印刷" : "Commercial Publishing",
+      url: "/services/publication-printing",
+    },
+    {
+      type: "custom_link",
+      label: isZh ? "小批量定制服务" : "Short-Run Custom Printing",
+      url: "/services/short-run-custom",
+    },
+    {
+      type: "custom_link",
+      label: isZh ? "专业色彩管理" : "ISO Color Management",
+      url: "/services/color-management",
+    },
+    {
+      type: "custom_link",
+      label: isZh ? "多样封面工艺" : "Cover Finishing & Craft",
+      url: "/services/cover-finishing",
+    },
+  ]
 }
 
 /**
- * 从 Astro 5 内容集合体系中动态读取并构建 Header 导航树 (5 大体系)
- * 产品体系、机器设备、技术专栏、走进诚铭、帮助支持
+ * 构建产品装订方式条目 (Products Left Column — 7 大主流装订方式)
+ */
+function getProductBindingItems(lang: Lang): SubMenuItem[] {
+  const isZh = lang === "zh"
+  return [
+    {
+      type: "custom_link",
+      label: isZh ? "精装书" : "Hardcover",
+      url: "/products/category/hardcover-book",
+    },
+    {
+      type: "custom_link",
+      label: isZh ? "锁线胶装" : "Smyth Sewn",
+      url: "/products/category/smyth-sewn",
+    },
+    {
+      type: "custom_link",
+      label: isZh ? "无线胶装" : "Perfect Bound",
+      url: "/products/category/perfect-bound",
+    },
+    {
+      type: "custom_link",
+      label: isZh ? "骑马钉" : "Saddle Stitch",
+      url: "/products/category/saddle-stitch",
+    },
+    {
+      type: "custom_link",
+      label: isZh ? "YO 线圈装" : "Wire-O Binding",
+      url: "/products/category/wire-o-binding",
+    },
+    {
+      type: "custom_link",
+      label: isZh ? "蛇仔线圈装" : "Spiral Coil",
+      url: "/products/category/spiral-binding",
+    },
+    {
+      type: "custom_link",
+      label: isZh ? "车线装" : "Singer Sewn",
+      url: "/products/category/singer-sewn",
+    },
+  ]
+}
+
+/**
+ * 构建高频书刊品类 / 应用场景条目 (Products Right Column — 精选 10 个核心外贸爆品)
+ */
+function getProductApplicationItems(lang: Lang): SubMenuItem[] {
+  const isZh = lang === "zh"
+  return [
+    {
+      type: "custom_link",
+      label: isZh ? "儿童绘本 / 图书" : "Children's Book",
+      url: "/products/application/childrens-book",
+    },
+    {
+      type: "custom_link",
+      label: isZh ? "圣经 / 典藏版" : "Bible & Special Edition",
+      url: "/products/application/bible-special-edition",
+    },
+    {
+      type: "custom_link",
+      label: isZh ? "艺术与摄影画册" : "Art & Photo Book",
+      url: "/products/application/art-photo-book",
+    },
+    {
+      type: "custom_link",
+      label: isZh ? "菜谱与生活书" : "Cookbook",
+      url: "/products/application/cookbook",
+    },
+    {
+      type: "custom_link",
+      label: isZh ? "漫画与绘本集" : "Comic Book",
+      url: "/products/application/comic-book",
+    },
+    {
+      type: "custom_link",
+      label: isZh ? "杂志与企业画册" : "Magazine & Catalog",
+      url: "/products/application/magazine",
+    },
+    {
+      type: "custom_link",
+      label: isZh ? "笔记本与手账" : "Notebook",
+      url: "/products/application/notebook",
+    },
+    {
+      type: "custom_link",
+      label: isZh ? "台历与挂历" : "Calendar",
+      url: "/products/application/calendar",
+    },
+    {
+      type: "custom_link",
+      label: isZh ? "宣传单与菜单" : "Flyer & Menu",
+      url: "/products/application/flyer-and-menu",
+    },
+    {
+      type: "custom_link",
+      label: isZh ? "布面 / 皮面精装" : "Linen & Leather Book",
+      url: "/products/application/linen-leather-book",
+    },
+  ]
+}
+
+/**
+ * 构建帮助中心条目 (Help — 全面承接原 Insight 工艺/包装/交货/印前知识库)
+ */
+function getHelpItems(lang: Lang): SubMenuItem[] {
+  const isZh = lang === "zh"
+  return [
+    {
+      type: "custom_link",
+      label: isZh ? "不同工艺与装订区别" : "Craft & Binding Guide",
+      url: "/help/craft-differences",
+    },
+    {
+      type: "custom_link",
+      label: isZh ? "包装方式与防损标准" : "Packaging Standards",
+      url: "/help/packaging-methods",
+    },
+    {
+      type: "custom_link",
+      label: isZh ? "交货方式与国际物流" : "Shipping & Delivery",
+      url: "/help/delivery-methods",
+    },
+    {
+      type: "custom_link",
+      label: isZh ? "印前制版与文件规范" : "Prepress & File Setup",
+      url: "/help/prepress-guidelines",
+    },
+    {
+      type: "custom_link",
+      label: isZh ? "印刷常见问题 (FAQ)" : "Printing FAQ",
+      url: "/help/faq",
+    },
+  ]
+}
+
+/**
+ * 构建企业实景与工厂背书条目 (Company — 隐私政策与服务条款仅保留在 Footer)
+ */
+function getCompanyItems(lang: Lang): SubMenuItem[] {
+  const isZh = lang === "zh"
+  return [
+    {
+      type: "custom_link",
+      label: isZh ? "关于诚铭印刷" : "About Us",
+      url: "/about-us",
+    },
+    {
+      type: "custom_link",
+      label: isZh ? "车间机器列表" : "Machinery & Equipment",
+      url: "/machines",
+    },
+    {
+      type: "custom_link",
+      label: isZh ? "车间 VR 实景漫游" : "Factory VR Tour",
+      url: "/factory-vr",
+    },
+  ]
+}
+
+/**
+ * 构建 Header 顶栏导航树 (5 大核心结构：Services▼ / Products▼ / Help▼ / Company▼ / Contact Us)
+ * - 移除原 Insight 入口（全部整合至 Help）
+ * - 隐私政策与服务条款不占顶栏位，统一留置 Footer 底部法律条
  */
 export async function getDynamicNavigation(
   lang: Lang
 ): Promise<{ menu: MenuItem[] }> {
-  const [
-    prodCategories,
-    prodProjects,
-    machCategories,
-    artCategories,
-    pages,
-    helpCategories,
-    helpArticles,
-  ] = await Promise.all([
-    getProductCategories(lang),
-    getProductProjects(lang),
-    getMachineCategories(lang),
-    getArticleCategories(lang),
-    getPages(lang),
-    getHelpCategories(lang),
-    getHelpArticles(lang),
-  ])
+  const isZh = lang === "zh"
+  const serviceItems = getServiceItems(lang)
+  const bindingItems = getProductBindingItems(lang)
+  const applicationItems = getProductApplicationItems(lang)
+  const helpItems = getHelpItems(lang)
+  const companyItems = getCompanyItems(lang)
 
-  // 1. 产品体系 (产品分类 + 案例项目)
-  const productSubMenu: SubMenuItem[] = [
-    ...prodCategories.map((cat) => ({
-      type: "category_link" as const,
-      label: cat.data.title,
-      slug: parseEntryId(cat.id).slug,
-    })),
-    ...prodProjects.map((proj) => ({
-      type: "project_link" as const,
-      label: proj.data.title,
-      slug: parseEntryId(proj.id).slug,
-    })),
+  const productGroups: SubMenuGroup[] = [
+    {
+      title: isZh ? "按装订方式" : "By Binding Style",
+      accent: "primary",
+      items: bindingItems,
+      footer_link: {
+        label: isZh ? "查看全部装订工艺" : "All Binding Styles",
+        url: "/products/category",
+      },
+    },
+    {
+      title: isZh ? "按书刊品类 / 场景" : "By Application",
+      accent: "amber",
+      items: applicationItems,
+      footer_link: {
+        label: isZh ? "浏览全系产品目录" : "Explore All Products",
+        url: "/products",
+      },
+    },
   ]
-
-  // 2. 机器体系 (设备分类)
-  const machineSubMenu: SubMenuItem[] = machCategories.map((cat) => ({
-    type: "machine_category_link" as const,
-    label: cat.data.title,
-    slug: parseEntryId(cat.id).slug,
-  }))
-
-  // 3. 文章体系 (专栏分类)
-  const articleSubMenu: SubMenuItem[] = artCategories.map((cat) => ({
-    type: "article_category_link" as const,
-    label: cat.data.title,
-    slug: parseEntryId(cat.id).slug,
-  }))
-
-  // 4. 公司体系 (基础单页，过滤 home)
-  const companyPages = pages.filter(
-    (page) => parseEntryId(page.id).slug !== "home"
-  )
-  companyPages.sort((a, b) => {
-    const slugA = parseEntryId(a.id).slug
-    const slugB = parseEntryId(b.id).slug
-    if (slugA === "about-us") return -1
-    if (slugB === "about-us") return 1
-    if (slugA === "contact") return -1
-    if (slugB === "contact") return 1
-    return a.data.title.localeCompare(b.data.title)
-  })
-
-  const companySubMenu: SubMenuItem[] = companyPages.map((page) => {
-    const slug = parseEntryId(page.id).slug
-    const label = getPageNavLabel(page.data.title, slug, lang)
-    return {
-      type: "custom_link" as const,
-      label,
-      url: `/${slug}`,
-    }
-  })
-
-  // 5. 帮助体系 (帮助分类及核心文档入口)
-  const helpSubMenu: SubMenuItem[] = helpCategories.map((cat) => {
-    const catSlug = parseEntryId(cat.id).slug
-    const firstArticle = helpArticles.find((a) => a.data.category === catSlug)
-    const targetSlug = firstArticle ? parseEntryId(firstArticle.id).slug : ""
-    return {
-      type: "custom_link" as const,
-      label: cat.data.title,
-      url: targetSlug ? `/help/${targetSlug}` : `/help`,
-    }
-  })
 
   const menu: MenuItem[] = [
     {
       type: "dropdown",
-      label: lang === "zh" ? "产品体系" : "Products",
+      label: isZh ? "服务能力" : "Services",
+      base_path: "/services",
+      overview_label: isZh ? "了解全部印刷服务" : "All Printing Services",
+      sub_menu: serviceItems,
+    },
+    {
+      type: "dropdown",
+      label: isZh ? "产品中心" : "Products",
       base_path: "/products",
-      overview_label: lang === "zh" ? "浏览全系产品" : "All Products",
-      sub_menu: productSubMenu,
+      overview_label: isZh ? "浏览全系产品目录" : "All Products",
+      sub_menu: [...bindingItems, ...applicationItems],
+      groups: productGroups,
     },
     {
       type: "dropdown",
-      label: lang === "zh" ? "机器设备" : "Machinery",
-      base_path: "/machines",
-      overview_label: lang === "zh" ? "车间机台总览" : "All Machines",
-      sub_menu: machineSubMenu,
-    },
-    {
-      type: "dropdown",
-      label: lang === "zh" ? "技术专栏" : "Insights",
-      base_path: "/insight",
-      overview_label: lang === "zh" ? "阅读全部专栏" : "All Articles",
-      sub_menu: articleSubMenu,
-    },
-    {
-      type: "dropdown",
-      label: lang === "zh" ? "走进诚铭" : "Company",
-      base_path: "/about-us",
-      overview_label: lang === "zh" ? "了解诚铭工厂" : "About Chengming",
-      sub_menu: companySubMenu,
-    },
-    {
-      type: "dropdown",
-      label: lang === "zh" ? "帮助支持" : "Help",
+      label: isZh ? "帮助中心" : "Help",
       base_path: "/help",
-      overview_label: lang === "zh" ? "查阅知识库总览" : "Browse Help Center",
-      sub_menu: helpSubMenu,
+      overview_label: isZh ? "进入印刷知识与帮助中心" : "Browse Help Center",
+      sub_menu: helpItems,
+    },
+    {
+      type: "dropdown",
+      label: isZh ? "走进诚铭" : "Company",
+      base_path: "/about-us",
+      overview_label: isZh ? "了解诚铭现代化工厂" : "About Chengming",
+      sub_menu: companyItems,
+    },
+    {
+      type: "single_link",
+      label: isZh ? "联系我们" : "Contact Us",
+      url: "/contact",
     },
   ]
 
@@ -163,152 +285,84 @@ export async function getDynamicNavigation(
 }
 
 /**
- * 动态组装 5 列 Footer 数据（包含产品、机器、专栏、公司、帮助支持）
+ * 组装 4 列对称 Footer 数据（同步移除 Insight 列：产品中心、服务能力、走进诚铭、帮助支持）
+ * 隐私政策与服务条款保留在 Footer 底部版权法律栏
  */
 export async function getDynamicFooterData(lang: Lang): Promise<FooterData> {
+  const isZh = lang === "zh"
   const footerSettings = await getFooter(lang)
-  const [
-    prodCategories,
-    prodProjects,
-    machCategories,
-    artCategories,
-    pages,
-    helpCategories,
-    helpArticles,
-  ] = await Promise.all([
-    getProductCategories(lang),
-    getProductProjects(lang),
-    getMachineCategories(lang),
-    getArticleCategories(lang),
-    getPages(lang),
-    getHelpCategories(lang),
-    getHelpArticles(lang),
-  ])
 
-  // 1. 产品体系列 (上下分层：上面分类，下面项目；最多展示 10 条 item)
-  const topCategories = prodCategories.slice(0, 4)
-  const categoryLinks: FooterColumnLink[] = [
-    ...topCategories.map((c) => ({
-      label: c.data.title,
-      url: `/products/category/${parseEntryId(c.id).slug}`,
-    })),
+  const toFooterLinks = (items: SubMenuItem[]): FooterColumnLink[] =>
+    items.map((item) => ({
+      label: item.label,
+      url: item.type === "custom_link" ? item.url : "/",
+    }))
+
+  const bindingLinks: FooterColumnLink[] = [
+    ...toFooterLinks(getProductBindingItems(lang).slice(0, 5)),
     {
-      label: lang === "zh" ? "全部工艺分类 →" : "All Categories →",
+      label: isZh ? "全部装订方式 →" : "All Bindings →",
       url: "/products/category",
     },
   ]
 
-  const topProjects = prodProjects.slice(0, 4)
-  const projectLinks: FooterColumnLink[] = [
-    ...topProjects.map((p) => ({
-      label: p.data.title,
-      url: `/products/project/${parseEntryId(p.id).slug}`,
-    })),
+  const applicationLinks: FooterColumnLink[] = [
+    ...toFooterLinks(getProductApplicationItems(lang).slice(0, 5)),
     {
-      label: lang === "zh" ? "全部案例项目 →" : "All Projects →",
-      url: "/products/project",
+      label: isZh ? "全系产品目录 →" : "All Products →",
+      url: "/products",
     },
   ]
 
-  const productLinks: FooterColumnLink[] = [...categoryLinks, ...projectLinks]
-
-  // 2. 生产设备列
-  const machineLinks: FooterColumnLink[] = [
-    ...machCategories.map((c) => ({
-      label: c.data.title,
-      url: `/machines/category/${parseEntryId(c.id).slug}`,
-    })),
+  const serviceLinks: FooterColumnLink[] = [
+    ...toFooterLinks(getServiceItems(lang)),
     {
-      label: lang === "zh" ? "车间机台总览 →" : "All Machines →",
-      url: "/machines",
+      label: isZh ? "全部服务能力 →" : "All Services →",
+      url: "/services",
     },
   ]
-
-  // 3. 技术专栏列
-  const articleLinks: FooterColumnLink[] = [
-    ...artCategories.map((c) => ({
-      label: c.data.title,
-      url: `/insight/category/${parseEntryId(c.id).slug}`,
-    })),
-    {
-      label: lang === "zh" ? "阅读全部专栏 →" : "All Articles →",
-      url: "/insight",
-    },
-  ]
-
-  // 4. 走进诚铭列 (单页文章 + 询价打样入口)
-  const companyPages = pages.filter((p) => parseEntryId(p.id).slug !== "home")
-  companyPages.sort((a, b) => {
-    const slugA = parseEntryId(a.id).slug
-    const slugB = parseEntryId(b.id).slug
-    if (slugA === "about-us") return -1
-    if (slugB === "about-us") return 1
-    if (slugA === "contact") return -1
-    if (slugB === "contact") return 1
-    return a.data.title.localeCompare(b.data.title)
-  })
 
   const companyLinks: FooterColumnLink[] = [
-    ...companyPages.map((page) => {
-      const slug = parseEntryId(page.id).slug
-      const label = getPageNavLabel(page.data.title, slug, lang)
-      return {
-        label,
-        url: `/${slug}`,
-      }
-    }),
+    ...toFooterLinks(getCompanyItems(lang)),
     {
-      label: lang === "zh" ? "申请打样 / 询价 →" : "Get a Quote →",
+      label: isZh ? "联系我们 / 申请打样 →" : "Contact & Get a Quote →",
       url: "/contact",
     },
   ]
 
-  // 5. 帮助支持列
   const helpLinks: FooterColumnLink[] = [
-    ...helpCategories.map((c) => {
-      const catSlug = parseEntryId(c.id).slug
-      const firstArticle = helpArticles.find((a) => a.data.category === catSlug)
-      const targetSlug = firstArticle ? parseEntryId(firstArticle.id).slug : ""
-      return {
-        label: c.data.title,
-        url: targetSlug ? `/help/${targetSlug}` : `/help`,
-      }
-    }),
+    ...toFooterLinks(getHelpItems(lang)),
     {
-      label: lang === "zh" ? "帮助文档总览 →" : "All Help Guides →",
+      label: isZh ? "帮助中心总览 →" : "All Help Guides →",
       url: "/help",
     },
   ]
 
   const columns: FooterColumn[] = [
     {
-      title: lang === "zh" ? "产品体系" : "Products",
-      links: productLinks,
+      title: isZh ? "产品中心" : "Products",
+      links: [...bindingLinks, ...applicationLinks],
       sections: [
         {
-          subTitle: lang === "zh" ? "工艺分类" : "Categories",
-          links: categoryLinks,
+          subTitle: isZh ? "装订方式" : "By Binding",
+          links: bindingLinks,
         },
         {
-          subTitle: lang === "zh" ? "客户案例" : "Projects",
-          links: projectLinks,
+          subTitle: isZh ? "热门品类" : "Popular Formats",
+          links: applicationLinks,
         },
       ],
     },
     {
-      title: lang === "zh" ? "生产设备" : "Machinery",
-      links: machineLinks,
+      title: isZh ? "服务能力" : "Services",
+      links: serviceLinks,
     },
     {
-      title: lang === "zh" ? "技术专栏" : "Insights",
-      links: articleLinks,
-    },
-    {
-      title: lang === "zh" ? "走进诚铭" : "Company",
+      title: isZh ? "走进诚铭" : "Company",
       links: companyLinks,
     },
     {
-      title: lang === "zh" ? "帮助支持" : "Help & Support",
+      title: isZh ? "帮助支持" : "Help & Support",
       links: helpLinks,
     },
   ]

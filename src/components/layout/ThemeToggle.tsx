@@ -19,14 +19,22 @@ export type ThemeMode = "system" | "light" | "dark"
 export interface ThemeToggleProps {
   className?: string
   showLabel?: boolean
+  showChevron?: boolean
+  variant?: "ghost" | "outline"
+  inverted?: boolean
   lang?: Lang
 }
 
 export function ThemeToggle({
   className,
   showLabel = false,
+  showChevron,
+  variant,
+  inverted = false,
   lang = "zh",
 }: ThemeToggleProps) {
+  const resolvedVariant = variant ?? (showLabel ? "outline" : "ghost")
+  const shouldShowChevron = showChevron ?? showLabel
   const [themeMode, setThemeMode] = React.useState<ThemeMode>("system")
   const [mounted, setMounted] = React.useState(false)
 
@@ -89,15 +97,35 @@ export function ThemeToggle({
       <DropdownMenuTrigger
         render={
           <Button
-            variant="outline"
+            variant={resolvedVariant}
+            size={showLabel ? "default" : "icon"}
             aria-label="切换网站主题外观 / Toggle theme"
-            className={cn(className)}
+            className={cn(
+              !showLabel && "size-9 xl:size-10",
+              inverted &&
+                (resolvedVariant === "ghost"
+                  ? "!bg-transparent !text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)] hover:!bg-white/15 hover:!text-white focus:!bg-white/15 focus:!text-white"
+                  : "!border-white/30 !bg-black/25 !text-white backdrop-blur-xs hover:!bg-black/45 hover:!text-white"),
+              className
+            )}
           />
         }
       >
-        <CurrentIcon className="size-4 shrink-0 text-foreground" />
+        <CurrentIcon
+          className={cn(
+            showLabel ? "size-4 shrink-0" : "size-4.5 shrink-0",
+            inverted ? "text-white" : "text-foreground"
+          )}
+        />
         {showLabel && <span>{getLabel()}</span>}
-        <ChevronDown className="size-3 text-muted-foreground opacity-70" />
+        {shouldShowChevron && (
+          <ChevronDown
+            className={cn(
+              "size-3 opacity-70",
+              inverted ? "text-white/80" : "text-muted-foreground"
+            )}
+          />
+        )}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-36 p-1">
         <DropdownMenuGroup>
