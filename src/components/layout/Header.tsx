@@ -41,6 +41,7 @@ export function Header({
   const [isScrolled, setIsScrolled] = React.useState(false)
   const [isHeaderHovered, setIsHeaderHovered] = React.useState(false)
   const [isMenuOpen, setIsMenuOpen] = React.useState(false)
+  const headerRef = React.useRef<HTMLElement>(null)
 
   React.useEffect(() => {
     if (!transparentHeader) {
@@ -62,6 +63,7 @@ export function Header({
 
   return (
     <header
+      ref={headerRef}
       onMouseEnter={() => transparentHeader && setIsHeaderHovered(true)}
       onMouseLeave={() => transparentHeader && setIsHeaderHovered(false)}
       className={cn(
@@ -89,12 +91,13 @@ export function Header({
           />
         </div>
 
-        {/* 2. 中部：PC 端居中导航组件 (Shadcn NavigationMenu + 纯 CSS 下划线) */}
+        {/* 2. 中部：PC 端居中导航组件 (Shadcn NavigationMenu + 纯 CSS 下划线 + navbar10 全宽二级面板) */}
         <DesktopNav
           lang={lang}
           currentPath={currentPath}
           menu={navigation.menu}
           inverted={isTransparent}
+          anchorRef={headerRef}
           onMenuOpenChange={setIsMenuOpen}
         />
 

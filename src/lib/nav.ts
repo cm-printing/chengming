@@ -7,9 +7,26 @@ export type SubMenuItem =
         | "help_category_link"
       label: string
       slug: string
+      description?: string
+      icon?: string
+      image?: string
     }
-  | { type: "project_link"; label: string; slug: string }
-  | { type: "custom_link"; label: string; url: string }
+  | {
+      type: "project_link"
+      label: string
+      slug: string
+      description?: string
+      icon?: string
+      image?: string
+    }
+  | {
+      type: "custom_link"
+      label: string
+      url: string
+      description?: string
+      icon?: string
+      image?: string
+    }
 
 export interface SubMenuGroup {
   title: string
@@ -21,6 +38,27 @@ export interface SubMenuGroup {
   }
 }
 
+export interface FeaturedNavCard {
+  label: string
+  description: string
+  url: string
+  icon?: string
+  image?: string
+}
+
+export interface ShowcaseNavCard {
+  title: string
+  subtitle?: string
+  url: string
+  image?: string
+}
+
+export type DropdownLayoutVariant =
+  | "preview-grid"
+  | "products-preview"
+  | "showcase-split"
+  | "featured-banners"
+
 export type MenuItem =
   | { type: "single_link"; label: string; url: string }
   | {
@@ -28,8 +66,12 @@ export type MenuItem =
       label: string
       base_path: string
       overview_label?: string
+      layout?: DropdownLayoutVariant
       sub_menu: SubMenuItem[]
       groups?: SubMenuGroup[]
+      featured_cards?: FeaturedNavCard[]
+      bottom_strip?: SubMenuItem[]
+      showcase_card?: ShowcaseNavCard
     }
 
 export interface FooterColumnLink {
