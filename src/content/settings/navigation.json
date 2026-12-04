@@ -1,8 +1,546 @@
 {
   "zh": {
-    "menu": []
+    "menu": [
+      {
+        "type": "preview_grid",
+        "label": "服务能力",
+        "base_path": "/services",
+        "overview_label": "了解全部印刷服务",
+        "items": [
+          {
+            "label": "大批量教材印制",
+            "description": "高速轮转与八色平张协同，稳健交付百万册级教辅订单",
+            "url": "/services/textbook-printing",
+            "image": "@/assets/media/softcover-book/text-book-0.jpg"
+          },
+          {
+            "label": "高时效期刊印刷",
+            "description": "24 小时排程与全自动马天尼装订线，严守杂志发行周期",
+            "url": "/services/periodical-printing",
+            "image": "@/assets/media/saddle-stitching-book/1-1.jpg"
+          },
+          {
+            "label": "出版物印刷",
+            "description": "面向全球出版社的精装/平装书刊一站式印制与出口履约",
+            "url": "/services/publication-printing",
+            "image": "@/assets/media/hardcover-book/101-books-0.jpg"
+          },
+          {
+            "label": "小批量定制服务",
+            "description": "灵活起印量与快速打样验证，助力独立品牌与限量首发",
+            "url": "/services/short-run-custom",
+            "image": "@/assets/media/notebook/1-1.jpg"
+          },
+          {
+            "label": "专业色彩管理",
+            "description": "ISO 12647 标准闭环校准与专色潘通精准还原",
+            "url": "/services/color-management",
+            "image": "@/assets/media/公司图片.jpg"
+          },
+          {
+            "label": "多样封面工艺",
+            "description": "烫金、击凸、UV、布面/皮面与特种纸精裱高级触感",
+            "url": "/services/cover-finishing",
+            "image": "@/assets/media/hardcover-book/custom-book-printing-services-full-color-hardcove-0.jpg"
+          }
+        ]
+      },
+      {
+        "type": "products_preview",
+        "label": "产品中心",
+        "base_path": "/products",
+        "overview_label": "浏览全系产品目录",
+        "groups": [
+          {
+            "title": "按装订方式",
+            "items": [
+              {
+                "label": "精装书",
+                "description": "硬壳护封与锁线内芯，高端画册典藏首选",
+                "url": "/products/category/hardcover-book",
+                "image": "@/assets/media/hardcover-book/101-books-0.jpg"
+              },
+              {
+                "label": "锁线胶装",
+                "description": "180° 平摊翻阅不易脱页，厚本图册耐用之选",
+                "url": "/products/category/smyth-sewn",
+                "image": "@/assets/media/softcover-book/personalized-thick-paperback-book-references-book-0.jpg"
+              },
+              {
+                "label": "无线胶装",
+                "description": "PUR 环保强力热熔胶装订，平装书高性价比标准",
+                "url": "/products/category/perfect-bound",
+                "image": "@/assets/media/softcover-book/paperback-book-0.jpg"
+              },
+              {
+                "label": "骑马钉",
+                "description": "轻薄画册、宣传册与期刊的高效装订方式",
+                "url": "/products/category/saddle-stitch",
+                "image": "@/assets/media/saddle-stitching-book/1-1.jpg"
+              },
+              {
+                "label": "YO 线圈装",
+                "description": "双金属线圈 360° 翻转，台历与高端手账优选",
+                "url": "/products/category/wire-o-binding",
+                "image": "@/assets/media/notebook/1-1.jpg"
+              },
+              {
+                "label": "蛇仔线圈装",
+                "description": "柔韧耐压塑料螺旋圈，适用于工具书与练习册",
+                "url": "/products/category/spiral-binding",
+                "image": "@/assets/media/notebook/3-1.jpg"
+              },
+              {
+                "label": "车线装",
+                "description": "彩色棉线书脊明线工艺，兼具极简设计与手作温度",
+                "url": "/products/category/singer-sewn",
+                "image": "@/assets/media/saddle-stitching-book/1-2.jpg"
+              }
+            ],
+            "footer_link": {
+              "label": "查看全部装订工艺",
+              "url": "/products/category"
+            }
+          },
+          {
+            "title": "按书刊品类 / 场景",
+            "items": [
+              {
+                "label": "儿童绘本 / 图书",
+                "description": "环保大豆油墨与圆角安全厚纸板工艺",
+                "url": "/products/application/childrens-book",
+                "image": "@/assets/media/hardcover-book/children-s-books-0.jpg"
+              },
+              {
+                "label": "圣经 / 典藏版",
+                "description": "超薄字典纸、刷金边与真皮软面装帧",
+                "url": "/products/application/bible-special-edition",
+                "image": "@/assets/media/hardcover-book/dictionary_0.jpg"
+              },
+              {
+                "label": "艺术与摄影画册",
+                "description": "高网线细腻调频网与画廊级色彩还原",
+                "url": "/products/application/art-photo-book",
+                "image": "@/assets/media/hardcover-book/catalog-01_6.jpg"
+              },
+              {
+                "label": "菜谱与生活书",
+                "description": "高饱和食物色彩与耐脏覆膜可平摊装帧",
+                "url": "/products/application/cookbook",
+                "image": "@/assets/media/hardcover-book/board-book-0.jpg"
+              },
+              {
+                "label": "漫画与绘本集",
+                "description": "高反差黑色实地与精准跨页拼版对位",
+                "url": "/products/application/comic-book",
+                "image": "@/assets/media/softcover-book/paperback-book-printing-0.jpg"
+              },
+              {
+                "label": "杂志与企业画册",
+                "description": "大批量高时效周期刊物与产品型录印制",
+                "url": "/products/application/magazine",
+                "image": "@/assets/media/saddle-stitching-book/1-1.jpg"
+              },
+              {
+                "label": "笔记本与手账",
+                "description": "道林书写纸、压凹 Logo 与定制绑带书签",
+                "url": "/products/application/notebook",
+                "image": "@/assets/media/notebook/1-1.jpg"
+              },
+              {
+                "label": "台历与挂历",
+                "description": "加厚灰板底座与金属线圈企业礼品定制",
+                "url": "/products/application/calendar",
+                "image": "@/assets/media/notebook/3-1.jpg"
+              },
+              {
+                "label": "宣传单与菜单",
+                "description": "折页彩单、防水材质与精致商业菜单",
+                "url": "/products/application/flyer-and-menu",
+                "image": "@/assets/media/softcover-book/school-book-0.jpg"
+              },
+              {
+                "label": "布面 / 皮面精装",
+                "description": "进口装帧布与 PU/真皮材质烫印典藏书",
+                "url": "/products/application/linen-leather-book",
+                "image": "@/assets/media/hardcover-book/custom-book-printing-services-full-color-hardcove-0.jpg"
+              }
+            ],
+            "footer_link": {
+              "label": "浏览全系产品目录",
+              "url": "/products"
+            }
+          }
+        ]
+      },
+      {
+        "type": "showcase_split",
+        "label": "帮助中心",
+        "base_path": "/help",
+        "overview_label": "进入印刷知识与帮助中心",
+        "groups": [
+          {
+            "title": "工艺与印前",
+            "items": [
+              {
+                "label": "不同工艺与装订区别",
+                "description": "锁线、PUR 胶装、精装与骑马钉的成本与耐翻度对比",
+                "url": "/help/craft-differences"
+              },
+              {
+                "label": "印前制版与文件规范",
+                "description": "出血位、CMYK 色彩配置、书脊厚度计算与 PDF 导出",
+                "url": "/help/prepress-guidelines"
+              },
+              {
+                "label": "印刷常见问题 (FAQ)",
+                "description": "起订量、打样周期、大货交期与色彩允差一站解答",
+                "url": "/help/faq"
+              }
+            ]
+          },
+          {
+            "title": "包装与交付",
+            "items": [
+              {
+                "label": "包装方式与防损标准",
+                "description": "热收缩膜、出口五层瓦楞箱与护角打托防潮标准",
+                "url": "/help/packaging-methods"
+              },
+              {
+                "label": "交货方式与国际物流",
+                "description": "EXW / FOB / DDP 门到门海运空运与全球清关协作",
+                "url": "/help/delivery-methods"
+              }
+            ]
+          }
+        ],
+        "showcase_card": {
+          "title": "探索印刷知识与帮助中心",
+          "subtitle": "工艺对比、文件规范、出口包装与国际物流全指南",
+          "url": "/help",
+          "image": "@/assets/media/hardcover-book/catalog-01_6.jpg"
+        }
+      },
+      {
+        "type": "featured_banners",
+        "label": "走进诚铭",
+        "base_path": "/about-us",
+        "overview_label": "了解诚铭现代化工厂",
+        "featured_cards": [
+          {
+            "label": "关于诚铭印刷",
+            "description": "二十余年高端书刊出版印制积淀，服务全球出版与品牌客户",
+            "url": "/about-us",
+            "image": "@/assets/media/公司图片.jpg"
+          },
+          {
+            "label": "车间 VR 实景漫游",
+            "description": "身临其境参观海德堡印刷车间与全自动精装装订产线",
+            "url": "/factory-vr",
+            "image": "@/assets/media/hardcover-book/101-books-0.jpg"
+          }
+        ],
+        "bottom_strip": [
+          {
+            "label": "车间机器列表",
+            "description": "查看海德堡八色机、CTP 制版与马天尼骑订/精装线完整机台清单",
+            "url": "/machines"
+          },
+          {
+            "label": "公司新闻",
+            "description": "追踪诚铭工厂产线扩容、国际书展参展与行业合作最新动态",
+            "url": "/news"
+          },
+          {
+            "label": "ISO 色彩与品质认证",
+            "description": "全流程 ISO 12647 色彩标准管控与 FSC 环保纸张供应链资质",
+            "url": "/services/color-management"
+          },
+          {
+            "label": "申请免费打样 / 验厂",
+            "description": "提交印制参数获取精准报价，或预约视频/实地验厂考察",
+            "url": "/contact"
+          }
+        ]
+      },
+      {
+        "type": "single_link",
+        "label": "联系我们",
+        "url": "/contact"
+      }
+    ]
   },
   "en": {
-    "menu": []
+    "menu": [
+      {
+        "type": "preview_grid",
+        "label": "Services",
+        "base_path": "/services",
+        "overview_label": "All Printing Services",
+        "items": [
+          {
+            "label": "High-Volume Textbooks",
+            "description": "High-speed offset production engineered for large academic print runs",
+            "url": "/services/textbook-printing",
+            "image": "@/assets/media/softcover-book/text-book-0.jpg"
+          },
+          {
+            "label": "Fast-Turnaround Periodicals",
+            "description": "24/7 press scheduling & automated binding for strict issue deadlines",
+            "url": "/services/periodical-printing",
+            "image": "@/assets/media/saddle-stitching-book/1-1.jpg"
+          },
+          {
+            "label": "Commercial Publishing",
+            "description": "End-to-end book manufacturing for international publishing houses",
+            "url": "/services/publication-printing",
+            "image": "@/assets/media/hardcover-book/101-books-0.jpg"
+          },
+          {
+            "label": "Short-Run Custom Printing",
+            "description": "Flexible MOQs and rapid physical proofing for boutique editions",
+            "url": "/services/short-run-custom",
+            "image": "@/assets/media/notebook/1-1.jpg"
+          },
+          {
+            "label": "ISO Color Management",
+            "description": "ISO 12647 closed-loop calibration & Pantone spot color accuracy",
+            "url": "/services/color-management",
+            "image": "@/assets/media/公司图片.jpg"
+          },
+          {
+            "label": "Cover Finishing & Craft",
+            "description": "Foil stamping, embossing, spot UV, cloth & leather case binding",
+            "url": "/services/cover-finishing",
+            "image": "@/assets/media/hardcover-book/custom-book-printing-services-full-color-hardcove-0.jpg"
+          }
+        ]
+      },
+      {
+        "type": "products_preview",
+        "label": "Products",
+        "base_path": "/products",
+        "overview_label": "All Products",
+        "groups": [
+          {
+            "title": "By Binding Style",
+            "items": [
+              {
+                "label": "Hardcover",
+                "description": "Rigid board covers with Smyth-sewn signatures",
+                "url": "/products/category/hardcover-book",
+                "image": "@/assets/media/hardcover-book/101-books-0.jpg"
+              },
+              {
+                "label": "Smyth Sewn",
+                "description": "Lay-flat sewn spine built for heavy frequent reading",
+                "url": "/products/category/smyth-sewn",
+                "image": "@/assets/media/softcover-book/personalized-thick-paperback-book-references-book-0.jpg"
+              },
+              {
+                "label": "Perfect Bound",
+                "description": "Clean square spine with durable PUR adhesive",
+                "url": "/products/category/perfect-bound",
+                "image": "@/assets/media/softcover-book/paperback-book-0.jpg"
+              },
+              {
+                "label": "Saddle Stitch",
+                "description": "Crisp folded booklets for brochures & thin issues",
+                "url": "/products/category/saddle-stitch",
+                "image": "@/assets/media/saddle-stitching-book/1-1.jpg"
+              },
+              {
+                "label": "Wire-O Binding",
+                "description": "Twin-loop metal wire for 360° flat page turns",
+                "url": "/products/category/wire-o-binding",
+                "image": "@/assets/media/notebook/1-1.jpg"
+              },
+              {
+                "label": "Spiral Coil",
+                "description": "Flexible spiral coil ideal for workbooks & manuals",
+                "url": "/products/category/spiral-binding",
+                "image": "@/assets/media/notebook/3-1.jpg"
+              },
+              {
+                "label": "Singer Sewn",
+                "description": "Exposed thread spine stitch with editorial craft appeal",
+                "url": "/products/category/singer-sewn",
+                "image": "@/assets/media/saddle-stitching-book/1-2.jpg"
+              }
+            ],
+            "footer_link": {
+              "label": "All Binding Styles",
+              "url": "/products/category"
+            }
+          },
+          {
+            "title": "By Application",
+            "items": [
+              {
+                "label": "Children's Book",
+                "description": "Soy-ink safe colors & durable board book finishes",
+                "url": "/products/application/childrens-book",
+                "image": "@/assets/media/hardcover-book/children-s-books-0.jpg"
+              },
+              {
+                "label": "Bible & Special Edition",
+                "description": "Ultra-thin bible paper, gilded edges & ribbon markers",
+                "url": "/products/application/bible-special-edition",
+                "image": "@/assets/media/hardcover-book/dictionary_0.jpg"
+              },
+              {
+                "label": "Art & Photo Book",
+                "description": "Gallery-grade fidelity on fine matte & art papers",
+                "url": "/products/application/art-photo-book",
+                "image": "@/assets/media/hardcover-book/catalog-01_6.jpg"
+              },
+              {
+                "label": "Cookbook",
+                "description": "Vibrant culinary color & wipe-clean lay-flat binding",
+                "url": "/products/application/cookbook",
+                "image": "@/assets/media/hardcover-book/board-book-0.jpg"
+              },
+              {
+                "label": "Comic Book",
+                "description": "Rich solid blacks & precision crossover spreads",
+                "url": "/products/application/comic-book",
+                "image": "@/assets/media/softcover-book/paperback-book-printing-0.jpg"
+              },
+              {
+                "label": "Magazine & Catalog",
+                "description": "Fast-turnaround editorial magazines & lookbooks",
+                "url": "/products/application/magazine",
+                "image": "@/assets/media/saddle-stitching-book/1-1.jpg"
+              },
+              {
+                "label": "Notebook",
+                "description": "Fountain-pen friendly paper with custom debossing",
+                "url": "/products/application/notebook",
+                "image": "@/assets/media/notebook/1-1.jpg"
+              },
+              {
+                "label": "Calendar",
+                "description": "Sturdy stand boards & precision wire-O calendars",
+                "url": "/products/application/calendar",
+                "image": "@/assets/media/notebook/3-1.jpg"
+              },
+              {
+                "label": "Flyer & Menu",
+                "description": "Custom folds, waterproof finishes & commercial menus",
+                "url": "/products/application/flyer-and-menu",
+                "image": "@/assets/media/softcover-book/school-book-0.jpg"
+              },
+              {
+                "label": "Linen & Leather Book",
+                "description": "Woven bookcloth & leatherette covers with foil",
+                "url": "/products/application/linen-leather-book",
+                "image": "@/assets/media/hardcover-book/custom-book-printing-services-full-color-hardcove-0.jpg"
+              }
+            ],
+            "footer_link": {
+              "label": "Explore All Products",
+              "url": "/products"
+            }
+          }
+        ]
+      },
+      {
+        "type": "showcase_split",
+        "label": "Help",
+        "base_path": "/help",
+        "overview_label": "Browse Help Center",
+        "groups": [
+          {
+            "title": "Craft & Prepress",
+            "items": [
+              {
+                "label": "Craft & Binding Guide",
+                "description": "Compare Smyth-sewn, PUR, hardcover & saddle stitch durability",
+                "url": "/help/craft-differences"
+              },
+              {
+                "label": "Prepress & File Setup",
+                "description": "Bleed margins, CMYK profiles, spine math & print-ready PDFs",
+                "url": "/help/prepress-guidelines"
+              },
+              {
+                "label": "Printing FAQ",
+                "description": "Answers on MOQs, proofing timelines, lead times & tolerances",
+                "url": "/help/faq"
+              }
+            ]
+          },
+          {
+            "title": "Packaging & Delivery",
+            "items": [
+              {
+                "label": "Packaging Standards",
+                "description": "Shrink-wrap, export cartons, corner guards & palletization",
+                "url": "/help/packaging-methods"
+              },
+              {
+                "label": "Shipping & Delivery",
+                "description": "EXW, FOB & DDP ocean/air freight delivery worldwide",
+                "url": "/help/delivery-methods"
+              }
+            ]
+          }
+        ],
+        "showcase_card": {
+          "title": "Explore Printing Knowledge Base",
+          "subtitle": "Binding guides, prepress specs, packaging & global shipping",
+          "url": "/help",
+          "image": "@/assets/media/hardcover-book/catalog-01_6.jpg"
+        }
+      },
+      {
+        "type": "featured_banners",
+        "label": "Company",
+        "base_path": "/about-us",
+        "overview_label": "About Chengming",
+        "featured_cards": [
+          {
+            "label": "About Chengming",
+            "description": "Over two decades of export-grade book manufacturing excellence",
+            "url": "/about-us",
+            "image": "@/assets/media/公司图片.jpg"
+          },
+          {
+            "label": "Factory VR Tour",
+            "description": "Explore our Heidelberg pressroom & automated bindery in 360°",
+            "url": "/factory-vr",
+            "image": "@/assets/media/hardcover-book/101-books-0.jpg"
+          }
+        ],
+        "bottom_strip": [
+          {
+            "label": "Machinery & Equipment",
+            "description": "Inspect our Heidelberg presses, CTP prepress & Muller Martini lines",
+            "url": "/machines"
+          },
+          {
+            "label": "Company News",
+            "description": "Follow pressroom expansions, global book fairs & company milestones",
+            "url": "/news"
+          },
+          {
+            "label": "ISO Color & Quality",
+            "description": "ISO 12647 color compliance and FSC-certified sustainable papers",
+            "url": "/services/color-management"
+          },
+          {
+            "label": "Sample & Factory Audit",
+            "description": "Request physical samples, custom quotes, or schedule a plant audit",
+            "url": "/contact"
+          }
+        ]
+      },
+      {
+        "type": "single_link",
+        "label": "Contact Us",
+        "url": "/contact"
+      }
+    ]
   }
 }

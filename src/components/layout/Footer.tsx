@@ -340,28 +340,34 @@ export function Footer({ lang, data, siteName, logo }: FooterProps) {
           )}
         </div>
 
-        {/* 2. 中部：多栏结构化导航 (4 列对称栅格：产品中心、服务能力、走进诚铭、帮助支持) */}
-        <div className="grid grid-cols-2 gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4">
-          {data.columns?.map((col, colIdx) => (
-            <div key={colIdx} className="flex flex-col gap-3">
-              <h4 className="border-b border-border/40 pb-2 text-sm font-bold tracking-wider text-foreground uppercase">
-                {col.title}
-              </h4>
-              {col.sections && col.sections.length > 0 ? (
-                <div className="flex flex-col gap-3">
-                  {col.sections.map((sec, sIdx) => (
-                    <div
-                      key={sIdx}
-                      className={cn(
-                        sIdx > 0 && "border-t border-border/50 pt-2.5"
-                      )}
-                    >
-                      {sec.subTitle && (
-                        <span className="mb-1.5 block text-xs font-semibold tracking-wider text-muted-foreground/80 uppercase">
-                          {sec.subTitle}
-                        </span>
-                      )}
-                      <ul className="flex flex-col gap-2 text-sm">
+        {/* 2. 中部：多栏结构化导航 (5 列平衡栅格：产品中心占 2 列左右并排装订与场景 + 服务/公司/帮助各 1 列) */}
+        <div className="grid grid-cols-2 gap-8 py-10 md:grid-cols-3 lg:grid-cols-5">
+          {data.columns?.map((col, colIdx) => {
+            const hasMultiSections = Boolean(
+              col.sections && col.sections.length > 1
+            )
+
+            return (
+              <div
+                key={colIdx}
+                className={cn(
+                  "flex flex-col gap-3",
+                  hasMultiSections && "col-span-2"
+                )}
+              >
+                <h4 className="border-b border-border/40 pb-2 text-sm font-bold tracking-wider text-foreground uppercase">
+                  {col.title}
+                </h4>
+                {col.sections && col.sections.length > 0 ? (
+                  <div
+                    className={cn(
+                      hasMultiSections
+                        ? "grid grid-cols-2 gap-8"
+                        : "flex flex-col gap-3"
+                    )}
+                  >
+                    {col.sections.map((sec, sIdx) => (
+                      <ul key={sIdx} className="flex flex-col gap-2.5 text-sm">
                         {sec.links.map((link, lIdx) => (
                           <li key={lIdx}>
                             <a
@@ -373,25 +379,25 @@ export function Footer({ lang, data, siteName, logo }: FooterProps) {
                           </li>
                         ))}
                       </ul>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <ul className="flex flex-col gap-2.5 text-sm">
-                  {col.links?.map((link, lIdx) => (
-                    <li key={lIdx}>
-                      <a
-                        href={formatUrl(link.url)}
-                        className="link-underline-slide text-muted-foreground transition-colors hover:text-primary"
-                      >
-                        <span>{link.label}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          ))}
+                    ))}
+                  </div>
+                ) : (
+                  <ul className="flex flex-col gap-2.5 text-sm">
+                    {col.links?.map((link, lIdx) => (
+                      <li key={lIdx}>
+                        <a
+                          href={formatUrl(link.url)}
+                          className="link-underline-slide text-muted-foreground transition-colors hover:text-primary"
+                        >
+                          <span>{link.label}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )
+          })}
         </div>
 
         {/* 3. 底部版权与海外隐私/条款链接 (彻底移除国内备案号) */}
