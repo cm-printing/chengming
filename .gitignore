@@ -20,8 +20,18 @@ pnpm-debug.log*
 # macOS-specific files
 .DS_Store
 
-# jetbrains setting folder
+# jetbrains & vscode setting folders
 .idea/
+.vscode/
 
 # cloudflare local state
 .wrangler/
+
+# AI agent rules, skills & local dev notes
+.agents/
+.agent/
+AGENTS.md
+skills-lock.json
+docs/
+plan.md
+future.md
