@@ -1,6 +1,7 @@
 ---
 import type { Lang } from "@/lib/content"
 import { getProductProjects, getProducts, parseEntryId } from "@/lib/content"
+import { formatLocalizedUrl } from "@/lib/nav"
 import { Badge } from "@/components/ui/badge"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 import ResponsivePicture from "@/components/common/ResponsivePicture.astro"
@@ -87,7 +88,7 @@ const subtitle =
             </div>
 
             <a
-              href={`/${lang}/products/project`}
+              href={formatLocalizedUrl(lang, "/products/project")}
               class="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-primary hover:underline sm:text-sm"
             >
               <span>
@@ -99,10 +100,11 @@ const subtitle =
           </div>
 
           {/* 3 列精选标杆项目卡片 */}
+          {featuredProjects.length > 0 ? (
           <div class="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
             {featuredProjects.map((proj, idx) => {
               const { slug } = parseEntryId(proj.id)
-              const href = `/${lang}/products/project/${slug}`
+              const href = formatLocalizedUrl(lang, `/products/project/${slug}`)
               const count = productCountMap.get(slug) || 0
 
               return (
@@ -192,6 +194,13 @@ const subtitle =
               )
             })}
           </div>
+          ) : (
+            <div class="rounded-2xl border border-dashed border-border bg-card/60 px-6 py-10 text-center text-sm text-muted-foreground">
+              {lang === "zh"
+                ? "动态集合区块：当前「标杆项目 (product_projects)」集合暂无已发布条目，在 CMS 后台录入项目后将自动渲染 3 列案例卡片。"
+                : "Dynamic Collection Block: No published items in product_projects yet. Add entries in Sveltia CMS to populate this 3-column showcase."}
+            </div>
+          )}
         </div>
       </div>
     </section>

@@ -1,0 +1,140 @@
+---
+import type { Lang } from "@/lib/content"
+import { formatLocalizedUrl } from "@/lib/nav"
+import { resolveImageSrc } from "@/lib/media"
+
+interface ProjectKpiItem {
+  metric: string
+  explanation: string
+  image: string
+  alt?: string | null
+  client: string
+  sector?: string | null
+  secondary_metric?: string | null
+  url?: string | null
+}
+
+interface Props {
+  block: {
+    title?: string | null
+    subtitle?: string | null
+    cta_text?: string | null
+    cta_link?: string | null
+    projects?: ProjectKpiItem[] | null
+  }
+  lang: Lang
+  isLcp?: boolean
+}
+
+const { block = {}, lang, isLcp = false } = Astro.props
+const projects = (block.projects ?? []).slice(0, 3)
+---
+
+{/* 复刻 Shadcnblocks projects33：结果数据优先的三列分割标杆项目展板 */}
+<section class="w-full bg-background py-20 text-foreground md:py-28">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    {/* 头部左右分栏 */}
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-2xl">
+        {
+          block.title && (
+            <h2 class="font-heading text-3xl leading-[1.12] font-semibold tracking-tight text-balance text-foreground sm:text-4xl md:text-5xl">
+              {block.title}
+            </h2>
+          )
+        }
+        {
+          block.subtitle && (
+            <p class="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
+              {block.subtitle}
+            </p>
+          )
+        }
+      </div>
+
+      {
+        block.cta_text && block.cta_link && (
+          <a
+            href={formatLocalizedUrl(lang, block.cta_link)}
+            class="inline-flex h-10 w-fit shrink-0 items-center gap-2 rounded-md border border-border bg-background px-4 text-sm font-medium text-foreground shadow-2xs transition-colors hover:bg-accent hover:text-accent-foreground"
+          >
+            <span>{block.cta_text}</span>
+            <svg
+              aria-hidden="true"
+              class="size-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" />
+            </svg>
+          </a>
+        )
+      }
+    </div>
+
+    {/* 3 列竖线分割数据卡片 */}
+    {
+      projects.length > 0 && (
+        <div class="mt-14 grid gap-14 md:mt-20 md:-mx-8 md:grid-cols-3 md:gap-0 md:divide-x md:divide-border">
+          {projects.map((item, idx) => {
+            const imgSrc = resolveImageSrc(item.image) || "/placeholder.svg"
+            const cardHref = item.url
+              ? formatLocalizedUrl(lang, item.url)
+              : undefined
+            const WrapperTag = cardHref ? "a" : "div"
+
+            return (
+              <article class="flex flex-col md:px-8">
+                <p class="font-heading text-5xl leading-none font-semibold tracking-tighter tabular-nums text-foreground sm:text-6xl lg:text-7xl">
+                  {item.metric}
+                </p>
+                <p class="mt-3 max-w-64 text-sm leading-relaxed text-muted-foreground md:text-base">
+                  {item.explanation}
+                </p>
+
+                <WrapperTag
+                  href={cardHref}
+                  class="group mt-8 flex flex-1 flex-col"
+                >
+                  <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-muted">
+                    <img
+                      src={imgSrc}
+                      alt={item.alt || item.client}
+                      loading={isLcp && idx === 0 ? "eager" : "lazy"}
+                      decoding="async"
+                      class="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    />
+                  </div>
+
+                  <div class="mt-5 flex items-start justify-between gap-4">
+                    <div class="min-w-0">
+                      <h3 class="truncate text-base font-medium text-foreground underline-offset-4 group-hover:underline">
+                        {item.client}
+                      </h3>
+                      {item.sector && (
+                        <p class="mt-0.5 truncate text-sm text-muted-foreground">
+                          {item.sector}
+                        </p>
+                      )}
+                    </div>
+
+                    {item.secondary_metric && (
+                      <span class="shrink-0 text-right font-mono text-xs font-medium tabular-nums text-foreground sm:text-sm">
+                        {item.secondary_metric}
+                      </span>
+                    )}
+                  </div>
+                </WrapperTag>
+              </article>
+            )
+          })}
+        </div>
+      )
+    }
+  </div>
+</section>

@@ -90,17 +90,25 @@ const viewAllLink = block?.view_all_link || "/insight"
           </a>
         </div>
 
-        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {latestArticles.map((a, idx) => (
-            <ArticleCard
-              lang={lang}
-              article={a}
-              categoryName={articleCatMap.get(a.data.category)}
-              optimizedCover={latestArticleCovers[idx]}
-              loading="lazy"
-            />
-          ))}
-        </div>
+        {latestArticles.length > 0 ? (
+          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {latestArticles.map((a, idx) => (
+              <ArticleCard
+                lang={lang}
+                article={a}
+                categoryName={articleCatMap.get(a.data.category)}
+                optimizedCover={latestArticleCovers[idx]}
+                loading="lazy"
+              />
+            ))}
+          </div>
+        ) : (
+          <div class="rounded-2xl border border-dashed border-border bg-card/60 px-6 py-10 text-center text-sm text-muted-foreground">
+            {lang === "zh"
+              ? "动态集合区块：当前「技术专栏 (articles)」集合暂无已发布条目，在 CMS 后台发布文章后将自动渲染最新 3 篇专栏卡片。"
+              : "Dynamic Collection Block: No published items in articles yet. Publish articles in Sveltia CMS to populate this 3-column insights grid."}
+          </div>
+        )}
       </div>
     </section>
   ) : (

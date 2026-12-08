@@ -1,0 +1,212 @@
+---
+import { Picture } from "astro:assets"
+import type { ImageMetadata } from "astro"
+import type { Lang } from "@/lib/content"
+import { formatLocalizedUrl } from "@/lib/nav"
+import { resolveImageMetadata, resolveImageSrc } from "@/lib/media"
+import { resolveVideoSrc } from "@/lib/video"
+import fallbackPoster from "@/assets/media/公司图片.jpg"
+
+interface StatMetricItem {
+  value: string
+  label: string
+}
+
+interface Props {
+  block: {
+    title?: string | null
+    description?: string | null
+    cta_text?: string | null
+    cta_link?: string | null
+    stats?: StatMetricItem[] | null
+    poster_image?: string | null
+    video_src?: string | null
+    image_alt?: string | null
+  }
+  lang: Lang
+  isLcp?: boolean
+}
+
+const { block = {}, lang, isLcp = false } = Astro.props
+const stats = (block.stats ?? []).slice(0, 3)
+
+const rawMeta = block.poster_image
+  ? resolveImageMetadata(block.poster_image)
+  : undefined
+const isLocalMeta =
+  rawMeta && typeof rawMeta === "object" && "src" in rawMeta && "width" in rawMeta
+const pictureSrc: ImageMetadata = isLocalMeta ? rawMeta : fallbackPoster
+const remoteImgUrl =
+  !isLocalMeta && block.poster_image
+    ? resolveImageSrc(block.poster_image)
+    : undefined
+
+const resolvedVideoUrl = block.video_src
+  ? resolveVideoSrc(block.video_src)
+  : undefined
+const altText = block.image_alt || block.title || "Showcase"
+---
+
+{/* 复刻 Shadcnblocks feature220（无底纹纯净版）：左文/CTA/三栏数据卡片 + 右侧高挑竖幅静音循环视频 */}
+<section class="w-full bg-background py-20 text-foreground md:py-24">
+  <div
+    class="container mx-auto flex flex-col-reverse gap-12 px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_1.4fr] lg:items-stretch lg:gap-20 lg:px-8 xl:gap-28"
+  >
+    {/* 左侧：顶部标题说明与主 CTA + 底部白色圆角三指标卡片 */}
+    <div class="flex flex-col justify-between gap-14 lg:py-6">
+      <div class="flex flex-col items-start gap-5">
+        {
+          block.title && (
+            <h2 class="font-heading text-3xl leading-[1.08] font-semibold tracking-tight text-foreground sm:text-4xl md:text-5xl">
+              {block.title}
+            </h2>
+          )
+        }
+        {
+          block.description && (
+            <p class="max-w-lg text-base leading-relaxed font-medium text-muted-foreground sm:text-lg md:text-xl">
+              {block.description}
+            </p>
+          )
+        }
+        {
+          block.cta_text && block.cta_link && (
+            <a
+              href={formatLocalizedUrl(lang, block.cta_link)}
+              class="mt-2 inline-flex h-12 items-center gap-2 rounded-md bg-primary px-7 text-base font-semibold text-primary-foreground shadow-xs transition-colors hover:bg-primary/85"
+            >
+              <span>{block.cta_text}</span>
+              <svg
+                aria-hidden="true"
+                class="size-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          )
+        }
+      </div>
+
+      {/* 底部三指标数据卡片 */}
+      {
+        stats.length > 0 && (
+          <div class="w-full max-w-lg rounded-lg border border-border bg-card p-5 shadow-2xs transition-shadow hover:shadow-sm sm:p-6">
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-4">
+              {stats.map((stat) => (
+                <div class="flex flex-col gap-1">
+                  <span class="font-heading text-2xl font-semibold tracking-tight tabular-nums text-foreground">
+                    {stat.value}
+                  </span>
+                  <span class="text-xs leading-snug font-medium text-muted-foreground sm:text-sm">
+                    {stat.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )
+      }
+    </div>
+
+    {/* 右侧：竖向高挑圆角媒体舞台（静音循环视频 + 首帧高清底图） */}
+    <div
+      class="relative aspect-[7/8] w-full overflow-hidden rounded-2xl bg-neutral-950 shadow-sm"
+    >
+      {
+        remoteImgUrl ? (
+          <img
+            src={remoteImgUrl}
+            alt={altText}
+            loading={isLcp ? "eager" : "lazy"}
+            decoding="async"
+            class="absolute inset-0 z-0 size-full object-cover"
+          />
+        ) : (
+          <Picture
+            src={pictureSrc}
+            formats={["avif", "webp"]}
+            widths={[640, 1080]}
+            sizes="(min-width: 1024px) 55vw, 100vw"
+            alt={altText}
+            loading={isLcp ? "eager" : "lazy"}
+            decoding="async"
+            class="absolute inset-0 z-0 size-full object-cover"
+          />
+        )
+      }
+
+      {
+        resolvedVideoUrl && (
+          <video
+            data-feature-split-video=""
+            src={resolvedVideoUrl}
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0 z-[1] size-full object-cover opacity-0 transition-opacity duration-700"
+          />
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  ;(function () {
+    const initSplitVideos = () => {
+      const videos = document.querySelectorAll("video[data-feature-split-video]")
+      videos.forEach((video) => {
+        if (!(video instanceof HTMLVideoElement)) return
+        if (video.dataset.splitVideoInit === "1") return
+        video.dataset.splitVideoInit = "1"
+
+        video.muted = true
+        video.defaultMuted = true
+        video.playsInline = true
+        video.loop = true
+
+        const reveal = () => {
+          video.classList.remove("opacity-0")
+          video.classList.add("opacity-100")
+        }
+
+        const tryPlay = () => {
+          const playPromise = video.play()
+          if (playPromise && typeof playPromise.then === "function") {
+            playPromise.then(reveal).catch(() => {})
+          }
+        }
+
+        const revealAndPlay = () => {
+          reveal()
+          tryPlay()
+        }
+
+        if (video.readyState >= 2) {
+          revealAndPlay()
+        } else {
+          video.addEventListener("loadeddata", revealAndPlay, { once: true })
+          video.addEventListener("canplay", revealAndPlay, { once: true })
+          video.addEventListener("canplaythrough", revealAndPlay, { once: true })
+          video.addEventListener("playing", reveal, { once: true })
+          video.addEventListener("timeupdate", reveal, { once: true })
+          tryPlay()
+        }
+      })
+    }
+
+    initSplitVideos()
+    document.addEventListener("DOMContentLoaded", initSplitVideos)
+    document.addEventListener("astro:page-load", initSplitVideos)
+  })()
+</script>

@@ -15,47 +15,62 @@ interface Props {
     items?: FaqItem[]
   }
   lang: Lang
+  mode?: "default" | "landing"
 }
 
-const { block } = Astro.props
+const { block, mode = "default" } = Astro.props
 ---
 
-<section class="flex flex-col gap-6">
-  {
-    (block.section_title || block.section_subtitle) && (
-      <div class="flex flex-col gap-2">
-        {block.section_title && (
-          <h2 class="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-            {block.section_title}
-          </h2>
-        )}
-        {block.section_subtitle && (
-          <p class="text-sm text-muted-foreground sm:text-base">
-            {block.section_subtitle}
-          </p>
-        )}
-      </div>
-    )
+<section
+  class={
+    mode === "landing"
+      ? "border-b border-border/60 bg-background py-16 sm:py-20"
+      : "flex flex-col gap-6"
   }
-
-  <div class="flex flex-col gap-3">
-    {
-      block.items?.map((item) => (
-        <details class="group rounded-2xl border border-border/70 bg-card p-4 transition-all duration-200 open:border-primary/60 open:bg-muted/10 open:shadow-xs hover:border-primary/40 sm:p-5">
-          <summary class="flex cursor-pointer items-center justify-between font-medium text-foreground select-none">
-            <div class="flex items-center gap-3">
-              <HelpCircle className="size-4.5 shrink-0 text-primary" />
-              <span class="text-sm font-semibold sm:text-base text-foreground group-hover:text-primary transition-colors">
-                {item.question}
-              </span>
-            </div>
-            <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-90" />
-          </summary>
-          <div class="mt-3.5 border-t border-border/40 pt-3.5 pl-7 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-            {item.answer}
-          </div>
-        </details>
-      ))
+>
+  <div
+    class={
+      mode === "landing"
+        ? "container mx-auto flex max-w-4xl flex-col gap-6 px-4 sm:px-6 lg:px-8"
+        : "flex flex-col gap-6"
     }
+  >
+    {
+      (block.section_title || block.section_subtitle) && (
+        <div class="flex flex-col gap-2">
+          {block.section_title && (
+            <h2 class="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+              {block.section_title}
+            </h2>
+          )}
+          {block.section_subtitle && (
+            <p class="text-sm text-muted-foreground sm:text-base">
+              {block.section_subtitle}
+            </p>
+          )}
+        </div>
+      )
+    }
+
+    <div class="flex flex-col gap-3">
+      {
+        block.items?.map((item) => (
+          <details class="group rounded-2xl border border-border/70 bg-card p-4 transition-all duration-200 open:border-primary/60 open:bg-muted/10 open:shadow-xs hover:border-primary/40 sm:p-5">
+            <summary class="flex cursor-pointer items-center justify-between font-medium text-foreground select-none">
+              <div class="flex items-center gap-3">
+                <HelpCircle className="size-4.5 shrink-0 text-primary" />
+                <span class="text-sm font-semibold sm:text-base text-foreground group-hover:text-primary transition-colors">
+                  {item.question}
+                </span>
+              </div>
+              <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-90" />
+            </summary>
+            <div class="mt-3.5 border-t border-border/40 pt-3.5 pl-7 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+              {item.answer}
+            </div>
+          </details>
+        ))
+      }
+    </div>
   </div>
 </section>

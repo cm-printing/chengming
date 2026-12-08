@@ -1,5 +1,6 @@
 ---
 import type { Lang } from "@/lib/content"
+import { formatLocalizedUrl } from "@/lib/nav"
 import { Badge } from "@/components/ui/badge"
 import { ShieldCheck, ArrowRight, Leaf, Trees, Award } from "lucide-react"
 
@@ -126,7 +127,7 @@ const subtitle =
           {/* 4 列响应式精工卡片网格 */}
           <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {defaultCertifications.map((item) => {
-              const articleHref = `/${lang}/insight/${item.articleSlug}`
+              const articleHref = formatLocalizedUrl(lang, `/insight/${item.articleSlug}`)
 
               return (
                 <div class="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border/80 bg-card p-6 shadow-2xs transition-all duration-300 hover:border-primary hover:shadow-md hover:bg-secondary/20">
@@ -219,7 +220,7 @@ const subtitle =
       {/* 4 列响应式精工卡片网格 */}
       <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {defaultCertifications.map((item) => {
-          const articleHref = `/${lang}/insight/${item.articleSlug}`
+          const articleHref = formatLocalizedUrl(lang, `/insight/${item.articleSlug}`)
 
           return (
             <div class="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border/80 bg-card p-6 shadow-2xs transition-all duration-300 hover:border-primary hover:shadow-md hover:bg-secondary/20">

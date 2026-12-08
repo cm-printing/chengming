@@ -1,0 +1,94 @@
+---
+import { Picture } from "astro:assets"
+import type { ImageMetadata } from "astro"
+import type { Lang } from "@/lib/content"
+import { resolveImageMetadata, resolveImageSrc } from "@/lib/media"
+import fallbackPoster from "@/assets/media/公司图片.jpg"
+
+interface Props {
+  block: {
+    title?: string | null
+    description?: string | null
+    image?: string | null
+    image_alt?: string | null
+  }
+  lang?: Lang
+  isLcp?: boolean
+}
+
+const { block = {}, lang = "zh", isLcp = true } = Astro.props
+
+const title =
+  block.title ||
+  (lang === "zh" ? "精工智印 · 毫厘质感" : "High-Volume Print, Perfected.")
+const description =
+  block.description ||
+  (lang === "zh"
+    ? "专注大批量出版物与精装书刊印制，以高速、精密、稳定的胶印产能交付全球市场。"
+    : "Dedicated to large-scale publishing with high-speed, efficient, and economical offset production.")
+
+const rawMeta = block.image ? resolveImageMetadata(block.image) : undefined
+const isLocalMeta =
+  rawMeta && typeof rawMeta === "object" && "src" in rawMeta && "width" in rawMeta
+const pictureSrc: ImageMetadata = isLocalMeta ? rawMeta : fallbackPoster
+const remoteImgUrl =
+  !isLocalMeta && block.image ? resolveImageSrc(block.image) : undefined
+const altText = block.image_alt || title
+---
+
+<section
+  class="relative h-svh min-h-[560px] max-h-[1200px] w-full overflow-hidden bg-neutral-950"
+  aria-label={title}
+>
+  {/* 1. 全屏背景大图（LCP 优先，零 CLS） */}
+  {
+    remoteImgUrl ? (
+      <img
+        src={remoteImgUrl}
+        alt={altText}
+        loading={isLcp ? "eager" : "lazy"}
+        fetchpriority={isLcp ? "high" : "auto"}
+        decoding={isLcp ? "sync" : "async"}
+        class="absolute inset-0 z-0 size-full object-cover"
+      />
+    ) : (
+      <Picture
+        src={pictureSrc}
+        formats={["avif", "webp"]}
+        widths={[768, 1280, 1920]}
+        sizes="100vw"
+        alt={altText}
+        loading={isLcp ? "eager" : "lazy"}
+        fetchpriority={isLcp ? "high" : "auto"}
+        decoding={isLcp ? "sync" : "async"}
+        class="absolute inset-0 z-0 size-full object-cover"
+      />
+    )
+  }
+
+  {/* 2. 顶部与底部柔和渐变暗幕：保障透明顶栏与左下角文案高可读性 */}
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-black/75 via-black/25 to-black/30"
+  />
+
+  {/* 3. 左下角极简主标题与描述 */}
+  <div
+    class="relative z-10 container mx-auto flex h-full items-end px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8 lg:pb-20"
+  >
+    <div class="max-w-3xl">
+      <h1
+        class="font-heading text-4xl leading-[1.08] font-bold tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl"
+      >
+        {title}
+      </h1>
+      {
+        description && (
+          <p class="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg lg:text-xl">
+            {description}
+          </p>
+        )
+      }
+    </div>
+  </div>
+</section>

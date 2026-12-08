@@ -1,0 +1,109 @@
+---
+import type { Lang } from "@/lib/content"
+import { formatLocalizedUrl } from "@/lib/nav"
+import { resolveImageSrc } from "@/lib/media"
+
+interface TwoUpDotItem {
+  title: string
+  description: string
+  image: string
+  alt?: string | null
+  url?: string | null
+}
+
+interface Props {
+  block: {
+    title?: string | null
+    subtitle?: string | null
+    items?: TwoUpDotItem[] | null
+  }
+  lang: Lang
+  isLcp?: boolean
+}
+
+const { block = {}, lang, isLcp = false } = Astro.props
+const items = (block.items ?? []).slice(0, 2)
+---
+
+{/* 复刻 Shadcnblocks feature77：居中标题 + 线框两列特写格 + 四角实心锚点圆点 */}
+<section class="w-full bg-background py-20 text-foreground md:py-28 lg:py-32">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    {/* 居中标题区 */}
+    <div class="mx-auto flex max-w-3xl flex-col items-center text-center">
+      {
+        block.title && (
+          <h2 class="font-heading text-3xl leading-[1.12] font-semibold tracking-tight text-pretty text-foreground sm:text-4xl lg:text-5xl">
+            {block.title}
+          </h2>
+        )
+      }
+      {
+        block.subtitle && (
+          <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            {block.subtitle}
+          </p>
+        )
+      }
+    </div>
+
+    {/* 带四角实心圆点的两列线框格 */}
+    {
+      items.length > 0 && (
+        <div class="relative mx-auto mt-14 max-w-5xl md:mt-16">
+          {/* 四角装饰锚点圆点 */}
+          <span
+            aria-hidden="true"
+            class="pointer-events-none absolute -top-[6px] -left-[6px] z-10 size-3 rounded-full bg-primary"
+          />
+          <span
+            aria-hidden="true"
+            class="pointer-events-none absolute -top-[6px] -right-[6px] z-10 size-3 rounded-full bg-primary"
+          />
+          <span
+            aria-hidden="true"
+            class="pointer-events-none absolute -bottom-[6px] -left-[6px] z-10 size-3 rounded-full bg-primary"
+          />
+          <span
+            aria-hidden="true"
+            class="pointer-events-none absolute -right-[6px] -bottom-[6px] z-10 size-3 rounded-full bg-primary"
+          />
+
+          <div class="grid grid-cols-1 divide-y divide-border border border-border md:grid-cols-2 md:divide-x md:divide-y-0">
+            {items.map((item, idx) => {
+              const imgSrc = resolveImageSrc(item.image) || "/placeholder.svg"
+              const cardHref = item.url
+                ? formatLocalizedUrl(lang, item.url)
+                : undefined
+              const CellTag = cardHref ? "a" : "div"
+
+              return (
+                <CellTag
+                  href={cardHref}
+                  class="group relative flex flex-col items-center px-6 py-10 text-center transition-colors duration-200 hover:bg-muted/30 sm:px-10 md:py-14 lg:px-14 lg:py-20"
+                >
+                  <div class="mb-8 flex aspect-square w-20 items-center justify-center overflow-hidden rounded-xl bg-muted md:w-28 lg:mb-12">
+                    <img
+                      src={imgSrc}
+                      alt={item.alt || item.title}
+                      loading={isLcp && idx === 0 ? "eager" : "lazy"}
+                      decoding="async"
+                      class="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    />
+                  </div>
+
+                  <h3 class="mb-4 font-heading text-2xl font-semibold tracking-tight text-foreground md:mb-5">
+                    {item.title}
+                  </h3>
+
+                  <p class="max-w-sm text-sm leading-relaxed text-muted-foreground sm:text-base">
+                    {item.description}
+                  </p>
+                </CellTag>
+              )
+            })}
+          </div>
+        </div>
+      )
+    }
+  </div>
+</section>

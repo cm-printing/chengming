@@ -1,0 +1,122 @@
+---
+import type { Lang } from "@/lib/content"
+import { formatLocalizedUrl } from "@/lib/nav"
+import { resolveImageSrc } from "@/lib/media"
+
+interface HangingPhoto {
+  image: string
+  alt?: string | null
+}
+
+interface Props {
+  block: {
+    wordmark?: string | null
+    description?: string | null
+    cta_text?: string | null
+    cta_link?: string | null
+    photos?: HangingPhoto[] | null
+  }
+  lang: Lang
+  isLcp?: boolean
+}
+
+const { block = {}, lang, isLcp = false } = Astro.props
+const photos = (block.photos ?? []).slice(0, 4)
+const heightPercents = ["h-[82%]", "h-[60%]", "h-[94%]", "h-[70%]"]
+const delayClasses = [
+  "delay-0",
+  "[animation-delay:90ms]",
+  "[animation-delay:180ms]",
+  "[animation-delay:270ms]",
+]
+---
+
+{/* 复刻 Shadcnblocks hero584：顶部 4 张错落悬挂图（hover 宽展与垂伸）+ 底部巨幅品牌字标 + 简介与 CTA */}
+<section class="relative flex h-svh min-h-[620px] max-h-[1080px] w-full flex-col overflow-hidden bg-background text-foreground">
+  {/* 1. 顶部 62% 边到边错落悬挂摄影条（hover 时平滑延展至 100% 高度并增宽） */}
+  <div class="flex h-[60%] w-full items-start gap-1 md:h-[63%] md:gap-1.5">
+    {
+      photos.map((photo, idx) => {
+        const imgSrc = resolveImageSrc(photo.image) || "/placeholder.svg"
+        return (
+          <div
+            class={`hero584-drop relative min-w-0 flex-1 overflow-hidden bg-muted transition-[flex-grow,height] duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] hover:h-full hover:flex-[1.7] ${heightPercents[idx] ?? "h-[78%]"} ${delayClasses[idx] ?? ""} ${idx >= 2 ? "hidden sm:block" : "block"}`}
+          >
+            <img
+              src={imgSrc}
+              alt={photo.alt || block.wordmark || "Showcase"}
+              loading={isLcp && idx < 2 ? "eager" : "lazy"}
+              decoding="async"
+              class="size-full object-cover object-center"
+            />
+          </div>
+        )
+      })
+    }
+  </div>
+
+  {/* 2. 底部巨幅品牌字标 + 右侧简介与 CTA */}
+  <div class="container mx-auto mt-auto flex w-full flex-col justify-between gap-6 px-4 pt-6 pb-8 sm:px-6 md:flex-row md:items-end md:gap-10 md:pb-12 lg:px-8">
+    <div class="min-w-0 flex-1 overflow-hidden">
+      {
+        block.wordmark && (
+          <h2 class="hero584-rise font-heading text-[18vw] leading-[0.82] font-black tracking-[-0.06em] uppercase text-foreground sm:text-[14vw] md:text-[11vw] xl:text-[10rem]">
+            {block.wordmark}
+          </h2>
+        )
+      }
+    </div>
+
+    <div class="flex max-w-xs shrink-0 flex-col items-start gap-4 md:mb-2">
+      {
+        block.description && (
+          <p class="text-sm leading-relaxed text-muted-foreground">
+            {block.description}
+          </p>
+        )
+      }
+      {
+        block.cta_text && block.cta_link && (
+          <a
+            href={formatLocalizedUrl(lang, block.cta_link)}
+            class="inline-flex h-9 items-center gap-2 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/85"
+          >
+            <span>{block.cta_text}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes hero584-drop {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  @keyframes hero584-rise {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  .hero584-drop {
+    animation: hero584-drop 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero584-rise {
+    animation: hero584-rise 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero584-drop,
+    .hero584-rise {
+      animation: none;
+    }
+  }
+</style>

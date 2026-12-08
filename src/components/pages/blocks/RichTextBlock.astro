@@ -8,15 +8,17 @@ interface Props {
     section_title?: string
     content?: string
     image?: string
-    image_position?: "left" | "right"
+    image_position?: "left" | "right" | "center"
   }
   lang: Lang
+  mode?: "default" | "landing"
   isLcp?: boolean
 }
 
-const { block, isLcp = false } = Astro.props
+const { block, mode = "default", isLcp = false } = Astro.props
 const hasImage = Boolean(block.image)
 const isImageLeft = block.image_position === "left"
+const isImageCenter = block.image_position === "center"
 
 // Markdown 简易段落与列表格式化
 function formatBlockContent(text: string) {
@@ -43,55 +45,77 @@ function formatBlockContent(text: string) {
 }
 ---
 
-<section class="flex flex-col gap-4 rounded-3xl border border-border/70 bg-card p-6 shadow-xs sm:p-10">
-  {
-    block.section_title && (
-      <h2 class="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-        {block.section_title}
-      </h2>
-    )
+<section
+  class={
+    mode === "landing"
+      ? "border-b border-border/60 bg-background py-16 sm:py-20"
+      : ""
   }
-
+>
   <div
     class={
-      hasImage
-        ? "grid grid-cols-1 items-center gap-8 pt-2 md:grid-cols-2"
-        : "pt-2"
+      mode === "landing"
+        ? "container mx-auto px-4 sm:px-6 lg:px-8"
+        : ""
     }
   >
-    {
-      hasImage && isImageLeft && block.image && (
-        <div class="aspect-4/3 w-full overflow-hidden rounded-2xl border border-border/60 bg-muted/80 shadow-xs">
-          <ResponsivePicture
-            src={block.image}
-            alt={block.section_title || "诚铭印刷"}
-            width={800}
-            height={600}
-            isLcp={isLcp}
-            class="size-full object-cover"
-          />
-        </div>
-      )
-    }
+    <div class="flex flex-col gap-4 rounded-3xl border border-border/70 bg-card p-6 shadow-xs sm:p-10">
+      {
+        block.section_title && (
+          <h2 class="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+            {block.section_title}
+          </h2>
+        )
+      }
 
-    <div
-      class="prose max-w-none text-sm text-foreground prose-neutral sm:text-base dark:prose-invert"
-      set:html={formatBlockContent(block.content || "")}
-    />
+      <div
+        class={
+          hasImage && !isImageCenter
+            ? "grid grid-cols-1 items-center gap-8 pt-2 md:grid-cols-2"
+            : "flex flex-col gap-6 pt-2"
+        }
+      >
+        {
+          hasImage && isImageLeft && block.image && (
+            <div class="aspect-4/3 w-full overflow-hidden rounded-2xl border border-border/60 bg-muted/80 shadow-xs">
+              <ResponsivePicture
+                src={block.image}
+                alt={block.section_title || "诚铭印刷"}
+                width={800}
+                height={600}
+                isLcp={isLcp}
+                class="size-full object-cover"
+              />
+            </div>
+          )
+        }
 
-    {
-      hasImage && !isImageLeft && block.image && (
-        <div class="aspect-4/3 w-full overflow-hidden rounded-2xl border border-border/60 bg-muted/80 shadow-xs">
-          <ResponsivePicture
-            src={block.image}
-            alt={block.section_title || "诚铭印刷"}
-            width={800}
-            height={600}
-            isLcp={isLcp}
-            class="size-full object-cover"
-          />
-        </div>
-      )
-    }
+        <div
+          class="prose max-w-none text-sm text-foreground prose-neutral sm:text-base dark:prose-invert"
+          set:html={formatBlockContent(block.content || "")}
+        />
+
+        {
+          hasImage && !isImageLeft && block.image && (
+            <div
+              class={
+                isImageCenter
+                  ? "aspect-16/9 w-full overflow-hidden rounded-2xl border border-border/60 bg-muted/80 shadow-xs"
+                  : "aspect-4/3 w-full overflow-hidden rounded-2xl border border-border/60 bg-muted/80 shadow-xs"
+              }
+            >
+              <ResponsivePicture
+                src={block.image}
+                alt={block.section_title || "诚铭印刷"}
+                width={800}
+                height={600}
+                isLcp={isLcp}
+                class="size-full object-cover"
+              />
+            </div>
+          )
+        }
+      </div>
+    </div>
   </div>
 </section>

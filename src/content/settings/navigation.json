@@ -226,7 +226,6 @@
         "type": "featured_banners",
         "label": "走进诚铭",
         "base_path": "/about-us",
-        "overview_label": "了解诚铭现代化工厂",
         "featured_cards": [
           {
             "label": "关于诚铭印刷",
@@ -498,7 +497,6 @@
         "type": "featured_banners",
         "label": "Company",
         "base_path": "/about-us",
-        "overview_label": "About Chengming",
         "featured_cards": [
           {
             "label": "About Chengming",
