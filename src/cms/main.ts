@@ -14,10 +14,10 @@ import { helpCategoriesCollection } from "./help_categories"
 export const config: CmsConfig = {
   backend: {
     name: "github",
-    repo: "user/repo",
+    repo: "cm-printing/chengming",
     branch: "main",
   },
-  site_url: "https://www.chengmingprint.com",
+  site_url: "https://www.chengmingprinting.com",
   media_folder: "/src/assets/media",
   public_folder: "@/assets/media",
 
