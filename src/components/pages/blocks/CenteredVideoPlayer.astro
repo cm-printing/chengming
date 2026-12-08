@@ -1,6 +1,7 @@
 ---
 import type { Lang } from "@/lib/content"
 import { resolveVideoSrc } from "@/lib/video"
+import { resolveImageSrc } from "@/lib/media"
 import { Badge } from "@/components/ui/badge"
 import { Play } from "lucide-react"
 
@@ -23,9 +24,11 @@ const { block, lang, mode = "default" } = Astro.props
 const rawVideoSrc =
   block?.video_url ||
   block?.src ||
-  "@/assets/media/a704098d623ae8c266e06d552df2ad.mp4"
+  "@/assets/media/公司介绍视频.mp4"
 
-const resolvedVideoSrc = resolveVideoSrc(rawVideoSrc)
+const resolvedVideoSrc =
+  resolveVideoSrc(rawVideoSrc) ||
+  resolveVideoSrc("@/assets/media/公司介绍视频.mp4")
 
 const title =
   block?.title ||
@@ -40,8 +43,7 @@ const subtitle =
     : "A dynamic tour of prepress color controls, Heidelberg 8-color printing, and automated binding lines")
 
 const posterImage =
-  block?.poster ||
-  "https://picsum.photos/seed/chengming-workshop-video-poster/1920/1080.webp"
+  resolveImageSrc(block?.poster || "@/assets/media/公司图片.jpg") || undefined
 ---
 
 {

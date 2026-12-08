@@ -1,5 +1,6 @@
 ---
 import type { Lang } from "@/lib/content"
+import { formatLocalizedUrl } from "@/lib/nav"
 import { Badge } from "@/components/ui/badge"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 import ResponsivePicture from "@/components/common/ResponsivePicture.astro"
@@ -41,7 +42,7 @@ const defaultFinishes: SurfaceFinishItem[] = [
     desc: "采用进口电化铝箔与数控恒温烫印机，边缘清晰无毛刺，赋予画册封面与包装醒目华丽的金属光泽。",
     descEn: "Imported hot stamping foils with micro-thermal press controls, producing razor-sharp metallic luster on covers and spine text.",
     articleSlug: "2026-09-04-blind-embossing-and-foil-stamping-synerg-10",
-    image: "https://picsum.photos/seed/craft-foil-stamping/800/500.webp",
+    image: "@/assets/media/hardcover-book/101-books-0.jpg",
   },
   {
     id: "embossing",
@@ -52,18 +53,18 @@ const defaultFinishes: SurfaceFinishItem[] = [
     desc: "配置高硬度黄铜雕刻阴阳模具，在特种大地纸或厚灰板上压制出层次丰富的物理光影阶梯与雕塑触感。",
     descEn: "High-precision CNC brass dies sculpt multi-level tactile reliefs on uncoated art papers and rigid board boxes.",
     articleSlug: "2026-11-25-blind-embossing-and-foil-stamping-synerg-35",
-    image: "https://picsum.photos/seed/craft-embossing/800/500.webp",
+    image: "@/assets/media/notebook/3-1.jpg",
   },
   {
     id: "spot-uv",
     name: "局部高光与逆向磨砂 UV",
     nameEn: "Spot UV & Drip-Off Granular Hybrid",
-    tag: "光影对比对比强烈 · 极佳耐磨防刮",
+    tag: "光影对比强烈 · 极佳耐磨防刮",
     tagEn: "Dual Gloss-Matte · Scratch Resistant",
     desc: "利用底油与面油互斥原理一次联机固化，形成高反光镜面与磨砂哑光的微米级对比，抗手汗防刮擦。",
     descEn: "Inline hybrid curing creates high-contrast gloss motifs against fine-sand tactile matte textures with zero scuffing.",
     articleSlug: "2026-01-19-drip-off-hybrid-granular-uv-curing-energ-24",
-    image: "https://picsum.photos/seed/craft-spot-uv/800/500.webp",
+    image: "@/assets/media/hardcover-book/catalog-01_6.jpg",
   },
   {
     id: "digital-embellishment",
@@ -74,7 +75,7 @@ const defaultFinishes: SurfaceFinishItem[] = [
     desc: "免传统模版数字化喷涂可变厚度光油，结合纳米丝绒触感膜，实现如初生肌肤般温润丝滑的开卷手感。",
     descEn: "Digital plateless variable polymer deposition paired with tactile velvet film delivers irresistible silk-touch luxury.",
     articleSlug: "2026-01-01-digital-embellishment-revolution-how-sc-18",
-    image: "https://picsum.photos/seed/craft-digital-scodix/800/500.webp",
+    image: "@/assets/media/hardcover-book/custom-book-printing-services-full-color-hardcove-0.jpg",
   },
 ]
 
@@ -121,7 +122,7 @@ const subtitle =
           <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {
               defaultFinishes.map((item) => {
-                const articleHref = `/${lang}/insight/${item.articleSlug}`
+                const articleHref = formatLocalizedUrl(lang, `/insight/${item.articleSlug}`)
 
                 return (
                   <div class="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xs transition-all duration-300 hover:border-primary hover:shadow-md hover:bg-secondary/20">
@@ -215,7 +216,7 @@ const subtitle =
       <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {
           defaultFinishes.map((item) => {
-            const articleHref = `/${lang}/insight/${item.articleSlug}`
+            const articleHref = formatLocalizedUrl(lang, `/insight/${item.articleSlug}`)
 
             return (
               <div class="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xs transition-all duration-300 hover:border-primary hover:shadow-md hover:bg-secondary/20">

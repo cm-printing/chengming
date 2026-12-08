@@ -138,10 +138,10 @@ function NavigationMenuPositioner({
       >
         <NavigationMenuPrimitive.Popup
           className={cn(
-            "relative h-(--popup-height) origin-(--transform-origin) bg-popover text-popover-foreground transition-[opacity,transform,width,height,scale,translate] duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] outline-none",
+            "relative h-(--popup-height) origin-(--transform-origin) transition-[opacity,transform,width,height,scale,translate] duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] outline-none",
             fullWidth
-              ? "w-(--anchor-width) max-w-none rounded-none border-x-0 border-t-0 border-b border-border/80 shadow-[0px_-1px_0px_0px_rgba(0,0,0,0.05),0px_0px_0px_1px_rgba(17,26,37,0.05),0px_2px_5px_0px_rgba(16,25,36,0.1),0px_5px_20px_0px_rgba(16,25,36,0.1)] data-ending-style:-translate-y-1 data-ending-style:opacity-0 data-ending-style:duration-200 data-starting-style:-translate-y-1 data-starting-style:opacity-0"
-              : "xs:w-(--popup-width) w-(--popup-width) rounded-xl shadow-lg ring-1 ring-foreground/10 data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-200 data-starting-style:scale-95 data-starting-style:opacity-0"
+              ? "w-(--anchor-width) max-w-none rounded-none border-x-0 border-t-0 border-b border-border bg-background text-foreground shadow-[0_12px_32px_-8px_rgba(0,0,0,0.12)] dark:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.45)] data-ending-style:-translate-y-1 data-ending-style:opacity-0 data-ending-style:duration-200 data-starting-style:-translate-y-1 data-starting-style:opacity-0"
+              : "xs:w-(--popup-width) w-(--popup-width) rounded-xl bg-popover text-popover-foreground shadow-lg ring-1 ring-foreground/10 data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-200 data-starting-style:scale-95 data-starting-style:opacity-0"
           )}
         >
           <NavigationMenuPrimitive.Viewport className="relative size-full overflow-hidden" />

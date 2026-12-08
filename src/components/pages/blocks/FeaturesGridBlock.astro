@@ -26,9 +26,10 @@ interface Props {
     items?: FeatureItem[]
   }
   lang: Lang
+  mode?: "default" | "landing"
 }
 
-const { block } = Astro.props
+const { block, mode = "default" } = Astro.props
 
 function resolveIcon(iconName?: string) {
   switch (iconName?.toLowerCase()) {
@@ -54,42 +55,56 @@ function resolveIcon(iconName?: string) {
 }
 ---
 
-<section class="flex flex-col gap-8">
-  {
-    (block.section_title || block.section_subtitle) && (
-      <div class="flex flex-col gap-2 text-center max-w-3xl mx-auto">
-        <h2 class="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-          {block.section_title}
-        </h2>
-        {block.section_subtitle && (
-          <p class="text-sm text-muted-foreground sm:text-base">
-            {block.section_subtitle}
-          </p>
-        )}
-      </div>
-    )
+<section
+  class={
+    mode === "landing"
+      ? "border-b border-border/60 bg-background py-16 sm:py-20"
+      : "flex flex-col gap-8"
   }
-
-  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-    {
-      block.items?.map((item) => {
-        const IconComponent = resolveIcon(item.icon)
-        return (
-          <div class="group flex flex-col gap-3 rounded-2xl border border-border/70 bg-card p-6 shadow-2xs transition-all duration-300 hover:border-primary/50 hover:shadow-md">
-            <div class="flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-              <IconComponent className="size-6" />
-            </div>
-            <h3 class="font-heading text-lg font-bold text-foreground transition-colors group-hover:text-primary">
-              {item.title}
-            </h3>
-            {item.description && (
-              <p class="text-sm leading-relaxed text-muted-foreground">
-                {item.description}
-              </p>
-            )}
-          </div>
-        )
-      })
+>
+  <div
+    class={
+      mode === "landing"
+        ? "container mx-auto flex flex-col gap-8 px-4 sm:px-6 lg:px-8"
+        : "flex flex-col gap-8"
     }
+  >
+    {
+      (block.section_title || block.section_subtitle) && (
+        <div class="flex flex-col gap-2 text-center max-w-3xl mx-auto">
+          <h2 class="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+            {block.section_title}
+          </h2>
+          {block.section_subtitle && (
+            <p class="text-sm text-muted-foreground sm:text-base">
+              {block.section_subtitle}
+            </p>
+          )}
+        </div>
+      )
+    }
+
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        block.items?.map((item) => {
+          const IconComponent = resolveIcon(item.icon)
+          return (
+            <div class="group flex flex-col gap-3 rounded-2xl border border-border/70 bg-card p-6 shadow-2xs transition-all duration-300 hover:border-primary/50 hover:shadow-md">
+              <div class="flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                <IconComponent className="size-6" />
+              </div>
+              <h3 class="font-heading text-lg font-bold text-foreground transition-colors group-hover:text-primary">
+                {item.title}
+              </h3>
+              {item.description && (
+                <p class="text-sm leading-relaxed text-muted-foreground">
+                  {item.description}
+                </p>
+              )}
+            </div>
+          )
+        })
+      }
+    </div>
   </div>
 </section>

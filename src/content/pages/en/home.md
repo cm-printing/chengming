@@ -1,29 +1,26 @@
 ---
 title: Chengming Printing · High-End Hardcover Books & Packaging Manufacturing
 slug: home
-updated_at: 2026-10-21T10:00:00.000Z
+updated_at: 2026-12-04T15:00:00.000Z
 description: 20+ years of precision printing expertise, equipped with Heidelberg 8-color presses and Muller Martini automated binding lines.
 blocks:
-  - type: hero_section
-    badge: ISO 12647-2 Certified Printing Facility
-    title: Precision Engineering · Tactile Luxury · Global Delivery
-    subtitle: Dedicated to premium hardcover books, perfect-bound catalogs, luxury packaging boxes, and bespoke commercial print collateral.
-    cta_text: Request a Free Proof / Quote
-    cta_link: /contact
-    secondary_cta_text: Explore Pressroom Machinery
-    secondary_cta_link: /machines
-    image: https://picsum.photos/seed/page-home-hero/1920/1080.webp
-    video_url: https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
-  - type: cta_banner
-    title: Ready to Elevate Your Next Publication Project?
-    description: Connect with our print specialists today for free sample packs and comprehensive engineering estimates within 2 hours.
-    button_text: Request a Free Sample
-    button_url: /contact
-    background_image: https://picsum.photos/seed/page-home-cta/1920/600.webp
+  - type: hero_video_banner
+    title: High-Volume Print, Perfected.
+    description: Dedicated to large-scale publishing with high-speed Heidelberg 8-color offset presses and Muller Martini automated binding lines, delivering color-certified publications worldwide.
+    image_alt: Foshan Chengming Printing Modern Manufacturing Facility
+    poster_image: '@/assets/media/公司图片.jpg'
+    video_src: '@/assets/media/公司介绍视频.mp4'
+  - type: featured_machines
+    badge: 现代制造装备
+    section_title: 德日重型胶印与全自动后道联动线
+    section_subtitle: 车间核心在役海德堡速霸、小森轮转机与瑞士马天尼胶装线，保障工业级交付。
+    limit: 3
+    view_all_text: 查看全部车间机组 →
+    view_all_link: /machines
 seo:
   title: Chengming Printing | High-End Hardcover Books & Packaging Manufacturing
   description: Foshan Chengming Printing specializes in high-fidelity hardcover books, perfect-bound catalogs, luxury rigid packaging boxes and global commercial printing.
-  og_image: https://picsum.photos/seed/page-home-hero/1200/630.webp
+  og_image: '@/assets/media/公司图片.jpg'
   no_index: false
 ---
 

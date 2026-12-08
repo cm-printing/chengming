@@ -91,18 +91,26 @@ const viewAllLink = block?.view_all_link || "/machines"
           </a>
         </div>
 
-        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredMachines.map((m, idx) => (
-            <MachineCard
-              lang={lang}
-              machine={m}
-              categoryName={machineCatMap.get(m.data.category)}
-              optimizedCover={featuredMachineCovers[idx]}
-              priority={isLcp && idx === 0}
-              loading={isLcp && idx < 4 ? "eager" : "lazy"}
-            />
-          ))}
-        </div>
+        {featuredMachines.length > 0 ? (
+          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredMachines.map((m, idx) => (
+              <MachineCard
+                lang={lang}
+                machine={m}
+                categoryName={machineCatMap.get(m.data.category)}
+                optimizedCover={featuredMachineCovers[idx]}
+                priority={isLcp && idx === 0}
+                loading={isLcp && idx < 4 ? "eager" : "lazy"}
+              />
+            ))}
+          </div>
+        ) : (
+          <div class="rounded-2xl border border-dashed border-border bg-card/60 px-6 py-10 text-center text-sm text-muted-foreground">
+            {lang === "zh"
+              ? "动态集合区块：当前「机器设备 (machines)」集合暂无已发布条目，在 CMS 后台录入设备后将自动渲染 3 列机组卡片。"
+              : "Dynamic Collection Block: No published items in machines yet. Add entries in Sveltia CMS to populate this 3-column pressroom showcase."}
+          </div>
+        )}
       </div>
     </section>
   ) : (
@@ -131,18 +139,26 @@ const viewAllLink = block?.view_all_link || "/machines"
         </a>
       </div>
 
-      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {featuredMachines.map((m, idx) => (
-          <MachineCard
-            lang={lang}
-            machine={m}
-            categoryName={machineCatMap.get(m.data.category)}
-            optimizedCover={featuredMachineCovers[idx]}
+      {featuredMachines.length > 0 ? (
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredMachines.map((m, idx) => (
+            <MachineCard
+              lang={lang}
+              machine={m}
+              categoryName={machineCatMap.get(m.data.category)}
+              optimizedCover={featuredMachineCovers[idx]}
               priority={isLcp && idx === 0}
               loading={isLcp && idx < 4 ? "eager" : "lazy"}
-          />
-        ))}
-      </div>
+            />
+          ))}
+        </div>
+      ) : (
+        <div class="rounded-2xl border border-dashed border-border bg-card/60 px-6 py-10 text-center text-sm text-muted-foreground">
+          {lang === "zh"
+            ? "动态集合区块：当前「机器设备 (machines)」集合暂无已发布条目，在 CMS 后台录入设备后将自动渲染 3 列机组卡片。"
+            : "Dynamic Collection Block: No published items in machines yet. Add entries in Sveltia CMS to populate this 3-column pressroom showcase."}
+        </div>
+      )}
     </section>
   )
 }

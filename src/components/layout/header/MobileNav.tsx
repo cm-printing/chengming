@@ -28,6 +28,7 @@ export interface MobileNavProps {
     alt?: string
   } | null
   inverted?: boolean
+  onOpenChange?: (open: boolean) => void
 }
 
 /**
@@ -42,21 +43,27 @@ export function MobileNav({
   siteName = "诚铭印刷",
   logo,
   inverted = false,
+  onOpenChange,
 }: MobileNavProps) {
   const [open, setOpen] = React.useState(false)
   const [expandedPath, setExpandedPath] = React.useState<string | null>(null)
 
-  const handleOpenChange = React.useCallback((nextOpen: boolean) => {
-    setOpen(nextOpen)
-    if (!nextOpen) {
-      setExpandedPath(null)
-    }
-  }, [])
+  const handleOpenChange = React.useCallback(
+    (nextOpen: boolean) => {
+      setOpen(nextOpen)
+      onOpenChange?.(nextOpen)
+      if (!nextOpen) {
+        setExpandedPath(null)
+      }
+    },
+    [onOpenChange]
+  )
 
   const closeDrawer = React.useCallback(() => {
     setOpen(false)
+    onOpenChange?.(false)
     setExpandedPath(null)
-  }, [])
+  }, [onOpenChange])
 
   const toggleSection = React.useCallback((basePath: string) => {
     setExpandedPath((prev) => (prev === basePath ? null : basePath))
@@ -219,18 +226,19 @@ export function MobileNav({
                       >
                         <div className="overflow-hidden">
                           <div className="flex flex-col gap-3 pb-4 pl-1">
-                            {/* 展开区首位：直达该板块总览 */}
-                            {item.overview_label && (
-                              <a
-                                href={formatLocalizedUrl(lang, item.base_path)}
-                                tabIndex={isExpanded ? 0 : -1}
-                                onClick={closeDrawer}
-                                className="flex items-center justify-between rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary/10"
-                              >
-                                <span>{item.overview_label}</span>
-                                <ArrowRight className="size-4 shrink-0" />
-                              </a>
-                            )}
+                            {/* 展开区首位：直达该板块总览（走进诚铭横幅版式已内置关于页面入口，不再重复展示） */}
+                            {item.overview_label &&
+                              item.layout !== "featured-banners" && (
+                                <a
+                                  href={formatLocalizedUrl(lang, item.base_path)}
+                                  tabIndex={isExpanded ? 0 : -1}
+                                  onClick={closeDrawer}
+                                  className="flex items-center justify-between rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary/10"
+                                >
+                                  <span>{item.overview_label}</span>
+                                  <ArrowRight className="size-4 shrink-0" />
+                                </a>
+                              )}
 
                             {hasGroups && item.groups ? (
                               <div className="flex flex-col gap-3">

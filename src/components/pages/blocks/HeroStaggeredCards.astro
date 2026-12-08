@@ -1,0 +1,123 @@
+---
+import type { Lang } from "@/lib/content"
+import { formatLocalizedUrl } from "@/lib/nav"
+import { resolveImageSrc } from "@/lib/media"
+
+interface StaggeredCardItem {
+  title: string
+  description?: string | null
+  image: string
+  alt?: string | null
+  url?: string | null
+}
+
+interface Props {
+  block: {
+    badge?: string | null
+    title?: string | null
+    subtitle?: string | null
+    cta_text?: string | null
+    cta_link?: string | null
+    cards?: StaggeredCardItem[] | null
+  }
+  lang: Lang
+  isLcp?: boolean
+}
+
+const { block = {}, lang, isLcp = false } = Astro.props
+const cards = (block.cards ?? []).slice(0, 3)
+
+const cardOffsetClasses = [
+  "z-10 xl:translate-y-0",
+  "z-20 -ml-[18vw] sm:-ml-24 md:-ml-20 xl:-ml-14 xl:-translate-y-24",
+  "z-30 -ml-[18vw] sm:-ml-24 md:-ml-20 xl:-ml-14 xl:-translate-y-48",
+]
+---
+
+{/* 复刻 Shadcnblocks hero207：顶部徽章标题 + 3 张横向叠层阶梯上扬人像卡 */}
+<section class="w-full overflow-x-clip bg-background py-14 text-foreground lg:py-24 xl:py-32">
+  <div class="container mx-auto flex flex-col px-4 sm:px-6 lg:px-8">
+    {/* 头部排版区 */}
+    <div class="flex max-w-4xl flex-col items-start gap-6 sm:gap-7">
+      {
+        block.badge && (
+          <span class="inline-flex items-center rounded-full border border-border bg-background px-3 py-1 text-xs font-medium tracking-wide text-foreground shadow-2xs">
+            {block.badge}
+          </span>
+        )
+      }
+
+      {
+        block.title && (
+          <h2 class="font-heading text-4xl leading-[1.08] font-semibold tracking-tighter text-pretty text-foreground md:text-5xl lg:text-6xl">
+            {block.title}
+          </h2>
+        )
+      }
+
+      {
+        block.subtitle && (
+          <p class="max-w-2xl text-base leading-relaxed tracking-tight text-muted-foreground sm:text-lg md:text-xl">
+            {block.subtitle}
+          </p>
+        )
+      }
+
+      {
+        block.cta_text && block.cta_link && (
+          <a
+            href={formatLocalizedUrl(lang, block.cta_link)}
+            class="inline-flex h-11 items-center justify-center rounded-md bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-xs transition-colors hover:bg-primary/85"
+          >
+            {block.cta_text}
+          </a>
+        )
+      }
+    </div>
+
+    {/* 3 张叠层阶梯竖卡（xl 起逐级上扬） */}
+    {
+      cards.length > 0 && (
+        <div class="mt-12 flex items-start justify-center sm:mt-16 xl:mt-24">
+          {cards.map((card, idx) => {
+            const imgSrc = resolveImageSrc(card.image) || "/placeholder.svg"
+            const cardHref = card.url
+              ? formatLocalizedUrl(lang, card.url)
+              : undefined
+
+            const CardTag = cardHref ? "a" : "div"
+
+            return (
+              <CardTag
+                href={cardHref}
+                class={`group relative aspect-[3/4] min-w-0 flex-1 basis-0 overflow-hidden rounded-2xl bg-muted shadow-[0_0_0_1px_rgb(0_0_0/0.06),0_2px_6px_-1px_rgb(0_0_0/0.05),0_18px_36px_-8px_rgb(0_0_0/0.14)] sm:rounded-3xl ${cardOffsetClasses[idx] ?? ""}`}
+              >
+                <img
+                  src={imgSrc}
+                  alt={card.alt || card.title}
+                  loading={isLcp && idx === 0 ? "eager" : "lazy"}
+                  decoding="async"
+                  class="size-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:scale-[1.03]"
+                />
+                <div
+                  aria-hidden="true"
+                  class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"
+                />
+                <div class="absolute inset-x-0 bottom-0 flex flex-col items-center p-4 text-center sm:p-6 lg:p-8">
+                  <h3 class="font-heading text-lg leading-tight font-semibold tracking-tight text-white sm:text-2xl lg:text-3xl xl:text-4xl">
+                    {card.title}
+                  </h3>
+                  {card.description && (
+                    <p class="mt-2 hidden max-w-sm text-sm leading-relaxed text-white/85 md:block lg:text-base">
+                      {card.description}
+                    </p>
+                  )}
+                </div>
+              </CardTag>
+            )
+          })}
+        </div>
+      )
+    }
+  </div>
+</section>

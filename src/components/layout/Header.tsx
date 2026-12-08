@@ -39,43 +39,95 @@ export function Header({
   transparentHeader = false,
 }: HeaderProps) {
   const [isScrolled, setIsScrolled] = React.useState(false)
+  const [isHidden, setIsHidden] = React.useState(false)
   const [isHeaderHovered, setIsHeaderHovered] = React.useState(false)
   const [isMenuOpen, setIsMenuOpen] = React.useState(false)
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false)
   const headerRef = React.useRef<HTMLElement>(null)
+  const lastScrollYRef = React.useRef(0)
+  const isMenuOpenRef = React.useRef(false)
+  const isMobileMenuOpenRef = React.useRef(false)
 
   React.useEffect(() => {
-    if (!transparentHeader) {
-      setIsScrolled(false)
-      return
-    }
+    isMenuOpenRef.current = isMenuOpen
+    if (isMenuOpen) setIsHidden(false)
+  }, [isMenuOpen])
+
+  React.useEffect(() => {
+    isMobileMenuOpenRef.current = isMobileMenuOpen
+    if (isMobileMenuOpen) setIsHidden(false)
+  }, [isMobileMenuOpen])
+
+  React.useEffect(() => {
+    const HIDE_OFFSET_PX = 80
+    const DOWN_THRESHOLD_PX = 8
+    const UP_THRESHOLD_PX = 6
+
+    lastScrollYRef.current = Math.max(0, window.scrollY)
+    setIsScrolled(transparentHeader ? window.scrollY > 24 : false)
 
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 24)
+      const currentY = Math.max(0, window.scrollY)
+
+      if (transparentHeader) {
+        setIsScrolled(currentY > 24)
+      }
+
+      if (
+        currentY <= HIDE_OFFSET_PX ||
+        isMenuOpenRef.current ||
+        isMobileMenuOpenRef.current
+      ) {
+        setIsHidden(false)
+        lastScrollYRef.current = currentY
+        return
+      }
+
+      const delta = currentY - lastScrollYRef.current
+      if (delta >= DOWN_THRESHOLD_PX) {
+        setIsHidden(true)
+        lastScrollYRef.current = currentY
+      } else if (delta <= -UP_THRESHOLD_PX) {
+        setIsHidden(false)
+        lastScrollYRef.current = currentY
+      }
     }
 
-    handleScroll()
     window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [transparentHeader])
 
   const isTransparent =
     transparentHeader && !isScrolled && !isHeaderHovered && !isMenuOpen
+  const isSolidSurface = isMenuOpen || isHeaderHovered
+  const shouldHide = isHidden && !isMenuOpen && !isMobileMenuOpen
 
   return (
     <header
       ref={headerRef}
-      onMouseEnter={() => transparentHeader && setIsHeaderHovered(true)}
-      onMouseLeave={() => transparentHeader && setIsHeaderHovered(false)}
+      onMouseEnter={() => setIsHeaderHovered(true)}
+      onMouseLeave={() => setIsHeaderHovered(false)}
+      onFocusCapture={() => setIsHidden(false)}
       className={cn(
-        "z-40 w-full transition-colors duration-300",
+        "z-40 w-full transition-[translate,transform,opacity,background-color,border-color,color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[translate,transform,opacity]",
+        shouldHide
+          ? "pointer-events-none -translate-y-full opacity-0"
+          : "translate-y-0 opacity-100",
         transparentHeader
           ? cn(
               "fixed inset-x-0 top-0",
               isTransparent
                 ? "border-b-0 bg-gradient-to-b from-black/70 via-black/35 to-transparent text-white"
-                : "border-b border-border bg-background/95 shadow-xs backdrop-blur-md"
+                : isSolidSurface
+                  ? "border-b border-border bg-background text-foreground shadow-none"
+                  : "border-b border-border bg-background/95 text-foreground shadow-xs backdrop-blur-md"
             )
-          : "sticky top-0 border-b border-border bg-background/95 shadow-xs backdrop-blur-md"
+          : cn(
+              "sticky top-0 border-b border-border text-foreground",
+              isSolidSurface
+                ? "bg-background shadow-none"
+                : "bg-background/95 shadow-xs backdrop-blur-md"
+            )
       )}
     >
       <div className="flex h-16 w-full items-center justify-between px-4 sm:px-6 lg:h-20 lg:gap-2 lg:px-5 xl:grid xl:grid-cols-[1fr_auto_1fr] xl:items-center xl:gap-4 xl:px-8 2xl:px-12">
@@ -144,6 +196,7 @@ export function Header({
           siteName={siteName}
           logo={logo}
           inverted={isTransparent}
+          onOpenChange={setIsMobileMenuOpen}
         />
       </div>
     </header>

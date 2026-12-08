@@ -1,6 +1,24 @@
 ---
 import type { Lang } from "@/lib/content"
+import { resolveImageSrc } from "@/lib/media"
+import { formatLocalizedUrl } from "@/lib/nav"
+import { EDITORIAL_FULL_WIDTH_BLOCK_TYPES } from "@/lib/page-blocks"
 import HeroSectionBlock from "./blocks/HeroSectionBlock.astro"
+import HeroImageBanner from "./blocks/HeroImageBanner.astro"
+import HeroVideoBanner from "./blocks/HeroVideoBanner.astro"
+import HeroStaggeredCards from "./blocks/HeroStaggeredCards.astro"
+import HeroHangingGallery from "./blocks/HeroHangingGallery.astro"
+import HeroMosaicBento from "./blocks/HeroMosaicBento.astro"
+import { FeatureAccordionImage } from "./blocks/FeatureAccordionImage"
+import { GalleryTitleAccordion } from "./blocks/GalleryTitleAccordion"
+import ProjectsKpiColumns from "./blocks/ProjectsKpiColumns.astro"
+import { CoverflowPickerWheel } from "./blocks/CoverflowPickerWheel"
+import FeatureMatrixBento from "./blocks/FeatureMatrixBento.astro"
+import FeatureTwoUpDots from "./blocks/FeatureTwoUpDots.astro"
+import { FeatureIconTabs } from "./blocks/FeatureIconTabs"
+import { FeatureCrosshairCarousel } from "./blocks/FeatureCrosshairCarousel"
+import { FeatureVerticalTabs } from "./blocks/FeatureVerticalTabs"
+import FeatureStatsVideoSplit from "./blocks/FeatureStatsVideoSplit.astro"
 import FeaturesGridBlock from "./blocks/FeaturesGridBlock.astro"
 import ProcessStepsBlock from "./blocks/ProcessStepsBlock.astro"
 import StatsCounterBlock from "./blocks/StatsCounterBlock.astro"
@@ -31,6 +49,7 @@ for (let i = 0; i < blocks.length; i++) {
   const b = blocks[i]
   if (!b || !b.type) continue
   if (
+    EDITORIAL_FULL_WIDTH_BLOCK_TYPES.has(b.type) ||
     (b.type === "hero_section" && b.image) ||
     (b.type === "rich_text" && b.image) ||
     (b.type === "gallery_showcase" && b.images && b.images.length > 0) ||
@@ -51,22 +70,168 @@ for (let i = 0; i < blocks.length; i++) {
       if (!block || !block.type) return null
 
       switch (block.type) {
+        case "hero_image_banner":
+          return <HeroImageBanner block={block} lang={lang} isLcp={isLcp} />
+        case "hero_video_banner":
+          return <HeroVideoBanner block={block} lang={lang} isLcp={isLcp} />
+        case "hero_staggered_cards":
+          return <HeroStaggeredCards block={block} lang={lang} isLcp={isLcp} />
+        case "hero_hanging_gallery":
+          return <HeroHangingGallery block={block} lang={lang} isLcp={isLcp} />
+        case "hero_mosaic_bento":
+          return <HeroMosaicBento block={block} lang={lang} isLcp={isLcp} />
+        case "feature_accordion_image": {
+          const items = (Array.isArray(block.items) ? block.items : []).map(
+            (item: any) => ({
+              title: item?.title || "",
+              description: item?.description || "",
+              highlights: Array.isArray(item?.highlights)
+                ? item.highlights
+                    .map((h: any) => (typeof h === "string" ? h : h?.text || ""))
+                    .filter(Boolean)
+                : undefined,
+              image: resolveImageSrc(item?.image) || "/placeholder.svg",
+              caption: item?.caption || undefined,
+              alt: item?.alt || undefined,
+            })
+          )
+          return (
+            <FeatureAccordionImage
+              client:visible
+              title={block.title || ""}
+              description={block.description || undefined}
+              ctaText={block.cta_text || undefined}
+              ctaHref={
+                block.cta_link
+                  ? formatLocalizedUrl(lang, block.cta_link)
+                  : undefined
+              }
+              items={items}
+            />
+          )
+        }
+        case "gallery_title_accordion": {
+          const items = (Array.isArray(block.items) ? block.items : []).map(
+            (item: any) => ({
+              title: item?.title || "",
+              meta: item?.meta || undefined,
+              image: resolveImageSrc(item?.image) || "/placeholder.svg",
+              alt: item?.alt || undefined,
+              caption: item?.caption || undefined,
+            })
+          )
+          return (
+            <GalleryTitleAccordion
+              client:visible
+              eyebrow={block.eyebrow || undefined}
+              title={block.title || ""}
+              items={items}
+            />
+          )
+        }
+        case "projects_kpi_columns":
+          return <ProjectsKpiColumns block={block} lang={lang} isLcp={isLcp} />
+        case "coverflow_picker_wheel": {
+          const items = (Array.isArray(block.items) ? block.items : []).map(
+            (item: any) => ({
+              title: item?.title || "",
+              meta: item?.meta || undefined,
+              detail: item?.detail || undefined,
+              image: resolveImageSrc(item?.image) || "/placeholder.svg",
+              alt: item?.alt || undefined,
+            })
+          )
+          return (
+            <CoverflowPickerWheel
+              client:visible
+              title={block.title || ""}
+              description={block.description || undefined}
+              items={items}
+            />
+          )
+        }
+        case "feature_matrix_bento":
+          return <FeatureMatrixBento block={block} lang={lang} isLcp={isLcp} />
+        case "feature_two_up_dots":
+          return <FeatureTwoUpDots block={block} lang={lang} isLcp={isLcp} />
+        case "feature_icon_tabs": {
+          const tabs = (Array.isArray(block.tabs) ? block.tabs : []).map(
+            (tab: any) => ({
+              label: tab?.label || "",
+              icon: tab?.icon || undefined,
+              image: resolveImageSrc(tab?.image) || "/placeholder.svg",
+              alt: tab?.alt || undefined,
+              caption: tab?.caption || undefined,
+            })
+          )
+          return (
+            <FeatureIconTabs
+              client:visible
+              title={block.title || undefined}
+              subtitle={block.subtitle || undefined}
+              tabs={tabs}
+            />
+          )
+        }
+        case "feature_crosshair_carousel": {
+          const items = (Array.isArray(block.items) ? block.items : []).map(
+            (item: any) => ({
+              title: item?.title || "",
+              description: item?.description || "",
+              image: resolveImageSrc(item?.image) || "/placeholder.svg",
+              alt: item?.alt || undefined,
+            })
+          )
+          return (
+            <FeatureCrosshairCarousel
+              client:visible
+              title={block.title || ""}
+              subtitle={block.subtitle || undefined}
+              items={items}
+            />
+          )
+        }
+        case "feature_vertical_tabs": {
+          const items = (Array.isArray(block.items) ? block.items : []).map(
+            (item: any) => ({
+              title: item?.title || "",
+              blurb: item?.blurb || "",
+              icon: item?.icon || undefined,
+              panelTitle: item?.panel_title || item?.title || "",
+              panelDescription: item?.panel_description || item?.blurb || "",
+              image: resolveImageSrc(item?.image) || "/placeholder.svg",
+              alt: item?.alt || undefined,
+            })
+          )
+          return (
+            <FeatureVerticalTabs
+              client:visible
+              title={block.title || ""}
+              subtitle={block.subtitle || undefined}
+              items={items}
+            />
+          )
+        }
+        case "feature_stats_video_split":
+          return (
+            <FeatureStatsVideoSplit block={block} lang={lang} isLcp={isLcp} />
+          )
         case "contact_section":
           return <ContactSectionBlock block={block} lang={lang} mode={mode} />
         case "hero_section":
           return <HeroSectionBlock block={block} lang={lang} mode={mode} isLcp={isLcp} />
         case "features_grid":
-          return <FeaturesGridBlock block={block} lang={lang} />
+          return <FeaturesGridBlock block={block} lang={lang} mode={mode} />
         case "stats_counter":
           return <StatsCounterBlock block={block} lang={lang} mode={mode} />
         case "process_steps":
-          return <ProcessStepsBlock block={block} lang={lang} />
+          return <ProcessStepsBlock block={block} lang={lang} mode={mode} />
         case "faq_accordion":
-          return <FaqAccordionBlock block={block} lang={lang} />
+          return <FaqAccordionBlock block={block} lang={lang} mode={mode} />
         case "rich_text":
-          return <RichTextBlock block={block} lang={lang} isLcp={isLcp} />
+          return <RichTextBlock block={block} lang={lang} mode={mode} isLcp={isLcp} />
         case "gallery_showcase":
-          return <GalleryShowcaseBlock block={block} lang={lang} isLcp={isLcp} />
+          return <GalleryShowcaseBlock block={block} lang={lang} mode={mode} isLcp={isLcp} />
         case "featured_products":
           return <FeaturedProductsBlock block={block} lang={lang} mode={mode} isLcp={isLcp} />
         case "surface_finishes_showcase":
