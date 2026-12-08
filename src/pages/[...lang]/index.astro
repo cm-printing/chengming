@@ -2,6 +2,7 @@
 import Layout from "@/layouts/main.astro"
 import { getCollection } from "astro:content"
 import { parseEntryId, type Lang } from "@/lib/content"
+import { hasTopDarkHeroBanner } from "@/lib/page-blocks"
 import PageBlockRenderer from "@/components/pages/PageBlockRenderer.astro"
 
 export async function getStaticPaths() {
@@ -31,12 +32,15 @@ const defaultDesc =
 const pageTitle = pageData?.seo?.title || pageData?.title || defaultTitle
 const pageDesc =
   pageData?.seo?.description || pageData?.description || defaultDesc
+const blocks = pageData?.blocks ?? []
+const transparentHeader = hasTopDarkHeroBanner(blocks)
 ---
 
 <Layout
   lang={lang}
   title={pageTitle}
   description={pageDesc}
+  transparentHeader={transparentHeader}
   seo={{
     title: pageTitle,
     description: pageDesc,
@@ -45,8 +49,8 @@ const pageDesc =
   }}
 >
   {
-    pageData?.blocks && pageData.blocks.length > 0 ? (
-      <PageBlockRenderer blocks={pageData.blocks} lang={lang} mode="landing" />
+    blocks.length > 0 ? (
+      <PageBlockRenderer blocks={blocks} lang={lang} mode="landing" />
     ) : null
   }
 </Layout>

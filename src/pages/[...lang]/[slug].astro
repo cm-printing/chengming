@@ -4,6 +4,10 @@ import { getCollection, render } from "astro:content"
 import { parseEntryId, type Lang } from "@/lib/content"
 import { formatLocalizedUrl } from "@/lib/nav"
 import {
+  hasFullWidthEditorialBlocks,
+  hasTopDarkHeroBanner,
+} from "@/lib/page-blocks"
+import {
   Breadcrumb,
   BreadcrumbItem,
   BreadcrumbLink,
@@ -41,45 +45,81 @@ const { Content } = await render(entry)
 
 const pageTitle = pageData.seo?.title || pageData.title
 const pageDesc = pageData.seo?.description || pageData.description
+const blocks = pageData.blocks ?? []
+const isFullWidthLanding = hasFullWidthEditorialBlocks(blocks)
+const transparentHeader = hasTopDarkHeroBanner(blocks)
+const hasBody = Boolean(entry.body && entry.body.trim().length > 0)
 ---
 
-<Layout lang={lang} title={pageTitle} description={pageDesc} seo={pageData.seo}>
-  <div class="w-full bg-background py-8 sm:py-12">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-      {/* 1. 面包屑导航 */}
-      <div class={cn("mx-auto mb-8 w-full", slug === "contact" ? "max-w-7xl" : "max-w-4xl")}>
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href={formatLocalizedUrl(lang, "/")}>
-                {lang === "zh" ? "首页" : "Home"}
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>
-                {pageData.title.split(/[\·\-|]/)[0].trim()}
-              </BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-      </div>
-
-      {/* 2. 核心 Blocks 体系化渲染 (通过统一调度器分发) */}
-      <div class={cn("mx-auto flex w-full flex-col gap-12 sm:gap-16", slug === "contact" ? "max-w-7xl" : "max-w-4xl")}>
-        {pageData.blocks && pageData.blocks.length > 0 && (
-          <PageBlockRenderer blocks={pageData.blocks} lang={lang} />
+<Layout
+  lang={lang}
+  title={pageTitle}
+  description={pageDesc}
+  transparentHeader={transparentHeader}
+  seo={pageData.seo}
+>
+  {
+    isFullWidthLanding ? (
+      <div class="w-full bg-background">
+        {blocks.length > 0 && (
+          <PageBlockRenderer blocks={blocks} lang={lang} mode="landing" />
         )}
 
-        {/* 3. Markdown 正文与落款 (若存在正文内容) */}
-        {entry.body && entry.body.trim().length > 0 && (
-          <section
-            class="prose max-w-none border-t border-border/50 pt-6 text-foreground prose-neutral dark:prose-invert"
+        {hasBody && (
+          <div class="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
+            <section class="prose mx-auto max-w-4xl border-t border-border/50 pt-8 text-foreground prose-neutral dark:prose-invert">
+              <Content />
+            </section>
+          </div>
+        )}
+      </div>
+    ) : (
+      <div class="w-full bg-background py-8 sm:py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          {/* 1. 面包屑导航 */}
+          <div
+            class={cn(
+              "mx-auto mb-8 w-full",
+              slug === "contact" ? "max-w-7xl" : "max-w-4xl"
+            )}
           >
-            <Content />
-          </section>
-        )}
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem>
+                  <BreadcrumbLink href={formatLocalizedUrl(lang, "/")}>
+                    {lang === "zh" ? "首页" : "Home"}
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbPage>
+                    {pageData.title.split(/[\·\-|]/)[0].trim()}
+                  </BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+          </div>
+
+          {/* 2. 核心 Blocks 体系化渲染 (通过统一调度器分发) */}
+          <div
+            class={cn(
+              "mx-auto flex w-full flex-col gap-12 sm:gap-16",
+              slug === "contact" ? "max-w-7xl" : "max-w-4xl"
+            )}
+          >
+            {blocks.length > 0 && (
+              <PageBlockRenderer blocks={blocks} lang={lang} />
+            )}
+
+            {/* 3. Markdown 正文与落款 (若存在正文内容) */}
+            {hasBody && (
+              <section class="prose max-w-none border-t border-border/50 pt-6 text-foreground prose-neutral dark:prose-invert">
+                <Content />
+              </section>
+            )}
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
+    )
+  }
 </Layout>

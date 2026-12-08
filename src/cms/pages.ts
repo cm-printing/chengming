@@ -1,5 +1,6 @@
 import type { Collection, Field, VariableFieldType } from "@sveltia/cms"
 import { seoObjectField } from "./common"
+import { editorialBlocksTypes } from "./editorial_blocks"
 
 /**
  * 1. 视觉首屏区块 (Hero Section)
@@ -919,6 +920,7 @@ export const contactSectionBlock: VariableFieldType = {
 }
 
 export const dynamicBlocksTypes: VariableFieldType[] = [
+  ...editorialBlocksTypes,
   contactSectionBlock,
   heroSectionBlock,
   featuresGridBlock,

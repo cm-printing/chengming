@@ -1,0 +1,166 @@
+---
+import type { Lang } from "@/lib/content"
+import { formatLocalizedUrl } from "@/lib/nav"
+import { resolveImageSrc } from "@/lib/media"
+
+interface MosaicTile {
+  primary_image: string
+  secondary_image?: string | null
+  alt?: string | null
+}
+
+interface Props {
+  block: {
+    brand_title?: string | null
+    subtitle?: string | null
+    cta_text?: string | null
+    cta_link?: string | null
+    tiles?: MosaicTile[] | null
+  }
+  lang: Lang
+  isLcp?: boolean
+}
+
+const { block = {}, lang, isLcp = false } = Astro.props
+const tiles = (block.tiles ?? []).slice(0, 6)
+
+const gridSlotClasses = [
+  "md:col-[7/10] md:row-[1/5]",
+  "md:col-[10/13] md:row-[1/4]",
+  "md:col-[1/4] md:row-[3/7]",
+  "md:col-[4/7] md:row-[3/5]",
+  "md:col-[4/10] md:row-[5/7]",
+  "md:col-[10/13] md:row-[4/7]",
+]
+
+const entranceDelays = [
+  "0.1s",
+  "0.19s",
+  "0.28s",
+  "0.37s",
+  "0.46s",
+  "0.55s",
+]
+
+const swapDelays = ["1.5s", "2.9s", "4.3s", "5.7s", "7.1s", "8.5s"]
+---
+
+{/* 复刻 Shadcnblocks hero509：12×6 不对称便当马赛克 Hero + 6 格错峰双图呼吸切换 */}
+<section class="w-full bg-background text-foreground">
+  <div class="grid min-h-[640px] w-full grid-cols-2 gap-1.5 p-1.5 md:h-svh md:max-h-[1080px] md:grid-cols-12 md:grid-rows-6 md:gap-2 md:p-2">
+    {/* 左上 6×2 品牌宣言象限 */}
+    <div class="col-span-2 flex flex-col justify-between gap-6 p-3 sm:p-4 md:col-[1/7] md:row-[1/3]">
+      {
+        block.brand_title && (
+          <h2 class="font-heading text-[14vw] leading-[0.82] font-black tracking-[-0.06em] uppercase text-foreground sm:text-[11vw] md:text-[7.2vw] xl:text-[6.8rem]">
+            {block.brand_title}
+          </h2>
+        )
+      }
+
+      <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 text-sm">
+        {
+          block.subtitle && (
+            <p class="max-w-xs leading-relaxed text-muted-foreground">
+              {block.subtitle}
+            </p>
+          )
+        }
+        {
+          block.cta_text && block.cta_link && (
+            <a
+              href={formatLocalizedUrl(lang, block.cta_link)}
+              class="border-b border-foreground pb-0.5 font-semibold text-foreground transition-opacity hover:opacity-75"
+            >
+              {block.cta_text}
+            </a>
+          )
+        }
+      </div>
+    </div>
+
+    {/* 6 块错峰渐变马赛克实拍图格 */}
+    {
+      tiles.map((tile, idx) => {
+        const primarySrc =
+          resolveImageSrc(tile.primary_image) || "/placeholder.svg"
+        const secondarySrc = tile.secondary_image
+          ? resolveImageSrc(tile.secondary_image)
+          : undefined
+        const altText = tile.alt || block.brand_title || `Tile ${idx + 1}`
+
+        return (
+          <div
+            style={`--tile-enter-delay: ${entranceDelays[idx] ?? "0.1s"};`}
+            class={`hero509-tile relative aspect-[4/3] min-h-0 overflow-hidden bg-muted md:aspect-auto ${gridSlotClasses[idx] ?? ""}`}
+          >
+            {secondarySrc && (
+              <img
+                src={secondarySrc}
+                alt={altText}
+                loading="lazy"
+                decoding="async"
+                class="absolute inset-0 size-full object-cover"
+              />
+            )}
+            <img
+              src={primarySrc}
+              alt={altText}
+              loading={isLcp && idx < 2 ? "eager" : "lazy"}
+              decoding="async"
+              style={
+                secondarySrc
+                  ? `animation-delay: ${swapDelays[idx] ?? "1.5s"};`
+                  : undefined
+              }
+              class={
+                secondarySrc
+                  ? "hero509-swap relative z-10 size-full object-cover"
+                  : "relative z-10 size-full object-cover"
+              }
+            />
+          </div>
+        )
+      })
+    }
+  </div>
+</section>
+
+<style>
+  @keyframes hero509-reveal {
+    from {
+      opacity: 0;
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes hero509-swap {
+    0%,
+    42% {
+      opacity: 1;
+    }
+    50%,
+    92% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+  .hero509-tile {
+    animation: hero509-reveal 0.9s cubic-bezier(0.7, 0, 0.2, 1) both;
+    animation-delay: var(--tile-enter-delay, 0.1s);
+  }
+  .hero509-swap {
+    animation: hero509-swap 9s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero509-tile,
+    .hero509-swap {
+      animation: none;
+    }
+  }
+</style>

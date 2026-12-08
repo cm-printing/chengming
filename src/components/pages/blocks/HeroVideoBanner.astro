@@ -1,0 +1,171 @@
+---
+import { Picture } from "astro:assets"
+import type { ImageMetadata } from "astro"
+import type { Lang } from "@/lib/content"
+import { resolveImageMetadata, resolveImageSrc } from "@/lib/media"
+import { resolveVideoSrc } from "@/lib/video"
+import fallbackPoster from "@/assets/media/公司图片.jpg"
+
+interface Props {
+  block?: {
+    title?: string | null
+    description?: string | null
+    poster_image?: string | null
+    video_src?: string | null
+    image_alt?: string | null
+  }
+  lang?: Lang
+  isLcp?: boolean
+}
+
+const { block = {}, lang = "zh", isLcp = true } = Astro.props
+
+const title =
+  block.title ||
+  (lang === "zh" ? "精工智印 · 毫厘质感" : "High-Volume Print, Perfected.")
+const description =
+  block.description ||
+  (lang === "zh"
+    ? "专注大批量出版物与精装书刊印制，以高速、精密、稳定的胶印产能交付全球市场。"
+    : "Dedicated to large-scale publishing with high-speed, efficient, and economical offset production.")
+
+const rawMeta = block.poster_image
+  ? resolveImageMetadata(block.poster_image)
+  : undefined
+const isLocalMeta =
+  rawMeta && typeof rawMeta === "object" && "src" in rawMeta && "width" in rawMeta
+const pictureSrc: ImageMetadata = isLocalMeta ? rawMeta : fallbackPoster
+const remoteImgUrl =
+  !isLocalMeta && block.poster_image
+    ? resolveImageSrc(block.poster_image)
+    : undefined
+
+const resolvedVideoUrl = resolveVideoSrc(
+  block.video_src || "@/assets/media/公司介绍视频.mp4"
+)
+const altText = block.image_alt || title
+---
+
+<section
+  class="relative h-svh min-h-[560px] max-h-[1200px] w-full overflow-hidden bg-neutral-950"
+  aria-label={title}
+>
+  {/* 1. 首屏高优 LCP 占位大图（立即可见，零 CLS） */}
+  {
+    remoteImgUrl ? (
+      <img
+        src={remoteImgUrl}
+        alt={altText}
+        loading={isLcp ? "eager" : "lazy"}
+        fetchpriority={isLcp ? "high" : "auto"}
+        decoding={isLcp ? "sync" : "async"}
+        class="absolute inset-0 z-0 size-full object-cover"
+      />
+    ) : (
+      <Picture
+        src={pictureSrc}
+        formats={["avif", "webp"]}
+        widths={[768, 1280, 1920]}
+        sizes="100vw"
+        alt={altText}
+        loading={isLcp ? "eager" : "lazy"}
+        fetchpriority={isLcp ? "high" : "auto"}
+        decoding={isLcp ? "sync" : "async"}
+        class="absolute inset-0 z-0 size-full object-cover"
+      />
+    )
+  }
+
+  {/* 2. 背景视频就绪后平滑淡入覆盖首图，自动无声循环播放 */}
+  {
+    resolvedVideoUrl && (
+      <video
+        data-hero-banner-video=""
+        src={resolvedVideoUrl}
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 z-[1] size-full object-cover opacity-0 transition-opacity duration-700"
+      />
+    )
+  }
+
+  {/* 3. 顶部与底部柔和渐变遮罩 */}
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-black/75 via-black/25 to-black/30"
+  />
+
+  {/* 4. 左下角极简主标题与描述 */}
+  <div
+    class="relative z-10 container mx-auto flex h-full items-end px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8 lg:pb-20"
+  >
+    <div class="max-w-3xl">
+      <h1
+        class="font-heading text-4xl leading-[1.08] font-bold tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl"
+      >
+        {title}
+      </h1>
+      {
+        description && (
+          <p class="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg lg:text-xl">
+            {description}
+          </p>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  ;(function () {
+    const initHeroVideos = () => {
+      const videos = document.querySelectorAll("video[data-hero-banner-video]")
+      videos.forEach((video) => {
+        if (!(video instanceof HTMLVideoElement)) return
+        if (video.dataset.heroVideoInit === "1") return
+        video.dataset.heroVideoInit = "1"
+
+        video.muted = true
+        video.defaultMuted = true
+        video.playsInline = true
+        video.loop = true
+
+        const reveal = () => {
+          video.classList.remove("opacity-0")
+          video.classList.add("opacity-100")
+        }
+
+        const tryPlay = () => {
+          const playPromise = video.play()
+          if (playPromise && typeof playPromise.then === "function") {
+            playPromise.then(reveal).catch(() => {})
+          }
+        }
+
+        const revealAndPlay = () => {
+          reveal()
+          tryPlay()
+        }
+
+        if (video.readyState >= 2) {
+          revealAndPlay()
+        } else {
+          video.addEventListener("loadeddata", revealAndPlay, { once: true })
+          video.addEventListener("canplay", revealAndPlay, { once: true })
+          video.addEventListener("canplaythrough", revealAndPlay, { once: true })
+          video.addEventListener("playing", reveal, { once: true })
+          video.addEventListener("timeupdate", reveal, { once: true })
+          tryPlay()
+        }
+      })
+    }
+
+    initHeroVideos()
+    document.addEventListener("DOMContentLoaded", initHeroVideos)
+    document.addEventListener("astro:page-load", initHeroVideos)
+  })()
+</script>

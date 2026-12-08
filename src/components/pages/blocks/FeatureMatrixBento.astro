@@ -1,0 +1,145 @@
+---
+import type { Lang } from "@/lib/content"
+import { resolveImageSrc } from "@/lib/media"
+
+interface MatrixCellItem {
+  title: string
+  description: string
+  image: string
+  alt?: string | null
+}
+
+interface Props {
+  block: {
+    title?: string | null
+    subtitle?: string | null
+    items?: MatrixCellItem[] | null
+  }
+  lang?: Lang
+  isLcp?: boolean
+}
+
+const { block = {}, isLcp = false } = Astro.props
+const items = (block.items ?? []).slice(0, 4)
+
+const row1 = items.slice(0, 2)
+const row2 = items.slice(2, 4)
+---
+
+{/* 复刻 Shadcnblocks feature166：居中标题 + 2×2 不对称直角线框便当矩阵（3/5 + 2/5 交错） */}
+<section class="w-full bg-background py-20 text-foreground md:py-28 lg:py-32">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    {/* 居中头部 */}
+    <div class="mb-14 flex flex-col items-center gap-5 text-center md:mb-20 lg:mb-24">
+      {
+        block.title && (
+          <h2 class="font-heading text-3xl leading-[1.12] font-semibold tracking-tight text-balance text-foreground sm:text-4xl lg:max-w-3xl lg:text-5xl">
+            {block.title}
+          </h2>
+        )
+      }
+      {
+        block.subtitle && (
+          <p class="max-w-3xl text-base leading-relaxed font-medium text-muted-foreground sm:text-lg lg:text-xl">
+            {block.subtitle}
+          </p>
+        )
+      }
+    </div>
+
+    {/* 2×2 不对称细线矩阵 */}
+    {
+      items.length > 0 && (
+        <div class="relative flex w-full flex-col border border-border">
+          {/* 第一行：左 3/5 + 右 2/5 */}
+          {row1.length > 0 && (
+            <div class="relative flex flex-col lg:flex-row">
+              {row1.map((cell, idx) => {
+                const isWide = idx === 0
+                const imgSrc = resolveImageSrc(cell.image) || "/placeholder.svg"
+                return (
+                  <article
+                    class={`flex flex-col justify-between p-6 sm:p-8 lg:p-10 ${
+                      isWide
+                        ? "border-b border-border lg:w-3/5 lg:border-r lg:border-b-0"
+                        : "lg:w-2/5"
+                    }`}
+                  >
+                    <div>
+                      <h3 class="font-heading text-xl font-semibold tracking-tight text-foreground">
+                        {cell.title}
+                      </h3>
+                      <p class="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                        {cell.description}
+                      </p>
+                    </div>
+
+                    <div
+                      class={`mt-8 w-full overflow-hidden bg-muted ${
+                        isWide
+                          ? "aspect-[1.5] lg:aspect-[2.4]"
+                          : "aspect-[1.45]"
+                      }`}
+                    >
+                      <img
+                        src={imgSrc}
+                        alt={cell.alt || cell.title}
+                        loading={isLcp && idx === 0 ? "eager" : "lazy"}
+                        decoding="async"
+                        class="size-full object-cover transition-transform duration-700 ease-out hover:scale-[1.03]"
+                      />
+                    </div>
+                  </article>
+                )
+              })}
+            </div>
+          )}
+
+          {/* 第二行：左 2/5 + 右 3/5 */}
+          {row2.length > 0 && (
+            <div class="relative flex flex-col border-t border-border lg:flex-row">
+              {row2.map((cell, idx) => {
+                const isWide = idx === 1
+                const imgSrc = resolveImageSrc(cell.image) || "/placeholder.svg"
+                return (
+                  <article
+                    class={`flex flex-col justify-between p-6 sm:p-8 lg:p-10 ${
+                      idx === 0
+                        ? "border-b border-border lg:w-2/5 lg:border-r lg:border-b-0"
+                        : "lg:w-3/5"
+                    }`}
+                  >
+                    <div>
+                      <h3 class="font-heading text-xl font-semibold tracking-tight text-foreground">
+                        {cell.title}
+                      </h3>
+                      <p class="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                        {cell.description}
+                      </p>
+                    </div>
+
+                    <div
+                      class={`mt-8 w-full overflow-hidden bg-muted ${
+                        isWide
+                          ? "aspect-[1.5] lg:aspect-[2.4]"
+                          : "aspect-[1.45]"
+                      }`}
+                    >
+                      <img
+                        src={imgSrc}
+                        alt={cell.alt || cell.title}
+                        loading="lazy"
+                        decoding="async"
+                        class="size-full object-cover transition-transform duration-700 ease-out hover:scale-[1.03]"
+                      />
+                    </div>
+                  </article>
+                )
+              })}
+            </div>
+          )}
+        </div>
+      )
+    }
+  </div>
+</section>
