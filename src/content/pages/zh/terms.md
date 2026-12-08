@@ -3,12 +3,7 @@ title: 服务条款 · 佛山市诚铭印刷有限公司
 slug: terms
 updated_at: 2026-10-21T10:00:00.000Z
 description: 诚铭印刷定制印务服务条款与业务准则，包含文件规范、色彩验收标准、打样签样流程、生产周期与交付约定。
-blocks:
-  - type: hero_section
-    title: 服务条款与定制印务约定
-    subtitle: 本条款明确了定制印刷合作中的技术规范、签样准则、色彩验收公差与交货保障，保障双方商业合作顺畅高效。
-    badge: 工业制造与合作规范
-    image: https://picsum.photos/seed/page-terms-hero/1920/1080.webp
+blocks: []
 seo:
   title: 服务条款与业务合作准则 · 诚铭印刷官网
   description: 查阅佛山市诚铭印刷有限公司定制书刊画册与包装礼盒的技术规范、色差标准、起印量及交期质保条款。

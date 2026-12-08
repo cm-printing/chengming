@@ -56,7 +56,7 @@ const finalTitle =
 const metaDescription =
   seo?.description || description || siteInfo.seo_description || ""
 const currentPath = Astro.url.pathname
-const siteUrl = siteInfo.site_url || "https://www.chengmingprint.com"
+const siteUrl = siteInfo.site_url || "https://www.chengmingprinting.com"
 const canonicalUrl = seo?.canonical_url || `${siteUrl}${currentPath}`
 
 // 计算中英文 hreflang 网址与无前缀默认语言规范
@@ -68,10 +68,7 @@ const cleanSubPath = normalizedSubPath === "/" ? "" : normalizedSubPath
 const zhUrl = `${siteUrl}${cleanSubPath || "/"}`
 const enUrl = `${siteUrl}/en${cleanSubPath}`
 
-const rawOgImage =
-  seo?.og_image ||
-  siteInfo.seo_image?.image ||
-  "https://picsum.photos/seed/cm-og-cover/1200/630.webp"
+const rawOgImage = seo?.og_image || siteInfo.seo_image?.image
 const resolvedOg = resolveImageSrc(rawOgImage) || rawOgImage
 const ogImage = resolvedOg.startsWith("http")
   ? resolvedOg
@@ -93,10 +90,6 @@ const ogImage = resolvedOg.startsWith("http")
       title={`${siteName} RSS Feed`}
       href="/rss.xml"
     />
-
-    <!-- 关键图床资源加速预连接 -->
-    <link rel="preconnect" href="https://picsum.photos" />
-    <link rel="preconnect" href="https://fastly.picsum.photos" crossorigin />
 
     <title>{finalTitle}</title>
     {metaDescription && <meta name="description" content={metaDescription} />}

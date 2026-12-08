@@ -3,12 +3,7 @@ title: Terms of Service · Foshan Chengming Printing Co., Ltd.
 slug: terms
 updated_at: 2026-10-21T10:00:00.000Z
 description: Manufacturing standards, prepress specifications, color tolerances, and delivery terms for custom print projects with Chengming Printing.
-blocks:
-  - type: hero_section
-    title: Terms of Service & Manufacturing Agreement
-    subtitle: Clear technical standards, proof sign-off protocols, ISO color tolerances, and shipping warranties for seamless commercial partnerships.
-    badge: Manufacturing & Quality Standards
-    image: https://picsum.photos/seed/page-terms-hero/1920/1080.webp
+blocks: []
 seo:
   title: Terms of Service | Chengming Printing Custom Manufacturing
   description: Review custom book, catalog, and packaging print specifications, color fidelity thresholds, and shipping policies from Chengming Printing.

@@ -3,12 +3,7 @@ title: 隐私政策 · 佛山市诚铭印刷有限公司
 slug: privacy
 updated_at: 2026-10-21T10:00:00.000Z
 description: 诚铭印刷高度重视您的个人隐私与商业机密保护。本隐私政策阐明了我们如何收集、使用、存储及保护您的信息。
-blocks:
-  - type: hero_section
-    title: 隐私政策与数据保密承诺
-    subtitle: 我们深知商业文件、设计原稿与客户资料的机密性。诚铭印刷严格恪守国际数据安全合规标准，全面守护您的知识产权与商业机密。
-    badge: 合规与数据安全保障
-    image: https://picsum.photos/seed/page-privacy-hero/1920/1080.webp
+blocks: []
 seo:
   title: 隐私政策与保密协议 · 诚铭印刷官网
   description: 了解佛山市诚铭印刷有限公司如何收集、使用和保护您的客户资料、印刷设计原稿及个人数据。

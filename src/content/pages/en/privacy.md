@@ -3,12 +3,7 @@ title: Privacy Policy · Foshan Chengming Printing Co., Ltd.
 slug: privacy
 updated_at: 2026-10-21T10:00:00.000Z
 description: Chengming Printing takes your confidentiality and privacy seriously. This policy details our data protection principles and prepress confidentiality commitments.
-blocks:
-  - type: hero_section
-    title: Privacy Policy & Artwork Confidentiality
-    subtitle: We understand that digital manuscripts, proprietary packaging designs, and client contact information represent valuable intellectual assets.
-    badge: Data Protection & IP Safeguard
-    image: https://picsum.photos/seed/page-privacy-hero/1920/1080.webp
+blocks: []
 seo:
   title: Privacy Policy | Chengming Printing
   description: Learn how Foshan Chengming Printing Co., Ltd. protects client contact information, digital artwork, and proprietary brand designs.

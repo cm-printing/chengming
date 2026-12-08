@@ -10,12 +10,6 @@ blocks:
     image_alt: 佛山市诚铭印刷有限公司现代生产厂区
     poster_image: '@/assets/media/公司图片.jpg'
     video_src: '@/assets/media/公司介绍视频.mp4'
-  - type: featured_machines
-    badge: 现代制造装备
-    section_title: 德日重型胶印与全自动后道联动线
-    section_subtitle: 车间核心在役海德堡速霸、小森轮转机与瑞士马天尼胶装线，保障工业级交付。
-    view_all_text: 查看全部车间机组 →
-    view_all_link: /machines
 seo:
   title: 诚铭印刷官网 · 工业级精装画册与高端包装定制源头工厂
   description: 佛山市诚铭印刷有限公司专注高端精装画册、杂志、包装礼盒与商务印刷定制，配备德国海德堡八色胶印机与瑞士马天尼胶装线。

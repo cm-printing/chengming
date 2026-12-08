@@ -3,7 +3,6 @@ import type { Lang } from "@/lib/content"
 import { resolveImageSrc } from "@/lib/media"
 import { formatLocalizedUrl } from "@/lib/nav"
 import { EDITORIAL_FULL_WIDTH_BLOCK_TYPES } from "@/lib/page-blocks"
-import HeroSectionBlock from "./blocks/HeroSectionBlock.astro"
 import HeroImageBanner from "./blocks/HeroImageBanner.astro"
 import HeroVideoBanner from "./blocks/HeroVideoBanner.astro"
 import HeroStaggeredCards from "./blocks/HeroStaggeredCards.astro"
@@ -19,20 +18,6 @@ import { FeatureIconTabs } from "./blocks/FeatureIconTabs"
 import { FeatureCrosshairCarousel } from "./blocks/FeatureCrosshairCarousel"
 import { FeatureVerticalTabs } from "./blocks/FeatureVerticalTabs"
 import FeatureStatsVideoSplit from "./blocks/FeatureStatsVideoSplit.astro"
-import FeaturesGridBlock from "./blocks/FeaturesGridBlock.astro"
-import ProcessStepsBlock from "./blocks/ProcessStepsBlock.astro"
-import StatsCounterBlock from "./blocks/StatsCounterBlock.astro"
-import FaqAccordionBlock from "./blocks/FaqAccordionBlock.astro"
-import RichTextBlock from "./blocks/RichTextBlock.astro"
-import GalleryShowcaseBlock from "./blocks/GalleryShowcaseBlock.astro"
-import CtaBannerBlock from "./blocks/CtaBannerBlock.astro"
-import CertificationsShowcase from "./blocks/CertificationsShowcase.astro"
-import SurfaceFinishesShowcase from "./blocks/SurfaceFinishesShowcase.astro"
-import CenteredVideoPlayer from "./blocks/CenteredVideoPlayer.astro"
-import FeaturedProjectsShowcase from "./blocks/FeaturedProjectsShowcase.astro"
-import FeaturedProductsBlock from "./blocks/FeaturedProductsBlock.astro"
-import FeaturedMachinesBlock from "./blocks/FeaturedMachinesBlock.astro"
-import LatestArticlesBlock from "./blocks/LatestArticlesBlock.astro"
 import ContactSectionBlock from "./blocks/ContactSectionBlock.astro"
 
 interface Props {
@@ -48,15 +33,7 @@ let firstVisualBlockIndex = -1
 for (let i = 0; i < blocks.length; i++) {
   const b = blocks[i]
   if (!b || !b.type) continue
-  if (
-    EDITORIAL_FULL_WIDTH_BLOCK_TYPES.has(b.type) ||
-    (b.type === "hero_section" && b.image) ||
-    (b.type === "rich_text" && b.image) ||
-    (b.type === "gallery_showcase" && b.images && b.images.length > 0) ||
-    b.type === "featured_products" ||
-    b.type === "featured_projects" ||
-    b.type === "featured_machines"
-  ) {
+  if (EDITORIAL_FULL_WIDTH_BLOCK_TYPES.has(b.type)) {
     firstVisualBlockIndex = i
     break
   }
@@ -218,36 +195,6 @@ for (let i = 0; i < blocks.length; i++) {
           )
         case "contact_section":
           return <ContactSectionBlock block={block} lang={lang} mode={mode} />
-        case "hero_section":
-          return <HeroSectionBlock block={block} lang={lang} mode={mode} isLcp={isLcp} />
-        case "features_grid":
-          return <FeaturesGridBlock block={block} lang={lang} mode={mode} />
-        case "stats_counter":
-          return <StatsCounterBlock block={block} lang={lang} mode={mode} />
-        case "process_steps":
-          return <ProcessStepsBlock block={block} lang={lang} mode={mode} />
-        case "faq_accordion":
-          return <FaqAccordionBlock block={block} lang={lang} mode={mode} />
-        case "rich_text":
-          return <RichTextBlock block={block} lang={lang} mode={mode} isLcp={isLcp} />
-        case "gallery_showcase":
-          return <GalleryShowcaseBlock block={block} lang={lang} mode={mode} isLcp={isLcp} />
-        case "featured_products":
-          return <FeaturedProductsBlock block={block} lang={lang} mode={mode} isLcp={isLcp} />
-        case "surface_finishes_showcase":
-          return <SurfaceFinishesShowcase block={block} lang={lang} mode={mode} />
-        case "featured_machines":
-          return <FeaturedMachinesBlock block={block} lang={lang} mode={mode} isLcp={isLcp} />
-        case "centered_video":
-          return <CenteredVideoPlayer block={block} lang={lang} mode={mode} />
-        case "featured_projects":
-          return <FeaturedProjectsShowcase block={block} lang={lang} mode={mode} isLcp={isLcp} />
-        case "certifications_showcase":
-          return <CertificationsShowcase block={block} lang={lang} mode={mode} />
-        case "latest_articles":
-          return <LatestArticlesBlock block={block} lang={lang} mode={mode} />
-        case "cta_banner":
-          return <CtaBannerBlock block={block} lang={lang} mode={mode} />
         default:
           return null
       }
