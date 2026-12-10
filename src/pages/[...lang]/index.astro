@@ -48,9 +48,5 @@ const transparentHeader = hasTopDarkHeroBanner(blocks)
     no_index: pageData?.seo?.no_index,
   }}
 >
-  {
-    blocks.length > 0 ? (
-      <PageBlockRenderer blocks={blocks} lang={lang} mode="landing" />
-    ) : null
-  }
+  {blocks.length > 0 ? <PageBlockRenderer blocks={blocks} lang={lang} /> : null}
 </Layout>

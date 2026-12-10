@@ -2,7 +2,6 @@
 import type { Lang } from "@/lib/content"
 import { resolveImageSrc } from "@/lib/media"
 import { formatLocalizedUrl } from "@/lib/nav"
-import { EDITORIAL_FULL_WIDTH_BLOCK_TYPES } from "@/lib/page-blocks"
 import HeroImageBanner from "./blocks/HeroImageBanner.astro"
 import HeroVideoBanner from "./blocks/HeroVideoBanner.astro"
 import HeroStaggeredCards from "./blocks/HeroStaggeredCards.astro"
@@ -23,27 +22,15 @@ import ContactSectionBlock from "./blocks/ContactSectionBlock.astro"
 interface Props {
   blocks?: any[]
   lang: Lang
-  mode?: "default" | "landing"
 }
 
-const { blocks = [], lang, mode = "default" } = Astro.props
-
-// 动态侦测全页面中首个承载核心视觉大图的区块，作为该页唯一的动态 LCP 候选者
-let firstVisualBlockIndex = -1
-for (let i = 0; i < blocks.length; i++) {
-  const b = blocks[i]
-  if (!b || !b.type) continue
-  if (EDITORIAL_FULL_WIDTH_BLOCK_TYPES.has(b.type)) {
-    firstVisualBlockIndex = i
-    break
-  }
-}
+const { blocks = [], lang } = Astro.props
 ---
 
-<div class={mode === "landing" ? "flex flex-col w-full" : "flex flex-col gap-12 sm:gap-16 w-full"}>
+<div class="flex w-full flex-col">
   {
     blocks.map((block: any, index: number) => {
-      const isLcp = index === firstVisualBlockIndex
+      const isLcp = index === 0
       if (!block || !block.type) return null
 
       switch (block.type) {
@@ -194,7 +181,7 @@ for (let i = 0; i < blocks.length; i++) {
             <FeatureStatsVideoSplit block={block} lang={lang} isLcp={isLcp} />
           )
         case "contact_section":
-          return <ContactSectionBlock block={block} lang={lang} mode={mode} />
+          return <ContactSectionBlock block={block} lang={lang} />
         default:
           return null
       }

@@ -22,10 +22,9 @@ interface Props {
     form_description?: string
   }
   lang: Lang
-  mode?: "default" | "landing"
 }
 
-const { block, lang, mode = "default" } = Astro.props
+const { block, lang } = Astro.props
 
 const badge =
   block?.badge || (lang === "zh" ? "联系我们" : "Contact Us")
@@ -76,8 +75,8 @@ const phoneHours =
     : "Mon-Sat from 8:30am to 6pm.")
 ---
 
-<div class={mode === "landing" ? "py-16 sm:py-20 bg-background" : "py-8 sm:py-12"}>
-  <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+<section class="w-full bg-background py-16 sm:py-20">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
     <b class="font-medium text-muted-foreground text-sm uppercase tracking-wide">
       {badge}
     </b>
@@ -189,4 +188,4 @@ const phoneHours =
       </div>
     </div>
   </div>
-</div>
+</section>
