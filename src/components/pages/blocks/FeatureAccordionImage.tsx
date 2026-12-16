@@ -17,6 +17,7 @@ export interface FeatureAccordionImageProps {
   description?: string
   ctaText?: string
   ctaHref?: string
+  surface?: "default" | "muted"
   items: FeatureAccordionItem[]
 }
 
@@ -28,6 +29,7 @@ export function FeatureAccordionImage({
   description,
   ctaText,
   ctaHref,
+  surface = "default",
   items,
 }: FeatureAccordionImageProps) {
   const safeItems = items.length > 0 ? items : []
@@ -39,8 +41,15 @@ export function FeatureAccordionImage({
   const totalPadded = String(safeItems.length).padStart(2, "0")
   const currentPadded = String(activeIndex + 1).padStart(2, "0")
 
+  const sectionBg =
+    surface === "muted"
+      ? "border-y border-border/50 bg-muted/65"
+      : "bg-background"
+
   return (
-    <section className="w-full bg-background py-16 text-foreground md:py-24 lg:py-28">
+    <section
+      className={`w-full py-16 text-foreground md:py-24 lg:py-28 ${sectionBg}`}
+    >
       <div className="container mx-auto grid grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
         {/* 左侧：标题简介 + 编号手风琴 + 底部链接 */}
         <div className="flex flex-col">
@@ -161,8 +170,8 @@ export function FeatureAccordionImage({
           )}
         </div>
 
-        {/* 右侧：桌面端 4:5 高挑交叉淡入图框 + 底部暗幕图注与序号 */}
-        <div className="relative hidden aspect-[4/5] w-full overflow-hidden rounded-3xl bg-muted lg:block">
+        {/* 右侧：桌面端 4:5 高挑交叉淡入图框 + 底部暗幕图注与序号（sticky 跟随 7 项手风琴） */}
+        <div className="relative hidden aspect-[4/5] w-full overflow-hidden rounded-3xl bg-muted lg:sticky lg:top-28 lg:block lg:self-start">
           {safeItems.map((item, idx) => {
             const isActive = idx === activeIndex
             return (

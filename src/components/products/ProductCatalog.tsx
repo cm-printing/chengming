@@ -1,10 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { SlidersHorizontal, RotateCcw, X } from "lucide-react"
+import { SlidersHorizontal, RotateCcw } from "lucide-react"
 import { PagefindAutocompleteInput } from "@/components/common/PagefindAutocompleteInput"
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
 import {
   Sheet,
   SheetContent,
@@ -55,7 +54,6 @@ export function ProductCatalog({
   projects,
   tags,
   categoryMap,
-  projectMap = {},
 }: ProductCatalogProps) {
   const [selectedCategory, setSelectedCategory] = React.useState<string>("all")
   const [selectedProject, setSelectedProject] = React.useState<string>("all")
@@ -346,124 +344,18 @@ export function ProductCatalog({
         </NativeSelect>
       </div>
 
-      {/* 桌面端 (>= lg): 基于 Shadcn Sidebar 构建的标准侧边栏系统 */}
-      <SidebarProvider defaultOpen={true}>
-        <div className="flex w-full items-start gap-6 lg:gap-8">
-          {/* 左侧 Shadcn Sticky 筛选侧边栏 */}
-          <ProductFilterSidebar {...filterProps} />
+      {/* 桌面端 (>= lg): 全宽 5 列栅格（左侧筛选栏占 1 列 + 右侧产品区占 4 列） */}
+      <SidebarProvider defaultOpen={true} className="min-h-0">
+        <div className="grid w-full grid-cols-1 items-start gap-6 lg:grid-cols-5 lg:gap-8">
+          {/* 左侧 Shadcn Sticky 筛选侧边栏（占 1 列） */}
+          <ProductFilterSidebar
+            {...filterProps}
+            className="lg:col-span-1 w-full"
+          />
 
-          {/* 右侧产品展示与操作区 */}
-          <main className="flex min-w-0 flex-1 flex-col gap-5">
-            {/* 活跃筛选气泡展示区 (仅在有活跃筛选时展示) */}
-            {activeFiltersCount > 0 && (
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-2">
-                <div className="flex flex-wrap items-center gap-1.5 text-sm">
-                  <span className="text-muted-foreground">
-                    {lang === "zh" ? "当前筛选：" : "Active Filters:"}
-                  </span>
-
-                  {searchQuery.trim() !== "" && (
-                    <Badge
-                      variant="secondary"
-                      className="gap-1 px-2 py-0.5 text-sm font-normal"
-                    >
-                      <span>"{searchQuery}"</span>
-                      <X
-                        className="size-3 cursor-pointer opacity-70 hover:opacity-100"
-                        onClick={() => {
-                          setSearchQuery("")
-                          setCurrentPage(1)
-                        }}
-                      />
-                    </Badge>
-                  )}
-
-                  {sortBy !== "default" && (
-                    <Badge
-                      variant="secondary"
-                      className="gap-1 px-2 py-0.5 text-sm font-normal"
-                    >
-                      <span>
-                        {sortBy === "title-asc"
-                          ? "A - Z"
-                          : sortBy === "title-desc"
-                            ? "Z - A"
-                            : lang === "zh"
-                              ? "P数从多到少"
-                              : "Pages ↓"}
-                      </span>
-                      <X
-                        className="size-3 cursor-pointer opacity-70 hover:opacity-100"
-                        onClick={() => {
-                          setSortBy("default")
-                          setCurrentPage(1)
-                        }}
-                      />
-                    </Badge>
-                  )}
-
-                  {selectedCategory !== "all" && (
-                    <Badge
-                      variant="secondary"
-                      className="gap-1 px-2 py-0.5 text-sm font-normal"
-                    >
-                      <span>
-                        {categoryMap[selectedCategory] || selectedCategory}
-                      </span>
-                      <X
-                        className="size-3 cursor-pointer opacity-70 hover:opacity-100"
-                        onClick={() => {
-                          setSelectedCategory("all")
-                          setCurrentPage(1)
-                        }}
-                      />
-                    </Badge>
-                  )}
-
-                  {selectedProject !== "all" && (
-                    <Badge
-                      variant="secondary"
-                      className="gap-1 px-2 py-0.5 text-sm font-normal"
-                    >
-                      <span>
-                        {projectMap[selectedProject] || selectedProject}
-                      </span>
-                      <X
-                        className="size-3 cursor-pointer opacity-70 hover:opacity-100"
-                        onClick={() => {
-                          setSelectedProject("all")
-                          setCurrentPage(1)
-                        }}
-                      />
-                    </Badge>
-                  )}
-
-                  {selectedTags.map((tag) => (
-                    <Badge
-                      key={tag}
-                      variant="secondary"
-                      className="gap-1 px-2 py-0.5 text-sm font-normal"
-                    >
-                      <span>{tag}</span>
-                      <X
-                        className="size-3 cursor-pointer opacity-70 hover:opacity-100"
-                        onClick={() => {
-                          toggleTag(tag)
-                          setCurrentPage(1)
-                        }}
-                      />
-                    </Badge>
-                  ))}
-
-                  <Button variant="secondary" size="xs" onClick={handleReset}>
-                    <RotateCcw className="size-3" />
-                    <span>{lang === "zh" ? "清空全部" : "Clear all"}</span>
-                  </Button>
-                </div>
-              </div>
-            )}
-
-            {/* 响应式产品网格：默认 2 列，lg 为 3 列，xl 为 4 列 */}
+          {/* 右侧产品展示与操作区（占 4 列，移除“当前筛选”条以彻底消除点击偏移） */}
+          <main className="flex min-w-0 flex-col gap-5 lg:col-span-4">
+            {/* 响应式产品网格：移动端 2 列，md 为 3 列，lg+ 严格 4 列（与左 1 列组成 5 等宽列） */}
             <div id="product-catalog-grid" className="scroll-mt-24">
               {paginatedProducts.length === 0 ? (
                 <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border/80 bg-muted/10 p-12 text-center">
@@ -485,7 +377,7 @@ export function ProductCatalog({
                   </Button>
                 </div>
               ) : (
-                <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
+                <div className="grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
                   {paginatedProducts.map((product, idx) => {
                     const { slug } = parseEntryId(product.id)
                     return (

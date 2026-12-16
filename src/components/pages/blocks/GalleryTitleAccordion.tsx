@@ -14,6 +14,7 @@ export interface GalleryAccordionItem {
 export interface GalleryTitleAccordionProps {
   eyebrow?: string
   title: string
+  surface?: "default" | "muted"
   items: GalleryAccordionItem[]
 }
 
@@ -24,6 +25,7 @@ export interface GalleryTitleAccordionProps {
 export function GalleryTitleAccordion({
   eyebrow,
   title,
+  surface = "default",
   items,
 }: GalleryTitleAccordionProps) {
   const safeItems = items.length > 0 ? items : []
@@ -31,8 +33,13 @@ export function GalleryTitleAccordion({
 
   if (safeItems.length === 0) return null
 
+  const sectionBg =
+    surface === "muted"
+      ? "border-y border-border/50 bg-muted/65"
+      : "bg-background"
+
   return (
-    <section className="w-full bg-background py-20 text-foreground md:py-28">
+    <section className={`w-full py-20 text-foreground md:py-28 ${sectionBg}`}>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[auto_1fr] lg:gap-16 xl:gap-24">
           {/* 左侧：竖排标题脊柱（桌面端 vertical-rl 竖排并粘性跟随，移动端横排） */}

@@ -101,27 +101,27 @@ export function ProductFilterContent({
   return (
     <div className="flex flex-col gap-4 text-sm">
       {/* 头部状态与重置 */}
-      <div className="flex h-8 items-center justify-between border-b border-border/70 pb-3">
-        <div className="flex items-center gap-2 font-bold text-foreground">
+      <div className="flex h-8 items-center justify-between gap-2 border-b border-border/70 pb-3">
+        <div className="flex min-w-0 items-center gap-1.5 font-bold text-foreground">
           <SlidersHorizontal className="size-4 shrink-0 text-primary" />
-          <span className="text-sm font-bold">
-            {lang === "zh" ? "综合属性筛选" : "Filter Products"}
+          <span className="truncate text-sm font-bold whitespace-nowrap">
+            {lang === "zh" ? "属性筛选" : "Filters"}
           </span>
         </div>
-        <div className="flex h-8 shrink-0 items-center">
+        <div className="flex h-7 shrink-0 items-center">
           {activeFiltersCount > 0 ? (
             <Button
               type="button"
               variant="secondary"
-              size="sm"
+              size="xs"
               onClick={handleReset}
-              className="h-7 cursor-pointer gap-1.5 rounded-md border border-border bg-secondary px-2.5 text-sm text-secondary-foreground shadow-2xs hover:bg-secondary/80"
+              className="h-6 cursor-pointer gap-1 rounded-md border border-border bg-secondary px-2 text-xs text-secondary-foreground shadow-2xs hover:bg-secondary/80"
             >
-              <RotateCcw className="size-3.5" />
+              <RotateCcw className="size-3" />
               <span>{lang === "zh" ? "重置" : "Reset"}</span>
             </Button>
           ) : (
-            <div className="h-7" aria-hidden="true" />
+            <div className="h-6" aria-hidden="true" />
           )}
         </div>
       </div>
@@ -196,11 +196,11 @@ export function ProductFilterContent({
         onOpenChange={setCategoryOpen}
         className="flex flex-col gap-2 border-t border-border/50 pt-3"
       >
-        <div className="flex items-center justify-between text-sm font-semibold text-foreground/80">
-          <CollapsibleTrigger className="group flex flex-1 cursor-pointer items-center gap-1.5 py-1 text-left text-foreground transition-colors hover:text-primary">
+        <div className="flex items-center justify-between gap-1 text-sm font-semibold text-foreground/80">
+          <CollapsibleTrigger className="group flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 py-1 text-left text-foreground transition-colors hover:text-primary">
             <BookOpen className="size-4 shrink-0 text-primary" />
-            <span className="text-sm font-semibold">
-              {lang === "zh" ? "装订与工艺分类" : "Binding Style"}
+            <span className="truncate text-sm font-semibold whitespace-nowrap">
+              {lang === "zh" ? "装订分类" : "Binding Style"}
             </span>
             <ChevronDown
               className={cn(
@@ -215,7 +215,7 @@ export function ProductFilterContent({
               variant="secondary"
               size="xs"
               onClick={() => setSelectedCategory("all")}
-              className="ml-2 h-6 cursor-pointer gap-1 rounded-md border border-border bg-secondary px-2 text-sm font-medium text-secondary-foreground shadow-2xs hover:bg-secondary/80"
+              className="ml-1 h-6 shrink-0 cursor-pointer gap-1 rounded-md border border-border bg-secondary px-1.5 text-xs font-medium text-secondary-foreground shadow-2xs hover:bg-secondary/80"
             >
               <X className="size-3" />
               <span>{lang === "zh" ? "清除" : "Clear"}</span>
@@ -482,7 +482,7 @@ export function ProductFilterSidebar(
       <Sidebar
         variant="sticky"
         className={cn(
-          "hidden w-72 shrink-0 select-none lg:flex xl:w-80",
+          "hidden w-full min-w-0 select-none lg:flex",
           className
         )}
       >

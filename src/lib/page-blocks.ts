@@ -14,6 +14,10 @@ export const EDITORIAL_FULL_WIDTH_BLOCK_TYPES = new Set<string>([
   "feature_crosshair_carousel",
   "feature_vertical_tabs",
   "feature_stats_video_split",
+  "feature_mask_cards",
+  "feature_carousel_split",
+  "feature_asymmetric_bento",
+  "factory_gallery_marquee",
 ])
 
 export const TOP_DARK_HERO_BLOCK_TYPES = new Set<string>([

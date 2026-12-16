@@ -1,0 +1,188 @@
+---
+import { Picture } from "astro:assets"
+import type { Lang } from "@/lib/content"
+import { resolveImageMetadata, resolveImageSrc } from "@/lib/media"
+import { formatLocalizedUrl } from "@/lib/nav"
+
+interface AsymmetricBentoItem {
+  title: string
+  description: string
+  tags?: string[] | null
+  image: string
+  alt?: string | null
+  url: string
+}
+
+interface Props {
+  block: {
+    title?: string | null
+    subtitle?: string | null
+    cta_text?: string | null
+    cta_link?: string | null
+    surface?: "default" | "muted" | null
+    items?: AsymmetricBentoItem[] | null
+  }
+  lang: Lang
+  isLcp?: boolean
+  surface?: "default" | "muted"
+}
+
+const { block, lang, isLcp = false, surface = "default" } = Astro.props
+const resolvedSurface = block?.surface || surface
+const sectionBg =
+  resolvedSurface === "muted"
+    ? "border-y border-border/50 bg-muted/65"
+    : "bg-background"
+const cardBg =
+  resolvedSurface === "muted"
+    ? "bg-background border-border/75"
+    : "bg-muted/85 border-border/60"
+
+const rawItems = Array.isArray(block?.items) ? block.items.slice(0, 4) : []
+const items = rawItems.map((item) => ({
+  title: item?.title || "",
+  description: item?.description || "",
+  tags: Array.isArray(item?.tags)
+    ? item.tags
+        .map((t: any) => (typeof t === "string" ? t : t?.text || ""))
+        .filter(Boolean)
+    : [],
+  imageMeta: resolveImageMetadata(item?.image),
+  imageSrc: resolveImageSrc(item?.image) || "/placeholder.svg",
+  alt: item?.alt || item?.title || "",
+  href: formatLocalizedUrl(lang, item?.url || "/services"),
+}))
+
+const ctaHref = block?.cta_link
+  ? formatLocalizedUrl(lang, block.cta_link)
+  : undefined
+---
+
+{
+  items.length > 0 && (
+    <section class={`w-full py-20 text-foreground md:py-28 ${sectionBg}`}>
+      <div class="container mx-auto flex flex-col gap-12 px-4 sm:px-6 lg:px-8">
+        {/* 顶部左标题 + 右侧跳转全部服务按钮 */}
+        <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          {block?.title && (
+            <h2 class="max-w-3xl font-heading text-3xl leading-tight font-medium tracking-tighter text-balance text-foreground sm:text-5xl">
+              {block.title}
+              {block?.subtitle && (
+                <span class="block text-muted-foreground/85">
+                  {block.subtitle}
+                </span>
+              )}
+            </h2>
+          )}
+
+          {block?.cta_text && ctaHref && (
+            <a
+              href={ctaHref}
+              class="inline-flex h-11 w-fit shrink-0 items-center gap-2 rounded-full border border-border bg-background px-6 text-sm font-medium text-foreground shadow-2xs transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              <span>{block.cta_text}</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="size-4"
+                aria-hidden="true"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg>
+            </a>
+          )}
+        </div>
+
+        {/* CalmUI Pro Features 04 非对称 2+1 / 1+2 四卡 Bento 网格（每张卡片可直达对应服务） */}
+        <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+          {items.map((item, idx) => {
+            const isWide = idx === 0 || idx === 3
+            const loadingMode = isLcp && idx === 0 ? "eager" : "lazy"
+            const fetchPriority = isLcp && idx === 0 ? "high" : undefined
+
+            return (
+              <a
+                href={item.href}
+                class={`group relative flex flex-col justify-between overflow-hidden rounded-xl border transition-colors hover:border-foreground/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:h-[452px] ${cardBg} ${
+                  isWide ? "lg:col-span-2" : "lg:col-span-1"
+                }`}
+              >
+                <div class="flex min-h-0 flex-1 flex-col gap-2 px-7 pt-7 pb-5 sm:px-8 sm:pt-7 sm:pb-5">
+                  <div class="flex items-start justify-between gap-3">
+                    <h3 class="font-heading text-xl font-medium tracking-tight text-foreground underline-offset-4 group-hover:underline">
+                      {item.title}
+                    </h3>
+                    <span
+                      aria-hidden="true"
+                      class="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-border/70 bg-background/80 text-muted-foreground transition-all duration-300 group-hover:border-foreground/40 group-hover:bg-foreground group-hover:text-background"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="size-4"
+                      >
+                        <path d="M7 7h10v10" />
+                        <path d="M7 17 17 7" />
+                      </svg>
+                    </span>
+                  </div>
+
+                  <p
+                    class={`line-clamp-3 text-sm leading-relaxed text-pretty text-muted-foreground sm:text-[15px] ${
+                      isWide ? "max-w-xl" : "max-w-sm"
+                    }`}
+                  >
+                    {item.description}
+                  </p>
+                </div>
+
+                {/* 底部固定等高内嵌画幅舞台：无渐变遮蔽，保持画面清晰通透，且 4 张图片高度与上下边缘严格齐平 */}
+                <div class="relative mx-6 mt-auto h-[240px] shrink-0 overflow-hidden rounded-t-xl border-x border-t border-border/60 bg-background/60 sm:mx-8 sm:h-[280px]">
+                  {item.imageMeta ? (
+                    <Picture
+                      src={item.imageMeta}
+                      alt={item.alt}
+                      widths={isWide ? [640, 1080] : [480, 768]}
+                      sizes={
+                        isWide
+                          ? "(min-width: 1024px) 62vw, 94vw"
+                          : "(min-width: 1024px) 30vw, 94vw"
+                      }
+                      formats={["avif", "webp"]}
+                      loading={loadingMode}
+                      fetchpriority={fetchPriority}
+                      decoding="async"
+                      class="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <img
+                      src={item.imageSrc}
+                      alt={item.alt}
+                      width={isWide ? "960" : "560"}
+                      height="360"
+                      loading={loadingMode}
+                      fetchpriority={fetchPriority}
+                      decoding="async"
+                      class="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    />
+                  )}
+                </div>
+              </a>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  )
+}

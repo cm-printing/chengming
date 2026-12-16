@@ -1129,6 +1129,457 @@ export const featureStatsVideoSplitBlock: VariableFieldType = {
   ],
 }
 
+/**
+ * 16. 渐隐大图优秀产品推荐网格 (Feature Mask Cards - CalmUI Features 13，全宽两行四列)
+ */
+export const featureMaskCardsBlock: VariableFieldType = {
+  name: "feature_mask_cards",
+  label: "渐隐大图产品推荐网格 (Feature Mask Cards / Features 13 · 2×4 全宽)",
+  widget: "object",
+  summary: "Mask Cards: {{fields.title}}",
+  fields: [
+    {
+      label: "主标题 (Title)",
+      name: "title",
+      widget: "string",
+      required: true,
+      i18n: true,
+    },
+    {
+      label: "副标题说明 (Subtitle)",
+      name: "subtitle",
+      widget: "text",
+      required: false,
+      i18n: true,
+    },
+    {
+      label: "卡片列表 (Items，推荐 8 项两行四列)",
+      name: "items",
+      widget: "list",
+      required: true,
+      min: 1,
+      i18n: true,
+      summary: "{{fields.title}}",
+      fields: [
+        {
+          label: "产品 / 特性标题 (Title)",
+          name: "title",
+          widget: "string",
+          required: true,
+          i18n: true,
+        },
+        {
+          label: "工艺标签 / 副标 (Subtitle，可选)",
+          name: "subtitle",
+          widget: "string",
+          required: false,
+          i18n: true,
+        },
+        {
+          label: "核心说明 (Description)",
+          name: "description",
+          widget: "text",
+          required: true,
+          i18n: true,
+        },
+        {
+          label: "适用规格 / 搭配建议 (Pairing，可选)",
+          name: "pairing",
+          widget: "string",
+          required: false,
+          i18n: true,
+        },
+        {
+          label: "1:1 方图视觉 (Image)",
+          name: "image",
+          widget: "image",
+          required: true,
+          i18n: "duplicate",
+        },
+        {
+          label: "图片 Alt",
+          name: "alt",
+          widget: "string",
+          required: false,
+          i18n: true,
+        },
+        {
+          label: "卡片跳转链接（可选）",
+          name: "url",
+          widget: "string",
+          required: false,
+          i18n: "duplicate",
+        },
+      ],
+    },
+    {
+      label: "底部按钮文案 (CTA Text，可选)",
+      name: "cta_text",
+      widget: "string",
+      required: false,
+      i18n: true,
+    },
+    {
+      label: "底部按钮链接 (CTA Link，可选)",
+      name: "cta_link",
+      widget: "string",
+      required: false,
+      i18n: "duplicate",
+    },
+  ],
+}
+
+/**
+ * 17. 全宽轮播装备展示区块 (Feature Carousel Split - CalmUI Features 03)
+ */
+export const featureCarouselSplitBlock: VariableFieldType = {
+  name: "feature_carousel_split",
+  label: "全宽轮播装备展示 (Feature Carousel Split / Features 03)",
+  widget: "object",
+  summary: "Equipment Carousel: {{fields.title}}",
+  fields: [
+    {
+      label: "主标题 (Title)",
+      name: "title",
+      widget: "string",
+      required: true,
+      i18n: true,
+    },
+    {
+      label: "第二行浅色副标 (Subtitle)",
+      name: "subtitle",
+      widget: "string",
+      required: false,
+      i18n: true,
+    },
+    {
+      label: "装备分组行 (Rows，推荐 2 组：印刷机器 + 装订机器)",
+      name: "rows",
+      widget: "list",
+      required: true,
+      min: 1,
+      i18n: true,
+      summary: "{{fields.title}}",
+      fields: [
+        {
+          label: "分组微标签 (Badge，可选)",
+          name: "badge",
+          widget: "string",
+          required: false,
+          i18n: true,
+        },
+        {
+          label: "产线 / 装备组标题 (Title)",
+          name: "title",
+          widget: "string",
+          required: true,
+          i18n: true,
+        },
+        {
+          label: "简要说明 (Description，可选)",
+          name: "description",
+          widget: "text",
+          required: false,
+          i18n: true,
+        },
+        {
+          label: "轮播图位置",
+          name: "media_position",
+          widget: "select",
+          required: false,
+          default: "left",
+          options: [
+            { label: "左侧轮播 (Left)", value: "left" },
+            { label: "右侧轮播 (Right)", value: "right" },
+          ],
+          i18n: "duplicate",
+        },
+        {
+          label: "轮播图片集 (Slides)",
+          name: "slides",
+          widget: "list",
+          required: true,
+          min: 1,
+          i18n: true,
+          summary: "{{fields.caption}}",
+          fields: [
+            {
+              label: "设备 / 车间实拍图",
+              name: "image",
+              widget: "image",
+              required: true,
+              i18n: "duplicate",
+            },
+            {
+              label: "图片说明 (Caption)",
+              name: "caption",
+              widget: "string",
+              required: false,
+              i18n: true,
+            },
+            {
+              label: "图片 Alt",
+              name: "alt",
+              widget: "string",
+              required: false,
+              i18n: true,
+            },
+          ],
+        },
+        {
+          label: "核心参数要点 (Features)",
+          name: "features",
+          widget: "list",
+          required: true,
+          min: 1,
+          i18n: true,
+          summary: "{{fields.text}}",
+          fields: [
+            {
+              label: "图标 (Icon)",
+              name: "icon",
+              widget: "select",
+              required: false,
+              default: "settings",
+              options: [
+                { label: "印刷机 (printer)", value: "printer" },
+                { label: "高速产能 (gauge)", value: "gauge" },
+                { label: "多色/材质 (layers)", value: "layers" },
+                { label: "精密调校 (settings)", value: "settings" },
+                { label: "模块联动 (blocks)", value: "blocks" },
+                { label: "书刊装订 (book)", value: "book" },
+                { label: "智能控制 (cpu)", value: "cpu" },
+                { label: "品质保障 (shield)", value: "shield" },
+              ],
+              i18n: "duplicate",
+            },
+            {
+              label: "要点文案 (Text)",
+              name: "text",
+              widget: "text",
+              required: true,
+              i18n: true,
+            },
+          ],
+        },
+        {
+          label: "按钮文案 (CTA Text)",
+          name: "cta_text",
+          widget: "string",
+          required: false,
+          i18n: true,
+        },
+        {
+          label: "按钮链接 (CTA Link)",
+          name: "cta_link",
+          widget: "string",
+          required: false,
+          i18n: "duplicate",
+        },
+      ],
+    },
+  ],
+}
+
+/**
+ * 18. 非对称四格核心服务 Bento (Feature Asymmetric Bento - CalmUI Pro Features 04)
+ */
+export const featureAsymmetricBentoBlock: VariableFieldType = {
+  name: "feature_asymmetric_bento",
+  label: "非对称四格核心服务 Bento (Features 04 · 2+1 / 1+2)",
+  widget: "object",
+  summary: "Core Services Bento: {{fields.title}}",
+  fields: [
+    {
+      label: "主标题第一行 (Title)",
+      name: "title",
+      widget: "string",
+      required: true,
+      i18n: true,
+    },
+    {
+      label: "主标题第二行浅色副标 (Subtitle)",
+      name: "subtitle",
+      widget: "string",
+      required: false,
+      i18n: true,
+    },
+    {
+      label: "右上角全部服务按钮文案 (CTA Text)",
+      name: "cta_text",
+      widget: "string",
+      required: false,
+      i18n: true,
+    },
+    {
+      label: "右上角全部服务按钮链接 (CTA Link)",
+      name: "cta_link",
+      widget: "string",
+      required: false,
+      i18n: "duplicate",
+    },
+    {
+      label: "四项核心服务卡片 (Items，固定展示 4 项：宽-窄 / 窄-宽)",
+      name: "items",
+      widget: "list",
+      required: true,
+      min: 1,
+      max: 4,
+      i18n: true,
+      summary: "{{fields.title}}",
+      fields: [
+        {
+          label: "服务标题 (Title)",
+          name: "title",
+          widget: "string",
+          required: true,
+          i18n: true,
+        },
+        {
+          label: "服务说明 (Description)",
+          name: "description",
+          widget: "text",
+          required: true,
+          i18n: true,
+        },
+        {
+          label: "核心标签 (Tags，可选 2-3 个)",
+          name: "tags",
+          widget: "list",
+          required: false,
+          i18n: true,
+          field: { label: "标签", name: "text", widget: "string" },
+        },
+        {
+          label: "展示图片 (Image)",
+          name: "image",
+          widget: "image",
+          required: true,
+          i18n: "duplicate",
+        },
+        {
+          label: "图片 Alt",
+          name: "alt",
+          widget: "string",
+          required: false,
+          i18n: true,
+        },
+        {
+          label: "对应服务跳转链接 (URL)",
+          name: "url",
+          widget: "string",
+          required: true,
+          i18n: "duplicate",
+        },
+      ],
+    },
+  ],
+}
+
+/**
+ * 19. 双排反向滚动工厂画廊 (Factory Gallery Marquee - CalmUI Pro Gallery 10)
+ */
+export const factoryGalleryMarqueeBlock: VariableFieldType = {
+  name: "factory_gallery_marquee",
+  label: "双排滚动工厂实景画廊 (Factory Gallery Marquee / Gallery 10)",
+  widget: "object",
+  summary: "Factory Gallery: {{fields.title}}",
+  fields: [
+    {
+      label: "主标题 (Title)",
+      name: "title",
+      widget: "string",
+      required: true,
+      i18n: true,
+    },
+    {
+      label: "简介说明 (Description)",
+      name: "description",
+      widget: "text",
+      required: false,
+      i18n: true,
+    },
+    {
+      label: "次按钮文案 - 查看工厂 (Secondary CTA Text)",
+      name: "secondary_cta_text",
+      widget: "string",
+      required: false,
+      i18n: true,
+    },
+    {
+      label: "次按钮链接 (Secondary CTA Link)",
+      name: "secondary_cta_link",
+      widget: "string",
+      required: false,
+      i18n: "duplicate",
+    },
+    {
+      label: "主按钮文案 - 联系我们 (Primary CTA Text)",
+      name: "primary_cta_text",
+      widget: "string",
+      required: false,
+      i18n: true,
+    },
+    {
+      label: "主按钮链接 (Primary CTA Link)",
+      name: "primary_cta_link",
+      widget: "string",
+      required: false,
+      i18n: "duplicate",
+    },
+    {
+      label: "第一排正向滚动图集 (Row 1，建议 6 张混合比例)",
+      name: "row_one_images",
+      widget: "list",
+      required: true,
+      min: 1,
+      i18n: true,
+      summary: "{{fields.alt}}",
+      fields: [
+        {
+          label: "图片 (Image)",
+          name: "image",
+          widget: "image",
+          required: true,
+          i18n: "duplicate",
+        },
+        {
+          label: "图片 Alt",
+          name: "alt",
+          widget: "string",
+          required: false,
+          i18n: true,
+        },
+      ],
+    },
+    {
+      label: "第二排反向滚动图集 (Row 2，建议 6 张混合比例)",
+      name: "row_two_images",
+      widget: "list",
+      required: true,
+      min: 1,
+      i18n: true,
+      summary: "{{fields.alt}}",
+      fields: [
+        {
+          label: "图片 (Image)",
+          name: "image",
+          widget: "image",
+          required: true,
+          i18n: "duplicate",
+        },
+        {
+          label: "图片 Alt",
+          name: "alt",
+          widget: "string",
+          required: false,
+          i18n: true,
+        },
+      ],
+    },
+  ],
+}
+
 export const editorialBlocksTypes: VariableFieldType[] = [
   heroImageBannerBlock,
   heroVideoBannerBlock,
@@ -1145,4 +1596,8 @@ export const editorialBlocksTypes: VariableFieldType[] = [
   featureCrosshairCarouselBlock,
   featureVerticalTabsBlock,
   featureStatsVideoSplitBlock,
+  featureMaskCardsBlock,
+  featureCarouselSplitBlock,
+  featureAsymmetricBentoBlock,
+  factoryGalleryMarqueeBlock,
 ]

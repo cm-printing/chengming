@@ -20,18 +20,25 @@ interface Props {
     subtitle?: string | null
     cta_text?: string | null
     cta_link?: string | null
+    surface?: "default" | "muted" | null
     projects?: ProjectKpiItem[] | null
   }
   lang: Lang
   isLcp?: boolean
+  surface?: "default" | "muted"
 }
 
-const { block = {}, lang, isLcp = false } = Astro.props
+const { block = {}, lang, isLcp = false, surface = "default" } = Astro.props
+const resolvedSurface = block.surface || surface
+const sectionBg =
+  resolvedSurface === "muted"
+    ? "border-y border-border/50 bg-muted/65"
+    : "bg-background"
 const projects = (block.projects ?? []).slice(0, 3)
 ---
 
 {/* 复刻 Shadcnblocks projects33：结果数据优先的三列分割标杆项目展板 */}
-<section class="w-full bg-background py-20 text-foreground md:py-28">
+<section class={`w-full py-20 text-foreground md:py-28 ${sectionBg}`}>
   <div class="container mx-auto px-4 sm:px-6 lg:px-8">
     {/* 头部左右分栏 */}
     <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -99,7 +106,7 @@ const projects = (block.projects ?? []).slice(0, 3)
 
                 <WrapperTag
                   href={cardHref}
-                  class="group mt-8 flex flex-1 flex-col"
+                  class="group mt-auto flex flex-col pt-8"
                 >
                   <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-muted">
                     <img

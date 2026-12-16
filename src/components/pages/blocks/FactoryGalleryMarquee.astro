@@ -1,0 +1,211 @@
+---
+import { Picture } from "astro:assets"
+import type { Lang } from "@/lib/content"
+import { resolveImageMetadata, resolveImageSrc } from "@/lib/media"
+import { formatLocalizedUrl } from "@/lib/nav"
+
+interface MarqueePhoto {
+  image: string
+  alt?: string | null
+}
+
+interface Props {
+  block: {
+    title?: string | null
+    description?: string | null
+    secondary_cta_text?: string | null
+    secondary_cta_link?: string | null
+    primary_cta_text?: string | null
+    primary_cta_link?: string | null
+    surface?: "default" | "muted" | null
+    row_one_images?: MarqueePhoto[] | null
+    row_two_images?: MarqueePhoto[] | null
+  }
+  lang: Lang
+  surface?: "default" | "muted"
+}
+
+const { block, lang, surface = "default" } = Astro.props
+const resolvedSurface = block?.surface || surface
+const sectionBg =
+  resolvedSurface === "muted"
+    ? "border-y border-border/50 bg-muted/65"
+    : "bg-background"
+
+const resolveRow = (arr?: MarqueePhoto[] | null) =>
+  (Array.isArray(arr) ? arr : [])
+    .filter((item) => Boolean(item?.image))
+    .map((item) => ({
+      imageMeta: resolveImageMetadata(item.image),
+      imageSrc: resolveImageSrc(item.image) || "/placeholder.svg",
+      alt: item.alt || "",
+    }))
+
+const rowOne = resolveRow(block?.row_one_images)
+const rowTwo = resolveRow(block?.row_two_images)
+
+const secondaryHref = block?.secondary_cta_link
+  ? formatLocalizedUrl(lang, block.secondary_cta_link)
+  : undefined
+const primaryHref = block?.primary_cta_link
+  ? formatLocalizedUrl(lang, block.primary_cta_link)
+  : undefined
+---
+
+{
+  (rowOne.length > 0 || rowTwo.length > 0) && (
+    <section
+      class={`flex w-full flex-col items-center gap-12 overflow-hidden py-20 text-foreground sm:gap-14 sm:py-28 ${sectionBg}`}
+    >
+      {/* 居中头部与双按钮（查看工厂 + 联系我们） */}
+      <div class="flex flex-col items-center gap-7 px-6 text-center sm:gap-8">
+        <div class="flex flex-col items-center gap-2.5">
+          {block?.title && (
+            <h2 class="font-heading text-3xl leading-tight font-medium tracking-tighter text-balance text-foreground sm:text-5xl">
+              {block.title}
+            </h2>
+          )}
+          {block?.description && (
+            <p class="max-w-2xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg">
+              {block.description}
+            </p>
+          )}
+        </div>
+
+        {(secondaryHref || primaryHref) && (
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            {block?.secondary_cta_text && secondaryHref && (
+              <a
+                href={secondaryHref}
+                class="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-4 text-sm font-medium whitespace-nowrap text-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:border-input dark:bg-input/30 dark:hover:bg-input/50"
+              >
+                {block.secondary_cta_text}
+              </a>
+            )}
+            {block?.primary_cta_text && primaryHref && (
+              <a
+                href={primaryHref}
+                class="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent bg-primary px-4 text-sm font-medium whitespace-nowrap text-primary-foreground transition-colors outline-none hover:bg-primary/85 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+              >
+                {block.primary_cta_text}
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* 双排反向无限滚动工厂画廊（复刻 CalmUI Pro Gallery 10：固定等高 + 原始多画幅比例 + 两侧柔焦渐隐 + 悬停暂停） */}
+      <div class="group flex w-full flex-col gap-4 mask-x-from-90%">
+        {rowOne.length > 0 && (
+          <div class="flex w-max animate-factory-marquee group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused] motion-reduce:animate-none">
+            <div class="flex gap-4 pr-4">
+              {rowOne.map((photo) =>
+                photo.imageMeta ? (
+                  <Picture
+                    src={photo.imageMeta}
+                    alt={photo.alt}
+                    widths={[420, 720]}
+                    sizes="(min-width: 640px) 380px, 260px"
+                    formats={["avif", "webp"]}
+                    loading="lazy"
+                    decoding="async"
+                    class="h-48 w-auto shrink-0 rounded-xl border border-border/50 bg-muted/60 object-cover sm:h-65"
+                  />
+                ) : (
+                  <img
+                    src={photo.imageSrc}
+                    alt={photo.alt}
+                    height="260"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-48 w-auto shrink-0 rounded-xl border border-border/50 bg-muted/60 object-cover sm:h-65"
+                  />
+                )
+              )}
+            </div>
+            <div aria-hidden="true" class="flex gap-4 pr-4">
+              {rowOne.map((photo) =>
+                photo.imageMeta ? (
+                  <Picture
+                    src={photo.imageMeta}
+                    alt=""
+                    widths={[420, 720]}
+                    sizes="(min-width: 640px) 380px, 260px"
+                    formats={["avif", "webp"]}
+                    loading="lazy"
+                    decoding="async"
+                    class="h-48 w-auto shrink-0 rounded-xl border border-border/50 bg-muted/60 object-cover sm:h-65"
+                  />
+                ) : (
+                  <img
+                    src={photo.imageSrc}
+                    alt=""
+                    height="260"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-48 w-auto shrink-0 rounded-xl border border-border/50 bg-muted/60 object-cover sm:h-65"
+                  />
+                )
+              )}
+            </div>
+          </div>
+        )}
+
+        {rowTwo.length > 0 && (
+          <div class="flex w-max animate-factory-marquee-reverse group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused] motion-reduce:animate-none">
+            <div class="flex gap-4 pr-4">
+              {rowTwo.map((photo) =>
+                photo.imageMeta ? (
+                  <Picture
+                    src={photo.imageMeta}
+                    alt={photo.alt}
+                    widths={[420, 720]}
+                    sizes="(min-width: 640px) 380px, 260px"
+                    formats={["avif", "webp"]}
+                    loading="lazy"
+                    decoding="async"
+                    class="h-48 w-auto shrink-0 rounded-xl border border-border/50 bg-muted/60 object-cover sm:h-65"
+                  />
+                ) : (
+                  <img
+                    src={photo.imageSrc}
+                    alt={photo.alt}
+                    height="260"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-48 w-auto shrink-0 rounded-xl border border-border/50 bg-muted/60 object-cover sm:h-65"
+                  />
+                )
+              )}
+            </div>
+            <div aria-hidden="true" class="flex gap-4 pr-4">
+              {rowTwo.map((photo) =>
+                photo.imageMeta ? (
+                  <Picture
+                    src={photo.imageMeta}
+                    alt=""
+                    widths={[420, 720]}
+                    sizes="(min-width: 640px) 380px, 260px"
+                    formats={["avif", "webp"]}
+                    loading="lazy"
+                    decoding="async"
+                    class="h-48 w-auto shrink-0 rounded-xl border border-border/50 bg-muted/60 object-cover sm:h-65"
+                  />
+                ) : (
+                  <img
+                    src={photo.imageSrc}
+                    alt=""
+                    height="260"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-48 w-auto shrink-0 rounded-xl border border-border/50 bg-muted/60 object-cover sm:h-65"
+                  />
+                )
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}

@@ -14,6 +14,7 @@ export interface PickerWheelItem {
 export interface CoverflowPickerWheelProps {
   title: string
   description?: string
+  surface?: "default" | "muted"
   items: PickerWheelItem[]
 }
 
@@ -33,6 +34,7 @@ function mod(n: number, m: number): number {
 export function CoverflowPickerWheel({
   title,
   description,
+  surface = "default",
   items,
 }: CoverflowPickerWheelProps) {
   const safeItems = items.length > 0 ? items : []
@@ -101,11 +103,16 @@ export function CoverflowPickerWheel({
   const currentPadded = String(activeIndex + 1).padStart(2, "0")
   const totalPadded = String(count).padStart(2, "0")
 
+  const sectionBg =
+    surface === "muted"
+      ? "border-y border-border/50 bg-muted/65"
+      : "bg-background"
+
   return (
-    <section className="w-full bg-background py-20 text-foreground md:py-28">
-      <div className="container mx-auto grid grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(360px,460px)_1fr] lg:items-center lg:gap-x-12 lg:px-8 xl:gap-x-16">
-        {/* 左侧：标题说明与紧凑 3D 圆柱滚轮列表 */}
-        <div className="flex min-w-0 flex-col gap-6">
+    <section className={`w-full py-20 text-foreground md:py-28 ${sectionBg}`}>
+      <div className="container mx-auto grid grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(360px,460px)_1fr] lg:items-stretch lg:gap-x-12 lg:px-8 xl:gap-x-16">
+        {/* 左侧：上下边缘与右侧摄影主视窗严格对齐（顶部标题对齐图顶，底部页码与步进按钮对齐图底） */}
+        <div className="flex min-w-0 flex-col justify-between gap-6">
           <div>
             <h2 className="font-heading text-3xl leading-[1.12] font-medium tracking-tight text-foreground sm:text-4xl md:text-5xl">
               {title}
@@ -117,7 +124,7 @@ export function CoverflowPickerWheel({
             )}
           </div>
 
-          <div className="relative flex min-w-0 flex-col">
+          <div className="mt-auto flex min-w-0 flex-col gap-3">
             <div
               role="listbox"
               tabIndex={0}
@@ -127,7 +134,7 @@ export function CoverflowPickerWheel({
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUpOrCancel}
               onPointerCancel={handlePointerUpOrCancel}
-              className={`relative h-72 w-full touch-none select-none overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-ring/50 lg:h-[328px] ${
+              className={`relative h-64 w-full touch-none select-none overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-ring/50 lg:h-[288px] ${
                 isDragging ? "cursor-grabbing" : "cursor-grab"
               }`}
             >
@@ -212,8 +219,8 @@ export function CoverflowPickerWheel({
               </div>
             </div>
 
-            {/* 辅助微调按钮，方便触控与桌面精准步进 */}
-            <div className="mt-3 flex items-center justify-between text-xs text-muted-foreground">
+            {/* 辅助微调按钮，对齐右侧图片下边缘 */}
+            <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span className="font-mono tabular-nums">
                 {currentPadded} / {totalPadded}
               </span>
@@ -266,7 +273,7 @@ export function CoverflowPickerWheel({
                 {activeItem.title}
               </p>
               {(activeItem.detail || activeItem.meta) && (
-                <p className="mt-1 truncate font-mono text-xs text-white/80">
+                <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-white/85 sm:text-sm">
                   {activeItem.detail || activeItem.meta}
                 </p>
               )}

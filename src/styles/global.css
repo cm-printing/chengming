@@ -190,3 +190,30 @@
     transform-origin: left center;
   }
 }
+
+@keyframes factory-marquee-forward {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes factory-marquee-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-factory-marquee {
+    animation: factory-marquee-forward 48s linear infinite;
+  }
+  .animate-factory-marquee-reverse {
+    animation: factory-marquee-reverse 48s linear infinite;
+  }
+}

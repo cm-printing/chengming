@@ -19,6 +19,10 @@ import { FeatureIconTabs } from "./blocks/FeatureIconTabs"
 import { FeatureCrosshairCarousel } from "./blocks/FeatureCrosshairCarousel"
 import { FeatureVerticalTabs } from "./blocks/FeatureVerticalTabs"
 import FeatureStatsVideoSplit from "./blocks/FeatureStatsVideoSplit.astro"
+import FeatureMaskCards from "./blocks/FeatureMaskCards.astro"
+import { FeatureCarouselSplit } from "./blocks/FeatureCarouselSplit"
+import FeatureAsymmetricBento from "./blocks/FeatureAsymmetricBento.astro"
+import FactoryGalleryMarquee from "./blocks/FactoryGalleryMarquee.astro"
 import FeaturesGridBlock from "./blocks/FeaturesGridBlock.astro"
 import ProcessStepsBlock from "./blocks/ProcessStepsBlock.astro"
 import StatsCounterBlock from "./blocks/StatsCounterBlock.astro"
@@ -61,12 +65,32 @@ for (let i = 0; i < blocks.length; i++) {
     break
   }
 }
+// 为 landing 模式下的非首屏区块预计算交替背景色（白底 ↔ 浅灰底），支持通过 block.surface 显式覆盖
+const HERO_TYPES = new Set([
+  "hero_image_banner",
+  "hero_video_banner",
+  "hero_staggered_cards",
+  "hero_hanging_gallery",
+  "hero_mosaic_bento",
+  "hero_section",
+])
+let bandCursor = 0
+const computedSurfaces: ("default" | "muted")[] = blocks.map((b: any) => {
+  if (!b || !b.type || HERO_TYPES.has(b.type)) return "default"
+  const explicit =
+    b.surface === "muted" || b.surface === "default" ? b.surface : null
+  const assigned: "default" | "muted" =
+    explicit ?? (bandCursor % 2 === 0 ? "default" : "muted")
+  bandCursor += 1
+  return assigned
+})
 ---
 
 <div class={mode === "landing" ? "flex flex-col w-full" : "flex flex-col gap-12 sm:gap-16 w-full"}>
   {
     blocks.map((block: any, index: number) => {
       const isLcp = index === firstVisualBlockIndex
+      const blockSurface = computedSurfaces[index] ?? "default"
       if (!block || !block.type) return null
 
       switch (block.type) {
@@ -106,6 +130,7 @@ for (let i = 0; i < blocks.length; i++) {
                   ? formatLocalizedUrl(lang, block.cta_link)
                   : undefined
               }
+              surface={blockSurface}
               items={items}
             />
           )
@@ -125,12 +150,20 @@ for (let i = 0; i < blocks.length; i++) {
               client:visible
               eyebrow={block.eyebrow || undefined}
               title={block.title || ""}
+              surface={blockSurface}
               items={items}
             />
           )
         }
         case "projects_kpi_columns":
-          return <ProjectsKpiColumns block={block} lang={lang} isLcp={isLcp} />
+          return (
+            <ProjectsKpiColumns
+              block={block}
+              lang={lang}
+              isLcp={isLcp}
+              surface={blockSurface}
+            />
+          )
         case "coverflow_picker_wheel": {
           const items = (Array.isArray(block.items) ? block.items : []).map(
             (item: any) => ({
@@ -146,6 +179,7 @@ for (let i = 0; i < blocks.length; i++) {
               client:visible
               title={block.title || ""}
               description={block.description || undefined}
+              surface={blockSurface}
               items={items}
             />
           )
@@ -216,6 +250,73 @@ for (let i = 0; i < blocks.length; i++) {
           return (
             <FeatureStatsVideoSplit block={block} lang={lang} isLcp={isLcp} />
           )
+        case "feature_mask_cards":
+          return (
+            <FeatureMaskCards
+              block={block}
+              lang={lang}
+              isLcp={isLcp}
+              surface={blockSurface}
+            />
+          )
+        case "feature_carousel_split": {
+          const rows = (Array.isArray(block.rows) ? block.rows : []).map(
+            (row: any) => ({
+              badge: row?.badge || undefined,
+              title: row?.title || "",
+              description: row?.description || undefined,
+              media_position:
+                row?.media_position === "right"
+                  ? ("right" as const)
+                  : row?.media_position === "left"
+                    ? ("left" as const)
+                    : undefined,
+              slides: (Array.isArray(row?.slides) ? row.slides : []).map(
+                (s: any) => ({
+                  image: resolveImageSrc(s?.image) || "/placeholder.svg",
+                  alt: s?.alt || undefined,
+                  caption: s?.caption || undefined,
+                })
+              ),
+              features: (Array.isArray(row?.features) ? row.features : []).map(
+                (f: any) => ({
+                  icon: f?.icon || undefined,
+                  text: typeof f === "string" ? f : f?.text || "",
+                })
+              ),
+              cta_text: row?.cta_text || undefined,
+              cta_href: row?.cta_link
+                ? formatLocalizedUrl(lang, row.cta_link)
+                : undefined,
+            })
+          )
+          return (
+            <FeatureCarouselSplit
+              client:visible
+              title={block.title || ""}
+              subtitle={block.subtitle || undefined}
+              surface={blockSurface}
+              rows={rows}
+            />
+          )
+        }
+        case "feature_asymmetric_bento":
+          return (
+            <FeatureAsymmetricBento
+              block={block}
+              lang={lang}
+              isLcp={isLcp}
+              surface={blockSurface}
+            />
+          )
+        case "factory_gallery_marquee":
+          return (
+            <FactoryGalleryMarquee
+              block={block}
+              lang={lang}
+              surface={blockSurface}
+            />
+          )
         case "contact_section":
           return <ContactSectionBlock block={block} lang={lang} mode={mode} />
         case "hero_section":
@@ -227,7 +328,14 @@ for (let i = 0; i < blocks.length; i++) {
         case "process_steps":
           return <ProcessStepsBlock block={block} lang={lang} mode={mode} />
         case "faq_accordion":
-          return <FaqAccordionBlock block={block} lang={lang} mode={mode} />
+          return (
+            <FaqAccordionBlock
+              block={block}
+              lang={lang}
+              mode={mode}
+              surface={blockSurface}
+            />
+          )
         case "rich_text":
           return <RichTextBlock block={block} lang={lang} mode={mode} isLcp={isLcp} />
         case "gallery_showcase":

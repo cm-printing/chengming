@@ -370,7 +370,7 @@ export const processStepsBlock: VariableFieldType = {
  */
 export const faqAccordionBlock: VariableFieldType = {
   name: "faq_accordion",
-  label: "7. 常见问题解答 (FAQ Accordion)",
+  label: "7. 常见问题解答 (FAQ 08 分类 / 手风琴)",
   widget: "object",
   summary: "FAQ: {{fields.section_title}}",
   fields: [
@@ -389,10 +389,70 @@ export const faqAccordionBlock: VariableFieldType = {
       i18n: true,
     },
     {
-      label: "问答清单",
+      label: "按主题分组的问答 (FAQ 08 推荐模式，可选)",
+      name: "categories",
+      widget: "list",
+      required: false,
+      i18n: true,
+      summary: "{{fields.category}}",
+      fields: [
+        {
+          label: "主题分类名称 (Category)",
+          name: "category",
+          widget: "string",
+          required: true,
+          i18n: true,
+        },
+        {
+          label: "分类图标 (Icon)",
+          name: "icon",
+          widget: "select",
+          required: false,
+          default: "help",
+          options: [
+            { label: "订单与起订 (package)", value: "package" },
+            { label: "印前与打样 (file)", value: "file" },
+            { label: "色彩与工艺 (palette)", value: "palette" },
+            { label: "交期与物流 (truck)", value: "truck" },
+            { label: "报价与结算 (dollar)", value: "dollar" },
+            { label: "印刷生产 (printer)", value: "printer" },
+            { label: "品质保障 (shield)", value: "shield" },
+            { label: "服务支持 (users)", value: "users" },
+            { label: "通用帮助 (help)", value: "help" },
+          ],
+          i18n: "duplicate",
+        },
+        {
+          label: "该分类下的问答清单",
+          name: "items",
+          widget: "list",
+          required: true,
+          i18n: true,
+          summary: "{{fields.question}}",
+          fields: [
+            {
+              label: "问题 (Question)",
+              name: "question",
+              widget: "string",
+              required: true,
+              i18n: true,
+            },
+            {
+              label: "解答 (Answer)",
+              name: "answer",
+              widget: "text",
+              required: true,
+              i18n: true,
+            },
+          ],
+        },
+      ],
+    },
+    {
+      label: "平铺问答清单（若未填写上方分组时使用）",
       name: "items",
       widget: "list",
-      required: true,
+      required: false,
       i18n: true,
       summary: "{{fields.question}}",
       fields: [
