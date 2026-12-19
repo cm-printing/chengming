@@ -167,7 +167,7 @@
               }
             ],
             "footer_link": {
-              "label": "浏览全系产品目录",
+              "label": "查看全部应用场景",
               "url": "/products"
             }
           }
@@ -178,41 +178,36 @@
         "label": "帮助中心",
         "base_path": "/help",
         "overview_label": "进入印刷知识与帮助中心",
-        "groups": [
+        "items": [
           {
-            "title": "工艺与印前",
-            "items": [
-              {
-                "label": "不同工艺与装订区别",
-                "description": "锁线、PUR 胶装、精装与骑马钉的成本与耐翻度对比",
-                "url": "/help/craft-differences"
-              },
-              {
-                "label": "印前制版与文件规范",
-                "description": "出血位、CMYK 色彩配置、书脊厚度计算与 PDF 导出",
-                "url": "/help/prepress-guidelines"
-              },
-              {
-                "label": "印刷常见问题 (FAQ)",
-                "description": "起订量、打样周期、大货交期与色彩允差一站解答",
-                "url": "/help/faq"
-              }
-            ]
+            "label": "不同工艺与装订区别",
+            "description": "锁线、PUR 胶装、精装与骑马钉的成本与耐翻度对比",
+            "url": "/help/craft-differences"
           },
           {
-            "title": "包装与交付",
-            "items": [
-              {
-                "label": "包装方式与防损标准",
-                "description": "热收缩膜、出口五层瓦楞箱与护角打托防潮标准",
-                "url": "/help/packaging-methods"
-              },
-              {
-                "label": "交货方式与国际物流",
-                "description": "EXW / FOB / DDP 门到门海运空运与全球清关协作",
-                "url": "/help/delivery-methods"
-              }
-            ]
+            "label": "纸张与特种材质指南",
+            "description": "铜版纸、哑粉纸、道林纸、特种纸与克重厚度选型参考",
+            "url": "/help/paper-materials"
+          },
+          {
+            "label": "印前制版与文件规范",
+            "description": "出血位、CMYK 色彩配置、书脊厚度计算与 PDF 导出",
+            "url": "/help/prepress-guidelines"
+          },
+          {
+            "label": "包装方式与防损标准",
+            "description": "热收缩膜、出口五层瓦楞箱与护角打托防潮标准",
+            "url": "/help/packaging-methods"
+          },
+          {
+            "label": "交货方式与国际物流",
+            "description": "EXW / FOB / DDP 门到门海运空运与全球清关协作",
+            "url": "/help/delivery-methods"
+          },
+          {
+            "label": "印刷常见问题 (FAQ)",
+            "description": "起订量、打样周期、大货交期与色彩允差一站解答",
+            "url": "/help/faq"
           }
         ],
         "showcase_card": {
@@ -255,11 +250,6 @@
             "label": "ISO 色彩与品质认证",
             "description": "全流程 ISO 12647 色彩标准管控与 FSC 环保纸张供应链资质",
             "url": "/services/color-management"
-          },
-          {
-            "label": "申请免费打样 / 验厂",
-            "description": "提交印制参数获取精准报价，或预约视频/实地验厂考察",
-            "url": "/contact"
           }
         ]
       },
@@ -438,7 +428,7 @@
               }
             ],
             "footer_link": {
-              "label": "Explore All Products",
+              "label": "All Applications",
               "url": "/products"
             }
           }
@@ -449,41 +439,36 @@
         "label": "Help",
         "base_path": "/help",
         "overview_label": "Browse Help Center",
-        "groups": [
+        "items": [
           {
-            "title": "Craft & Prepress",
-            "items": [
-              {
-                "label": "Craft & Binding Guide",
-                "description": "Compare Smyth-sewn, PUR, hardcover & saddle stitch durability",
-                "url": "/help/craft-differences"
-              },
-              {
-                "label": "Prepress & File Setup",
-                "description": "Bleed margins, CMYK profiles, spine math & print-ready PDFs",
-                "url": "/help/prepress-guidelines"
-              },
-              {
-                "label": "Printing FAQ",
-                "description": "Answers on MOQs, proofing timelines, lead times & tolerances",
-                "url": "/help/faq"
-              }
-            ]
+            "label": "Craft & Binding Guide",
+            "description": "Compare Smyth-sewn, PUR, hardcover & saddle stitch durability",
+            "url": "/help/craft-differences"
           },
           {
-            "title": "Packaging & Delivery",
-            "items": [
-              {
-                "label": "Packaging Standards",
-                "description": "Shrink-wrap, export cartons, corner guards & palletization",
-                "url": "/help/packaging-methods"
-              },
-              {
-                "label": "Shipping & Delivery",
-                "description": "EXW, FOB & DDP ocean/air freight delivery worldwide",
-                "url": "/help/delivery-methods"
-              }
-            ]
+            "label": "Paper & Material Guide",
+            "description": "Coated, matte, woodfree & specialty paper stocks and GSM weights",
+            "url": "/help/paper-materials"
+          },
+          {
+            "label": "Prepress & File Setup",
+            "description": "Bleed margins, CMYK profiles, spine math & print-ready PDFs",
+            "url": "/help/prepress-guidelines"
+          },
+          {
+            "label": "Packaging Standards",
+            "description": "Shrink-wrap, export cartons, corner guards & palletization",
+            "url": "/help/packaging-methods"
+          },
+          {
+            "label": "Shipping & Delivery",
+            "description": "EXW, FOB & DDP ocean/air freight delivery worldwide",
+            "url": "/help/delivery-methods"
+          },
+          {
+            "label": "Printing FAQ",
+            "description": "Answers on MOQs, proofing timelines, lead times & tolerances",
+            "url": "/help/faq"
           }
         ],
         "showcase_card": {
@@ -526,11 +511,6 @@
             "label": "ISO Color & Quality",
             "description": "ISO 12647 color compliance and FSC-certified sustainable papers",
             "url": "/services/color-management"
-          },
-          {
-            "label": "Sample & Factory Audit",
-            "description": "Request physical samples, custom quotes, or schedule a plant audit",
-            "url": "/contact"
           }
         ]
       },

@@ -162,8 +162,9 @@ function mapCmsMenuEntry(entry: RawCmsMenuEntry): MenuItem | null {
     }
 
     case "showcase_split": {
-      const groups = mapCmsGroups(entry.groups)
-      const subMenu = groups.flatMap((g) => g.items)
+      const flatItems = mapCmsLinks(entry.items)
+      const fallbackItems = mapCmsGroups(entry.groups).flatMap((g) => g.items)
+      const subMenu = flatItems.length > 0 ? flatItems : fallbackItems
       return {
         type: "dropdown",
         label,
@@ -171,7 +172,6 @@ function mapCmsMenuEntry(entry: RawCmsMenuEntry): MenuItem | null {
         overview_label: overviewLabel,
         layout: "showcase-split",
         sub_menu: subMenu,
-        groups,
         showcase_card: mapCmsShowcaseCard(entry.showcase_card),
       }
     }
