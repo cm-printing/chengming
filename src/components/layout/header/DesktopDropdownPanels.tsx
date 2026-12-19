@@ -202,85 +202,110 @@ function ProductsPreviewPanel({ lang, item, formatSubUrl }: PanelInnerProps) {
   return (
     <div className="mx-auto w-full max-w-7xl px-8 py-9">
       <div className="grid grid-cols-12 items-stretch gap-8">
-        {/* 左 3 列：按装订方式 (7 项) */}
-        {bindingGroup && (
-          <div className="col-span-3 flex flex-col justify-between">
-            <div>
-              <p className="mb-4 border-b border-border/60 pb-2.5 font-heading text-sm font-bold tracking-wide text-foreground">
-                {bindingGroup.title}
-              </p>
-              <ul className="flex list-none flex-col gap-3 [&:has(a:hover)_a:not(:hover)]:opacity-45">
-                {bindingGroup.items.map((sub, idx) => (
-                  <li key={idx}>
+        {/* 左侧 8 列：顶部产品目录总览入口 + 下方装订方式 (3) & 书刊品类/场景 (5) 两栏 */}
+        <div className="col-span-8 flex flex-col">
+          {item.overview_label && (
+            <div className="mb-6 border-b border-border/60 pb-4">
+              <a
+                href={formatLocalizedUrl(lang, item.base_path)}
+                className="group/overview inline-flex items-center gap-2 font-heading text-base font-semibold tracking-tight text-foreground transition-colors hover:text-primary"
+              >
+                <span>{item.overview_label}</span>
+                <span
+                  aria-hidden="true"
+                  className="text-primary transition-transform duration-300 group-hover/overview:translate-x-1"
+                >
+                  →
+                </span>
+              </a>
+            </div>
+          )}
+
+          <div className="grid flex-1 grid-cols-8 items-stretch gap-8">
+            {/* 左 3 列：按装订方式 (7 项) */}
+            {bindingGroup && (
+              <div className="col-span-3 flex flex-col justify-between">
+                <div>
+                  <p className="mb-4 border-b border-border/60 pb-2.5 font-heading text-sm font-bold tracking-wide text-foreground">
+                    {bindingGroup.title}
+                  </p>
+                  <ul className="flex list-none flex-col gap-3 [&:has(a:hover)_a:not(:hover)]:opacity-45">
+                    {bindingGroup.items.map((sub, idx) => (
+                      <li key={idx}>
+                        <a
+                          href={formatSubUrl(sub)}
+                          onMouseEnter={() => setActiveIndex(idx)}
+                          onFocus={() => setActiveIndex(idx)}
+                          className="block font-heading text-[15px] leading-snug font-semibold tracking-tight text-foreground/90 transition-all duration-300 hover:text-primary"
+                        >
+                          {sub.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {bindingGroup.footer_link && (
+                  <div className="mt-6 border-t border-border/60 pt-3.5">
                     <a
-                      href={formatSubUrl(sub)}
-                      onMouseEnter={() => setActiveIndex(idx)}
-                      onFocus={() => setActiveIndex(idx)}
-                      className="block font-heading text-[15px] leading-snug font-semibold tracking-tight text-foreground/90 transition-all duration-300 hover:text-primary"
+                      href={formatLocalizedUrl(
+                        lang,
+                        bindingGroup.footer_link.url
+                      )}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-primary/80"
                     >
-                      {sub.label}
+                      <span>{bindingGroup.footer_link.label}</span>
+                      <span aria-hidden="true">→</span>
                     </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                  </div>
+                )}
+              </div>
+            )}
 
-            {bindingGroup.footer_link && (
-              <div className="mt-6 border-t border-border/60 pt-3.5">
-                <a
-                  href={formatLocalizedUrl(lang, bindingGroup.footer_link.url)}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-primary/80"
-                >
-                  <span>{bindingGroup.footer_link.label}</span>
-                  <span aria-hidden="true">→</span>
-                </a>
+            {/* 中 5 列：按书刊品类 / 场景 (10 项双列排版) */}
+            {applicationGroup && (
+              <div className="col-span-5 flex flex-col justify-between border-l border-border/60 pl-8">
+                <div>
+                  <p className="mb-4 border-b border-border/60 pb-2.5 font-heading text-sm font-bold tracking-wide text-foreground">
+                    {applicationGroup.title}
+                  </p>
+                  <ul className="grid list-none grid-cols-2 gap-x-6 gap-y-3 [&:has(a:hover)_a:not(:hover)]:opacity-45">
+                    {applicationGroup.items.map((sub, idx) => {
+                      const previewIdx = bindingCount + idx
+                      return (
+                        <li key={idx}>
+                          <a
+                            href={formatSubUrl(sub)}
+                            onMouseEnter={() => setActiveIndex(previewIdx)}
+                            onFocus={() => setActiveIndex(previewIdx)}
+                            className="block truncate font-heading text-[15px] leading-snug font-semibold tracking-tight text-foreground/90 transition-all duration-300 hover:text-primary"
+                          >
+                            {sub.label}
+                          </a>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </div>
+
+                {applicationGroup.footer_link && (
+                  <div className="mt-6 border-t border-border/60 pt-3.5">
+                    <a
+                      href={formatLocalizedUrl(
+                        lang,
+                        applicationGroup.footer_link.url
+                      )}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-primary/80"
+                    >
+                      <span>{applicationGroup.footer_link.label}</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                )}
               </div>
             )}
           </div>
-        )}
-
-        {/* 中 5 列：按书刊品类 / 场景 (10 项双列排版) */}
-        {applicationGroup && (
-          <div className="col-span-5 flex flex-col justify-between border-l border-border/60 pl-8">
-            <div>
-              <p className="mb-4 border-b border-border/60 pb-2.5 font-heading text-sm font-bold tracking-wide text-foreground">
-                {applicationGroup.title}
-              </p>
-              <ul className="grid list-none grid-cols-2 gap-x-6 gap-y-3 [&:has(a:hover)_a:not(:hover)]:opacity-45">
-                {applicationGroup.items.map((sub, idx) => {
-                  const previewIdx = bindingCount + idx
-                  return (
-                    <li key={idx}>
-                      <a
-                        href={formatSubUrl(sub)}
-                        onMouseEnter={() => setActiveIndex(previewIdx)}
-                        onFocus={() => setActiveIndex(previewIdx)}
-                        className="block truncate font-heading text-[15px] leading-snug font-semibold tracking-tight text-foreground/90 transition-all duration-300 hover:text-primary"
-                      >
-                        {sub.label}
-                      </a>
-                    </li>
-                  )
-                })}
-              </ul>
-            </div>
-
-            {applicationGroup.footer_link && (
-              <div className="mt-6 border-t border-border/60 pt-3.5">
-                <a
-                  href={formatLocalizedUrl(
-                    lang,
-                    applicationGroup.footer_link.url
-                  )}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-primary/80"
-                >
-                  <span>{applicationGroup.footer_link.label}</span>
-                  <span aria-hidden="true">→</span>
-                </a>
-              </div>
-            )}
-          </div>
-        )}
+        </div>
 
         {/* 右 4 列：与左、中两栏严格上下齐平 (h-full) 的偏移预览卡 */}
         <div className="col-span-4 flex flex-col">
@@ -330,43 +355,48 @@ function ProductsPreviewPanel({ lang, item, formatSubUrl }: PanelInnerProps) {
 }
 
 /**
- * 模板 C：Help（左侧 2 组大气纯排版指南列 + 右侧严格上下齐平的居中图文展示卡）
+ * 模板 C：Help（左侧 2×3 扁平精选指南 + 底部帮助中心总览入口 + 右侧严格上下齐平的居中图文展示卡）
  */
 function HelpShowcasePanel({ lang, item, formatSubUrl }: PanelInnerProps) {
-  const groups = item.groups ?? []
+  const helpItems = item.sub_menu
   const showcase = item.showcase_card
 
   return (
     <div className="mx-auto w-full max-w-7xl px-8 py-9">
       <div className="grid grid-cols-12 items-stretch gap-10">
-        {/* 左侧 7 列：2 组垂直分类链接（大气分组标题 + 无图标纯文字 + 同级变暗） */}
-        <div className="col-span-7 grid grid-cols-2 gap-9 [&:has(a:hover)_a:not(:hover)]:opacity-45">
-          {groups.map((group, gIdx) => (
-            <div key={gIdx} className="flex flex-col">
-              <p className="mb-5 border-b border-border/60 pb-2.5 font-heading text-sm font-bold tracking-wide text-foreground">
-                {group.title}
-              </p>
-              <ul className="flex list-none flex-col gap-6">
-                {group.items.map((sub, sIdx) => (
-                  <li key={sIdx}>
-                    <a
-                      href={formatSubUrl(sub)}
-                      className="group/item flex w-full flex-col items-start gap-1.5 transition-opacity duration-300"
-                    >
-                      <span className="font-heading text-[17px] leading-snug font-semibold tracking-tight text-foreground transition-colors group-hover/item:text-primary">
-                        {sub.label}
-                      </span>
-                      {sub.description && (
-                        <span className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-                          {sub.description}
-                        </span>
-                      )}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+        {/* 左侧 7 列：2×3 扁平纯文字标题+简介 + 底部进入帮助中心总览入口 */}
+        <div className="col-span-7 flex flex-col justify-between gap-7">
+          <ul className="grid list-none grid-cols-2 gap-x-9 gap-y-7 [&:has(a:hover)_a:not(:hover)]:opacity-45">
+            {helpItems.map((sub, idx) => (
+              <li key={idx}>
+                <a
+                  href={formatSubUrl(sub)}
+                  className="group/item flex w-full flex-col items-start gap-1.5 transition-opacity duration-300"
+                >
+                  <span className="font-heading text-[17px] leading-snug font-semibold tracking-tight text-foreground transition-colors group-hover/item:text-primary">
+                    {sub.label}
+                  </span>
+                  {sub.description && (
+                    <span className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+                      {sub.description}
+                    </span>
+                  )}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          {item.overview_label && (
+            <div className="border-t border-border/60 pt-4">
+              <a
+                href={formatLocalizedUrl(lang, item.base_path)}
+                className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-primary/80"
+              >
+                <span>{item.overview_label}</span>
+                <span aria-hidden="true">→</span>
+              </a>
             </div>
-          ))}
+          )}
         </div>
 
         {/* 右侧 5 列：与左侧严格上下齐平 (h-full) 的居中图文展示卡 */}
@@ -407,9 +437,9 @@ function HelpShowcasePanel({ lang, item, formatSubUrl }: PanelInnerProps) {
 }
 
 /**
- * 模板 D：Company（顶部 2 张 aspect-[16/7] 黄金宽画幅摄影卡 + 底部 4 列无图标入口）
+ * 模板 D：Company（顶部 2 张 aspect-[16/7] 黄金宽画幅摄影卡 + 底部 3 列无图标带分隔线入口）
  * - 文字沉底左下角配合底部渐隐暗幕，上方大片实景画面完整无遮挡
- * - 底部 4 列：车间机器列表 / 公司新闻 / ISO 色彩与品质认证 / 申请免费打样
+ * - 底部 3 列：车间机器列表 / 公司新闻 / ISO 色彩与品质认证
  */
 function CompanyBannersPanel({ lang, item, formatSubUrl }: PanelInnerProps) {
   const featuredCards = item.featured_cards ?? []
@@ -456,10 +486,10 @@ function CompanyBannersPanel({ lang, item, formatSubUrl }: PanelInnerProps) {
         {/* 水平分隔线 */}
         <div className="h-px w-full bg-border" />
 
-        {/* 底部：4 列无图标纯排版入口（机器 / 公司新闻 / ISO 认证 / 免费打样）+ 同级变暗 */}
-        <ul className="grid list-none grid-cols-4 gap-8 pt-7 [&:has(a:hover)_a:not(:hover)]:opacity-45">
+        {/* 底部：3 列无图标纯排版入口（机器 / 公司新闻 / ISO 认证）+ 垂直分隔线 + 同级变暗 */}
+        <ul className="grid list-none grid-cols-3 divide-x divide-border/60 pt-7 [&:has(a:hover)_a:not(:hover)]:opacity-45">
           {bottomStrip.map((sub, idx) => (
-            <li key={idx}>
+            <li key={idx} className="px-8 first:pl-0 last:pr-0">
               <a
                 href={formatSubUrl(sub)}
                 className="group/strip flex w-full flex-col items-start gap-1.5 transition-opacity duration-300"
